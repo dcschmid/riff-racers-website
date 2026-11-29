@@ -106,6 +106,12 @@ until it is rewritten.
 
 **Add or change a feature.** Copy `content-templates/features.yaml` to `src/content/features/<id>.yaml`. Give it a `stage` (`planned`, `in-development`, `built`), keep `availability: not-in-public-build` until a public release contains it, and cite at least one verified game source (`sources`). Do not write numbers or key bindings that may still change, and never describe the Alpha's contents (the scope is blocked). Pages show features by `order`; the home page and `/game/` read the same entries.
 
+**Update the roadmap.** The steps are `roadmap/<phase>.yaml`; title and summary come from the release record. Change `progress` (`planned`, `in-progress`, `done`, `dropped`) only with a source that shows it: `in-progress` needs one (a game doc or the owner's statement), and `done` is refused unless the release is `available` or `archived`. `targetSprint` is the owner's plan (Alpha 4, Beta 8, final demo 14) and `targetDate` stays empty until a date is confirmed with a `dateSource`. Never write a percentage: the page shows a word and a shape.
+
+**Publish release notes** (only when a build can be obtained). First record the release (next recipe). Then copy `content-templates/changelog.yaml` to `src/content/changelog/<id>.yaml` (the file name is the anchor, for example `v0-1-0`) with the same `release`, `version` and `date`, notes about the player-visible build, and the known issues. The validator refuses notes for a release that is only announced, a version or date that differs from the release record, empty notes, and any mention of sprints, work packages, UI/UX plans or the roadmap: those stay in the game repository's engineering notes and are never release notes. Set the roadmap step to `done` in the same change.
+
+**Update the devlog list.** The list only links to the studio's posts (title, day, address); nothing of an article is copied. Run `pnpm run devlog:sync` to add new posts from the studio's RSS feed as drafts, `pnpm run devlog:check -- --write` to check every link and record the day and the HTTP status, then set `publish: published` on the new entries. `pnpm run devlog:check` without `--write` is the release-gate check: it fails (exit 1) for a link that does not answer 200 or redirects, a post that is in the feed but not listed, a listed post that left the feed and a title or day that differs; it exits 2 when the feed cannot be read and then changes nothing. The build reads only the committed entries and never the network, so an unreachable feed cannot break it; a published entry whose recorded status is not 200 does.
+
 **Record the Alpha when a build exists.**
 
 1. In the game, note the version and the build id. Add a verified source proving the build exists (a changelog entry,
@@ -182,7 +188,8 @@ These are deliberate, not oversights. Nothing below is invented to fill them.
 - **Dates and platforms:** no release date and no platform (Steam, browser) is confirmed. Blocked sources `release-dates`,
   `steam-availability`, `browser-build-availability`.
 - **Track facts:** only names and genres are published. Lengths and tempos exist in the game docs but change between builds.
-- **Pages for tracks, drivers, media and changelog** are planned routes without pages (see [routes.md](routes.md)).
-- **Sitemap and feeds** do not exist yet. `getPublicPages()` returns exactly the pages they may list.
+- **Release notes:** the changelog page exists and is empty on purpose: the game's own `CHANGELOG.md` says that no release has been published and holds engineering notes ("UI/UX sprint 2, package 19"), which are not release notes and were not converted. The first entry is written when the first build is published.
+- **Devlog:** only titles, days and links are kept; excerpts of the posts are not published because the owner has not authorized them.
+- **Sitemap:** `/sitemap.xml` exists and is built from the public page list. While the site is pre-release (`SITE.indexable` is false and every page is `noindex`) it is empty; the dist gate checks that it matches the pages that are open to search engines. There is no feed of the site's own updates.
 - **Banner provenance** (render, composite or concept art) is undocumented.
 - **Freshness:** the register is a snapshot of 2026-11-29 and the game repository changes quickly. Re-verify before the release gate.

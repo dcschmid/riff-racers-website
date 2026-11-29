@@ -6,11 +6,12 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (32)
+## Sources (33)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
 | `alpha-scope` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No source says which features the Alpha will contain. Blocked until the owner confirms the Alpha scope; until then features are shown as part of the development build only. |
+| `brimframe-devlog-feed` | verified | public-page | brimframe: https://brimframe.de/devlog/ and https://brimframe.de/rss.xml | n/a | 2026-11-29 | The studio's own devlog (HTTP 200) and its RSS feed (HTTP 200, eleven posts, all tagged riff-racers). Used for the title, the day and the address of each post; nothing of an article is copied. |
 | `browser-build-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | A browser version is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
 | `capture-record` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-11-ui-sprint/README.md | 2026-11-18 | 2026-11-29 | The devlog images of the UI sprint are screenshots from the running game (Defold 1.14.1, Linux, debug build, input from a virtual gamepad), captured on 2026-11-18; nothing is generated or composited. The Cathedral Circuit image used here is the exception that the README names: the poster still of the showcase footage (game build main@4de82a8, race driven by the game's AI). |
 | `devlog-captures-documented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit, 2026-10-thunderforge and 2026-10-frostfire-run (README.md in each) | 2026-10-16 | 2026-11-29 | Screenshots from the running game, selected from the owner's capture folders. Thunderforge and Frostfire Run are native 2560 by 1440 captures converted unchanged to 1920 by 1080 WebP; no source file was modified. Used in the published devlog posts. |
@@ -61,7 +62,10 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/alpha-track-note` | Whether this track is part of the Alpha is not confirmed. | `project-brief` | `alpha-scope` |
 | `copy/audience` | If you like arcade racers that reward a clean line, this is for you. I | `game-coop-doc`, `itch-page` | - |
 | `copy/captures-note` | The captures are from earlier development builds. The look of the game | `devlog-captures-documented`, `devlog-captures-undocumented`, `game-art-style` | - |
+| `copy/changelog-intro` | Release notes appear here for every official release, with its version | `project-brief` | - |
+| `copy/changelog-until` | Until a release exists, the roadmap shows what is planned and the devl | `project-brief` | - |
 | `copy/circuits` | Every circuit is designed to feel different, not just visually but in  | `itch-page` | - |
+| `copy/devlog-intro` | The studio writes the devlog and keeps it on its own site. These are i | `brimframe-devlog-feed`, `project-brief` | - |
 | `copy/distribution-note` | itch.io comes first. Steam and a browser version are not confirmed. | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
 | `copy/driver-status` | This driver is in the development version of the game. {{release:alpha | `game-racers-registry`, `game-roster-doc` | - |
@@ -85,8 +89,12 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/press-genre` | Arcade racing game | `itch-page` | - |
 | `copy/press-usage` | Please credit BrimFrame. The screenshots are from development builds a | `owner-a08-decisions` | - |
 | `copy/roadmap-intro` | The milestones ahead are targets, not promises. | `project-brief` | - |
+| `copy/roadmap-sprints` | Each milestone is targeted after a numbered sprint of game development | `project-brief` | `release-dates` |
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
 | `copy/track-status` | This track is in the development version of the game. {{release:alpha} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme` | - |
+| `copy/updates-changelog` | The changelog lists what an official release contains. | `project-brief` | - |
+| `copy/updates-devlog` | The devlog tells how the game is made. The studio writes it and keeps  | `brimframe-devlog-feed` | - |
+| `copy/updates-roadmap` | The roadmap shows what is planned. Milestones are targets, not promise | `project-brief` | - |
 | `copy/worlds-intro` | Riff Racers is built around music worlds. Each world has its own genre | `project-brief`, `game-art-style` | - |
 | `copy/worlds-more` | Other genres are possible. No other world is confirmed yet. | `game-art-style` | - |
 | `worlds/metal-world-1` | Metal World 1 | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs` | - |
@@ -174,8 +182,19 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `faqs/play` | Can I play it? | `game-changelog`, `project-brief` | `release-dates` |
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
 | `faqs/steam` | Is it on Steam, or in the browser? | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
+| `devlog/riff-racers-beyond-the-finish-line-championship-career` | Beyond the Finish Line – Building Championships and a Racing Career in Riff Racers | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-frostfire-run` | Riff Racers – Building Frostfire Run | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-into-the-cathedral` | Riff Racers Devlog: Into the Cathedral | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-iron-chorus-reworked` | Iron Chorus: From Demo Track to Real Circuit | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-razorline-riot` | Razorline Riot – Faster, Tighter, Meaner | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-road-to-first-demo` | Riff Racers: The Road to the First Demo | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-the-grid-fights-back` | The Grid Fights Back – Making Racing AI Feel Alive | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-the-interface-joins-the-race` | The Interface Joins the Race – Fixing the Riff Racers UI in One Week | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-thunderforge` | Thunderforge – When a Track Starts to Feel Like a Place | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-under-the-hood` | Under the Hood: How I’m Building Riff Racers | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-feed` | - |
 
-118 published entries.
+136 published entries.
 
 ## Assets that ship (36)
 

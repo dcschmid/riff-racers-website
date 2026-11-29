@@ -7,31 +7,33 @@ destination anywhere.
 
 ## Ready (built, linked)
 
-| Route                             | Nav                   | Content source                                                                                                                                                     |
-| --------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/`                               | logo                  | key art, status line, status-aware action, concept, build features, the world and its tracks, the twelve drivers, status and ways on                               |
-| `/game/`                          | Game                  | the concept, the build features with their stage, audience, limits of the Alpha, links to FAQ, download and roadmap                                                |
-| `/worlds/`                        | Worlds                | brief and game docs: worlds are genres, Metal World 1 first                                                                                                        |
-| `/worlds/[world]/`                | (from Worlds)         | one page per published world, generated from `src/content/worlds`; today `/worlds/metal-world-1/`                                                                  |
-| `/worlds/[world]/tracks/[track]/` | (from the world page) | one page per published track, generated from `src/content/tracks`: profile, captures, neighbouring tracks; today five pages                                        |
-| `/drivers/`                       | Drivers               | the twelve approved drivers: portrait, nickname, genre and short bio, all from `src/content/drivers`                                                               |
-| `/drivers/[driver]/`              | (from Drivers)        | one page per published driver, generated from `src/content/drivers`: portrait, nickname, genre, short biography, the fixed kart and the status; today twelve pages |
-| `/media/`                         | footer                | every approved screenshot, character render and branding image with caption, credit and build context; an optional viewer, plain links without JavaScript          |
-| `/press-kit/`                     | footer                | facts, a short description, the studio, one contact channel (the imprint link), and 23 original downloads with SHA-256 checksums                                   |
-| `/roadmap/`                       | Roadmap               | milestones from the brief: Alpha, Beta, final demo; targets, no dates                                                                                              |
-| `/faq/`                           | FAQ                   | six answers from the itch.io text and checked facts                                                                                                                |
-| `/download/`                      | action button         | status page: no downloadable build yet; links to the itch.io page                                                                                                  |
-| `/404.html`                       | n/a                   | custom not-found page listing the ready pages                                                                                                                      |
-| `/styleguide/`                    | none, internal        | dev or `PUBLIC_STYLEGUIDE=true` only, `noindex`, absent from production                                                                                            |
+| Route                             | Nav                   | Content source                                                                                                                                                                 |
+| --------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                               | logo                  | key art, status line, status-aware action, concept, build features, the world and its tracks, the twelve drivers, status and ways on                                           |
+| `/game/`                          | Game                  | the concept, the build features with their stage, audience, limits of the Alpha, links to FAQ, download and roadmap                                                            |
+| `/worlds/`                        | Worlds                | brief and game docs: worlds are genres, Metal World 1 first                                                                                                                    |
+| `/worlds/[world]/`                | (from Worlds)         | one page per published world, generated from `src/content/worlds`; today `/worlds/metal-world-1/`                                                                              |
+| `/worlds/[world]/tracks/[track]/` | (from the world page) | one page per published track, generated from `src/content/tracks`: profile, captures, neighbouring tracks; today five pages                                                    |
+| `/drivers/`                       | Drivers               | the twelve approved drivers: portrait, nickname, genre and short bio, all from `src/content/drivers`                                                                           |
+| `/drivers/[driver]/`              | (from Drivers)        | one page per published driver, generated from `src/content/drivers`: portrait, nickname, genre, short biography, the fixed kart and the status; today twelve pages             |
+| `/media/`                         | footer                | every approved screenshot, character render and branding image with caption, credit and build context; an optional viewer, plain links without JavaScript                      |
+| `/press-kit/`                     | footer                | facts, a short description, the studio, one contact channel (the imprint link), and 23 original downloads with SHA-256 checksums                                               |
+| `/changelog/`                     | footer                | release notes, one entry per official release that can be obtained, with a stable anchor; empty until the first release, and it says so                                        |
+| `/devlog/`                        | footer                | the studio's posts about the game: title, day and a link each, nothing copied; checked against the studio's RSS feed                                                           |
+| `/sitemap.xml`                    | none                  | the public page list; empty while the site is pre-release (every page is `noindex`)                                                                                            |
+| `/roadmap/`                       | Roadmap               | Alpha after sprint 4, Beta after sprint 8, the final demo after sprint 14: targets, never dates; each step is planned, in progress, released or dropped, as a word and a shape |
+| `/faq/`                           | FAQ                   | six answers from the itch.io text and checked facts                                                                                                                            |
+| `/download/`                      | action button         | status page: no downloadable build yet; links to the itch.io page                                                                                                              |
+| `/404.html`                       | n/a                   | custom not-found page listing the ready pages                                                                                                                                  |
+| `/styleguide/`                    | none, internal        | dev or `PUBLIC_STYLEGUIDE=true` only, `noindex`, absent from production                                                                                                        |
 
 Detail pages (`/worlds/metal-world-1/`) show breadcrumbs: Home / Worlds / Metal World 1. Top-level
 pages do not.
 
 ## Planned (no page, not linked)
 
-| Route         | Why it is not ready, and what unblocks it                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------- |
-| `/changelog/` | Nothing has been released. Becomes ready with the first public build; news lives in the devlog. |
+| Route | Why it is not ready, and what unblocks it |
+| ----- | ----------------------------------------- |
 
 ## Legal
 
