@@ -1,0 +1,138 @@
+---
+/**
+ * Lightbox: an optional viewer for the gallery. Every thumbnail is an ordinary link to the image file and works
+ * without JavaScript; the script only upgrades those links (`a[data-lightbox]`) to a native modal <dialog>.
+ * Keyboard: Escape closes (native), Left and Right arrows move, focus is trapped by the dialog and returned to the
+ * thumbnail that opened it. The script writes with `textContent` and attributes only, never `innerHTML`, and
+ * requests nothing but the image the link already points at.
+ */
+---
+
+<dialog class="lightbox" data-lightbox-dialog aria-label="Image viewer">
+  <figure class="lightbox__figure">
+    <img class="lightbox__image" data-lightbox-image alt="" />
+    <figcaption class="lightbox__caption" data-lightbox-caption></figcaption>
+  </figure>
+  <div class="lightbox__bar">
+    <button type="button" class="lightbox__button" data-lightbox-close autofocus>
+      Close
+    </button>
+    <button type="button" class="lightbox__button" data-lightbox-prev>
+      Previous
+    </button>
+    <button type="button" class="lightbox__button" data-lightbox-next>
+      Next
+    </button>
+    <p class="lightbox__count label" data-lightbox-count aria-live="polite"></p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+  if (dialog && typeof dialog.showModal === 'function') {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
+    const image = dialog.querySelector<HTMLImageElement>('[data-lightbox-image]');
+    const caption = dialog.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const count = dialog.querySelector<HTMLElement>('[data-lightbox-count]');
+    let current = -1;
+    let trigger: HTMLAnchorElement | null = null;
+
+    const show = (index: number) => {
+      current = (index + links.length) % links.length;
+      const link = links[current];
+      if (!link || !image || !caption || !count) return;
+      image.src = link.href;
+      image.alt = link.dataset.alt ?? '';
+      caption.textContent = link.dataset.caption ?? '';
+      count.textContent = `${current + 1} of ${links.length}`;
+    };
+
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        // A modified click (new tab, new window) keeps its normal meaning.
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        trigger = link;
+        show(links.indexOf(link));
+        dialog.showModal();
+      });
+    }
+
+    dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+    dialog
+      .querySelector('[data-lightbox-prev]')
+      ?.addEventListener('click', () => show(current - 1));
+    dialog
+      .querySelector('[data-lightbox-next]')
+      ?.addEventListener('click', () => show(current + 1));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    // A click on the backdrop (the dialog element itself, outside its content) closes the viewer.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    // Escape, the close button and the backdrop all end here: hand focus back to the thumbnail.
+    dialog.addEventListener('close', () => trigger?.focus());
+  }
+</script>
+
+<style>
+  .lightbox {
+    box-sizing: border-box;
+    width: min(100vw - 2 * var(--layout-gutter), 80rem);
+    max-height: calc(100vh - 2 * var(--space-4));
+    margin: auto;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  .lightbox::backdrop {
+    background: rgb(11 11 18 / 0.88);
+  }
+  .lightbox__figure {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+  }
+  .lightbox__image {
+    display: block;
+    width: 100%;
+    max-height: calc(100vh - 12rem);
+    object-fit: contain;
+    background: var(--color-bg);
+  }
+  .lightbox__caption {
+    max-width: var(--measure);
+    color: var(--color-text-muted);
+  }
+  .lightbox__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+  .lightbox__count {
+    margin: 0;
+    margin-inline-start: auto;
+  }
+  .lightbox__button {
+    min-height: var(--target-min);
+    padding-inline: var(--space-4);
+    border: var(--border-width) solid var(--color-text);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    cursor: pointer;
+  }
+  .lightbox__button:hover {
+    background: var(--color-raised);
+  }
+</style>

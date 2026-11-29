@@ -14,6 +14,8 @@ const SHELL_PAGES = [
   ['drivers', '/drivers/'],
   ['track', '/worlds/metal-world-1/tracks/thunderforge/'],
   ['driver', '/drivers/rhythm-kaur/'],
+  ['media', '/media/'],
+  ['press', '/press-kit/'],
   ['worlds', '/worlds/'],
 ] as const;
 

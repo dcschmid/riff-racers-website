@@ -1,0 +1,267 @@
+---
+/**
+ * The press kit: facts, a short description, the studio, one contact channel and the approved originals as
+ * downloads with their checksums. Every fact comes from content; the files come from `media` records that carry
+ * a press approval (src/lib/press.ts). Nothing here is invented: no address, no award, no quote.
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import FeatureBlock from '../components/ui/FeatureBlock.astro';
+import Heading from '../components/ui/Heading.astro';
+import RichText from '../components/ui/RichText.astro';
+import StatusLabel from '../components/ui/StatusLabel.astro';
+import { contentPath, getRoute } from '../config/routes';
+import { SITE, getLinksByGroup } from '../config/site';
+import {
+  expandText,
+  getCopy,
+  getDrivers,
+  getMedia,
+  getPressMedia,
+  getTracks,
+  getWorlds,
+} from '../lib/content';
+import { CHECKSUMS_NAME, PRESS_BASE, readPressFile } from '../lib/press';
+
+const route = getRoute('press-kit');
+const [
+  lead,
+  circuits,
+  goal,
+  studio,
+  genre,
+  builtWith,
+  contact,
+  usage,
+  distribution,
+  releaseSentence,
+] = await Promise.all([
+  getCopy('lead'),
+  getCopy('circuits'),
+  getCopy('goal'),
+  getCopy('studio'),
+  getCopy('press-genre'),
+  getCopy('press-built-with'),
+  getCopy('press-contact'),
+  getCopy('press-usage'),
+  getCopy('distribution-note'),
+  expandText('{{release:alpha}}'),
+]);
+const [worlds, drivers, pressMedia] = await Promise.all([
+  getWorlds(),
+  getDrivers(),
+  getPressMedia(),
+]);
+const [world] = worlds;
+const tracks = world ? await getTracks(world.id) : [];
+const [itch, devlog] = getLinksByGroup('follow');
+
+const files = pressMedia.map(readPressFile);
+const previews = new Map(
+  await Promise.all(pressMedia.map(async (m) => [m.id, (await getMedia(m.id)).image] as const)),
+);
+const groups = [
+  { title: 'Logo', files: files.filter((f) => f.entry.data.category === 'logo') },
+  { title: 'Key art', files: files.filter((f) => f.entry.data.category === 'key-art') },
+  { title: 'Screenshots', files: files.filter((f) => f.entry.data.category === 'screenshot') },
+].filter((group) => group.files.length > 0);
+const size = (bytes: number) =>
+  bytes >= 1024 * 1024
+    ? `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+    : `${Math.round(bytes / 1024)} KB`;
+const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
+---
+
+<Base title={route.title ?? route.label} description={route.description ?? lead}>
+  <div class="content">
+    <Heading level={1} size="display">
+      Press kit
+    </Heading>
+    <p class="lead">Facts, a short description and downloads for writing about Riff Racers.</p>
+    <p>
+      <StatusLabel status="planned">In development</StatusLabel>
+    </p>
+    <p>{releaseSentence}</p>
+  </div>
+
+  <div class="pad sections">
+    <FeatureBlock label="At a glance" heading="Riff Racers">
+      <dl class="facts">
+        <dt class="label">Game</dt>
+        <dd>Riff Racers</dd>
+        <dt class="label">Genre</dt>
+        <dd>{genre}</dd>
+        <dt class="label">Studio</dt>
+        <dd>
+          <RichText text={studio} />
+        </dd>
+        <dt class="label">Built with</dt>
+        <dd>{builtWith}</dd>
+        {world && (
+          <>
+            <dt class="label">First world</dt>
+            <dd>
+              <a href={contentPath(getRoute('world'), world.id)}>{world.data.name}</a>,{' '}
+              {tracks.length} tracks
+            </dd>
+          </>
+        )}
+        <dt class="label">Drivers</dt>
+        <dd>
+          <a href={getRoute('drivers').path}>{drivers.length} drivers</a>
+        </dd>
+        <dt class="label">Release</dt>
+        <dd>{releaseSentence}</dd>
+        <dt class="label">Platforms</dt>
+        <dd>{distribution}</dd>
+        <dt class="label">Website</dt>
+        <dd>
+          <a href={SITE.url}>{SITE.url.replace('https://', '')}</a>
+        </dd>
+        {itch && (
+          <>
+            <dt class="label">Follow</dt>
+            <dd>
+              <a href={itch.url}>{itch.label}</a>
+              {devlog && (
+                <>
+                  {' · '}
+                  <a href={devlog.url}>{devlog.label}</a>
+                </>
+              )}
+            </dd>
+          </>
+        )}
+      </dl>
+    </FeatureBlock>
+
+    <FeatureBlock label="Description" heading="In a few lines">
+      <p class="lead">{lead}</p>
+      <p>{circuits}</p>
+      <p>{goal}</p>
+    </FeatureBlock>
+
+    <FeatureBlock label="Contact" heading="Studio and press enquiries">
+      <p>
+        <RichText text={contact} />
+      </p>
+    </FeatureBlock>
+
+    <FeatureBlock label="Downloads" heading={`${files.length} files, ${size(totalBytes)}`}>
+      <p>{usage}</p>
+      <p>
+        Every file is the original, unchanged, and is listed with its SHA-256 checksum. To check the
+        files, put them in one folder with{' '}
+        <a href={`${PRESS_BASE}${CHECKSUMS_NAME}`}>{CHECKSUMS_NAME}</a> and run{' '}
+        <code>sha256sum -c {CHECKSUMS_NAME}</code> (on macOS:{' '}
+        <code>shasum -a 256 -c {CHECKSUMS_NAME}</code>). For a look at the images first, see the{' '}
+        <a href={getRoute('media').path}>media page</a>, which also says which build each screenshot
+        shows.
+      </p>
+      {groups.map((group) => (
+        <section class="downloads" aria-label={group.title}>
+          <h3 class="label downloads__title">{group.title}</h3>
+          <ul class="downloads__list">
+            {group.files.map((file) => (
+              <li class="download">
+                {previews.get(file.id) && (
+                  <Image
+                    class="download__preview"
+                    src={previews.get(file.id)!}
+                    widths={[160, 320]}
+                    sizes="10rem"
+                    alt=""
+                  />
+                )}
+                <div class="download__text">
+                  <a href={file.href} download={file.name}>
+                    {file.name}
+                  </a>
+                  <span>{file.entry.data.caption ?? file.entry.data.credit}</span>
+                  <span class="download__meta">
+                    {file.width} × {file.height} px ·{' '}
+                    {file.mime.replace('image/', '').toUpperCase()} · {size(file.size)}
+                  </span>
+                  <code class="download__hash" aria-label={`SHA-256 of ${file.name}`}>
+                    {file.sha256}
+                  </code>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </FeatureBlock>
+  </div>
+</Base>
+
+<style>
+  .sections {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1) var(--space-5);
+    margin: 0;
+  }
+  .facts dd {
+    margin: 0 0 var(--space-3);
+  }
+  .downloads {
+    margin-block: var(--space-5) 0;
+  }
+  .downloads__title {
+    margin: 0 0 var(--space-3);
+  }
+  .downloads__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .download {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+    max-width: none;
+    padding-block: var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .download__preview {
+    width: 100%;
+    height: auto;
+    background: var(--color-surface);
+  }
+  .download__text {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+  .download__text a {
+    overflow-wrap: anywhere;
+    font-weight: 700;
+  }
+  .download__meta {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+  .download__hash {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 40rem) {
+    .facts {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+    .facts dd {
+      margin: 0 0 var(--space-2);
+    }
+    .download {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+  }
+</style>

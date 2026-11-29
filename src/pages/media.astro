@@ -1,0 +1,162 @@
+---
+/**
+ * The media library: every approved screenshot, character render and branding image, each with its caption, its
+ * credit and the build it shows. Thumbnails are ordinary links to the image file; Lightbox upgrades them when
+ * JavaScript is available. Everything comes from `media` records; nothing is written here.
+ */
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import FeatureBlock from '../components/ui/FeatureBlock.astro';
+import Heading from '../components/ui/Heading.astro';
+import Lightbox from '../components/ui/Lightbox.astro';
+import { contentPath, getRoute } from '../config/routes';
+import { getCopy, getDrivers, getMedia, getMediaByCategory } from '../lib/content';
+
+const route = getRoute('media');
+const [intro, capturesNote, screenshots, characters, logos, keyArt, drivers] = await Promise.all([
+  getCopy('media-intro'),
+  getCopy('captures-note'),
+  getMediaByCategory('screenshot'),
+  getMediaByCategory('character'),
+  getMediaByCategory('logo'),
+  getMediaByCategory('key-art'),
+  getDrivers(),
+]);
+const driverRoute = getRoute('driver');
+
+/** A gallery item: the thumbnail source, the file the link opens and what to say about it. */
+async function item(entry: (typeof screenshots)[number]) {
+  const { image } = await getMedia(entry.id);
+  // The viewer shows a web-sized copy (never wider than the original); the original is a press download.
+  const full = await getImage({
+    src: image,
+    width: Math.min(1600, image.width),
+    format: 'webp',
+  });
+  const driver = entry.data.shows?.driver
+    ? drivers.find((d) => d.id === entry.data.shows?.driver)
+    : undefined;
+  return {
+    entry,
+    image,
+    full: full.src,
+    // Characters have no caption of their own: they carry the driver's name, linked to the driver's page.
+    caption: entry.data.caption ?? driver?.data.name ?? entry.id,
+    driverHref: driver ? contentPath(driverRoute, driver.id) : undefined,
+  };
+}
+const groups = [
+  {
+    label: 'Screenshots',
+    heading: `${screenshots.length} screenshots`,
+    items: await Promise.all(screenshots.map(item)),
+  },
+  {
+    label: 'Characters',
+    heading: `${characters.length} drivers`,
+    items: await Promise.all(characters.map(item)),
+  },
+  {
+    label: 'Branding',
+    heading: 'Logo and key art',
+    items: await Promise.all([...keyArt, ...logos].map(item)),
+  },
+];
+---
+
+<Base title={route.title ?? route.label} description={route.description ?? intro}>
+  <div class="content">
+    <Heading level={1} size="display">
+      Media
+    </Heading>
+    <p class="lead">{intro}</p>
+    <p>{capturesNote}</p>
+    <p>
+      Need files to write about the game? See the <a href={getRoute('press-kit').path}>press kit</a>
+      .
+    </p>
+  </div>
+
+  <div class="pad sections">
+    {groups.map((group) => (
+      <FeatureBlock label={group.label} heading={group.heading}>
+        <ul class:list={['gallery', `gallery--${group.label.toLowerCase()}`]}>
+          {group.items.map((it) => (
+            <li class="gallery__item">
+              <a
+                class="thumb"
+                href={it.full}
+                data-lightbox
+                data-alt={it.entry.data.alt}
+                data-caption={`${it.caption} ${it.entry.data.context ?? ''}`.trim()}
+              >
+                <Image
+                  src={it.image}
+                  widths={[240, 360, 480]}
+                  sizes="(min-width: 64rem) 15rem, (min-width: 30rem) 45vw, 100vw"
+                  alt={it.entry.data.alt}
+                />
+              </a>
+              <p class="gallery__caption">
+                {it.driverHref ? <a href={it.driverHref}>{it.caption}</a> : it.caption}
+              </p>
+              {it.entry.data.context && <p class="gallery__context">{it.entry.data.context}</p>}
+              <p class="label gallery__credit">Credit: {it.entry.data.credit}</p>
+            </li>
+          ))}
+        </ul>
+      </FeatureBlock>
+    ))}
+  </div>
+
+  <Lightbox />
+</Base>
+
+<style>
+  .sections {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .gallery {
+    display: grid;
+    gap: var(--space-5) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+  .gallery--characters {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  }
+  .gallery__item {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    max-width: none;
+  }
+  .gallery__item p {
+    margin: 0;
+  }
+  .thumb {
+    display: block;
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-surface);
+    /* The link is the whole image: no underline decoration around a picture. */
+    text-decoration: none;
+  }
+  .thumb:hover {
+    border-color: var(--color-text);
+  }
+  .thumb :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .gallery__caption {
+    font-weight: 700;
+  }
+  .gallery__context {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+</style>
