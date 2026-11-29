@@ -182,6 +182,8 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
   }
   .facts dd {
     margin: 0;
+    /* Enlarged text (WCAG 1.4.4): a long value wraps inside its column instead of widening the page. */
+    overflow-wrap: anywhere;
   }
   .sections {
     display: grid;

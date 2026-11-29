@@ -19,7 +19,7 @@ const bars = Array.from({ length: BARS }, (_, i) => {
   const ripple = 0.55 + 0.45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.45));
   const h = Math.max(0.12, envelope * ripple);
   const tone = t < 0.34 ? 'pink' : t < 0.67 ? 'cyan' : 'orange';
-  return { x: i * 4, h: Math.round(h * 100) / 100, tone, delay: Math.round(((i * 37) % 11) * 90) };
+  return { x: i * 4, h: Math.round(h * 100) / 100, tone, step: (i * 37) % 11 };
 });
 ---
 
@@ -32,7 +32,7 @@ const bars = Array.from({ length: BARS }, (_, i) => {
         y={12 - b.h * 12}
         width="3"
         height={b.h * 24}
-        style={`animation-delay: ${b.delay}ms`}
+        data-step={b.step}
       />
     ))}
   </svg>
@@ -60,6 +60,39 @@ const bars = Array.from({ length: BARS }, (_, i) => {
     transform-box: fill-box;
     transform-origin: center;
     animation: wave-pulse var(--motion-slow) ease-in-out infinite alternate;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='0'] {
+    animation-delay: 0ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='1'] {
+    animation-delay: 90ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='2'] {
+    animation-delay: 180ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='3'] {
+    animation-delay: 270ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='4'] {
+    animation-delay: 360ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='5'] {
+    animation-delay: 450ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='6'] {
+    animation-delay: 540ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='7'] {
+    animation-delay: 630ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='8'] {
+    animation-delay: 720ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='9'] {
+    animation-delay: 810ms;
+  }
+  .wave[data-animated='true'] .wave__bar[data-step='10'] {
+    animation-delay: 900ms;
   }
   @keyframes wave-pulse {
     from {

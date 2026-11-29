@@ -27,6 +27,8 @@ const Tag = `h${level}` as const;
     line-height: var(--leading-snug);
     text-transform: uppercase;
     text-wrap: balance;
+    /* A long word at display size must wrap rather than widen the page (WCAG 1.4.10, 1.4.12). */
+    overflow-wrap: anywhere;
     color: var(--color-text);
   }
   .heading--display {

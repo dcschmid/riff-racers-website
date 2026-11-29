@@ -121,6 +121,13 @@ a:active {
   padding-inline: var(--layout-gutter);
 }
 
+/* WCAG 2.5.8 (target size, minimum): a link that stands in a navigation list is at least 24 px tall. */
+nav :is(ul, ol) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+}
+
 /* The skip target is focused by script (after a consent choice); it needs no ring. */
 main:focus {
   outline: none;

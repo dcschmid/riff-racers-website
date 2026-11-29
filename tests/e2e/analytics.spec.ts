@@ -301,3 +301,38 @@ for (const width of [375, 1280]) {
     await ctx.close();
   });
 }
+
+test('the consent flow runs under the page policy: the provider script is allowed once accepted, nothing else', async ({
+  context,
+  page,
+}) => {
+  const violations: string[] = [];
+  await context.addInitScript(() =>
+    document.addEventListener('securitypolicyviolation', (event) =>
+      (window as unknown as { __v: string[] }).__v?.push?.(
+        `${event.violatedDirective}: ${event.blockedURI}`,
+      ),
+    ),
+  );
+  await context.addInitScript(() => {
+    (window as unknown as { __v: string[] }).__v = [];
+  });
+  await stubFathom(context);
+  await page.goto('/');
+  const policy = await page
+    .locator('meta[http-equiv="content-security-policy"]')
+    .getAttribute('content');
+  // The policy of the analytics build allows the provider's host for scripts, images and connections, and no other.
+  expect(policy).toContain('script-src');
+  expect(
+    policy?.match(/https:\/\/[^\s;']+/g)?.every((u) => u === 'https://cdn.usefathom.com'),
+  ).toBe(true);
+  await accept(page).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => (window as unknown as { __fathomLoads?: number }).__fathomLoads),
+    )
+    .toBe(1);
+  violations.push(...(await page.evaluate(() => (window as unknown as { __v: string[] }).__v)));
+  expect(violations).toEqual([]);
+});
