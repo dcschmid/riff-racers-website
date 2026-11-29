@@ -1,0 +1,11 @@
+publish: draft
+order: '<1, 2, 3: unique>'
+title: '<Feature name>'
+summary: '<one sourced sentence>'
+# How far development is: planned | in-development | built
+stage: planned
+# Whether a PUBLIC build contains it: not-in-public-build | in-public-build
+availability: not-in-public-build
+# Only with in-public-build: the id of an available or archived release that contains it.
+release: '<release-id>'
+sources: ['<source-id>']

@@ -1,0 +1,16 @@
+# What this source is: public-page | game-doc | game-config | owner-statement | project-brief | asset-record | website-check
+kind: game-doc
+title: '<short title of the source>'
+# A path inside `repo`, or an https URL for public pages.
+location: '<docs/example.md>'
+# riff-racers | brimframe | riff-racers-website (omit for public pages, owner statements and briefs)
+repo: riff-racers
+# When you last checked the source against reality.
+checkedOn: '<YYYY-MM-DD>'
+# The source's own date (last commit or publication), if known.
+sourceDate: '<YYYY-MM-DD>'
+# verified: usable. planned: intended, not yet true. blocked: must not be used publicly.
+status: verified
+summary: '<one sentence: what this source supports, or why it must not be used>'
+# Only for assets.
+license: '<licence or ownership note>'

@@ -1,0 +1,13 @@
+publish: draft
+order: '<1, 2, 3: unique>'
+name: '<World name>'
+genre: '<genre label>'
+# Lead paragraph on the world page.
+summary: '<one or two sentences>'
+# Meta description, 50 to 160 characters.
+description: '<50 to 160 characters>'
+# Optional: the accent block in src/styles/worlds.css, for example `metal`.
+accent: '<accent-id>'
+# Optional: ids of published media shown on the page.
+media: []
+sources: ['<source-id>']

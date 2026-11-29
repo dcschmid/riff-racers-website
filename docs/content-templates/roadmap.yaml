@@ -1,0 +1,11 @@
+publish: draft
+order: '<1, 2, 3: unique>'
+phase: alpha
+# planned | in-progress | done | dropped. `done` needs an available or archived release.
+progress: planned
+# Title and summary come from this release record; nothing is written twice.
+release: '<release-id>'
+# Optional. Any date needs a dateSource.
+targetDate: '<YYYY-MM-DD>'
+dateSource: '<source-id>'
+sources: ['<source-id>']

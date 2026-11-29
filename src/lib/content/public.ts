@@ -1,0 +1,77 @@
+/**
+ * What the public site is allowed to contain, derived from content. Everything a route, sitemap or feed
+ * needs goes through here, so a draft can never leak into any of them (see tests/content.test.ts).
+ */
+import { ROUTES, contentPath, isContentRoute } from '../../config/routes';
+import type { SiteRoute } from '../../config/routes';
+import { isPublic } from './rules';
+import type { ContentSet, Entry } from './schemas';
+
+export interface PublicPage {
+  readonly path: string;
+  readonly title: string;
+  readonly description: string;
+  readonly kind: 'static' | 'content';
+  /** The registry route this page belongs to. */
+  readonly routeId: string;
+}
+
+/** Entries that may be shown publicly, ordered by their explicit `order`. */
+export function publicEntries<
+  K extends
+    | 'worlds'
+    | 'tracks'
+    | 'drivers'
+    | 'karts'
+    | 'features'
+    | 'roadmap'
+    | 'media'
+    | 'faqs'
+    | 'copy'
+    | 'releases',
+>(set: ContentSet, collection: K): Entry<K>[] {
+  const entries = (set[collection] as readonly Entry<K>[]).filter((e) =>
+    isPublic(collection, e.data as never),
+  );
+  return [...entries].sort((a, b) => {
+    const oa = (a.data as { order?: number }).order ?? 0;
+    const ob = (b.data as { order?: number }).order ?? 0;
+    return oa - ob || a.id.localeCompare(b.id);
+  });
+}
+
+/** Every public page: ready static routes plus one page per published entry of a content route. */
+export function listPublicPages(
+  set: ContentSet,
+  routes: readonly SiteRoute[] = ROUTES,
+): PublicPage[] {
+  const pages: PublicPage[] = [];
+  for (const route of routes) {
+    if (route.status !== 'ready') continue;
+    if (!isContentRoute(route)) {
+      pages.push({
+        path: route.path,
+        title: route.title ?? route.label,
+        description: route.description ?? '',
+        kind: 'static',
+        routeId: route.id,
+      });
+    } else if (route.content === 'worlds') {
+      for (const world of publicEntries(set, 'worlds')) {
+        pages.push({
+          path: contentPath(route, world.id),
+          title: world.data.name,
+          description: world.data.description,
+          kind: 'content',
+          routeId: route.id,
+        });
+      }
+    }
+  }
+  return pages;
+}
+
+/** True when a release of this phase can really be obtained: the only input to "Play Alpha". */
+export function isPhaseAvailable(set: ContentSet, phase: 'alpha' | 'beta' | 'demo'): boolean {
+  return set.releases.some((r) => r.data.phase === phase && r.data.state === 'available');
+}

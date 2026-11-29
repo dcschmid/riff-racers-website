@@ -21,7 +21,10 @@
     "verify": "pnpm run check && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run check:dist",
     "test:e2e": "playwright test --grep-invert @capture",
     "test:capture": "playwright test --grep @capture",
-    "check:dist": "node scripts/check-dist.mjs"
+    "check:dist": "node scripts/check-dist.mjs",
+    "content:check": "vitest run tests/content.test.ts tests/source-register.test.ts",
+    "content:register": "UPDATE_REGISTER=1 vitest run tests/source-register.test.ts",
+    "content:stale": "CONTENT_STALE_CHECK=1 vitest run tests/source-register.test.ts"
   },
   "dependencies": {
     "astro": "7.4.13"
@@ -38,6 +41,7 @@
     "prettier-plugin-astro": "1.1.2",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
   }
 }

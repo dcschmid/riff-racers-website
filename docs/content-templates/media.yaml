@@ -1,0 +1,19 @@
+publish: draft
+order: '<1, 2, 3: unique>'
+kind: image
+# A path inside src/assets. The file must exist and be listed here: unregistered images fail the tests.
+file: '<media/example.webp>'
+# What the image shows, for people who cannot see it. English, specific, 10 to 300 characters.
+alt: '<description>'
+# Optional. A capture date is allowed here and nowhere else.
+caption: '<caption>'
+credit: '<who>'
+# How it was captured or produced. Do not guess; write what is documented.
+provenance: '<source and method>'
+# owner-supplied | ofl-1.1 | cc0-1.0
+license: owner-supplied
+# Required to publish.
+approval: { by: owner, on: <YYYY-MM-DD>, scope: website }
+# Only for derived files: the id of the media entry it was made from.
+derivedFrom: '<media-id>'
+sources: ['<source-id>']

@@ -1,0 +1,6 @@
+# A sentence or two that appears on more than one page. Reuse it with {{copy:id}} instead of repeating it.
+publish: draft
+text: '<the text, plain English; links as {{link:id}}>'
+sources: ['<source-id>']
+# Only when the text says something is still unconfirmed (Steam, a browser version, dates).
+blockedBy: []

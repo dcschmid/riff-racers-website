@@ -1,0 +1,140 @@
+/**
+ * Public content API for pages and components (Astro runtime). Every accessor returns only what may be
+ * shown publicly: drafts and unverified entries never leave this module.
+ *
+ * The first call loads every entry in every state and runs the cross-entry rules; if any rule fails the
+ * build stops with the list of problems. Pages therefore cannot render invalid or unsourced content.
+ */
+import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import { ROUTES } from '../../config/routes';
+import { EXTERNAL_LINKS } from '../../config/site';
+import { MARKDOWN_COLLECTIONS, mergeBody } from './markdown';
+import { describeRelease } from './release-text';
+import { expandRichText } from './rich-text';
+import { isPhaseAvailable, listPublicPages, publicEntries } from './public';
+import { formatIssues, validateContent } from './rules';
+import { COLLECTIONS, SCHEMAS } from './schemas';
+import type { CollectionName, ContentSet, Entry } from './schemas';
+
+// Image files that can be shown, keyed by their path inside src/assets (eager: only metadata is loaded).
+const IMAGES = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/**/*.{png,jpg,jpeg,webp}',
+  {
+    eager: true,
+  },
+);
+const imageFor = (relativePath: string): ImageMetadata | undefined =>
+  IMAGES[`/src/assets/${relativePath}`]?.default;
+
+let cached: Promise<ContentSet> | undefined;
+
+/** Everything, in every state, validated. For the register and tests; pages use the accessors below. */
+export function loadContent(): Promise<ContentSet> {
+  cached ??= (async () => {
+    const entries = await Promise.all(
+      COLLECTIONS.map(
+        async (name) =>
+          [
+            name,
+            (await getCollection(name)).map((e) => {
+              if (!MARKDOWN_COLLECTIONS.has(name)) return { id: e.id, data: e.data };
+              const { data, conflict } = mergeBody(e.data as Record<string, unknown>, e.body ?? '');
+              if (conflict)
+                throw new Error(
+                  `${name}/${e.id}: put the text in the body or in "summary", not both`,
+                );
+              const parsed = SCHEMAS[name].safeParse(data);
+              if (!parsed.success)
+                throw new Error(
+                  `${name}/${e.id}: ${parsed.error.issues.map((i) => `${i.path.join('.') || '(entry)'}: ${i.message}`).join('; ')}`,
+                );
+              return { id: e.id, data: parsed.data };
+            }),
+          ] as const,
+      ),
+    );
+    const set = Object.fromEntries(entries) as unknown as ContentSet;
+    const issues = validateContent(set, {
+      externalLinks: EXTERNAL_LINKS,
+      routes: ROUTES,
+      assetExists: (relativePath) => imageFor(relativePath) !== undefined,
+    });
+    if (issues.length > 0)
+      throw new Error(`Content validation failed (${issues.length}):\n${formatIssues(issues)}`);
+    return set;
+  })();
+  return cached;
+}
+
+export const getWorlds = async () => publicEntries(await loadContent(), 'worlds');
+
+export const getDrivers = async () => publicEntries(await loadContent(), 'drivers');
+
+export async function getWorld(id: string): Promise<Entry<'worlds'>> {
+  const world = (await getWorlds()).find((w) => w.id === id);
+  if (!world) throw new Error(`No published world "${id}"`);
+  return world;
+}
+
+export async function getTracks(worldId: string): Promise<Entry<'tracks'>[]> {
+  return publicEntries(await loadContent(), 'tracks').filter((t) => t.data.world === worldId);
+}
+
+export const getFaqs = async () => publicEntries(await loadContent(), 'faqs');
+export const getReleases = async () => publicEntries(await loadContent(), 'releases');
+export const getRoadmap = async () => publicEntries(await loadContent(), 'roadmap');
+
+/** The release record behind a phase (alpha, beta, demo). */
+export async function getRelease(phase: 'alpha' | 'beta' | 'demo'): Promise<Entry<'releases'>> {
+  const release = (await getReleases()).find((r) => r.data.phase === phase);
+  if (!release) throw new Error(`No public release for phase "${phase}"`);
+  return release;
+}
+
+/** A published copy entry's text with `copy` and `release` tokens expanded. Throws if it is not public. */
+export async function getCopy(id: string): Promise<string> {
+  const set = await loadContent();
+  const entry = publicEntries(set, 'copy').find((c) => c.id === id);
+  if (!entry) throw new Error(`No published copy "${id}"`);
+  return expand(set, entry.data.text);
+}
+
+/** Expand `copy` and `release` tokens in any content string; links and routes stay for RichText. */
+export async function expandText(text: string): Promise<string> {
+  return expand(await loadContent(), text);
+}
+
+function expand(set: ContentSet, text: string): string {
+  return expandRichText(text, {
+    copy: (id) => publicEntries(set, 'copy').find((c) => c.id === id)?.data.text,
+    release: (phase) => {
+      const release = publicEntries(set, 'releases').find((r) => r.data.phase === phase);
+      return release ? describeRelease(release.data) : undefined;
+    },
+  });
+}
+
+/** A published media entry with its image, ready for <Image>. */
+export async function getMedia(
+  id: string,
+): Promise<{ entry: Entry<'media'>; image: ImageMetadata }> {
+  const entry = publicEntries(await loadContent(), 'media').find((m) => m.id === id);
+  if (!entry) throw new Error(`No published media "${id}"`);
+  const image = imageFor(entry.data.file);
+  if (!image)
+    throw new Error(`Image file missing for media "${id}": src/assets/${entry.data.file}`);
+  return { entry, image };
+}
+
+/** True only when a real Alpha build is available: the single input to "Play Alpha". */
+export async function isAlphaAvailable(): Promise<boolean> {
+  return isPhaseAvailable(await loadContent(), 'alpha');
+}
+
+/** Every public page (static and content-driven), the input for sitemaps and feeds. */
+export async function getPublicPages() {
+  return listPublicPages(await loadContent());
+}
+
+export type { CollectionName };

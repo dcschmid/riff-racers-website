@@ -1,0 +1,9 @@
+# Karts are not approved for the public site yet (see docs/content.md, "Current gaps").
+publish: draft
+order: '<1, 2, 3: unique>'
+name: '<Display name as in the game>'
+# The permanent id the game uses (snake_case), for traceability.
+gameId: '<game_id>'
+summary: '<sourced sentence>'
+media: '<media-id>'
+sources: ['<source-id>']

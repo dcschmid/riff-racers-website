@@ -1,0 +1,21 @@
+# draft (internal) | upcoming (announced, no build) | available (a build can be obtained) | archived
+state: upcoming
+order: '<1, 2, 3: unique>'
+phase: alpha
+title: '<Alpha>'
+summary: '<one sentence>'
+# Required when available or archived. As in game/core/version.lua.
+version: '<0.1.0>'
+buildId: "<build id from the game's build info>"
+# Required when available or archived. Any date needs a dateSource.
+releaseDate: '<YYYY-MM-DD>'
+dateSource: '<source-id confirming the date>'
+platforms:
+  - platform: windows
+    distribution: itch-io
+    availability: available
+    # Required when available: the id of a verified link in src/config/site.ts.
+    link: '<link-id>'
+# Proof that the build exists (verified source ids). Required when available or archived.
+evidence: ['<source-id>']
+sources: ['<source-id>']

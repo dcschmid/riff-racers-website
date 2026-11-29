@@ -1,0 +1,40 @@
+---
+/**
+ * Renders a content string: text plus {{link:id}} and {{route:id}} tokens (see src/lib/content/rich-text.ts).
+ * `copy` and `release` tokens are expanded first. External links get a visually hidden "(external site)"
+ * and always come from the verified list in src/config/site.ts.
+ */
+import { getRoute } from '../../config/routes';
+import { EXTERNAL_LINKS } from '../../config/site';
+import { expandText } from '../../lib/content';
+import { parseRichText } from '../../lib/content/rich-text';
+
+interface Props {
+  text: string;
+}
+
+const segments = parseRichText(await expandText(Astro.props.text));
+
+function linkFor(segment: { type: string; id: string; label?: string }) {
+  if (segment.type === 'link') {
+    const link = EXTERNAL_LINKS.find((l) => l.id === segment.id);
+    if (!link || link.status !== 'verified' || !link.url)
+      throw new Error(`Unverified link token: ${segment.id}`);
+    return { href: link.url, label: segment.label ?? link.label, external: true };
+  }
+  const route = getRoute(segment.id);
+  if (route.status !== 'ready') throw new Error(`Route token is not ready: ${segment.id}`);
+  return { href: route.path, label: segment.label ?? route.label, external: false };
+}
+---
+
+{segments.map((segment) => {
+  if (segment.type === 'text') return segment.value;
+  const { href, label, external } = linkFor(segment);
+  return (
+    <a href={href}>
+      {label}
+      {external && <span class="visually-hidden"> (external site)</span>}
+    </a>
+  );
+})}

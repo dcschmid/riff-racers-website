@@ -1,0 +1,520 @@
+/**
+ * Cross-entry content rules: what a schema cannot express. Pure functions over the whole content set, run
+ * by the unit tests, by `pnpm run content:check`, and on every build (see src/lib/content/index.ts).
+ *
+ * The rules exist to stop one thing: the site claiming more than is true. Nothing is published without a
+ * verified source, a release is "available" only with evidence, dates need a source, and copy cannot say
+ * "play now" while no build exists.
+ */
+import { MARKDOWN_COLLECTIONS, MARKDOWN_SYNTAX } from './markdown';
+import { hasStrayBraces, parseRichText } from './rich-text';
+import { idSchema } from './schemas';
+import type { CollectionName, ContentSet, Entry, EntryData } from './schemas';
+
+export interface ContentContext {
+  /** Verified external links come from src/config/site.ts. */
+  readonly externalLinks: readonly {
+    readonly id: string;
+    readonly url: string | null;
+    readonly status: 'verified' | 'planned' | 'blocked';
+  }[];
+  /** Internal routes come from src/config/routes.ts. */
+  readonly routes: readonly {
+    readonly id: string;
+    readonly status: 'ready' | 'planned' | 'blocked';
+  }[];
+  readonly assetExists: (relativePath: string) => boolean;
+}
+
+export interface Issue {
+  readonly code: string;
+  /** `collection/id` of the offending entry. */
+  readonly where: string;
+  readonly message: string;
+}
+
+/** Is this entry allowed to reach a public page? Sources are documentation and never public. */
+export function isPublic<K extends CollectionName>(collection: K, data: EntryData<K>): boolean {
+  if (collection === 'sources') return false;
+  if (collection === 'releases') return (data as EntryData<'releases'>).state !== 'draft';
+  return (data as { publish?: string }).publish === 'published';
+}
+
+/** Phrases that claim a build can be obtained. Forbidden in public text unless a release is available. */
+const AVAILABILITY_CLAIMS: readonly RegExp[] = [
+  /\b(play|download|get) (it |the \w+ |this )?(now|today)\b/i,
+  /\bout now\b/i,
+  /\b(now|already|currently) (available|playable|downloadable)\b/i,
+  /\bavailable (now|today)\b/i,
+  /\b(has|have) (been )?(released|launched)\b/i,
+  /\bis (out|live|released|playable)\b/i,
+  /\bcoming soon\b/i,
+  /\bwish ?list\b/i,
+  /\bpre-?order\b/i,
+];
+const YEAR = /\b(19|20)\d{2}\b/;
+const MONTH =
+  /\b(January|February|March|April|June|July|August|September|October|November|December)\b/;
+const PLACEHOLDER = /\b(lorem|ipsum|tbd|todo|fixme|placeholder|xxx)\b/i;
+const RAW_URL = /https?:\/\/|www\./i;
+const FIXTURE = /\bfixture\b/i;
+/** Hand-written availability states are forbidden: use {{release:phase}}, which is generated from the record. */
+const STATE_CLAIM =
+  /\b(no downloadable build|not (yet )?(available|released|playable)|unreleased)\b|\bnot yet\b/i;
+/** Text that says dates are unconfirmed must be bound to the blocked "release-dates" source. */
+const DATE_UNCONFIRMED =
+  /\b(no|without|not|nor)\b[^.]{0,25}\bdates?\b|\bdates? (is|are) not confirmed\b/i;
+const STEAM = /\bsteam\b/i;
+const BROWSER = /\b(browser|html5|web version)\b/i;
+export const SOURCE_STEAM = 'steam-availability';
+export const SOURCE_BROWSER = 'browser-build-availability';
+export const SOURCE_DATES = 'release-dates';
+
+interface TextField {
+  readonly field: string;
+  readonly text: string;
+  /** Media captions may state a factual capture date; nothing else may carry a date. */
+  readonly allowDates?: boolean;
+}
+
+function textFields<K extends CollectionName>(collection: K, data: EntryData<K>): TextField[] {
+  const d = data as Record<string, unknown>;
+  const pick = (...fields: string[]): TextField[] =>
+    fields.flatMap((field) =>
+      typeof d[field] === 'string' ? [{ field, text: d[field] as string }] : [],
+    );
+  switch (collection) {
+    case 'copy':
+      return pick('text');
+    case 'worlds':
+      return pick('summary', 'description');
+    case 'drivers':
+      return pick('name', 'epithet', 'genre', 'summary');
+    case 'karts':
+      return pick('name', 'summary');
+    case 'features':
+      return pick('title', 'summary');
+    case 'releases':
+      return pick('title', 'summary');
+    case 'media':
+      return [
+        ...pick('alt', 'credit'),
+        ...(typeof d.caption === 'string'
+          ? [{ field: 'caption', text: d.caption, allowDates: true }]
+          : []),
+      ];
+    case 'faqs':
+      return pick('question', 'answer');
+    default:
+      return [];
+  }
+}
+
+export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
+  const issues: Issue[] = [];
+  const add = (code: string, where: string, message: string) =>
+    issues.push({ code, where, message });
+  const ids = (c: CollectionName) => new Set(set[c].map((e) => e.id));
+  const byId = <K extends CollectionName>(c: K) =>
+    new Map((set[c] as readonly Entry<K>[]).map((e) => [e.id, e] as const));
+
+  const sources = byId('sources');
+  const releases = byId('releases');
+  const worlds = byId('worlds');
+  const linkById = new Map(ctx.externalLinks.map((l) => [l.id, l]));
+  const routeById = new Map(ctx.routes.map((r) => [r.id, r]));
+  const anyAvailableRelease = set.releases.some((r) => r.data.state === 'available');
+
+  // --- ids, duplicates, order ------------------------------------------------------------------
+  for (const collection of Object.keys(set) as CollectionName[]) {
+    const seen = new Set<string>();
+    for (const entry of set[collection]) {
+      const where = `${collection}/${entry.id}`;
+      if (!idSchema.safeParse(entry.id).success)
+        add('id-format', where, 'the file name must be kebab-case');
+      if (seen.has(entry.id))
+        add('id-duplicate', where, 'duplicate id (a .yaml and a .yml file with the same name?)');
+      seen.add(entry.id);
+      if (/fixture|^test-/.test(entry.id))
+        add('fixture-in-content', where, 'fixtures belong in tests/, not in src/content');
+    }
+  }
+  const checkOrder = (label: string, group: readonly { id: string; order: number }[]) => {
+    const seen = new Map<number, string>();
+    for (const e of group) {
+      const clash = seen.get(e.order);
+      if (clash)
+        add('order-duplicate', `${label}/${e.id}`, `order ${e.order} is also used by ${clash}`);
+      seen.set(e.order, e.id);
+    }
+  };
+  for (const c of [
+    'worlds',
+    'drivers',
+    'karts',
+    'features',
+    'releases',
+    'roadmap',
+    'media',
+    'faqs',
+  ] as const) {
+    checkOrder(
+      c,
+      set[c].map((e) => ({ id: e.id, order: e.data.order })),
+    );
+  }
+  for (const world of ids('worlds')) {
+    checkOrder(
+      `tracks in ${world}`,
+      set.tracks
+        .filter((t) => t.data.world === world)
+        .map((t) => ({ id: t.id, order: t.data.order })),
+    );
+  }
+  const checkNames = (
+    c: 'worlds' | 'tracks' | 'drivers' | 'karts',
+    group: readonly Entry<typeof c>[],
+  ) => {
+    const seen = new Map<string, string>();
+    for (const e of group) {
+      const key = e.data.name.toLowerCase();
+      const clash = seen.get(key);
+      if (clash)
+        add('name-duplicate', `${c}/${e.id}`, `the name "${e.data.name}" is also used by ${clash}`);
+      seen.set(key, e.id);
+    }
+  };
+  checkNames('worlds', set.worlds);
+  checkNames('drivers', set.drivers);
+  checkNames('karts', set.karts);
+  for (const world of ids('worlds'))
+    checkNames(
+      'tracks',
+      set.tracks.filter((t) => t.data.world === world),
+    );
+
+  // --- the source register -----------------------------------------------------------------------
+  for (const s of set.sources) {
+    const where = `sources/${s.id}`;
+    const d = s.data;
+    if (d.kind === 'public-page' || d.kind === 'website-check') {
+      if (!/^https:\/\//.test(d.location))
+        add('source-location', where, 'a public source must be an https URL');
+    } else if (d.kind !== 'owner-statement' && d.kind !== 'project-brief') {
+      if (!d.repo) add('source-location', where, 'a repository source needs `repo`');
+      if (d.location.startsWith('/') || d.location.includes('..'))
+        add('source-location', where, 'use a path relative to the repository root');
+    }
+    if (d.sourceDate && d.sourceDate > d.checkedOn)
+      add('source-date', where, 'sourceDate is after checkedOn');
+  }
+
+  // --- reference integrity -----------------------------------------------------------------------
+  const requireRef = (
+    where: string,
+    field: string,
+    target: CollectionName,
+    id: string | undefined,
+  ) => {
+    if (id !== undefined && !ids(target).has(id))
+      add('ref-missing', where, `${field} "${id}" does not exist in ${target}`);
+  };
+  for (const c of Object.keys(set) as CollectionName[]) {
+    for (const e of set[c]) {
+      const d = e.data as {
+        sources?: readonly string[];
+        blockedBy?: readonly string[];
+        media?: string | readonly string[];
+        world?: string;
+        release?: string;
+        dateSource?: string;
+        derivedFrom?: string;
+      };
+      const where = `${c}/${e.id}`;
+      for (const s of d.sources ?? []) requireRef(where, 'source', 'sources', s);
+      for (const s of d.blockedBy ?? []) requireRef(where, 'blockedBy', 'sources', s);
+      for (const m of typeof d.media === 'string' ? [d.media] : (d.media ?? []))
+        requireRef(where, 'media', 'media', m);
+      requireRef(where, 'world', 'worlds', d.world);
+      requireRef(where, 'release', 'releases', d.release);
+      requireRef(where, 'dateSource', 'sources', d.dateSource);
+      requireRef(where, 'derivedFrom', 'media', d.derivedFrom);
+    }
+  }
+  for (const r of set.releases)
+    for (const s of r.data.evidence) requireRef(`releases/${r.id}`, 'evidence', 'sources', s);
+
+  // --- publishing: sources, dependencies ---------------------------------------------------------
+  const publicEntries = (Object.keys(set) as CollectionName[]).flatMap((c) =>
+    (set[c] as readonly Entry<CollectionName>[])
+      .filter((e) => isPublic(c, e.data as never))
+      .map((e) => [c, e] as const),
+  );
+  for (const [c, e] of publicEntries) {
+    const where = `${c}/${e.id}`;
+    const d = e.data as {
+      sources?: readonly string[];
+      media?: string | readonly string[];
+      world?: string;
+      release?: string;
+    };
+    if (!d.sources || d.sources.length === 0)
+      add('source-required', where, 'published content needs at least one verified source');
+    for (const s of d.sources ?? []) {
+      const src = sources.get(s);
+      if (src && src.data.status !== 'verified')
+        add('source-not-verified', where, `source "${s}" is ${src.data.status}, not verified`);
+    }
+    const dependsOn = (target: 'media' | 'worlds' | 'releases', id: string | undefined) => {
+      const entry = (byId(target) as Map<string, Entry<CollectionName>>).get(id ?? '');
+      if (entry && !isPublic(target, entry.data as never))
+        add('depends-on-unpublished', where, `${target}/${id} is not public`);
+    };
+    for (const m of typeof d.media === 'string' ? [d.media] : (d.media ?? []))
+      dependsOn('media', m);
+    dependsOn('worlds', d.world);
+    if (c === 'roadmap' || c === 'features') dependsOn('releases', d.release);
+  }
+
+  // --- media -------------------------------------------------------------------------------------
+  for (const m of set.media.filter((x) => isPublic('media', x.data))) {
+    const where = `media/${m.id}`;
+    if (!m.data.approval)
+      add('media-approval', where, 'published media needs the owner approval record');
+    if (!ctx.assetExists(m.data.file))
+      add('media-file-missing', where, `src/assets/${m.data.file} does not exist`);
+    if (m.data.derivedFrom && m.data.derivedFrom === m.id)
+      add('media-derived', where, 'derivedFrom points at itself');
+  }
+
+  // --- tracks ------------------------------------------------------------------------------------
+  for (const t of set.tracks) {
+    const world = worlds.get(t.data.world);
+    if (world && t.data.publish === 'published' && world.data.publish !== 'published') {
+      add('depends-on-unpublished', `tracks/${t.id}`, `world ${t.data.world} is not published`);
+    }
+  }
+
+  // --- releases ----------------------------------------------------------------------------------
+  const livePhases = new Map<string, string>();
+  for (const r of set.releases) {
+    const where = `releases/${r.id}`;
+    const d = r.data;
+    const built = d.state === 'available' || d.state === 'archived';
+    if (d.releaseDate !== null && !d.dateSource)
+      add('date-needs-source', where, 'a release date needs a dateSource');
+    if (built) {
+      if (!d.version) add('release-field', where, `${d.state} releases need a version`);
+      if (d.releaseDate === null)
+        add('release-field', where, `${d.state} releases need a release date`);
+      if (d.evidence.length === 0)
+        add('release-evidence', where, `${d.state} releases need evidence`);
+      for (const s of d.evidence) {
+        const src = sources.get(s);
+        if (src && src.data.status !== 'verified')
+          add('source-not-verified', where, `evidence "${s}" is not verified`);
+      }
+      if (!d.platforms.some((p) => p.availability === 'available'))
+        add('release-field', where, `${d.state} releases need at least one available platform`);
+    } else {
+      if (d.platforms.some((p) => p.availability === 'available'))
+        add('release-claim', where, `a ${d.state} release cannot list an available platform`);
+      if (d.buildId !== null)
+        add('release-claim', where, `a ${d.state} release cannot have a build id`);
+    }
+    const seenPlatforms = new Set<string>();
+    for (const p of d.platforms) {
+      const key = `${p.platform}/${p.distribution}`;
+      if (seenPlatforms.has(key)) add('platform-duplicate', where, `${key} is listed twice`);
+      seenPlatforms.add(key);
+      if (p.availability === 'available') {
+        const link = p.link ? linkById.get(p.link) : undefined;
+        if (!p.link) add('platform-link', where, `${key} is available but has no link`);
+        else if (!link || link.status !== 'verified' || !link.url)
+          add('platform-link', where, `link "${p.link}" is not a verified link`);
+      } else if (p.link) {
+        add('platform-link', where, `${key} is only planned, so it must not carry a link`);
+      }
+    }
+    if (d.state === 'upcoming' || d.state === 'available') {
+      const clash = livePhases.get(d.phase);
+      if (clash)
+        add(
+          'release-phase-duplicate',
+          where,
+          `phase ${d.phase} already has a live release (${clash})`,
+        );
+      livePhases.set(d.phase, r.id);
+    }
+  }
+
+  // --- roadmap -----------------------------------------------------------------------------------
+  const roadmapPhases = new Map<string, string>();
+  for (const item of set.roadmap) {
+    const where = `roadmap/${item.id}`;
+    const release = releases.get(item.data.release);
+    if (release && release.data.phase !== item.data.phase)
+      add(
+        'roadmap-phase',
+        where,
+        `phase ${item.data.phase} does not match release ${item.data.release} (${release.data.phase})`,
+      );
+    if (
+      item.data.progress === 'done' &&
+      release &&
+      release.data.state !== 'available' &&
+      release.data.state !== 'archived'
+    ) {
+      add('roadmap-done', where, 'an item is only done when its release is available or archived');
+    }
+    if (item.data.targetDate !== null && !item.data.dateSource)
+      add('date-needs-source', where, 'a target date needs a dateSource');
+    const clash = roadmapPhases.get(item.data.phase);
+    if (clash)
+      add('roadmap-phase-duplicate', where, `phase ${item.data.phase} is already used by ${clash}`);
+    roadmapPhases.set(item.data.phase, item.id);
+  }
+
+  // --- features: stage and availability are separate ---------------------------------------------
+  for (const f of set.features) {
+    const where = `features/${f.id}`;
+    const release = f.data.release ? releases.get(f.data.release) : undefined;
+    if (f.data.availability === 'in-public-build') {
+      if (!f.data.release)
+        add('feature-claim', where, 'a feature in a public build must name its release');
+      else if (release && release.data.state !== 'available' && release.data.state !== 'archived')
+        add(
+          'feature-claim',
+          where,
+          `release ${f.data.release} is ${release.data.state}, so no feature is in a public build yet`,
+        );
+      if (f.data.stage !== 'built')
+        add('feature-claim', where, `a ${f.data.stage} feature cannot be in a public build`);
+    } else if (f.data.release) {
+      add(
+        'feature-claim',
+        where,
+        'a feature that is not in a public build must not name a release',
+      );
+    }
+  }
+
+  // --- public text: tokens, links, claims --------------------------------------------------------
+  const hasSteamRecord = set.releases.some((r) =>
+    r.data.platforms.some((p) => p.distribution === 'steam'),
+  );
+  const hasWebRecord = set.releases.some((r) => r.data.platforms.some((p) => p.platform === 'web'));
+  const seenText = new Map<string, string>();
+  for (const [c, e] of publicEntries) {
+    const blocked = new Set((e.data as { blockedBy?: readonly string[] }).blockedBy ?? []);
+    for (const sourceId of blocked) {
+      const src = sources.get(sourceId);
+      if (src && src.data.status !== 'blocked') {
+        add(
+          'blockedby-not-blocked',
+          `${c}/${e.id}`,
+          `source "${sourceId}" is now ${src.data.status}; this text still says it is unconfirmed, so revisit it`,
+        );
+      }
+    }
+    for (const { field, text, allowDates } of textFields(c, e.data as never)) {
+      const where = `${c}/${e.id}`;
+      const at = `${field}`;
+      if (hasStrayBraces(text)) add('token-malformed', where, `${at} has a malformed {{token}}`);
+      if (MARKDOWN_COLLECTIONS.has(c) && field === 'summary' && MARKDOWN_SYNTAX.test(text))
+        add(
+          'markdown-syntax',
+          where,
+          `${at} is shown as plain paragraphs; remove the Markdown syntax (emphasis, links, headings, lists, code)`,
+        );
+      if (RAW_URL.test(text))
+        add('raw-url', where, `${at} contains a raw URL; use {{link:id}} or {{route:id}}`);
+      for (const seg of parseRichText(text)) {
+        if (seg.type === 'link') {
+          const link = linkById.get(seg.id);
+          if (!link || link.status !== 'verified' || !link.url)
+            add('token-link', where, `${at}: {{link:${seg.id}}} is not a verified link`);
+        } else if (seg.type === 'route') {
+          const route = routeById.get(seg.id);
+          if (!route || route.status !== 'ready')
+            add('token-route', where, `${at}: {{route:${seg.id}}} is not a ready route`);
+        } else if (seg.type === 'copy') {
+          const target = set.copy.find((x) => x.id === seg.id);
+          if (!target || target.data.publish !== 'published')
+            add('token-copy', where, `${at}: {{copy:${seg.id}}} is not a published copy entry`);
+          else if (/\{\{\s*(copy|release)\s*:/.test(target.data.text))
+            add(
+              'token-copy',
+              where,
+              `${at}: copy "${seg.id}" contains copy or release tokens (no nesting)`,
+            );
+        } else if (seg.type === 'release') {
+          const release = set.releases.find(
+            (r) => r.data.phase === seg.id && isPublic('releases', r.data),
+          );
+          if (!release)
+            add(
+              'token-release',
+              where,
+              `${at}: {{release:${seg.id}}} has no public release of that phase`,
+            );
+        }
+      }
+      if (!anyAvailableRelease) {
+        for (const re of AVAILABILITY_CLAIMS) {
+          if (re.test(text))
+            add(
+              'availability-claim',
+              where,
+              `${at} claims availability ("${re.exec(text)![0]}") but no release is available`,
+            );
+        }
+      }
+      if (STATE_CLAIM.test(text))
+        add(
+          'state-claim',
+          where,
+          `${at} states an availability ("${STATE_CLAIM.exec(text)![0]}") by hand; use {{release:phase}}, which comes from the release record`,
+        );
+      if (DATE_UNCONFIRMED.test(text) && !blocked.has(SOURCE_DATES))
+        add(
+          'unconfirmed-needs-source',
+          where,
+          `${at} says dates are unconfirmed; list "${SOURCE_DATES}" in blockedBy`,
+        );
+      if (STEAM.test(text) && !blocked.has(SOURCE_STEAM) && !hasSteamRecord)
+        add(
+          'unconfirmed-needs-source',
+          where,
+          `${at} mentions Steam without a platform record; list "${SOURCE_STEAM}" in blockedBy`,
+        );
+      if (BROWSER.test(text) && !blocked.has(SOURCE_BROWSER) && !hasWebRecord)
+        add(
+          'unconfirmed-needs-source',
+          where,
+          `${at} mentions a browser version without a platform record; list "${SOURCE_BROWSER}" in blockedBy`,
+        );
+      if (!allowDates && (YEAR.test(text) || MONTH.test(text)))
+        add('date-in-copy', where, `${at} contains a date; dates need a release or roadmap record`);
+      if (PLACEHOLDER.test(text)) add('placeholder-text', where, `${at} contains placeholder text`);
+      if (FIXTURE.test(text)) add('fixture-in-content', where, `${at} mentions a fixture`);
+      const key = text.toLowerCase().replace(/\s+/g, ' ').trim();
+      if (key.length >= 25 && field !== 'credit') {
+        const clash = seenText.get(key);
+        if (clash && clash !== `${where}.${at}`)
+          add(
+            'duplicate-copy',
+            where,
+            `${at} repeats the text of ${clash}; use {{copy:id}} instead`,
+          );
+        else seenText.set(key, `${where}.${at}`);
+      }
+    }
+  }
+  return issues;
+}
+
+/** Format issues for a terminal or a thrown error. */
+export function formatIssues(issues: readonly Issue[]): string {
+  return issues.map((i) => `  [${i.code}] ${i.where}: ${i.message}`).join('\n');
+}

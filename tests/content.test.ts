@@ -1,0 +1,861 @@
+import { extensionOf } from '../src/lib/content/markdown';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ROUTES } from '../src/config/routes';
+import { describeRelease, formatDate } from '../src/lib/content/release-text';
+import {
+  expandRichText,
+  hasStrayBraces,
+  parseRichText,
+  plainText,
+} from '../src/lib/content/rich-text';
+import { isPhaseAvailable, listPublicPages, publicEntries } from '../src/lib/content/public';
+import {
+  defaultContext,
+  formatIssues,
+  loadContentFromDisk,
+  REPO_ROOT,
+  validateContentOnDisk,
+} from '../src/lib/content/load-raw';
+import { isPublic, validateContent } from '../src/lib/content/rules';
+import type { Issue } from '../src/lib/content/rules';
+import { COLLECTIONS, SCHEMAS, releaseSchema } from '../src/lib/content/schemas';
+import { parseWorlds } from '../src/lib/tokens';
+import { build, ctx } from './support/content-fixtures';
+import type { Overrides } from './support/content-fixtures';
+
+const codes = (issues: readonly Issue[]) => [...new Set(issues.map((i) => i.code))].sort();
+const check = (overrides: Overrides = {}) => validateContent(build(overrides), ctx);
+const AVAILABLE = {
+  state: 'available',
+  version: '0.1.0',
+  buildId: 'abc123',
+  releaseDate: '2026-12-01',
+  dateSource: 'ok-source',
+  evidence: ['ok-source'],
+  platforms: [
+    { platform: 'windows', distribution: 'itch-io', availability: 'available', link: 'itch-io' },
+  ],
+};
+
+describe('the fixtures themselves', () => {
+  it('start from a valid set, so every failure below is caused by the change under test', () => {
+    expect(formatIssues(check())).toBe('');
+  });
+});
+
+describe('the real content', () => {
+  const { set, issues } = validateContentOnDisk();
+
+  it('has no schema or rule problems', () => {
+    expect(formatIssues(issues)).toBe('');
+  });
+
+  it('has an entry directory for every collection', () => {
+    for (const collection of COLLECTIONS)
+      expect(existsSync(join(REPO_ROOT, 'src/content', collection)), collection).toBe(true);
+  });
+
+  it('traces every published entry to at least one verified source', () => {
+    const verified = new Set(
+      set.sources.filter((s) => s.data.status === 'verified').map((s) => s.id),
+    );
+    let checked = 0;
+    for (const collection of COLLECTIONS) {
+      if (collection === 'sources') continue;
+      for (const entry of set[collection] as readonly {
+        id: string;
+        data: { sources: readonly string[] };
+      }[]) {
+        if (!isPublic(collection, entry.data as never)) continue;
+        checked++;
+        expect(entry.data.sources.length, `${collection}/${entry.id}`).toBeGreaterThan(0);
+        for (const s of entry.data.sources)
+          expect(verified.has(s), `${collection}/${entry.id} cites ${s}`).toBe(true);
+      }
+    }
+    expect(checked).toBeGreaterThan(30);
+  });
+
+  it('keeps the unverified claims in the register as blocked, never published', () => {
+    const blocked = set.sources.filter((s) => s.data.status === 'blocked').map((s) => s.id);
+    expect(blocked.sort()).toEqual([
+      'browser-build-availability',
+      'release-dates',
+      'steam-availability',
+    ]);
+  });
+
+  it('publishes the twelve approved drivers in game order, each with its owner-supplied profile', () => {
+    const drivers = publicEntries(set, 'drivers');
+    expect(drivers.map((d) => d.data.name)).toEqual([
+      'Mika Blaze',
+      'Kira Pulse',
+      'Tex Rivers',
+      'Nia Solara',
+      'Rhythm Kaur',
+      'Zoe Volt',
+      'Jax Monroe',
+      'Luca Moretti',
+      'Leo Cruz',
+      'Sage Chen',
+      'Valen Koa',
+      'Imani Reed',
+    ]);
+    for (const d of drivers) {
+      expect(d.data.sources, d.id).toContain('owner-roster-approval');
+      expect(d.data.sources, d.id).toContain('owner-driver-profiles');
+      expect(d.data.gameId, d.id).toMatch(/^[a-z]+_[a-z]+$/);
+      // Only the three profile fields the owner's draft marks for the website are published.
+      expect(d.data.epithet, d.id).toBeTruthy();
+      expect(d.data.genre, d.id).toBeTruthy();
+      expect(d.data.summary, d.id).toBeTruthy();
+      expect(d.data.media, d.id).toBe(`driver-${d.id}`);
+    }
+  });
+
+  it('shows each driver portrait only with provenance, a CC0 licence and the owner approval', () => {
+    for (const d of publicEntries(set, 'drivers')) {
+      const m = set.media.find((x) => x.id === d.data.media);
+      expect(m, d.id).toBeDefined();
+      expect(m!.data.license, d.id).toBe('cc0-1.0');
+      expect(m!.data.approval?.by, d.id).toBe('owner');
+      expect(m!.data.sources, d.id).toContain('game-driver-portraits');
+      expect(m!.data.alt, d.id).toContain(d.data.name);
+    }
+  });
+
+  it('has no karts or features yet: none is approved for the public site', () => {
+    expect(set.karts).toEqual([]);
+    expect(set.features).toEqual([]);
+  });
+
+  it('shows no available build while the game itself says nothing has been released', () => {
+    expect(isPhaseAvailable(set, 'alpha')).toBe(false);
+    expect(set.releases.every((r) => r.data.state === 'upcoming')).toBe(true);
+    for (const r of set.releases) expect(r.data.releaseDate, r.id).toBeNull();
+    for (const r of set.roadmap) expect(r.data.targetDate, r.id).toBeNull();
+  });
+
+  it('publishes the five Metal World 1 tracks in game order', () => {
+    const names = publicEntries(set, 'tracks').map((t) => t.data.name);
+    expect(names).toEqual([
+      'Iron Chorus',
+      'Razorline Riot',
+      'Cathedral Circuit',
+      'Thunderforge',
+      'Frostfire Run',
+    ]);
+  });
+
+  it('registers every shipped brand and media asset, so no unregistered image ships', () => {
+    const registered = new Set(set.media.map((m) => m.data.file));
+    const files = (dir: string): string[] =>
+      readdirSync(join(REPO_ROOT, 'src/assets', dir), { withFileTypes: true }).flatMap((entry) =>
+        entry.name.startsWith('.')
+          ? []
+          : entry.isDirectory()
+            ? files(`${dir}/${entry.name}`)
+            : [`${dir}/${entry.name}`],
+      );
+    for (const dir of ['brand', 'media']) {
+      for (const file of files(dir)) {
+        expect(registered.has(file), `src/assets/${file} has no media entry`).toBe(true);
+      }
+    }
+  });
+
+  it('only uses world accents that exist in worlds.css', () => {
+    const css = readFileSync(join(REPO_ROOT, 'src/styles/worlds.css'), 'utf8');
+    const known = new Set(parseWorlds(css).keys());
+    for (const world of set.worlds)
+      if (world.data.accent) expect(known.has(world.data.accent), world.id).toBe(true);
+  });
+
+  it('keeps content ids and file names kebab-case and never uses fixtures', () => {
+    for (const collection of COLLECTIONS) {
+      for (const file of readdirSync(join(REPO_ROOT, 'src/content', collection))) {
+        if (file.startsWith('.')) continue;
+        expect(file, `${collection}/${file}`).toMatch(
+          new RegExp(`^[a-z0-9]+(-[a-z0-9]+)*\\.${extensionOf(collection)}$`),
+        );
+        expect(file).not.toMatch(/fixture|^test-/);
+      }
+    }
+  });
+
+  it('lists exactly the expected public pages', () => {
+    expect(
+      listPublicPages(set)
+        .map((p) => p.path)
+        .sort(),
+    ).toEqual(
+      [
+        '/',
+        '/download/',
+        '/drivers/',
+        '/faq/',
+        '/game/',
+        '/roadmap/',
+        '/worlds/',
+        '/worlds/metal-world-1/',
+      ].sort(),
+    );
+  });
+});
+
+describe('references and identity (criterion 1)', () => {
+  it('rejects a reference to something that does not exist', () => {
+    expect(codes(check({ tracks: { 'track-one': { world: 'no-such-world' } } }))).toContain(
+      'ref-missing',
+    );
+    expect(codes(check({ worlds: { 'world-one': { media: ['no-such-media'] } } }))).toContain(
+      'ref-missing',
+    );
+    expect(codes(check({ faqs: { what: { sources: ['no-such-source'] } } }))).toContain(
+      'ref-missing',
+    );
+    expect(codes(check({ roadmap: { 'step-alpha': { release: 'no-such-release' } } }))).toContain(
+      'ref-missing',
+    );
+    expect(codes(check({ copy: { lead: { blockedBy: ['no-such-source'] } } }))).toContain(
+      'ref-missing',
+    );
+  });
+
+  it('rejects ids that are not kebab-case', () => {
+    expect(
+      codes(
+        check({
+          copy: {
+            Bad_Id: { publish: 'published', text: 'Some copy text here.', sources: ['ok-source'] },
+          },
+        }),
+      ),
+    ).toContain('id-format');
+  });
+
+  it('rejects duplicate order numbers, within a collection and within one world', () => {
+    expect(
+      codes(
+        check({
+          faqs: {
+            second: {
+              publish: 'published',
+              order: 1,
+              question: 'Why?',
+              answer: 'Because.',
+              sources: ['ok-source'],
+            },
+          },
+        }),
+      ),
+    ).toContain('order-duplicate');
+    expect(codes(check({ tracks: { 'track-two': { order: 1 } } }))).toContain('order-duplicate');
+  });
+
+  it('allows the same order in two different worlds', () => {
+    const issues = check({
+      worlds: {
+        'world-two': {
+          publish: 'published',
+          order: 2,
+          name: 'World Two',
+          genre: 'Funk',
+          summary: 'The second world.',
+          description:
+            'World Two is the second world, with tracks that each have their own genre flavour.',
+          sources: ['ok-source'],
+        },
+      },
+      tracks: {
+        'other-track': {
+          publish: 'published',
+          order: 1,
+          world: 'world-two',
+          name: 'Other Track',
+          genre: 'Funk',
+          sources: ['ok-source'],
+        },
+      },
+    });
+    expect(codes(issues)).not.toContain('order-duplicate');
+  });
+
+  it('rejects two entries with the same display name', () => {
+    expect(codes(check({ tracks: { 'track-two': { name: 'track one' } } }))).toContain(
+      'name-duplicate',
+    );
+  });
+
+  it('rejects unknown or misspelled fields (strict schemas)', () => {
+    expect(
+      SCHEMAS.faqs.safeParse({
+        publish: 'published',
+        order: 1,
+        question: 'Q?',
+        answer: 'A.',
+        sorces: [],
+      }).success,
+    ).toBe(false);
+  });
+
+  it('rejects fixtures inside production content', () => {
+    expect(
+      codes(
+        check({
+          copy: {
+            'fixture-copy': {
+              publish: 'published',
+              text: 'Some copy text here.',
+              sources: ['ok-source'],
+            },
+          },
+        }),
+      ),
+    ).toContain('fixture-in-content');
+  });
+
+  it('keeps source register entries well formed', () => {
+    expect(
+      codes(check({ sources: { 'ok-source': { kind: 'public-page', location: 'not-a-url' } } })),
+    ).toContain('source-location');
+    expect(codes(check({ sources: { 'ok-source': { repo: undefined } } }))).toContain(
+      'source-location',
+    );
+    expect(codes(check({ sources: { 'ok-source': { location: '../escape.md' } } }))).toContain(
+      'source-location',
+    );
+    expect(codes(check({ sources: { 'ok-source': { sourceDate: '2026-12-31' } } }))).toContain(
+      'source-date',
+    );
+  });
+});
+
+describe('publish states (criterion 1 and 2)', () => {
+  it('rejects a publish state that does not exist', () => {
+    expect(
+      SCHEMAS.faqs.safeParse({ publish: 'live', order: 1, question: 'Q?', answer: 'A.' }).success,
+    ).toBe(false);
+    expect(
+      releaseSchema.safeParse({
+        state: 'live',
+        order: 1,
+        phase: 'alpha',
+        title: 'Alpha',
+        summary: 'x',
+      }).success,
+    ).toBe(false);
+  });
+
+  it('refuses published content without a source', () => {
+    expect(codes(check({ faqs: { what: { sources: [] } } }))).toContain('source-required');
+  });
+
+  it('refuses published content that relies on a planned or blocked source', () => {
+    expect(codes(check({ faqs: { what: { sources: ['planned-source'] } } }))).toContain(
+      'source-not-verified',
+    );
+    expect(codes(check({ faqs: { what: { sources: ['steam-availability'] } } }))).toContain(
+      'source-not-verified',
+    );
+  });
+
+  it('lets a draft cite a planned source (it is not public)', () => {
+    expect(
+      codes(check({ faqs: { what: { publish: 'draft', sources: ['planned-source'] } } })),
+    ).not.toContain('source-not-verified');
+  });
+
+  it('refuses published content that depends on unpublished content', () => {
+    expect(codes(check({ worlds: { 'world-one': { publish: 'draft' } } }))).toContain(
+      'depends-on-unpublished',
+    );
+    expect(codes(check({ media: { shot: { publish: 'draft' } } }))).toContain(
+      'depends-on-unpublished',
+    );
+  });
+
+  it('refuses published media without the owner approval or without its file', () => {
+    expect(codes(check({ media: { shot: { approval: undefined } } }))).toContain('media-approval');
+    expect(codes(check({ media: { shot: { file: 'media/missing.png' } } }))).toContain(
+      'media-file-missing',
+    );
+  });
+
+  it('keeps drafts out of every public listing', () => {
+    const set = build({
+      faqs: {
+        hidden: {
+          publish: 'draft',
+          order: 9,
+          question: 'Secret?',
+          answer: 'Not public.',
+          sources: [],
+        },
+      },
+      worlds: {
+        'draft-world': {
+          publish: 'draft',
+          order: 5,
+          name: 'Draft World',
+          genre: 'Pop',
+          summary: 'Draft.',
+          description:
+            'A draft world that must never appear on any public page or route list at all.',
+          sources: [],
+        },
+      },
+      releases: {
+        secret: {
+          state: 'draft',
+          order: 9,
+          phase: 'demo',
+          title: 'Secret',
+          summary: 'Draft release.',
+        },
+      },
+    });
+    expect(publicEntries(set, 'faqs').map((f) => f.id)).toEqual(['what']);
+    expect(publicEntries(set, 'worlds').map((w) => w.id)).toEqual(['world-one']);
+    expect(publicEntries(set, 'releases').map((r) => r.id)).toEqual(['alpha', 'beta']);
+    const paths = listPublicPages(set, ROUTES).map((p) => p.path);
+    expect(paths).toContain('/worlds/world-one/');
+    expect(paths.join()).not.toContain('draft-world');
+    expect(isPublic('releases', set.releases.find((r) => r.id === 'secret')!.data)).toBe(false);
+    expect(isPublic('sources', set.sources[0]!.data)).toBe(false);
+  });
+
+  it('is deterministic: entries are ordered by their explicit order, not by file name', () => {
+    const set = build({
+      faqs: {
+        aaa: {
+          publish: 'published',
+          order: 5,
+          question: 'Q five?',
+          answer: 'Five.',
+          sources: ['ok-source'],
+        },
+      },
+    });
+    expect(publicEntries(set, 'faqs').map((f) => f.id)).toEqual(['what', 'aaa']);
+  });
+});
+
+describe('release state and evidence (criterion 1)', () => {
+  it('accepts a complete available release', () => {
+    expect(formatIssues(check({ releases: { alpha: AVAILABLE } }))).toBe('');
+  });
+
+  it('requires version, date, date source, evidence and an available platform', () => {
+    for (const missing of ['version', 'releaseDate', 'evidence', 'platforms'] as const) {
+      const patch = {
+        ...AVAILABLE,
+        [missing]: missing === 'evidence' || missing === 'platforms' ? [] : null,
+      };
+      expect(codes(check({ releases: { alpha: patch } })).length, missing).toBeGreaterThan(0);
+    }
+    expect(
+      codes(check({ releases: { alpha: { ...AVAILABLE, dateSource: undefined } } })),
+    ).toContain('date-needs-source');
+    expect(codes(check({ releases: { alpha: { ...AVAILABLE, evidence: [] } } }))).toContain(
+      'release-evidence',
+    );
+    expect(codes(check({ releases: { alpha: { ...AVAILABLE, version: null } } }))).toContain(
+      'release-field',
+    );
+  });
+
+  it('refuses an unverified evidence source', () => {
+    expect(
+      codes(check({ releases: { alpha: { ...AVAILABLE, evidence: ['planned-source'] } } })),
+    ).toContain('source-not-verified');
+  });
+
+  it('refuses an upcoming or draft release that claims a build or an available platform', () => {
+    expect(
+      codes(
+        check({
+          releases: {
+            alpha: {
+              platforms: [
+                {
+                  platform: 'windows',
+                  distribution: 'itch-io',
+                  availability: 'available',
+                  link: 'itch-io',
+                },
+              ],
+            },
+          },
+        }),
+      ),
+    ).toContain('release-claim');
+    expect(codes(check({ releases: { alpha: { buildId: 'abc123' } } }))).toContain('release-claim');
+  });
+
+  it('never accepts a made-up date: every date needs a source', () => {
+    expect(codes(check({ releases: { alpha: { releaseDate: '2026-12-01' } } }))).toContain(
+      'date-needs-source',
+    );
+    expect(codes(check({ roadmap: { 'step-alpha': { targetDate: '2026-12-01' } } }))).toContain(
+      'date-needs-source',
+    );
+    expect(
+      codes(check({ releases: { alpha: { releaseDate: '2026-12-01', dateSource: 'ok-source' } } })),
+    ).not.toContain('date-needs-source');
+    expect(
+      releaseSchema.safeParse({
+        state: 'upcoming',
+        order: 1,
+        phase: 'alpha',
+        title: 'A',
+        summary: 's',
+        releaseDate: '2026-13-45',
+      }).success,
+    ).toBe(false);
+  });
+
+  it('accepts only verified links for available platforms, and none for planned ones', () => {
+    const platform = (p: Record<string, unknown>) =>
+      check({
+        releases: {
+          alpha: {
+            ...AVAILABLE,
+            platforms: [
+              { platform: 'windows', distribution: 'steam', availability: 'available', ...p },
+            ],
+          },
+        },
+      });
+    expect(codes(platform({ link: undefined }))).toContain('platform-link');
+    expect(codes(platform({ link: 'steam' }))).toContain('platform-link');
+    expect(codes(platform({ link: 'no-such-link' }))).toContain('platform-link');
+    expect(
+      codes(
+        check({
+          releases: {
+            alpha: {
+              platforms: [
+                {
+                  platform: 'windows',
+                  distribution: 'steam',
+                  availability: 'planned',
+                  link: 'itch-io',
+                },
+              ],
+            },
+          },
+        }),
+      ),
+    ).toContain('platform-link');
+  });
+
+  it('refuses duplicate platforms and two live releases of the same phase', () => {
+    const dup = { platform: 'windows', distribution: 'itch-io', availability: 'planned' };
+    expect(codes(check({ releases: { alpha: { platforms: [dup, dup] } } }))).toContain(
+      'platform-duplicate',
+    );
+    expect(
+      codes(
+        check({
+          releases: {
+            'alpha-two': {
+              state: 'upcoming',
+              order: 3,
+              phase: 'alpha',
+              title: 'Alpha 2',
+              summary: 'Another.',
+              sources: ['ok-source'],
+            },
+          },
+        }),
+      ),
+    ).toContain('release-phase-duplicate');
+  });
+
+  it('validates versions and rejects malformed ones', () => {
+    expect(
+      releaseSchema.safeParse({
+        state: 'upcoming',
+        order: 1,
+        phase: 'alpha',
+        title: 'A',
+        summary: 's',
+        version: 'one',
+      }).success,
+    ).toBe(false);
+    expect(
+      releaseSchema.safeParse({
+        state: 'upcoming',
+        order: 1,
+        phase: 'alpha',
+        title: 'A',
+        summary: 's',
+        version: '0.1.0',
+      }).success,
+    ).toBe(true);
+  });
+
+  it('ties roadmap progress to the release record', () => {
+    expect(codes(check({ roadmap: { 'step-alpha': { progress: 'done' } } }))).toContain(
+      'roadmap-done',
+    );
+    expect(
+      codes(
+        check({ roadmap: { 'step-alpha': { progress: 'done' } }, releases: { alpha: AVAILABLE } }),
+      ),
+    ).not.toContain('roadmap-done');
+    expect(codes(check({ roadmap: { 'step-alpha': { phase: 'beta' } } }))).toContain(
+      'roadmap-phase',
+    );
+  });
+
+  it('derives availability for the interface only from an available release', () => {
+    expect(isPhaseAvailable(build(), 'alpha')).toBe(false);
+    expect(isPhaseAvailable(build({ releases: { alpha: AVAILABLE } }), 'alpha')).toBe(true);
+    expect(
+      isPhaseAvailable(
+        build({ releases: { alpha: { ...AVAILABLE, state: 'archived' } } }),
+        'alpha',
+      ),
+    ).toBe(false);
+  });
+});
+
+describe('features: stage and availability are separate (planned is never shipped)', () => {
+  const feature = (patch: Record<string, unknown>) => ({
+    features: {
+      drift: {
+        publish: 'published',
+        order: 1,
+        title: 'Drifting',
+        summary: 'Charged drift boosts.',
+        stage: 'built',
+        availability: 'not-in-public-build',
+        sources: ['ok-source'],
+        ...patch,
+      },
+    },
+  });
+
+  it('accepts a built feature that is not in any public build', () => {
+    expect(formatIssues(check(feature({})))).toBe('');
+  });
+
+  it('refuses a feature in a public build without an available release', () => {
+    expect(codes(check(feature({ availability: 'in-public-build' })))).toContain('feature-claim');
+    expect(codes(check(feature({ availability: 'in-public-build', release: 'alpha' })))).toContain(
+      'feature-claim',
+    );
+  });
+
+  it('refuses a planned or in-development feature in a public build', () => {
+    const issues = check({
+      ...feature({ stage: 'planned', availability: 'in-public-build', release: 'alpha' }),
+      releases: { alpha: AVAILABLE },
+    });
+    expect(codes(issues)).toContain('feature-claim');
+  });
+
+  it('accepts a built feature that a public release contains', () => {
+    expect(
+      formatIssues(
+        check({
+          ...feature({ availability: 'in-public-build', release: 'alpha' }),
+          releases: { alpha: AVAILABLE },
+        }),
+      ),
+    ).toBe('');
+  });
+
+  it('refuses a release reference on a feature that is not in a public build', () => {
+    expect(codes(check(feature({ release: 'alpha' })))).toContain('feature-claim');
+  });
+});
+
+describe('public claims (criterion 2)', () => {
+  const faq = (answer: string, extra: Record<string, unknown> = {}) =>
+    check({ faqs: { what: { answer, ...extra } } });
+
+  it('forbids availability claims while no release is available', () => {
+    for (const text of [
+      'Play now on itch.io.',
+      'Download now.',
+      'It is out now.',
+      'It is now available.',
+      'Available today.',
+      'The game has been released.',
+      'Coming soon!',
+      'Wishlist it.',
+    ]) {
+      expect(codes(faq(text)), text).toContain('availability-claim');
+    }
+  });
+
+  it('allows the same words once a release is actually available', () => {
+    expect(
+      codes(
+        check({
+          releases: { alpha: AVAILABLE },
+          faqs: { what: { answer: 'Play now on itch.io.' } },
+        }),
+      ),
+    ).not.toContain('availability-claim');
+  });
+
+  it('forbids hand-written availability states: they must come from the release record', () => {
+    for (const text of [
+      'There is no downloadable build yet.',
+      'Not yet.',
+      'It is unreleased.',
+      'The alpha is not available.',
+    ]) {
+      expect(codes(faq(text)), text).toContain('state-claim');
+    }
+    expect(codes(faq('{{release:alpha}}'))).not.toContain('state-claim');
+  });
+
+  it('forbids dates in copy (dates live in release and roadmap records)', () => {
+    expect(codes(faq('It arrives in 2027.'))).toContain('date-in-copy');
+    expect(codes(faq('Expect it in December.'))).toContain('date-in-copy');
+    expect(codes(faq('We may add more.'))).not.toContain('date-in-copy');
+  });
+
+  it('allows a factual capture date in a media caption only', () => {
+    expect(
+      codes(check({ media: { shot: { caption: 'Captured 18 November 2026.' } } })),
+    ).not.toContain('date-in-copy');
+    expect(
+      codes(check({ media: { shot: { alt: 'A kart on a road in November 2026.' } } })),
+    ).toContain('date-in-copy');
+  });
+
+  it('forbids placeholder text', () => {
+    expect(codes(faq('Lorem ipsum dolor sit amet.'))).toContain('placeholder-text');
+    expect(codes(faq('To be written, TBD.'))).toContain('placeholder-text');
+  });
+
+  it('forbids raw URLs and accepts only verified link and ready route tokens', () => {
+    expect(codes(faq('See https://example.test/page.'))).toContain('raw-url');
+    expect(codes(faq('See {{link:itch-io}}.'))).toEqual([]);
+    expect(codes(faq('See {{link:steam}}.'))).toContain('token-link');
+    expect(codes(faq('See {{link:unknown}}.'))).toContain('token-link');
+    expect(codes(faq('See {{route:download|the page}}.'))).toEqual([]);
+    expect(codes(faq('See {{route:tracks}}.'))).toContain('token-route');
+    expect(codes(faq('Broken {{link:itch-io'))).toContain('token-malformed');
+  });
+
+  it('requires {{copy}} and {{release}} tokens to resolve, without nesting', () => {
+    expect(codes(faq('{{copy:nothing}}'))).toContain('token-copy');
+    expect(codes(faq('{{release:demo}}'))).toContain('token-release');
+    expect(
+      codes(check({ copy: { lead: { text: 'See {{copy:lead}} again for details.' } } })),
+    ).toContain('token-copy');
+  });
+
+  it('forbids repeating a sentence instead of reusing it', () => {
+    const text = 'The same sentence appears in two places.';
+    const issues = check({
+      copy: {
+        one: { publish: 'published', text, sources: ['ok-source'] },
+        two: { publish: 'published', text, sources: ['ok-source'] },
+      },
+    });
+    expect(codes(issues)).toContain('duplicate-copy');
+  });
+
+  it('binds "not confirmed" statements to blocked sources: Steam, browser and dates', () => {
+    expect(codes(faq('Steam is not confirmed.'))).toContain('unconfirmed-needs-source');
+    expect(codes(faq('Steam is not confirmed.', { blockedBy: ['steam-availability'] }))).toEqual(
+      [],
+    );
+    expect(codes(faq('A browser version is not confirmed.'))).toContain('unconfirmed-needs-source');
+    expect(codes(faq('There is no release date.'))).toContain('unconfirmed-needs-source');
+    expect(codes(faq('There is no release date.', { blockedBy: ['release-dates'] }))).toEqual([]);
+  });
+
+  it('flags text whose "unconfirmed" source is no longer blocked, so it gets revisited', () => {
+    const issues = check({
+      faqs: { what: { answer: 'Steam is not confirmed.', blockedBy: ['steam-availability'] } },
+      sources: { 'steam-availability': { status: 'verified' } },
+    });
+    expect(codes(issues)).toContain('blockedby-not-blocked');
+  });
+
+  it('allows a Steam mention once a release carries a Steam platform record', () => {
+    const issues = check({
+      faqs: { what: { answer: 'It is also planned for Steam.' } },
+      releases: {
+        alpha: {
+          platforms: [{ platform: 'windows', distribution: 'steam', availability: 'planned' }],
+        },
+      },
+    });
+    expect(codes(issues)).not.toContain('unconfirmed-needs-source');
+  });
+});
+
+describe('rich text and release sentences', () => {
+  it('parses tokens and keeps surrounding text exactly', () => {
+    expect(parseRichText('See {{link:itch-io|the page}} and {{route:download}}.')).toEqual([
+      { type: 'text', value: 'See ' },
+      { type: 'link', id: 'itch-io', label: 'the page' },
+      { type: 'text', value: ' and ' },
+      { type: 'route', id: 'download' },
+      { type: 'text', value: '.' },
+    ]);
+    expect(plainText('A {{link:itch-io|b}} c')).toBe('A b c');
+    expect(hasStrayBraces('x {{link:itch-io}} y')).toBe(false);
+    expect(hasStrayBraces('x {{link:itch-io y')).toBe(true);
+  });
+
+  it('expands copy and release tokens, and leaves unresolvable ones visible', () => {
+    const resolvers = {
+      copy: (id: string) => (id === 'a' ? 'Copy A.' : undefined),
+      release: (p: string) => (p === 'alpha' ? 'Sentence.' : undefined),
+    };
+    expect(expandRichText('{{copy:a}} {{release:alpha}}', resolvers)).toBe('Copy A. Sentence.');
+    expect(expandRichText('{{copy:zzz}}', resolvers)).toBe('{{copy:zzz}}');
+  });
+
+  it('describes each release state from the record alone', () => {
+    const data = (patch: Record<string, unknown>) =>
+      build({ releases: { alpha: patch } }).releases.find((r) => r.id === 'alpha')!.data;
+    expect(describeRelease(data({}))).toBe(
+      'The Alpha is not available yet. No release date is confirmed.',
+    );
+    expect(describeRelease(data({ releaseDate: '2026-12-01', dateSource: 'ok-source' }))).toBe(
+      'The Alpha is not available yet. It is planned for 1 December 2026.',
+    );
+    expect(describeRelease(data(AVAILABLE))).toBe('The Alpha is available on itch.io.');
+    expect(describeRelease(data({ ...AVAILABLE, state: 'archived' }))).toBe(
+      'The Alpha is archived and no longer the current build.',
+    );
+    expect(describeRelease(data({ state: 'draft' }))).toBeUndefined();
+    expect(formatDate('2026-11-29')).toBe('29 November 2026');
+  });
+});
+
+describe('the two content loaders agree', () => {
+  it('normalises the Date objects Astro creates for unquoted YAML dates', () => {
+    const parsed = SCHEMAS.sources.parse({
+      kind: 'game-doc',
+      title: 'T',
+      location: 'a.md',
+      repo: 'riff-racers',
+      checkedOn: new Date('2026-11-29T00:00:00.000Z'),
+      status: 'verified',
+      summary: 'S',
+    });
+    expect(parsed.checkedOn).toBe('2026-11-29');
+  });
+
+  it('loads the same entries the real directory contains', () => {
+    const { set, schemaIssues } = loadContentFromDisk();
+    expect(schemaIssues).toEqual([]);
+    expect(set.tracks.length).toBe(5);
+    expect(defaultContext().routes).toBe(ROUTES);
+  });
+});

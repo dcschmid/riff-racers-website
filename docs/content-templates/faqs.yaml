@@ -1,0 +1,8 @@
+publish: draft
+order: '<1, 2, 3: unique>'
+question: '<the question>'
+# Tokens: {{link:id}} {{route:id}} {{copy:id}} {{release:alpha}}. Never a raw URL, never a hand-written
+# "not yet" or "no download": use {{release:alpha}}.
+answer: '<the answer>'
+sources: ['<source-id>']
+blockedBy: []

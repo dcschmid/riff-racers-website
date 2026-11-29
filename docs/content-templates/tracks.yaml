@@ -1,0 +1,9 @@
+publish: draft
+# Position inside its world.
+order: '<1, 2, 3: unique per world>'
+world: '<world-id>'
+name: '<Track name as in the game>'
+genre: '<genre label>'
+# The id the game uses (snake_case), for traceability.
+gameId: '<game_track_id>'
+sources: ['<source-id>']
