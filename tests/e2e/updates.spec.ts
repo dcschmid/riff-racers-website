@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { PUBLIC_PAGES } from './helpers';
 
 // A10: the roadmap, the changelog and the devlog list, kept apart; plus the sitemap.
 
@@ -72,7 +73,7 @@ test.describe('roadmap', () => {
       for (const text of [
         'The roadmap shows what is planned.',
         'The changelog lists what an official release contains.',
-        'The devlog tells how the game is made.',
+        'The devlog tells how the game is made, one post at a time.',
       ])
         await expect(kinds.getByText(text)).toBeVisible();
     }
@@ -107,8 +108,11 @@ test.describe('changelog', () => {
   });
 });
 
-test.describe('devlog', () => {
-  test('lists the eleven posts newest first, each a link to the studio site and nothing of the article', async ({
+const POSTS = PUBLIC_PAGES.filter((p) => p.routeId === 'devlog-post');
+const VIDEO_HOSTS = /youtube|ytimg|googlevideo|google\.com|doubleclick/i;
+
+test.describe('devlog list', () => {
+  test('lists the eleven posts newest first, each with its image, a teaser and a page of its own here', async ({
     page,
   }) => {
     const external = watchRequests(page);
@@ -119,29 +123,230 @@ test.describe('devlog', () => {
       .locator('time')
       .evaluateAll((els) => els.map((el) => el.getAttribute('datetime') ?? ''));
     expect([...dates].sort().reverse()).toEqual(dates);
-    const links = rows.locator('a');
-    for (const link of await links.all()) {
-      await expect(link).toHaveAttribute('href', /^https:\/\/brimframe\.de\/devlog\/[a-z0-9-]+\/$/);
-      await expect(link).toHaveAttribute('rel', /noopener/);
-      await expect(link.locator('.visually-hidden')).toHaveText('(external site)');
+    const hrefs = await rows
+      .locator('a.title')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+    expect(new Set(hrefs).size).toBe(11);
+    for (const href of hrefs) expect(href).toMatch(/^\/devlog\/riff-racers-[a-z0-9-]+\/$/);
+    for (const row of await rows.all()) {
+      await expect(row.locator('p')).not.toBeEmpty();
+      await expect(row.locator('img')).toHaveAttribute('alt', '');
     }
-    // A row is a date and a title: no excerpt, no copied text.
-    for (const text of await rows.allInnerTexts()) expect(text.length).toBeLessThan(160);
-    await expect(page.getByRole('link', { name: /All posts of the studio/ })).toHaveAttribute(
-      'href',
-      'https://brimframe.de/devlog/',
-    );
-    // Listing the posts asks the studio's site for nothing.
+    // The list is a page of this site: nothing is sent to another origin and no trailer is loaded.
     await page.waitForLoadState('networkidle');
     expect(external).toEqual([]);
     await expect(page.locator('iframe, video, embed')).toHaveCount(0);
+    await expect(page.getByText('not release notes and not promises')).toBeVisible();
   });
 
-  test("says that the devlog is the studio's and is not release notes or a promise", async ({
+  test('links no studio page: the posts live here', async ({ page }) => {
+    await page.goto('/devlog/');
+    await expect(page.locator('main a[href^="http"]')).toHaveCount(0);
+  });
+});
+
+test.describe('devlog posts', () => {
+  test('there is one page for each of the eleven posts, with its own title and description', async ({
     page,
   }) => {
+    expect(POSTS).toHaveLength(11);
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const { path } of POSTS) {
+      await page.goto(path);
+      const h1 = page.getByRole('heading', { level: 1 });
+      await expect(h1).toHaveCount(1);
+      titles.add(await page.title());
+      const description =
+        (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
+      expect(description.length, path).toBeGreaterThanOrEqual(50);
+      expect(description.length, path).toBeLessThanOrEqual(160);
+      descriptions.add(description);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        new RegExp(`${path}$`),
+      );
+      // Headings below the title are level 2, in order; the page carries the dated note.
+      expect(await page.locator('main h3, main h4').count(), path).toBe(0);
+      await expect(page.locator('main time')).toHaveCount(1);
+      await expect(
+        page.getByText('This post shows the game on the day it was written.'),
+      ).toBeVisible();
+      const crumbs = page.getByRole('navigation', { name: /breadcrumb/i });
+      await expect(crumbs.getByRole('link', { name: 'Devlog posts' })).toHaveAttribute(
+        'href',
+        '/devlog/',
+      );
+    }
+    expect(titles.size).toBe(11);
+    expect(descriptions.size).toBe(11);
+  });
+
+  test('every image has a description and a size, and loads', async ({ page }) => {
+    for (const { path } of POSTS) {
+      await page.goto(path);
+      const images = page.locator('main article img');
+      expect(await images.count(), path).toBeGreaterThan(0);
+      // Lazy images load when they come near the viewport: bring each one into view and wait for it.
+      for (const img of await images.all()) {
+        await img.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), {
+            timeout: 10_000,
+          })
+          .toBe(true);
+      }
+      const broken = await images.evaluateAll((els) =>
+        els.flatMap((el) => {
+          const img = el as HTMLImageElement;
+          return img.getAttribute('alt')?.trim() &&
+            img.getAttribute('width') &&
+            img.getAttribute('height')
+            ? []
+            : [img.getAttribute('src') ?? '?'];
+        }),
+      );
+      expect(broken, path).toEqual([]);
+    }
+  });
+
+  test('has no horizontal scroll at 320 px', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    for (const { path } of POSTS) {
+      await page.goto(path);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        path,
+      ).toBe(true);
+    }
+  });
+
+  test('links to the neighbours in time and back to the list', async ({ page }) => {
+    const paths = POSTS.map((p) => p.path);
     await page.goto('/devlog/');
-    await expect(page.getByText('not release notes and not promises')).toBeVisible();
+    const order = await page
+      .locator('main .posts a.title')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('href') ?? ''));
+    expect(new Set(order)).toEqual(new Set(paths));
+    const middle = order[5] as string;
+    await page.goto(middle);
+    const nav = page.getByRole('navigation', { name: 'More devlog posts' });
+    await expect(nav.getByRole('link', { name: /Back to the devlog/ })).toHaveAttribute(
+      'href',
+      '/devlog/',
+    );
+    const links = await nav
+      .locator('li:not(:last-child) a')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
+    expect(links).toEqual([order[4], order[6]]);
+    await page.goto(order[0] as string);
+    await expect(nav.getByText('Newer post')).toHaveCount(0);
+    await page.goto(order[10] as string);
+    await expect(nav.getByText('Older post')).toHaveCount(0);
+  });
+
+  test('follows links inside the text to the posts and the game page that exist here', async ({
+    page,
+  }) => {
+    await page.goto('/devlog/riff-racers-the-grid-fights-back/');
+    const inText = page.locator('main article .post-body :is(p, li) a');
+    for (const href of await inText.evaluateAll((els) =>
+      els.map((el) => el.getAttribute('href') ?? ''),
+    )) {
+      expect(href).toMatch(/^\/(devlog\/riff-racers-[a-z0-9-]+\/|game\/(#[a-z-]+)?)$/);
+      const response = await page.request.get(href.split('#')[0] as string);
+      expect(response.status(), href).toBe(200);
+    }
+  });
+
+  test('keeps the quotes and the signature of the older posts', async ({ page }) => {
+    await page.goto('/devlog/riff-racers-under-the-hood/');
+    await expect(page.locator('main blockquote')).toHaveCount(2);
+    await page.goto('/devlog/riff-racers-into-the-cathedral/');
+    await expect(
+      page.locator('main .post-body p', { hasText: '— Daniel' }).locator('br'),
+    ).toHaveCount(1);
+  });
+});
+
+test.describe('trailers ask first', () => {
+  const withTrailer = POSTS.filter((p) =>
+    [
+      'frostfire-run',
+      'into-the-cathedral',
+      'iron-chorus-reworked',
+      'razorline-riot',
+      'the-grid-fights-back',
+      'the-interface-joins-the-race',
+      'thunderforge',
+      'when-the-weather-changes-the-race',
+    ].some((s) => p.path.endsWith(`riff-racers-${s}/`)),
+  );
+
+  test('nothing is requested from a video host before a click, and a plain link is always there', async ({
+    page,
+  }) => {
+    expect(withTrailer).toHaveLength(8);
+    const requests: string[] = [];
+    page.on('request', (r) => {
+      if (VIDEO_HOSTS.test(new URL(r.url()).hostname)) requests.push(r.url());
+    });
+    for (const { path } of withTrailer) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      const video = page.locator('[data-video-facade]');
+      await expect(video).toHaveCount(1);
+      await expect(video.locator('iframe')).toHaveCount(0);
+      await expect(video.getByRole('button', { name: /^Play video: / })).toBeVisible();
+      const link = video.getByRole('link', { name: /Watch on YouTube/ });
+      await expect(link).toHaveAttribute(
+        'href',
+        /^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/,
+      );
+      await expect(link).toHaveAttribute('rel', /noopener/);
+      await expect(
+        video.getByText(/loads from YouTube \(youtube-nocookie\.com\) only after you press play/),
+      ).toBeVisible();
+      await expect(video.locator('img')).toHaveAttribute('alt', /.{10,}/);
+    }
+    expect(requests).toEqual([]);
+  });
+
+  test('a click loads the privacy-friendly player and nothing else, and moves focus into it', async ({
+    page,
+  }) => {
+    const requests: string[] = [];
+    await page.route(VIDEO_HOSTS, (route) => {
+      requests.push(route.request().url());
+      return route.abort();
+    });
+    await page.goto('/devlog/riff-racers-thunderforge/');
+    const video = page.locator('[data-video-facade]');
+    await video.getByRole('button', { name: /^Play video: / }).click();
+    const player = video.locator('iframe');
+    await expect(player).toHaveCount(1);
+    await expect(player).toHaveAttribute(
+      'src',
+      /^https:\/\/www\.youtube-nocookie\.com\/embed\/_cMQi0Td_SU\?autoplay=1$/,
+    );
+    await expect(player).toHaveAttribute('title', /Thunderforge/);
+    await expect(player).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    await expect(video.getByRole('button')).toHaveCount(0);
+    await expect.poll(() => requests.length).toBeGreaterThan(0);
+    for (const url of requests) expect(new URL(url).hostname).toBe('www.youtube-nocookie.com');
+  });
+
+  test('without JavaScript the poster stays, the button is hidden and the link works', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/devlog/riff-racers-thunderforge/');
+    const video = page.locator('[data-video-facade]');
+    await expect(video.getByRole('button')).toHaveCount(0);
+    await expect(video.getByRole('link', { name: /Watch on YouTube/ })).toBeVisible();
+    await expect(video.locator('img')).toBeVisible();
+    await context.close();
   });
 });
 

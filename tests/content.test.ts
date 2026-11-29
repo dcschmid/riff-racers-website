@@ -1,4 +1,5 @@
 import { extensionOf } from '../src/lib/content/markdown';
+import { parsePostText } from '../src/lib/content/post-text';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -472,27 +473,52 @@ describe('the real content', () => {
     expect(publicEntries(set, 'changelog')).toEqual([]);
   });
 
-  it('links the eleven posts of the studio devlog, each checked and answering 200, none copied', () => {
+  it('keeps the eleven devlog posts here, each with its text, lead image, sources and no outside address', () => {
     const posts = publicEntries(set, 'devlog');
     expect(posts).toHaveLength(11);
-    expect(new Set(posts.map((p) => p.data.url)).size).toBe(11);
     expect(new Set(posts.map((p) => p.data.title)).size).toBe(11);
     for (const post of posts) {
-      expect(post.data.url, post.id).toBe(`https://brimframe.de/devlog/${post.id}/`);
-      expect(post.data.httpStatus, post.id).toBe(200);
-      expect(post.data.checkedOn, post.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(post.data.sources, post.id).toContain('brimframe-devlog-feed');
-      // A record is a title, a day and an address: no text of the article.
-      expect(Object.keys(post.data).sort(), post.id).toEqual([
-        'checkedOn',
-        'date',
-        'httpStatus',
-        'publish',
-        'sources',
-        'title',
-        'url',
-      ]);
+      // The file name is the address and the slug the post had on the studio's site.
+      expect(post.id, post.id).toMatch(/^riff-racers-[a-z0-9-]+$/);
+      expect(post.data.body?.length ?? 0, post.id).toBeGreaterThan(1500);
+      expect(post.data.sources, post.id).toContain('owner-devlog-migration');
+      expect(post.data.description.length, post.id).toBeGreaterThanOrEqual(50);
+      expect(post.data.description.length, post.id).toBeLessThanOrEqual(160);
+      expect(post.data.body, post.id).not.toMatch(/https?:\/\//);
+      expect(Object.keys(post.data), post.id).not.toContain('url');
     }
+  });
+
+  it('shows every figure and poster of the posts as an approved image with alt text', () => {
+    const media = new Map(publicEntries(set, 'media').map((m) => [m.id, m.data] as const));
+    const used = new Set<string>();
+    for (const post of publicEntries(set, 'devlog')) {
+      const { blocks } = parsePostText(post.data.body ?? '');
+      for (const id of [
+        post.data.hero,
+        ...post.data.videos.map((v) => v.poster),
+        ...blocks.flatMap((b) => (b.type === 'figure' ? [b.media] : [])),
+      ]) {
+        const m = media.get(id);
+        expect(m, `${post.id}: ${id}`).toBeDefined();
+        expect(m?.alt.length, id).toBeGreaterThanOrEqual(10);
+        expect(m?.approval?.scope, id).toBe('website');
+        used.add(id);
+      }
+    }
+    // Every image of the devlog category belongs to a post, and none is offered as a press download.
+    for (const [id, m] of media)
+      if (m.category === 'devlog') {
+        expect(used.has(id), `${id} is not used by any post`).toBe(true);
+        expect(m.press, id).toBeUndefined();
+      }
+  });
+
+  it('lists the six trailers once each, with a poster and the video title as published', () => {
+    const videos = publicEntries(set, 'devlog').flatMap((p) => p.data.videos);
+    expect(videos).toHaveLength(8);
+    expect(new Set(videos.map((v) => v.id)).size).toBe(8);
+    for (const v of videos) expect(v.id).toMatch(/^[A-Za-z0-9_-]{11}$/);
   });
 
   it('lists exactly the expected public pages', () => {
@@ -505,6 +531,19 @@ describe('the real content', () => {
         '/',
         '/changelog/',
         '/devlog/',
+        ...[
+          'riff-racers-beyond-the-finish-line-championship-career',
+          'riff-racers-frostfire-run',
+          'riff-racers-into-the-cathedral',
+          'riff-racers-iron-chorus-reworked',
+          'riff-racers-razorline-riot',
+          'riff-racers-road-to-first-demo',
+          'riff-racers-the-grid-fights-back',
+          'riff-racers-the-interface-joins-the-race',
+          'riff-racers-thunderforge',
+          'riff-racers-under-the-hood',
+          'riff-racers-when-the-weather-changes-the-race',
+        ].map((id) => `/devlog/${id}/`),
         '/download/',
         '/drivers/',
         ...[
@@ -622,46 +661,135 @@ describe('references and identity (criterion 1)', () => {
     publish: 'published',
     date: '2026-10-14',
     title: 'A post',
-    url: 'https://brimframe.de/devlog/a-post/',
-    checkedOn: '2026-11-29',
-    httpStatus: 200,
+    description: 'A post about building a track, told in the first person, for the rules test.',
+    tags: ['riff-racers'],
+    hero: 'shot',
+    videos: [],
+    body: 'The first paragraph is long enough to pass the minimum length of a post body, and it says nothing about builds.\n\n## A heading\n\nA second paragraph with **bold** and a [link](/game/). It still says nothing about builds.',
     sources: ['ok-source'],
   };
+  const post = (extra: Record<string, unknown> = {}) => ({
+    devlog: { 'a-post': { ...POST, ...extra } },
+  });
 
-  it('publishes a devlog link only after a successful check, only on the studio devlog, and once', () => {
-    expect(codes(check({ devlog: { 'a-post': POST } }))).toEqual([]);
+  it('accepts a post with a lead image and refuses a body that leaves the subset', () => {
+    expect(codes(check(post()))).toEqual([]);
+    expect(codes(check(post({ body: undefined })))).toContain('post-body');
+    for (const body of [
+      `${POST.body}\n\n<script>alert(1)</script>`,
+      `${POST.body}\n\nA raw https://example.com address.`,
+      `${POST.body}\n\n[bad](javascript:alert(1))`,
+      `${POST.body}\n\n### Too deep`,
+      `${POST.body}\n\n1. numbered`,
+      `${POST.body}\n\n![image](/x.png)`,
+    ])
+      expect(codes(check(post({ body }))), body).toEqual(
+        expect.arrayContaining([expect.stringMatching(/post-syntax|raw-url/)]),
+      );
+  });
+
+  it('checks the images, videos and links of a post', () => {
+    expect(codes(check(post({ hero: 'nope' })))).toContain('devlog-media');
+    const withCard = {
+      media: {
+        shot: baseRaw().media.shot,
+        card: { ...baseRaw().media.shot, order: 2, category: 'social-card' },
+      },
+    };
+    expect(codes(check({ ...withCard, ...post({ hero: 'card' }) }))).toContain('devlog-media');
+    // A figure must be a published devlog-usable image, once.
+    expect(codes(check(post({ body: `${POST.body}\n\n{{figure:nope|A caption}}` })))).toContain(
+      'devlog-media',
+    );
+    expect(
+      codes(check(post({ body: `${POST.body}\n\n{{figure:shot|One}}\n\n{{figure:shot|Two}}` }))),
+    ).toContain('post-figure');
+    // A video must be listed and appear in the text exactly once, with a published poster.
+    const video = { id: 'abcdefghijk', title: 'A trailer', poster: 'shot' };
+    expect(
+      codes(check(post({ videos: [video], body: `${POST.body}\n\n{{video:abcdefghijk}}` }))),
+    ).toEqual([]);
+    expect(codes(check(post({ body: `${POST.body}\n\n{{video:abcdefghijk}}` })))).toContain(
+      'post-video',
+    );
+    expect(codes(check(post({ videos: [video] })))).toContain('post-video');
     expect(
       codes(
-        check({ devlog: { 'a-post': { ...POST, checkedOn: undefined, httpStatus: undefined } } }),
+        check(
+          post({
+            videos: [{ ...video, poster: 'nope' }],
+            body: `${POST.body}\n\n{{video:abcdefghijk}}`,
+          }),
+        ),
       ),
-    ).toContain('devlog-link-unchecked');
-    expect(codes(check({ devlog: { 'a-post': { ...POST, httpStatus: 404 } } }))).toContain(
-      'devlog-link-status',
-    );
-    expect(codes(check({ devlog: { 'a-post': { ...POST, httpStatus: 301 } } }))).toContain(
-      'devlog-link-status',
+    ).toContain('devlog-media');
+    expect(() => check(post({ videos: [{ ...video, id: 'short' }] }))).toThrow();
+    // Links: a ready page of this site, another published post, or a verified external link; nothing else.
+    expect(codes(check(post({ body: `${POST.body}\n\nSee [it](/tracks/).` })))).toContain(
+      'post-link',
     );
     expect(
-      codes(check({ devlog: { 'a-post': POST, 'same-post': { ...POST, title: 'Same' } } })),
-    ).toContain('devlog-duplicate');
-    // A draft may be unchecked; any other address is refused by the schema.
+      codes(check(post({ body: `${POST.body}\n\nSee [it](/devlog/other-post/).` }))),
+    ).toContain('post-link');
+    expect(
+      codes(check(post({ body: `${POST.body}\n\nSee [it](https://example.test/itch).` }))),
+    ).toEqual([]);
+    expect(
+      codes(check(post({ body: `${POST.body}\n\nSee [it](https://example.com/).` }))),
+    ).toContain('post-link');
     expect(
       codes(
         check({
           devlog: {
-            'a-post': { ...POST, publish: 'draft', checkedOn: undefined, httpStatus: undefined },
+            'a-post': { ...POST, body: `${POST.body}\n\nSee [it](/devlog/b-post/).` },
+            'b-post': {
+              ...POST,
+              title: 'B post',
+              description: 'Another post about building a track, written for the rules test only.',
+            },
           },
         }),
       ),
     ).toEqual([]);
-    for (const url of [
-      'https://example.com/devlog/a-post/',
-      'https://brimframe.de/about/',
-      'http://brimframe.de/devlog/a-post/',
-      'https://brimframe.de/devlog/a-post',
-      'https://brimframe.de/devlog/../x/',
-    ])
-      expect(() => check({ devlog: { 'a-post': { ...POST, url } } }), url).toThrow();
+  });
+
+  it('refuses a post that offers a build, but lets a story say "not yet" and name steam vents', () => {
+    expect(codes(check(post({ body: `${POST.body}\n\nYou can play it now.` })))).toContain(
+      'availability-claim',
+    );
+    expect(codes(check(post({ body: `${POST.body}\n\nThe game is out now.` })))).toContain(
+      'availability-claim',
+    );
+    expect(
+      codes(
+        check(
+          post({ description: 'Play it now, a post about building a track for the rules test.' }),
+        ),
+      ),
+    ).toContain('availability-claim');
+    expect(
+      codes(
+        check(
+          post({
+            body: `${POST.body}\n\nThat is not yet in the build. Steam vents hiss. In October I tried it; it is not available now.`,
+          }),
+        ),
+      ),
+    ).toEqual([]);
+    // A description is site-written metadata: no date, no hand-written state.
+    expect(
+      codes(
+        check(
+          post({
+            description: 'A post about building a track in October, for the rules test only.',
+          }),
+        ),
+      ),
+    ).toContain('date-in-copy');
+  });
+
+  it('keeps a draft post out of every public list', () => {
+    expect(codes(check(post({ publish: 'draft', body: undefined, hero: 'nope' })))).toEqual([]);
   });
 
   it('rejects a screenshot without a build context, and a press download that is not allowed', () => {

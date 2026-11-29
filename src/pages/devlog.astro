@@ -1,20 +1,23 @@
 ---
 /**
- * The studio's devlog posts about the game. Only title, day and address are kept here; each link goes to the post
- * on the studio's own site. Nothing of an article is copied, so nothing can drift from the original.
+ * The devlog: every post about making Riff Racers, newest first, each with its lead image and a short teaser. The
+ * posts are written here; the studio's feed is only compared with them before a release (scripts/devlog.mjs).
  */
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
 import UpdateKinds from '../components/ui/UpdateKinds.astro';
-import { getRoute } from '../config/routes';
-import { getLinksByGroup } from '../config/site';
-import { getCopy, getDevlog } from '../lib/content';
+import { contentPath, getRoute } from '../config/routes';
+import { getCopy, getDevlog, getMedia } from '../lib/content';
 import { formatDate } from '../lib/content/release-text';
 
 const route = getRoute('devlog');
+const postRoute = getRoute('devlog-post');
 const [posts, intro] = await Promise.all([getDevlog(), getCopy('devlog-intro')]);
-const index = getLinksByGroup('follow').find((link) => link.id === 'brimframe-devlog');
+const items = await Promise.all(
+  posts.map(async (post) => ({ post, hero: await getMedia(post.data.hero) })),
+);
 ---
 
 <Base title={route.title ?? route.label} description={route.description ?? intro}>
@@ -28,26 +31,34 @@ const index = getLinksByGroup('follow').find((link) => link.id === 'brimframe-de
     <UpdateKinds current="devlog" />
     <FeatureBlock label="Posts" heading={`${posts.length} posts about Riff Racers`}>
       <ol class="posts">
-        {posts.map((post) => (
+        {items.map(({ post, hero }, index) => (
           <li>
-            <time class="label" datetime={post.data.date}>
-              {formatDate(post.data.date)}
-            </time>
-            <a href={post.data.url} rel="noopener">
-              {post.data.title}
-              <span class="visually-hidden"> (external site)</span>
+            <a
+              class="thumb"
+              href={contentPath(postRoute, post.id)}
+              tabindex="-1"
+              aria-hidden="true"
+            >
+              <Image
+                src={hero.image}
+                alt=""
+                widths={[240, 480]}
+                sizes="(min-width: 40rem) 14rem, 100vw"
+                loading={index < 2 ? 'eager' : 'lazy'}
+              />
             </a>
+            <div class="text">
+              <time class="label" datetime={post.data.date}>
+                {formatDate(post.data.date)}
+              </time>
+              <a class="title" href={contentPath(postRoute, post.id)}>
+                {post.data.title}
+              </a>
+              <p>{post.data.teaser ?? post.data.description}</p>
+            </div>
           </li>
         ))}
       </ol>
-      {index && (
-        <p>
-          <a href={index.url} rel="noopener">
-            All posts of the studio
-            <span class="visually-hidden"> (external site)</span>
-          </a>
-        </p>
-      )}
     </FeatureBlock>
   </div>
 </Base>
@@ -65,15 +76,40 @@ const index = getLinksByGroup('follow').find((link) => link.id === 'brimframe-de
   }
   .posts li {
     display: grid;
-    gap: var(--space-1);
+    gap: var(--space-3);
     max-width: none;
-    padding-block: var(--space-3);
+    padding-block: var(--space-4);
     border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .thumb {
+    display: block;
+    align-self: start;
+    border: var(--border-width) solid var(--color-border-strong);
+  }
+  .thumb :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .text {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+  }
+  .title {
+    font-weight: 700;
+    font-size: var(--step-1);
+  }
+  .text p {
+    margin: 0;
+    color: var(--color-text-muted);
   }
   @media (min-width: 40rem) {
     .posts li {
-      grid-template-columns: 9rem minmax(0, 1fr);
-      gap: var(--space-4);
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: var(--space-5);
     }
   }
 </style>

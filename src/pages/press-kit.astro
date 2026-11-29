@@ -54,7 +54,8 @@ const [worlds, drivers, pressMedia] = await Promise.all([
 ]);
 const [world] = worlds;
 const tracks = world ? await getTracks(world.id) : [];
-const [itch, devlog] = getLinksByGroup('follow');
+const [itch] = getLinksByGroup('follow');
+const devlog = getRoute('devlog');
 
 const files = pressMedia.map(readPressFile);
 const previews = new Map(
@@ -126,7 +127,7 @@ const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
               {devlog && (
                 <>
                   {' · '}
-                  <a href={devlog.url}>{devlog.label}</a>
+                  <a href={devlog.path}>Devlog</a>
                 </>
               )}
             </dd>

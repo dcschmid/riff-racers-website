@@ -9,7 +9,19 @@
  */
 import type { CollectionName } from './schemas';
 
-export const MARKDOWN_COLLECTIONS: ReadonlySet<CollectionName> = new Set(['drivers']);
+/**
+ * Which field the body fills, and how it is read. `paragraphs`: plain paragraphs, no Markdown (drivers). `raw`: the
+ * text as written, for a collection that has its own strict reader (the devlog, src/lib/content/post-text.ts).
+ */
+export interface MarkdownBody {
+  readonly field: 'summary' | 'body';
+  readonly mode: 'paragraphs' | 'raw';
+}
+export const MARKDOWN_COLLECTIONS: ReadonlyMap<CollectionName, MarkdownBody> = new Map([
+  ['drivers', { field: 'summary', mode: 'paragraphs' }],
+  ['devlog', { field: 'body', mode: 'raw' }],
+]);
+const PLAIN: MarkdownBody = { field: 'summary', mode: 'paragraphs' };
 
 export const formatOf = (collection: CollectionName): 'md' | 'yaml' =>
   MARKDOWN_COLLECTIONS.has(collection) ? 'md' : 'yaml';
@@ -38,12 +50,14 @@ export function bodyToText(body: string): string {
 /** Markdown syntax that would show up as raw characters on the page. */
 export const MARKDOWN_SYNTAX = /[*`#<>[\]]|(?:^|\n)\s*(?:[-+]|\d+\.)\s/;
 
-/** Merge the body into the data as `summary`. A `summary` in the front matter as well is a conflict. */
+/** Merge the body into the data (`summary` for plain paragraphs, `body` for raw text). The same field in the front matter as well is a conflict. */
 export function mergeBody(
   data: Record<string, unknown>,
   body: string,
+  collection: CollectionName = 'drivers',
 ): { data: Record<string, unknown>; conflict: boolean } {
-  const text = bodyToText(body);
+  const { field, mode } = MARKDOWN_COLLECTIONS.get(collection) ?? PLAIN;
+  const text = mode === 'raw' ? body.replace(/\r\n/g, '\n').trim() : bodyToText(body);
   if (text === '') return { data, conflict: false };
-  return { data: { ...data, summary: text }, conflict: 'summary' in data };
+  return { data: { ...data, [field]: text }, conflict: field in data };
 }

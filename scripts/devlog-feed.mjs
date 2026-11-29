@@ -1,4 +1,4 @@
-// Pure helpers for the devlog list: read the studio's RSS feed and compare it with the posts the site links to.
+// Pure helpers for the devlog check: read the studio's RSS feed and compare it with the posts kept on this site.
 // No network and no file access here, so the build never depends on the studio's site and tests can use fixtures.
 
 export const DEVLOG_INDEX = 'https://brimframe.de/devlog/';
@@ -53,30 +53,20 @@ export function parseFeed(xml) {
 }
 
 /**
- * What the feed and the list say about each other. `missing`: in the feed but not listed. `orphaned`: listed but
- * no longer in the feed. `differing`: listed with another title or day than the feed.
+ * What the studio's feed and the posts kept here say about each other, by post id (the slug). `missing`: in the feed
+ * but not here, so a post still has to be moved. `orphaned`: here but no longer in the feed (the studio may have
+ * retired it). `differing`: the same post with another title or day.
  */
-export function compareWithFeed(listed, feed) {
-  const feedByUrl = new Map(feed.map((p) => [p.url, p]));
-  const listedUrls = new Set(listed.map((p) => p.url));
+export function compareWithFeed(posts, feed) {
+  const feedById = new Map(feed.map((p) => [p.id, p]));
+  const ids = new Set(posts.map((p) => p.id));
   return {
-    missing: feed.filter((p) => !listedUrls.has(p.url)),
-    orphaned: listed.filter((p) => !feedByUrl.has(p.url)),
-    differing: listed.filter((p) => {
-      const f = feedByUrl.get(p.url);
+    missing: feed.filter((p) => !ids.has(p.id)),
+    orphaned: posts.filter((p) => !feedById.has(p.id)),
+    differing: posts.filter((p) => {
+      const f = feedById.get(p.id);
       return f && (f.title !== p.title || f.date !== String(p.date));
     }),
-  };
-}
-
-/** A content entry for a post, as a draft. Review and publish by hand: a new post is never published unseen. */
-export function draftEntry(post) {
-  return {
-    publish: 'draft',
-    date: post.date,
-    title: post.title,
-    url: post.url,
-    sources: ['brimframe-devlog-feed'],
   };
 }
 

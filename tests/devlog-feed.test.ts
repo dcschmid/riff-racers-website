@@ -3,13 +3,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { REPO_ROOT } from '../src/lib/content/load-raw';
-import {
-  compareWithFeed,
-  daysBetween,
-  decodeXml,
-  draftEntry,
-  parseFeed,
-} from '../scripts/devlog-feed.mjs';
+import { compareWithFeed, daysBetween, decodeXml, parseFeed } from '../scripts/devlog-feed.mjs';
 
 const item = (slug: string, title: string, date: string, extra = '') =>
   `<item><title>${title}</title><link>https://brimframe.de/devlog/${slug}/</link><pubDate>${date}</pubDate><category>riff-racers</category>${extra}</item>`;
@@ -52,39 +46,33 @@ describe('devlog feed', () => {
     expect(parseFeed('not xml at all')).toEqual([]);
   });
 
-  it('says what is missing, gone or different between the list and the feed', () => {
+  it('says what is missing, gone or different between the kept posts and the feed', () => {
     const posts = parseFeed(
       feed(
         item('a-post', 'A', 'Wed, 14 Oct 2026 10:00:00 GMT'),
         item('b-post', 'B', 'Thu, 15 Oct 2026 10:00:00 GMT'),
       ),
     );
-    const listed = [
-      { url: 'https://brimframe.de/devlog/a-post/', title: 'A', date: '2026-10-14' },
-      { url: 'https://brimframe.de/devlog/b-post/', title: 'B renamed', date: '2026-10-15' },
-      { url: 'https://brimframe.de/devlog/gone-post/', title: 'Gone', date: '2026-10-01' },
+    const kept = [
+      { id: 'a-post', title: 'A', date: '2026-10-14' },
+      { id: 'b-post', title: 'B renamed', date: '2026-10-15' },
+      { id: 'gone-post', title: 'Gone', date: '2026-10-01' },
     ];
-    const result = compareWithFeed(listed, posts);
+    const result = compareWithFeed(kept, posts);
     expect(result.missing).toEqual([]);
-    expect(result.orphaned.map((p: { url: string }) => p.url)).toEqual([
-      'https://brimframe.de/devlog/gone-post/',
-    ]);
-    expect(result.differing.map((p: { url: string }) => p.url)).toEqual([
-      'https://brimframe.de/devlog/b-post/',
-    ]);
+    expect(result.orphaned.map((p: { id: string }) => p.id)).toEqual(['gone-post']);
+    expect(result.differing.map((p: { id: string }) => p.id)).toEqual(['b-post']);
     expect(compareWithFeed([], posts).missing).toHaveLength(2);
-    expect(compareWithFeed(posts, posts)).toEqual({ missing: [], orphaned: [], differing: [] });
-  });
-
-  it('makes a new post a draft, so nothing is published unseen', () => {
-    const [post] = parseFeed(feed(item('new-post', 'New', 'Wed, 14 Oct 2026 10:00:00 GMT')));
-    expect(draftEntry(post)).toEqual({
-      publish: 'draft',
-      date: '2026-10-14',
-      title: 'New',
-      url: 'https://brimframe.de/devlog/new-post/',
-      sources: ['brimframe-devlog-feed'],
-    });
+    expect(
+      compareWithFeed(
+        posts.map((p: { id: string; title: string; date: string }) => ({
+          id: p.id,
+          title: p.title,
+          date: p.date,
+        })),
+        posts,
+      ),
+    ).toEqual({ missing: [], orphaned: [], differing: [] });
     expect(daysBetween('2026-11-01', '2026-11-29')).toBe(28);
   });
 });
@@ -94,8 +82,8 @@ describe('failure of the optional feed', () => {
     const before = readdirSync(join(REPO_ROOT, 'src/content/devlog'))
       .map((f) => readFileSync(join(REPO_ROOT, 'src/content/devlog', f), 'utf8'))
       .join();
-    for (const command of ['check', 'sync']) {
-      const result = spawnSync('node', ['scripts/devlog.mjs', command, '--write'], {
+    for (const command of ['check']) {
+      const result = spawnSync('node', ['scripts/devlog.mjs', command], {
         cwd: REPO_ROOT,
         env: { ...process.env, DEVLOG_FEED_URL: 'http://127.0.0.1:9/rss.xml' },
         encoding: 'utf8',

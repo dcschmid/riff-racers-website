@@ -31,7 +31,7 @@ export interface SiteRoute {
   /** Parent route id, for breadcrumbs. */
   readonly parent?: string;
   /** Set on routes generated from a content collection; title and description come from the entry. */
-  readonly content?: 'worlds' | 'tracks' | 'drivers';
+  readonly content?: 'worlds' | 'tracks' | 'drivers' | 'devlog';
   /** Why it is not ready, and what unblocks it. Required unless ready. */
   readonly reason?: string;
 }
@@ -159,9 +159,18 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Devlog posts',
     title: 'Devlog',
     description:
-      "Posts from the BrimFrame devlog about making Riff Racers, listed here and kept on the studio's own site.",
+      'The Riff Racers devlog: how the tracks, drivers, racing AI, weather and interface were built, with screenshots and trailers.',
     status: 'ready',
     nav: 'footer',
+  },
+  {
+    id: 'devlog-post',
+    path: '/devlog/[post]/',
+    label: 'Devlog post',
+    status: 'ready',
+    nav: null,
+    parent: 'devlog',
+    content: 'devlog',
   },
   {
     id: 'faq',

@@ -2,6 +2,6 @@ publish: published
 order: 5
 question: How do I follow it?
 answer: >-
-  On {{link:itch-io|itch.io}}, and in the {{link:brimframe-devlog|devlog}}, where new tracks and technical
+  On {{link:itch-io|itch.io}}, and in the {{route:devlog|devlog}}, where new tracks and technical
   notes appear.
 sources: [itch-page]

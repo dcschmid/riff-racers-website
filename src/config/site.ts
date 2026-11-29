@@ -53,14 +53,6 @@ export const EXTERNAL_LINKS = [
     note: 'Studio site URL taken from the work package brief; separate project.',
   },
   {
-    id: 'brimframe-devlog',
-    label: 'Devlog',
-    group: 'follow',
-    url: 'https://brimframe.de/devlog/',
-    status: 'verified',
-    note: 'Devlog URL taken from the work package brief; separate project.',
-  },
-  {
     id: 'brimframe-imprint',
     label: 'Imprint',
     group: 'legal',

@@ -34,6 +34,16 @@ const LIGHTBOX_SCRIPT = (body) =>
   !/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|fetch\(|XMLHttpRequest/.test(
     body,
   );
+// The trailer facade: a small inline script that creates one player element after a click. The only address it may
+// contain is the privacy-friendly YouTube origin, and it must never build markup from strings or evaluate code.
+const VIDEO_ORIGIN = 'https://www.youtube-nocookie.com';
+const VIDEO_SCRIPT = (body) =>
+  body.includes('data-video-facade') &&
+  body.length < 1200 &&
+  !/https?:\/\//.test(body.split(VIDEO_ORIGIN).join('')) &&
+  !/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|fetch\(|XMLHttpRequest/.test(
+    body,
+  );
 const ANALYTICS_SCRIPT = (body) =>
   body.includes('cdn.usefathom.com/script.js') && body.includes('riff-racers.analytics-consent');
 const analyticsBuild = files.some(
@@ -97,6 +107,19 @@ for (const [page, html] of htmlOf) {
   if (hasBanner && !/<button\b[^>]*data-analytics-settings/.test(html))
     fail(`${name}: consent banner without the footer settings control`);
 
+  // Trailers load only after a click: no player, no preload and no video host in anything the browser fetches by itself.
+  if (/<iframe\b/i.test(html)) fail(`${name}: an <iframe> is in the page before any click`);
+  if (
+    /<(?:link|img|source|video|audio)\b[^>]*(?:youtube|ytimg|googlevideo|doubleclick)/i.test(html)
+  )
+    fail(`${name}: a video host is fetched without a click`);
+  for (const m of html.matchAll(/data-embed-url="([^"]*)"/g))
+    if (!/^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(m[1]))
+      fail(`${name}: video address "${m[1]}" is not a youtube-nocookie.com embed`);
+  for (const m of html.matchAll(/\shref="(https:\/\/(?:www\.)?youtu[^"]*)"/g))
+    if (!/^https:\/\/www\.youtube\.com\/watch\?v=[A-Za-z0-9_-]{11}$/.test(m[1]))
+      fail(`${name}: video link "${m[1]}" is not a plain watch link`);
+
   // Scripts: the tiny menu enhancement, plus (only with a banner) the consent script, inline or as a module file.
   for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
     const [, attrs, body] = m;
@@ -112,7 +135,8 @@ for (const [page, html] of htmlOf) {
     } else if (!(
       MENU_SCRIPT(body) ||
       (hasBanner && ANALYTICS_SCRIPT(body)) ||
-      (html.includes('data-lightbox-dialog') && LIGHTBOX_SCRIPT(body))
+      (html.includes('data-lightbox-dialog') && LIGHTBOX_SCRIPT(body)) ||
+      (html.includes('data-video-facade') && VIDEO_SCRIPT(body))
     )) {
       fail(`${name}: unexpected inline script (${body.length} bytes)`);
     }

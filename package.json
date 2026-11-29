@@ -25,8 +25,7 @@
     "content:check": "vitest run tests/content.test.ts tests/source-register.test.ts tests/asset-manifest.test.ts",
     "content:register": "UPDATE_REGISTER=1 vitest run tests/source-register.test.ts tests/asset-manifest.test.ts",
     "content:stale": "CONTENT_STALE_CHECK=1 vitest run tests/source-register.test.ts",
-    "devlog:check": "node scripts/devlog.mjs check",
-    "devlog:sync": "node scripts/devlog.mjs sync"
+    "devlog:check": "node scripts/devlog.mjs check"
   },
   "dependencies": {
     "astro": "7.4.13"

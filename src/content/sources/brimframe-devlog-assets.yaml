@@ -1,0 +1,12 @@
+kind: asset-record
+title: The BrimFrame devlog posts and their images
+location: apps/brimframe/src/content/devlog/riff-racers-*.mdx and apps/brimframe/src/assets/devlog/
+repo: brimframe
+checkedOn: '2026-11-29'
+sourceDate: '2026-11-18'
+status: verified
+summary: >-
+  The eleven published Riff Racers posts of the studio's devlog (11 October to 18 November 2026) with the images
+  and trailer posters they use. Posts and images were copied unchanged except for the translation of the MDX
+  components; the capture notes (README.md) in the image folders record how the captures were made, where they exist.
+license: Owner-supplied; copyright remains with its owners.

@@ -1,0 +1,137 @@
+---
+/**
+ * The body of a devlog post: the blocks read by post-text.ts, rendered as elements. Figures use the approved
+ * images (alt text from the media record, caption from the post); trailers use the click-to-load embed.
+ */
+import { Image } from 'astro:assets';
+import type { Block } from '../../lib/content/post-text';
+import type { ImageMetadata } from 'astro';
+import PostInline from './PostInline.astro';
+import VideoEmbed from './VideoEmbed.astro';
+
+interface Props {
+  blocks: readonly Block[];
+  images: ReadonlyMap<string, { entry: { data: { alt: string } }; image: ImageMetadata }>;
+  videos: readonly { id: string; title: string; poster: string }[];
+}
+const { blocks, images, videos } = Astro.props;
+const image = (id: string) => {
+  const found = images.get(id);
+  if (!found) throw new Error(`Post image "${id}" was not loaded`);
+  return found;
+};
+---
+
+<div class="post-body">
+  {blocks.map((block) => {
+    switch (block.type) {
+      case 'heading':
+        return (
+          <h2>
+            <PostInline nodes={block.children} />
+          </h2>
+        );
+      case 'paragraph':
+        return (
+          <p>
+            <PostInline nodes={block.children} />
+          </p>
+        );
+      case 'list':
+        return (
+          <ul>
+            {block.items.map((item) => (
+              <li>
+                <PostInline nodes={item} />
+              </li>
+            ))}
+          </ul>
+        );
+      case 'quote':
+        return (
+          <blockquote>
+            {block.paragraphs.map((p) => (
+              <p>
+                <PostInline nodes={p} />
+              </p>
+            ))}
+          </blockquote>
+        );
+      case 'figure': {
+        const { entry, image: source } = image(block.media);
+        return (
+          <figure class="post-figure">
+            <Image
+              src={source}
+              alt={entry.data.alt}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 52rem) 50rem, 100vw"
+              loading="lazy"
+            />
+            {block.caption && <figcaption>{block.caption}</figcaption>}
+          </figure>
+        );
+      }
+      case 'video': {
+        const video = videos.find((v) => v.id === block.id);
+        if (!video) throw new Error(`Video ${block.id} is not listed`);
+        const poster = image(video.poster);
+        return (
+          <div class="post-video">
+            <VideoEmbed
+              id={video.id}
+              title={video.title}
+              poster={poster.image}
+              posterAlt={poster.entry.data.alt}
+            />
+          </div>
+        );
+      }
+    }
+  })}
+</div>
+
+<style>
+  .post-body {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .post-body :global(p),
+  .post-body :global(ul),
+  .post-body :global(blockquote),
+  .post-body :global(h2) {
+    max-width: var(--measure);
+    margin: 0;
+  }
+  .post-body :global(h2) {
+    margin-top: var(--space-4);
+    font-size: var(--step-2);
+    line-height: var(--leading-snug);
+  }
+  .post-body :global(ul) {
+    padding-inline-start: var(--space-5);
+  }
+  .post-body :global(blockquote) {
+    display: grid;
+    gap: var(--space-3);
+    padding-inline-start: var(--space-4);
+    border-inline-start: var(--edge-width) solid var(--color-brand-pink);
+    color: var(--color-text-muted);
+  }
+  .post-figure {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .post-figure :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--border-width) solid var(--color-border-strong);
+  }
+  .post-figure figcaption {
+    max-width: var(--measure);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+</style>

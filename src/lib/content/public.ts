@@ -79,6 +79,16 @@ export function listPublicPages(
           routeId: route.id,
         });
       }
+    } else if (route.content === 'devlog') {
+      for (const post of publicEntries(set, 'devlog')) {
+        pages.push({
+          path: fillPath(route.path, { post: post.id }),
+          title: post.data.seoTitle ?? post.data.title,
+          description: post.data.description,
+          kind: 'content',
+          routeId: route.id,
+        });
+      }
     } else if (route.content === 'tracks') {
       const worlds = new Set(publicEntries(set, 'worlds').map((w) => w.id));
       for (const track of publicEntries(set, 'tracks')) {

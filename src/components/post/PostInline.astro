@@ -1,0 +1,47 @@
+---
+/**
+ * The inline parts of a devlog paragraph: text, emphasis, code, links and line breaks, from post-text.ts.
+ * Rendered as elements, never as HTML strings. A link to another site gets a hidden "(external site)".
+ */
+import type { Inline } from '../../lib/content/post-text';
+import PostInline from './PostInline.astro';
+
+interface Props {
+  nodes: readonly Inline[];
+}
+const { nodes } = Astro.props;
+---
+
+{nodes.map((node) => {
+  switch (node.type) {
+    case 'text':
+      return node.value;
+    case 'break':
+      return <br />;
+    case 'code':
+      return <code>{node.value}</code>;
+    case 'strong':
+      return (
+        <strong>
+          <PostInline nodes={node.children} />
+        </strong>
+      );
+    case 'em':
+      return (
+        <em>
+          <PostInline nodes={node.children} />
+        </em>
+      );
+    case 'link':
+      return node.href.startsWith('https://') ? (
+        <a href={node.href} rel="noopener">
+          <PostInline nodes={node.children} />
+          <span class="visually-hidden"> (external site)</span>
+        </a>
+      ) : (
+        <a href={node.href}>
+          <PostInline nodes={node.children} />
+        </a>
+      );
+  }
+})}

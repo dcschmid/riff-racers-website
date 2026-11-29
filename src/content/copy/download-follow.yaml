@@ -1,5 +1,5 @@
 publish: published
 text: >-
   The best way to hear about it is to follow the game on {{link:itch-io|itch.io}} and read the
-  {{link:brimframe-devlog|devlog}}.
+  {{route:devlog|devlog}}.
 sources: [itch-page]

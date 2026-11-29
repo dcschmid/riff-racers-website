@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { REPO_ROOT } from '../src/lib/content/load-raw';
-import { extensionOf, splitFrontmatter } from '../src/lib/content/markdown';
+import { MARKDOWN_COLLECTIONS, extensionOf, splitFrontmatter } from '../src/lib/content/markdown';
 import { COLLECTIONS, SCHEMAS } from '../src/lib/content/schemas';
 
 const dir = join(REPO_ROOT, 'docs/content-templates');
@@ -15,7 +15,8 @@ function readTemplate(collection: (typeof COLLECTIONS)[number]): Record<string, 
   if (extensionOf(collection) === 'yaml') return parse(source) as Record<string, unknown>;
   const { frontmatter, body } = splitFrontmatter(source);
   const data = parse(frontmatter) as Record<string, unknown>;
-  return body.replace(/<!--[\s\S]*?-->/g, '').trim() === '' ? data : { ...data, summary: 'body' };
+  const field = MARKDOWN_COLLECTIONS.get(collection)?.field ?? 'summary';
+  return body.replace(/<!--[\s\S]*?-->/g, '').trim() === '' ? data : { ...data, [field]: 'body' };
 }
 
 describe('editorial templates', () => {

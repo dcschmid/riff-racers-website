@@ -19,6 +19,7 @@ const SHELL_PAGES = [
   ['roadmap', '/roadmap/'],
   ['changelog', '/changelog/'],
   ['devlog', '/devlog/'],
+  ['post', '/devlog/riff-racers-thunderforge/'],
   ['worlds', '/worlds/'],
 ] as const;
 

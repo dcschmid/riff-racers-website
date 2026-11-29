@@ -1,0 +1,3 @@
+publish: published
+text: This post shows the game on the day it was written. Plans in it may have changed since; the {{route:roadmap|roadmap}} and the {{route:download|download page}} say where things stand now.
+sources: [owner-devlog-migration, project-brief]

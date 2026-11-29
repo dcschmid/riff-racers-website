@@ -43,7 +43,11 @@ export function loadContentFromDisk(root: string = REPO_ROOT): LoadedContent {
         const source = readFileSync(join(dir, file), 'utf8');
         if (formatOf(collection) === 'md') {
           const { frontmatter, body } = splitFrontmatter(source);
-          const merged = mergeBody((parse(frontmatter) ?? {}) as Record<string, unknown>, body);
+          const merged = mergeBody(
+            (parse(frontmatter) ?? {}) as Record<string, unknown>,
+            body,
+            collection,
+          );
           if (merged.conflict) {
             schemaIssues.push({
               code: 'body-conflict',

@@ -13,6 +13,7 @@ import { MARKDOWN_COLLECTIONS, mergeBody } from './markdown';
 import { describeRelease } from './release-text';
 import { expandRichText } from './rich-text';
 import { isPhaseAvailable, listPublicPages, publicEntries } from './public';
+import { parsePostText } from './post-text';
 import { formatIssues, validateContent } from './rules';
 import { COLLECTIONS, SCHEMAS } from './schemas';
 import type { CollectionName, ContentSet, Entry } from './schemas';
@@ -39,7 +40,11 @@ export function loadContent(): Promise<ContentSet> {
             name,
             (await getCollection(name)).map((e) => {
               if (!MARKDOWN_COLLECTIONS.has(name)) return { id: e.id, data: e.data };
-              const { data, conflict } = mergeBody(e.data as Record<string, unknown>, e.body ?? '');
+              const { data, conflict } = mergeBody(
+                e.data as Record<string, unknown>,
+                e.body ?? '',
+                name,
+              );
               if (conflict)
                 throw new Error(
                   `${name}/${e.id}: put the text in the body or in "summary", not both`,
@@ -134,11 +139,39 @@ export const getPressMedia = async () =>
 export const getMediaByCategory = async (category: Entry<'media'>['data']['category']) =>
   publicEntries(await loadContent(), 'media').filter((m) => m.data.category === category);
 
-/** The studio's devlog posts about the game that are published here, newest first. */
+/** The devlog posts about the game, newest first. */
 export const getDevlog = async () =>
   [...publicEntries(await loadContent(), 'devlog')].sort(
     (a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id),
   );
+
+/**
+ * One published post with what its page needs: the text read into blocks, the lead image, every figure image,
+ * the posters of its videos, and the neighbours in time (previous = older, next = newer).
+ */
+export async function getPostContext(postId: string) {
+  const posts = await getDevlog();
+  const index = posts.findIndex((p) => p.id === postId);
+  const post = posts[index];
+  if (!post) throw new Error(`No published post "${postId}"`);
+  const { blocks } = parsePostText(post.data.body ?? '');
+  const ids = new Set([
+    post.data.hero,
+    ...post.data.videos.map((v) => v.poster),
+    ...blocks.flatMap((b) => (b.type === 'figure' ? [b.media] : [])),
+  ]);
+  const images = new Map(
+    await Promise.all([...ids].map(async (id) => [id, await getMedia(id)] as const)),
+  );
+  return {
+    post,
+    blocks,
+    images,
+    older: posts[index + 1],
+    newer: posts[index - 1],
+    count: posts.length,
+  };
+}
 
 /** Release notes of official releases, newest first. */
 export const getChangelog = async () =>

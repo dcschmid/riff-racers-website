@@ -5,5 +5,5 @@ repo: brimframe
 checkedOn: 2026-11-29
 status: verified
 summary: >-
-  The studio's own devlog (HTTP 200) and its RSS feed (HTTP 200, eleven posts, all tagged riff-racers). Used for the
-  title, the day and the address of each post; nothing of an article is copied.
+  The studio's own devlog (HTTP 200) and its RSS feed (HTTP 200, eleven posts, all tagged riff-racers). Used as a
+  release-gate comparison: a post that appears there but not here is reported by `pnpm run devlog:check`.

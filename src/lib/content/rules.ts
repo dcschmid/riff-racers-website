@@ -8,6 +8,7 @@
  */
 import { MARKDOWN_COLLECTIONS, MARKDOWN_SYNTAX } from './markdown';
 import { hasStrayBraces, parseRichText } from './rich-text';
+import { parsePostText, postLinks, postPlainText } from './post-text';
 import { idSchema } from './schemas';
 import type { CollectionName, ContentSet, Entry, EntryData } from './schemas';
 
@@ -21,6 +22,7 @@ export interface ContentContext {
   /** Internal routes come from src/config/routes.ts. */
   readonly routes: readonly {
     readonly id: string;
+    readonly path: string;
     readonly status: 'ready' | 'planned' | 'blocked';
   }[];
   readonly assetExists: (relativePath: string) => boolean;
@@ -70,9 +72,25 @@ export const SOURCE_STEAM = 'steam-availability';
 export const SOURCE_BROWSER = 'browser-build-availability';
 export const SOURCE_DATES = 'release-dates';
 
+/**
+ * Claims about getting a build, for the story text of a devlog post. A post is dated, first-person writing: it may
+ * say "not yet" or "not available now" about a feature, and it may mention steam vents. Only wording that offers a
+ * build is refused, so a post can never tell a reader to play or download something that cannot be obtained.
+ */
+const STORY_CLAIMS: readonly RegExp[] = [
+  /\b(play|download|get) (it |the \w+ |this )?(now|today)\b/i,
+  /\bout now\b/i,
+  /\b(has|have) (been )?(released|launched)\b/i,
+  /\bcoming soon\b/i,
+  /\bwish ?list\b/i,
+  /\bpre-?order\b/i,
+];
+
 interface TextField {
   readonly field: string;
   readonly text: string;
+  /** The story text of a devlog post: only STORY_CLAIMS apply (see above). */
+  readonly story?: boolean;
   /** Media captions may state a factual capture date; nothing else may carry a date. */
   readonly allowDates?: boolean;
 }
@@ -128,7 +146,20 @@ function textFields<K extends CollectionName>(collection: K, data: EntryData<K>)
     case 'faqs':
       return pick('question', 'answer');
     case 'devlog':
-      return pick('title');
+      return [
+        ...pick('title', 'seoTitle', 'description', 'teaser', 'kicker'),
+        {
+          field: 'body',
+          text: postPlainText(parsePostText(String(d.body ?? '')).blocks),
+          allowDates: true,
+          story: true,
+        },
+        ...((d.videos as { title: string }[] | undefined) ?? []).map((v, i) => ({
+          field: `videos[${i}].title`,
+          text: v.title,
+          allowDates: true,
+        })),
+      ];
     case 'changelog':
       return [
         ...pick('summary'),
@@ -470,27 +501,60 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     roadmapPhases.set(item.data.phase, item.id);
   }
 
-  // --- the devlog list: links to the studio's posts, checked, never copied ----------------------
-  const devlogUrls = new Map<string, string>();
-  for (const post of set.devlog) {
+  // --- the devlog: posts written here, with their images, videos and links ----------------------
+  const mediaById = byId('media');
+  const postIds = new Set(set.devlog.filter((p) => isPublic('devlog', p.data)).map((p) => p.id));
+  const routePaths = new Set(ctx.routes.filter((r) => r.status === 'ready').map((r) => r.path));
+  const verifiedLinks = new Set(
+    ctx.externalLinks.filter((l) => l.status === 'verified' && l.url).map((l) => l.url as string),
+  );
+  const devlogImage = (id: string, where: string, what: string) => {
+    const m = mediaById.get(id);
+    if (!m || !isPublic('media', m.data))
+      add('devlog-media', where, `${what} "${id}" is not a published image`);
+    else if (!['devlog', 'screenshot', 'key-art'].includes(m.data.category))
+      add(
+        'devlog-media',
+        where,
+        `${what} "${id}" is a ${m.data.category}; a post shows screenshots, key art or devlog images`,
+      );
+  };
+  for (const post of set.devlog.filter((p) => isPublic('devlog', p.data))) {
     const where = `devlog/${post.id}`;
-    const clash = devlogUrls.get(post.data.url);
-    if (clash)
-      add('devlog-duplicate', where, `the address ${post.data.url} is also used by ${clash}`);
-    devlogUrls.set(post.data.url, post.id);
-    if (post.data.publish !== 'published') continue;
-    if (!post.data.checkedOn || post.data.httpStatus === undefined)
-      add(
-        'devlog-link-unchecked',
-        where,
-        'a published post needs a link check (pnpm run devlog:check -- --write)',
-      );
-    else if (post.data.httpStatus !== 200)
-      add(
-        'devlog-link-status',
-        where,
-        `the last check answered HTTP ${post.data.httpStatus}, not 200`,
-      );
+    if (!post.data.body)
+      add('post-body', where, 'a published post needs a body (the text below the front matter)');
+    const { blocks, errors } = parsePostText(post.data.body ?? '');
+    for (const error of errors) add('post-syntax', where, error);
+    devlogImage(post.data.hero, where, 'the lead image');
+    const bodyVideos = blocks.flatMap((b) => (b.type === 'video' ? [b.id] : []));
+    const listed = post.data.videos.map((v) => v.id);
+    for (const v of post.data.videos) devlogImage(v.poster, where, `the poster of video ${v.id}`);
+    for (const id of new Set(listed))
+      if (listed.filter((x) => x === id).length > 1)
+        add('post-video', where, `the video ${id} is listed twice`);
+    for (const id of bodyVideos)
+      if (!listed.includes(id)) add('post-video', where, `{{video:${id}}} is not listed in videos`);
+    for (const id of listed)
+      if (bodyVideos.filter((x) => x === id).length !== 1)
+        add('post-video', where, `the video ${id} must appear in the text exactly once`);
+    const figures = blocks.flatMap((b) => (b.type === 'figure' ? [b.media] : []));
+    for (const id of figures) devlogImage(id, where, 'the figure');
+    for (const id of new Set(figures))
+      if (figures.filter((x) => x === id).length > 1)
+        add('post-figure', where, `the image ${id} appears twice in the text`);
+    for (const href of postLinks(blocks)) {
+      const [path] = href.split('#');
+      if (href.startsWith('https://')) {
+        if (!verifiedLinks.has(href))
+          add('post-link', where, `${href} is not a verified external link (src/config/site.ts)`);
+      } else if (path?.startsWith('/devlog/') && path !== '/devlog/') {
+        if (!postIds.has(path.slice('/devlog/'.length, -1)))
+          add('post-link', where, `${href} is not a published post`);
+      } else if (!path || !routePaths.has(path))
+        add('post-link', where, `${href} is not a ready page of this site`);
+    }
+    if (post.data.tags.length !== new Set(post.data.tags).size)
+      add('post-tags', where, 'a tag is listed twice');
   }
 
   // --- the changelog: only real releases, never plans -------------------------------------------
@@ -579,11 +643,15 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
         );
       }
     }
-    for (const { field, text, allowDates } of textFields(c, e.data as never)) {
+    for (const { field, text, allowDates, story } of textFields(c, e.data as never)) {
       const where = `${c}/${e.id}`;
       const at = `${field}`;
       if (hasStrayBraces(text)) add('token-malformed', where, `${at} has a malformed {{token}}`);
-      if (MARKDOWN_COLLECTIONS.has(c) && field === 'summary' && MARKDOWN_SYNTAX.test(text))
+      if (
+        MARKDOWN_COLLECTIONS.get(c)?.mode === 'paragraphs' &&
+        field === 'summary' &&
+        MARKDOWN_SYNTAX.test(text)
+      )
         add(
           'markdown-syntax',
           where,
@@ -621,6 +689,15 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
               `${at}: {{release:${seg.id}}} has no public release of that phase`,
             );
         }
+      }
+      if (story) {
+        for (const re of STORY_CLAIMS)
+          if (re.test(text))
+            add('availability-claim', where, `${at} offers a build ("${re.exec(text)![0]}")`);
+        if (PLACEHOLDER.test(text))
+          add('placeholder-text', where, `${at} contains placeholder text`);
+        if (FIXTURE.test(text)) add('fixture-in-content', where, `${at} mentions a fixture`);
+        continue;
       }
       if (!anyAvailableRelease) {
         for (const re of AVAILABILITY_CLAIMS) {

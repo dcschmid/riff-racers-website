@@ -12,8 +12,9 @@ export const ctx: ContentContext = {
     { id: 'steam', url: null, status: 'blocked' },
   ],
   routes: [
-    { id: 'download', status: 'ready' },
-    { id: 'tracks', status: 'planned' },
+    { id: 'download', path: '/download/', status: 'ready' },
+    { id: 'game', path: '/game/', status: 'ready' },
+    { id: 'tracks', path: '/tracks/', status: 'planned' },
   ],
   assetExists: (relativePath) => relativePath !== 'media/missing.png',
 };

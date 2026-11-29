@@ -192,12 +192,13 @@ test.describe('mobile menu', () => {
     expect(panel!.x + panel!.width).toBeLessThanOrEqual(VIEWPORTS.mobile.width);
   });
 
-  test('offers the studio and devlog links, and not unconfirmed destinations', async ({ page }) => {
+  test('offers the studio link, and not unconfirmed destinations', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Menu' }).click();
     const menu = page.locator('#site-menu');
     await expect(menu.getByRole('link', { name: /BrimFrame Studio/ })).toBeVisible();
-    await expect(menu.getByRole('link', { name: /Devlog/ })).toBeVisible();
+    // The devlog lives on this site now: it is a footer page, not an outside link.
+    await expect(menu.locator('a[href^="https://brimframe.de/devlog"]')).toHaveCount(0);
     await expect(menu.getByText(/steam/i)).toHaveCount(0);
   });
 });

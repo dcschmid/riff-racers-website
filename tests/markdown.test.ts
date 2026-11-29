@@ -40,6 +40,16 @@ describe('markdown entries', () => {
     expect(mergeBody({ summary: 'x' }, 'Text').conflict).toBe(true);
   });
 
+  it('keeps a devlog body as written, under the body field, and flags a second body', () => {
+    expect(mergeBody({ title: 'A' }, '\n## Heading\n\nOne **bold** line.\n\n', 'devlog')).toEqual({
+      data: { title: 'A', body: '## Heading\n\nOne **bold** line.' },
+      conflict: false,
+    });
+    expect(mergeBody({ body: 'x' }, 'Text', 'devlog').conflict).toBe(true);
+    // A driver still gets plain paragraphs under `summary`.
+    expect(mergeBody({}, 'a\nb', 'drivers').data).toEqual({ summary: 'a b' });
+  });
+
   it('recognises Markdown syntax that would show as raw characters', () => {
     for (const bad of [
       '**bold**',

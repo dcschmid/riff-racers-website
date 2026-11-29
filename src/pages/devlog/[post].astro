@@ -1,0 +1,125 @@
+---
+/** One page per published devlog post: headline, lead image, the text with its figures and trailer, the neighbours. */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Heading from '../../components/ui/Heading.astro';
+import PostBody from '../../components/post/PostBody.astro';
+import RichText from '../../components/ui/RichText.astro';
+import { contentPath, getRoute } from '../../config/routes';
+import { getCopy, getDevlog, getPostContext } from '../../lib/content';
+import { formatDate } from '../../lib/content/release-text';
+
+export async function getStaticPaths() {
+  return (await getDevlog()).map((post) => ({ params: { post: post.id } }));
+}
+
+const { post: postId } = Astro.params;
+const { post, blocks, images, older, newer } = await getPostContext(postId as string);
+const data = post.data;
+const hero = images.get(data.hero)!;
+const route = getRoute('devlog-post');
+const listRoute = getRoute('devlog');
+const note = await getCopy('devlog-post-note');
+---
+
+<Base title={data.seoTitle ?? data.title} description={data.description} crumbLabel={data.title}>
+  <article>
+    <div class="content post-head">
+      {data.kicker && <p class="label">{data.kicker}</p>}
+      <Heading level={1} size="xl">
+        {data.title}
+      </Heading>
+      <p class="label">
+        <time datetime={data.date}>{formatDate(data.date)}</time>
+        {data.author && (
+          <>
+            {' · By '}
+            {data.author}
+          </>
+        )}
+      </p>
+    </div>
+    <div class="pad article">
+      <Image
+        class="hero"
+        src={hero.image}
+        alt={hero.entry.data.alt}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 64rem) 60rem, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <PostBody blocks={blocks} images={images} videos={data.videos} />
+      <p class="note">
+        <RichText text={note} />
+      </p>
+    </div>
+  </article>
+  <nav class="pad neighbours" aria-label="More devlog posts">
+    <ul>
+      {newer && (
+        <li>
+          <span class="label">Newer post</span>
+          <a href={contentPath(route, newer.id)}>{newer.data.title}</a>
+        </li>
+      )}
+      {older && (
+        <li>
+          <span class="label">Older post</span>
+          <a href={contentPath(route, older.id)}>{older.data.title}</a>
+        </li>
+      )}
+      <li>
+        <span class="label">All posts</span>
+        <a href={listRoute.path}>Back to the devlog</a>
+      </li>
+    </ul>
+  </nav>
+</Base>
+
+<style>
+  /* A long headline with a long word ("Championships") must wrap instead of widening the page at 320 px. */
+  .post-head :global(h1) {
+    overflow-wrap: anywhere;
+  }
+  .article {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: var(--border-width) solid var(--color-border-strong);
+  }
+  .note {
+    max-width: var(--measure);
+    margin: 0;
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+  .neighbours {
+    margin-top: var(--space-8);
+  }
+  .neighbours ul {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .neighbours li {
+    display: grid;
+    gap: var(--space-1);
+    max-width: none;
+    padding-top: var(--space-3);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  @media (min-width: 40rem) {
+    .neighbours ul {
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    }
+  }
+</style>

@@ -240,8 +240,9 @@ export const mediaSchema = z.strictObject({
   /**
    * What kind of image this is: it decides where it is shown (gallery, press kit) and what it may be used for.
    * `social-card` is the derived link-preview card; it is not a promotional asset and is never offered for download.
+   * `devlog` is an image that belongs to a devlog post: shown there, not in the gallery, never offered for download.
    */
-  category: z.enum(['screenshot', 'character', 'logo', 'key-art', 'social-card']),
+  category: z.enum(['screenshot', 'character', 'logo', 'key-art', 'social-card', 'devlog']),
   /**
    * Path inside src/assets. No `..`, no leading slash and no backslash, so a record can never point at a file
    * outside the asset folder (the press kit serves files from this path).
@@ -288,25 +289,42 @@ export const faqSchema = z.strictObject({
   blockedBy,
 });
 
+/** A trailer of a post. It is shown as a poster and loads from youtube-nocookie.com only after a click. */
+export const postVideoSchema = z.strictObject({
+  /** The YouTube video id: eleven characters. */
+  id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+  /** The title of the video as published. */
+  title: text(140),
+  /** The poster shown before the click: a published `devlog` image. */
+  poster: idSchema,
+});
+
 /**
- * A post of the studio's devlog about this game. The post lives on the studio's site; this record only links
- * to it (title, day, address). Nothing of the article is copied. `checkedOn` and `httpStatus` are the last link
- * check, written by `pnpm run devlog:check -- --write`; a published entry needs a successful one.
+ * A devlog post about this game, written by the studio and kept here. The front matter is this schema; the
+ * running text is the Markdown body, read by the strict subset in post-text.ts. The file name is the post's
+ * address: /devlog/<id>/ (the same slug the post had on the studio's site).
  */
 export const devlogSchema = z.strictObject({
   publish,
-  /** The day the post was published on the studio's site. */
+  /** The day the post was published. */
   date: isoDate,
   title: text(140),
-  /** Only a post under the studio's devlog: https://brimframe.de/devlog/<slug>/ */
-  url: z
-    .string()
-    .regex(
-      /^https:\/\/brimframe\.de\/devlog\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/,
-      'a post address on brimframe.de/devlog/',
-    ),
-  checkedOn: isoDate.optional(),
-  httpStatus: z.number().int().min(100).max(599).optional(),
+  /** The byline as the studio's site gave it. Optional: shown only when a post has one. */
+  author: text(80).optional(),
+  /** The title of the browser tab and link previews, when it differs from the headline. */
+  seoTitle: text(70).optional(),
+  /** Meta description of the post page. */
+  description: z.string().trim().min(50).max(160),
+  /** A longer teaser for the list; the description is used when there is none. */
+  teaser: text(300).optional(),
+  /** The line above the headline ("Riff Racers – Track 04: THUNDERFORGE."). */
+  kicker: text(120).optional(),
+  tags: z.array(idSchema).default([]),
+  /** The lead image: a published `devlog` image. */
+  hero: idSchema,
+  videos: z.array(postVideoSchema).default([]),
+  /** The text of the post, set from the Markdown body (markdown.ts). A published post needs one (rules.ts). */
+  body: z.string().min(200).optional(),
   sources,
 });
 
