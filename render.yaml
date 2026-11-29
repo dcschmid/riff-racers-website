@@ -13,7 +13,8 @@ services:
     # broken internal link slipped into the output.
     buildCommand: npx --yes pnpm@12.14.0 install --frozen-lockfile && npx --yes pnpm@12.14.0 run build && npx --yes pnpm@12.14.0 run check:dist
     staticPublishPath: dist
-    autoDeployTrigger: checksPass
+    # There is no CI on GitHub, so `checksPass` would never deploy (Render deploys nothing when a commit has zero checks).
+    autoDeployTrigger: commit
     domains:
       - riff-racers.brimframe.de
     renderSubdomainPolicy: enabled

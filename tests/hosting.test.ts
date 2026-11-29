@@ -34,6 +34,10 @@ describe('render.yaml: the hosting contract', () => {
     expect(service.buildCommand).toContain('check:dist');
   });
 
+  it('deploys on every commit: there is no CI, and Render deploys nothing after checks when no check exists', () => {
+    expect((service as Service & { autoDeployTrigger?: string }).autoDeployTrigger).toBe('commit');
+  });
+
   it('creates no pull request previews, which would be public copies without protection', () => {
     expect(service.previews?.generation).toBe('off');
   });

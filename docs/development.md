@@ -22,7 +22,7 @@ pnpm run check:dist    # post-build gate: shell contract, broken links, scripts,
 pnpm run check:prod    # builds the production variant (with the Fathom site ID, as Render does) and runs the gate on it
 pnpm run test:e2e      # browser lane (Firefox + axe + state checks); builds into dist-e2e
 pnpm run test:capture  # regenerate screenshots in docs/design/screenshots
-pnpm run verify        # check + lint + format:check + test + build + check:dist (what CI runs)
+pnpm run verify        # check + lint + format:check + test + build + check:dist + check:prod (the gate before every push)
 pnpm run content:check    # validate content and the source register (fast, no build)
 pnpm run content:register # regenerate docs/source-register.md
 pnpm run content:stale    # release gate: verified sources checked more than 30 days ago
@@ -51,7 +51,7 @@ Bump versions deliberately: check peer ranges first (`pnpm view <pkg> peerDepend
 
 One-off setup: `pnpm exec playwright install firefox` (downloads a browser build, not in git). Then
 `pnpm run test:e2e`. It builds the site with the style guide into `dist-e2e/` and serves it with
-`tests/e2e/serve.mjs`. CI does **not** run this lane yet (open decision 14).
+`tests/e2e/serve.mjs`. There is no CI: the browser lanes run on the developer's machine (`pnpm run test:e2e`, `test:e2e:matrix`).
 
 ## Environment variables
 
@@ -59,11 +59,13 @@ No secrets and no required variables. Optional build switches are documented in 
 (`PUBLIC_STYLEGUIDE`, `ASTRO_OUT_DIR`, `PUBLIC_FATHOM_SITE_ID`). Leave the Fathom ID unset locally. `.env.example` documents the rules. Never commit `.env`; never put secrets in
 `PUBLIC_*` variables.
 
-## CI
+## No CI
 
-`render.yaml` is the production blueprint (not used by CI); `.github/workflows/ci.yml` runs install, check, lint, format check, unit tests, build and the dist gate on pushes to
-`main` and on pull requests, with read-only permissions. It does not deploy and uses no secrets.
-Actions are pinned to commit SHAs.
+There is no GitHub Actions workflow (removed on the owner's instruction, 2026-11-29). `render.yaml` is the production
+blueprint, and Render's build runs the dist gate (`check:dist`), so a broken output is never deployed. Everything else (types,
+lint, format, unit tests, the browser lanes, the audit and secret scans) runs only where someone runs it:
+`pnpm run verify` before every push, the browser lanes and the release gate commands before a release (`docs/release.md`).
+Because no check exists on GitHub, the service deploys **on every commit** (`autoDeployTrigger: commit`).
 
 ## Security checks
 

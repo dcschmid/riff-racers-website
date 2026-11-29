@@ -11,7 +11,7 @@ Source of the reference setup: the Brimframe repository (read only): `render.yam
 ## Hosting: Render static site
 
 BrimFrame's blueprint is a `runtime: static` web service with the build output as the publish path,
-`autoDeployTrigger: checksPass`, `renderSubdomainPolicy: enabled`, and a `buildFilter` limited to the app
+`autoDeployTrigger: checksPass` (this site uses `commit`, see below), `renderSubdomainPolicy: enabled`, and a `buildFilter` limited to the app
 and its tooling. Response headers it sets:
 
 | Header                                                  | Value                                                                        |
@@ -32,7 +32,7 @@ be verified are in [quality-gates.md](quality-gates.md).
 
 `render.yaml` in this repository follows that blueprint (validated against Render's official schema, 2026-11-29):
 service `riff-racers`, static runtime, `npx --yes pnpm@12.14.0 install --frozen-lockfile`, then `run build` and `run check:dist` (the gate fails the build,
-so a broken output never deploys), publish `dist/`, `autoDeployTrigger: checksPass`, domain
+so a broken output never deploys), publish `dist/`, `autoDeployTrigger: commit` (this repository has no CI; with `checksPass` and no check, Render deploys nothing), domain
 `riff-racers.brimframe.de`, the same header set, and `PUBLIC_FATHOM_SITE_ID`. Node comes from `.nvmrc` (`22`; Render
 resolves it to the latest 22.x). Header wildcards follow Render's rules: `/_astro/*` covers everything below it, and
 HTML needs both `/*.html` and `/**/*.html`.
