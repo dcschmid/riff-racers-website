@@ -1,0 +1,79 @@
+---
+/**
+ * Release notes of official releases. There is one entry per release that can really be obtained, repeating that
+ * release's version and date (rules.ts). Each entry has a stable anchor, its file name, so a note can be linked.
+ * Plans are not release notes: they stay on the roadmap.
+ */
+import Base from '../layouts/Base.astro';
+import FeatureBlock from '../components/ui/FeatureBlock.astro';
+import Heading from '../components/ui/Heading.astro';
+import StatusLabel from '../components/ui/StatusLabel.astro';
+import UpdateKinds from '../components/ui/UpdateKinds.astro';
+import { getRoute } from '../config/routes';
+import { expandText, getChangelog, getCopy } from '../lib/content';
+import { formatDate } from '../lib/content/release-text';
+
+const route = getRoute('changelog');
+const [entries, intro, until, releaseSentence] = await Promise.all([
+  getChangelog(),
+  getCopy('changelog-intro'),
+  getCopy('changelog-until'),
+  expandText('{{release:alpha}}'),
+]);
+const LISTS = [
+  { key: 'added', title: 'Added' },
+  { key: 'changed', title: 'Changed' },
+  { key: 'fixed', title: 'Fixed' },
+  { key: 'knownIssues', title: 'Known issues' },
+] as const;
+---
+
+<Base title={route.title ?? route.label} description={route.description ?? intro}>
+  <div class="content">
+    <Heading level={1} size="display">
+      Changelog
+    </Heading>
+    <p class="lead">{intro}</p>
+  </div>
+  <div class="pad sections">
+    <UpdateKinds current="changelog" />
+    {entries.length === 0 && (
+      <FeatureBlock label="Releases" heading="No release notes yet">
+        <p>
+          <StatusLabel status="blocked">No release yet</StatusLabel>
+        </p>
+        <p>{releaseSentence}</p>
+        <p>{until}</p>
+      </FeatureBlock>
+    )}
+    {entries.map((entry) => (
+      <FeatureBlock
+        label={formatDate(entry.data.date)}
+        heading={`Version ${entry.data.version}`}
+        id={entry.id}
+      >
+        {entry.data.summary && <p>{entry.data.summary}</p>}
+        {LISTS.filter(({ key }) => entry.data[key].length > 0).map(({ key, title }) => (
+          <section>
+            <h3 class="label">{title}</h3>
+            <ul>
+              {entry.data[key].map((note) => (
+                <li>{note}</li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        {entry.data.knownIssues.length === 0 && (
+          <p>No known issues are recorded for this release.</p>
+        )}
+      </FeatureBlock>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .sections {
+    display: grid;
+    gap: var(--space-2);
+  }
+</style>

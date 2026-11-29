@@ -16,6 +16,9 @@ const SHELL_PAGES = [
   ['driver', '/drivers/rhythm-kaur/'],
   ['media', '/media/'],
   ['press', '/press-kit/'],
+  ['roadmap', '/roadmap/'],
+  ['changelog', '/changelog/'],
+  ['devlog', '/devlog/'],
   ['worlds', '/worlds/'],
 ] as const;
 

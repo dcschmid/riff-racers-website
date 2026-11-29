@@ -1,0 +1,64 @@
+---
+/**
+ * UpdateKinds: tells the three kinds of update apart on the roadmap, the changelog and the devlog, so nobody takes
+ * a plan for a release or a story for a promise. The current page is marked; the others are links.
+ */
+import { getRoute } from '../../config/routes';
+import { getCopy } from '../../lib/content';
+
+interface Props {
+  current: 'roadmap' | 'changelog' | 'devlog';
+}
+
+const { current } = Astro.props;
+const kinds = await Promise.all(
+  (['roadmap', 'changelog', 'devlog'] as const).map(async (id) => ({
+    id,
+    route: getRoute(id),
+    text: await getCopy(`updates-${id}`),
+  })),
+);
+---
+
+<nav class="kinds" aria-label="Kinds of update">
+  <ul>
+    {kinds.map(({ id, route, text }) => (
+      <li class:list={[{ kinds__current: id === current }]}>
+        {id === current ? (
+          <strong aria-current="page">{route.title ?? route.label}</strong>
+        ) : (
+          <a href={route.path}>{route.title ?? route.label}</a>
+        )}
+        <span>{text}</span>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .kinds ul {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kinds li {
+    display: grid;
+    gap: var(--space-1);
+    max-width: none;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+  }
+  .kinds__current {
+    border-color: var(--color-text);
+  }
+  .kinds span {
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 40rem) {
+    .kinds ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

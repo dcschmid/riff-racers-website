@@ -1,0 +1,79 @@
+---
+/**
+ * The studio's devlog posts about the game. Only title, day and address are kept here; each link goes to the post
+ * on the studio's own site. Nothing of an article is copied, so nothing can drift from the original.
+ */
+import Base from '../layouts/Base.astro';
+import FeatureBlock from '../components/ui/FeatureBlock.astro';
+import Heading from '../components/ui/Heading.astro';
+import UpdateKinds from '../components/ui/UpdateKinds.astro';
+import { getRoute } from '../config/routes';
+import { getLinksByGroup } from '../config/site';
+import { getCopy, getDevlog } from '../lib/content';
+import { formatDate } from '../lib/content/release-text';
+
+const route = getRoute('devlog');
+const [posts, intro] = await Promise.all([getDevlog(), getCopy('devlog-intro')]);
+const index = getLinksByGroup('follow').find((link) => link.id === 'brimframe-devlog');
+---
+
+<Base title={route.title ?? route.label} description={route.description ?? intro}>
+  <div class="content">
+    <Heading level={1} size="display">
+      Devlog
+    </Heading>
+    <p class="lead">{intro}</p>
+  </div>
+  <div class="pad sections">
+    <UpdateKinds current="devlog" />
+    <FeatureBlock label="Posts" heading={`${posts.length} posts about Riff Racers`}>
+      <ol class="posts">
+        {posts.map((post) => (
+          <li>
+            <time class="label" datetime={post.data.date}>
+              {formatDate(post.data.date)}
+            </time>
+            <a href={post.data.url} rel="noopener">
+              {post.data.title}
+              <span class="visually-hidden"> (external site)</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      {index && (
+        <p>
+          <a href={index.url} rel="noopener">
+            All posts of the studio
+            <span class="visually-hidden"> (external site)</span>
+          </a>
+        </p>
+      )}
+    </FeatureBlock>
+  </div>
+</Base>
+
+<style>
+  .sections {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .posts {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .posts li {
+    display: grid;
+    gap: var(--space-1);
+    max-width: none;
+    padding-block: var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  @media (min-width: 40rem) {
+    .posts li {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+</style>
