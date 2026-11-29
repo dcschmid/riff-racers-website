@@ -1,0 +1,6 @@
+publish: published
+order: 5
+name: Dance Fusion Kart
+gameId: dance_fusion_kart
+driver: rhythm-kaur
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

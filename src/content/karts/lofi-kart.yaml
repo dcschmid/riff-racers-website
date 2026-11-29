@@ -1,0 +1,6 @@
+publish: published
+order: 10
+name: Lo-fi Kart
+gameId: lofi_kart
+driver: sage-chen
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

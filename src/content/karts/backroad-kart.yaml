@@ -1,0 +1,6 @@
+publish: published
+order: 3
+name: Backroad Kart
+gameId: backroad_kart
+driver: tex-rivers
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

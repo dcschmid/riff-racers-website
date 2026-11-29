@@ -1,0 +1,6 @@
+publish: published
+order: 11
+name: Percussion Kart
+gameId: percussion_kart
+driver: valen-koa
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

@@ -1,0 +1,6 @@
+publish: published
+order: 8
+name: Italo Disco Kart
+gameId: italo_disco_kart
+driver: luca-moretti
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

@@ -1,0 +1,6 @@
+publish: published
+order: 9
+name: Latin Pop Kart
+gameId: latin_pop_kart
+driver: leo-cruz
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

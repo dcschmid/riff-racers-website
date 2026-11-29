@@ -1,0 +1,3 @@
+publish: published
+text: Each driver has one fixed kart. Nobody can drive another driver's kart.
+sources: [game-roster-doc, game-racers-registry]

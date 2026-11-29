@@ -1,0 +1,11 @@
+kind: game-doc
+title: 'Roster doc: fixed driver and kart pairs'
+location: docs/roster.md
+repo: riff-racers
+checkedOn: '2026-11-29'
+sourceDate: '2026-11-11'
+status: verified
+summary: >-
+  Twelve drivers, each with one fixed kart (nobody can be put on another kart). All kart handling factors are identical,
+  so the karts drive alike. Lists the art state of each driver and kart pair; the roster is stylistically mixed
+  on purpose.

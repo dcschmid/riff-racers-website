@@ -1,0 +1,6 @@
+publish: published
+order: 6
+name: Drum & Bass Kart
+gameId: drum_bass_kart
+driver: zoe-volt
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

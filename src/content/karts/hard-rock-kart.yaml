@@ -1,0 +1,6 @@
+publish: published
+order: 1
+name: Hard Rock Kart
+gameId: hard_rock_kart
+driver: mika-blaze
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

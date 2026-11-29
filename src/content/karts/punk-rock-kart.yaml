@@ -1,0 +1,6 @@
+publish: published
+order: 7
+name: Punk Rock Kart
+gameId: punk_rock_kart
+driver: jax-monroe
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

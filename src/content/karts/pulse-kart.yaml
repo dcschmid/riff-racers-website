@@ -1,0 +1,6 @@
+publish: published
+order: 2
+name: Pulse Kart
+gameId: pulse_kart
+driver: kira-pulse
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
