@@ -6,6 +6,10 @@
  * Every token value and contrast ratio below is computed from the shipped CSS.
  */
 import { Image } from 'astro:assets';
+
+// The internal style guide sets token values through inline styles; no public page does.
+Astro.csp?.insertStyleResource("'self'");
+Astro.csp?.insertStyleResource("'unsafe-inline'");
 import tokensCss from '../../styles/tokens.css?raw';
 import worldsCss from '../../styles/worlds.css?raw';
 import fixtureCss from '../../styles/worlds.fixture.css?raw';

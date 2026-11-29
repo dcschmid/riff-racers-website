@@ -8,8 +8,9 @@ import RichText from '../components/ui/RichText.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import WaveRule from '../components/ui/WaveRule.astro';
 import { contentPath, getRoute } from '../config/routes';
-import { getLinksByGroup } from '../config/site';
+import { SITE, STUDIO, getLinksByGroup } from '../config/site';
 import { expandText, getCopy, getFeatures, getWorlds } from '../lib/content';
+import { videoGameLd } from '../lib/structured-data';
 
 const route = getRoute('game');
 const [itch] = getLinksByGroup('follow');
@@ -38,7 +39,20 @@ const worldPath = contentPath(getRoute('world'), world.id);
 const stageLabel = { 'in-development': 'In development', planned: 'Planned' } as const;
 ---
 
-<Base title={route.title ?? route.label} description={route.description ?? lead}>
+<Base
+  title={route.title ?? route.label}
+  description={route.description ?? lead}
+  jsonLd={[
+    videoGameLd({
+      name: SITE.name,
+      url: new URL(route.path, SITE.url).href,
+      description: route.description ?? lead,
+      genre: 'Arcade kart racing',
+      studio: STUDIO,
+      lang: SITE.lang,
+    }),
+  ]}
+>
   <div class="content">
     <Heading level={1} size="display">
       The game

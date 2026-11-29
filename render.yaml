@@ -49,6 +49,10 @@ services:
       - path: /*
         name: X-Frame-Options
         value: DENY
+      # No other site can hold a reference to this page's window (and the page can't reach theirs).
+      - path: /*
+        name: Cross-Origin-Opener-Policy
+        value: same-origin
       # Hashed build output (scripts, styles, fonts, images, the social card): cache for a year.
       - path: /_astro/*
         name: Cache-Control

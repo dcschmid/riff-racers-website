@@ -18,6 +18,8 @@ interface Props {
 }
 
 const { id, title, poster, posterAlt } = Astro.props;
+// This page may load the player after a click, so its policy allows exactly that frame source.
+Astro.csp?.insertDirective('frame-src https://www.youtube-nocookie.com');
 const embedUrl = `https://www.youtube-nocookie.com/embed/${id}`;
 const watchUrl = `https://www.youtube.com/watch?v=${id}`;
 const privacyId = `video-privacy-${id}`;

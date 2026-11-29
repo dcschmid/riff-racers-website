@@ -1,12 +1,14 @@
 ---
 /** One page per published devlog post: headline, lead image, the text with its figures and trailer, the neighbours. */
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Heading from '../../components/ui/Heading.astro';
 import PostBody from '../../components/post/PostBody.astro';
 import RichText from '../../components/ui/RichText.astro';
 import { contentPath, getRoute } from '../../config/routes';
+import { SITE, STUDIO } from '../../config/site';
 import { getCopy, getDevlog, getPostContext } from '../../lib/content';
+import { blogPostingLd } from '../../lib/structured-data';
 import { formatDate } from '../../lib/content/release-text';
 
 export async function getStaticPaths() {
@@ -20,9 +22,26 @@ const hero = images.get(data.hero)!;
 const route = getRoute('devlog-post');
 const listRoute = getRoute('devlog');
 const note = await getCopy('devlog-post-note');
+const leadImage = await getImage({ src: hero.image, width: 1200, format: 'webp' });
 ---
 
-<Base title={data.seoTitle ?? data.title} description={data.description} crumbLabel={data.title}>
+<Base
+  title={data.seoTitle ?? data.title}
+  description={data.description}
+  crumbLabel={data.title}
+  jsonLd={[
+    blogPostingLd({
+      headline: data.title,
+      description: data.description,
+      url: new URL(contentPath(route, post.id), SITE.url).href,
+      datePublished: data.date,
+      image: new URL(leadImage.src, SITE.url).href,
+      author: data.author,
+      studio: STUDIO,
+      lang: SITE.lang,
+    }),
+  ]}
+>
   <article>
     <div class="content post-head">
       {data.kicker && <p class="label">{data.kicker}</p>}

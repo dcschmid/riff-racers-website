@@ -1,6 +1,6 @@
 ---
 /** Start page: key art, what the game is, status and the way into every section. All facts come from content. */
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
@@ -50,14 +50,21 @@ const worldPath = contentPath(getRoute('world'), world.id);
 const links = [...getLinksByGroup('follow'), ...getLinksByGroup('studio')];
 // Dates are only "not confirmed" while no roadmap step has a confirmed target date.
 const datesConfirmed = roadmap.some((item) => item.data.targetDate !== null);
+import { websiteLd } from '../lib/structured-data';
 ---
 
-<Base title={route.title ?? SITE.name} description={route.description ?? heroLead}>
-  <Image
+<Base
+  title={route.title ?? SITE.name}
+  description={route.description ?? heroLead}
+  jsonLd={[websiteLd(SITE)]}
+>
+  <Picture
     class="banner"
     src={banner.image}
-    widths={[640, 1080, 1600, 2172]}
+    widths={[640, 800, 1080, 1600, 2172]}
     sizes="(min-width: 64rem) 64rem, 100vw"
+    formats={['avif', 'webp']}
+    fallbackFormat="webp"
     loading="eager"
     fetchpriority="high"
     alt={banner.entry.data.alt}

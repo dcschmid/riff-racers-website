@@ -2,6 +2,7 @@
 // Fails if the internal style guide, unexpected scripts or fonts leak into a production build,
 // if analytics appear without a consent banner (or Fathom is requested by markup before consent),
 // if a page breaks the shell contract, or if any internal link or in-page anchor is broken.
+import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -45,7 +46,7 @@ const VIDEO_SCRIPT = (body) =>
     body,
   );
 const ANALYTICS_SCRIPT = (body) =>
-  body.includes('cdn.usefathom.com/script.js') && body.includes('riff-racers.analytics-consent');
+  body.includes('cdn.usefathom.com/script.js') && body.includes('brimframe.analytics-consent');
 const analyticsBuild = files.some(
   (f) => f.endsWith('.html') && readFileSync(f, 'utf8').includes('data-analytics-banner'),
 );
@@ -64,6 +65,8 @@ if (pages.length === 0)
 const idsByPage = new Map();
 const htmlOf = new Map(pages.map((p) => [p, readFileSync(p, 'utf8')]));
 
+const is404Page = (page) => page.endsWith('404.html');
+const structuredData = [];
 for (const [page, html] of htmlOf) {
   const name = rel(page);
   idsByPage.set(page, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
@@ -107,6 +110,13 @@ for (const [page, html] of htmlOf) {
   if (hasBanner && !/<button\b[^>]*data-analytics-settings/.test(html))
     fail(`${name}: consent banner without the footer settings control`);
 
+  // The three font files are preloaded, so the text does not change size after the first paint (layout shift).
+  if (
+    !is404Page(page) &&
+    (html.match(/<link rel="preload" href="[^"]+\.woff2" as="font"/g) ?? []).length !== 3
+  )
+    fail(`${name}: the three fonts must be preloaded`);
+
   // Trailers load only after a click: no player, no preload and no video host in anything the browser fetches by itself.
   if (/<iframe\b/i.test(html)) fail(`${name}: an <iframe> is in the page before any click`);
   if (
@@ -124,7 +134,10 @@ for (const [page, html] of htmlOf) {
   for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
     const [, attrs, body] = m;
     const src = /\ssrc="([^"]+)"/.exec(attrs)?.[1];
-    if (src) {
+    if (/\stype="application\/ld\+json"/.test(attrs)) {
+      // Structured data is data, not code; it must still be valid and only say what the site may say.
+      structuredData.push({ name, body });
+    } else if (src) {
       const file = join(dist, src);
       const ok =
         hasBanner &&
@@ -143,12 +156,154 @@ for (const [page, html] of htmlOf) {
   }
 }
 
+// Search, policy and budget invariants of every page: the title, description and canonical address are right and
+// unique, the Content Security Policy covers exactly the scripts that are there, and nothing outgrows its budget.
+const BUDGETS = {
+  htmlBytes: 80 * 1024, // the largest page is the media library, about 60 KB
+  inlineScriptBytes: 6 * 1024, // all inline scripts of one page together
+  cssBytes: 20 * 1024, // each stylesheet file
+  imageBytes: 300 * 1024, // each served image that is not a press download
+  fontBytes: 60 * 1024, // each font file
+};
+const originOf = (html) => /<link rel="canonical" href="(https:\/\/[^/"]+)\//.exec(html)?.[1];
+const origin = [...htmlOf.values()].map(originOf).find(Boolean);
+const titles = new Map();
+const descriptions = new Map();
+const LD_TYPES = new Set(['WebSite', 'VideoGame', 'BlogPosting', 'BreadcrumbList']);
+const ldAddress = /^https:\/\/(riff-racers\.brimframe\.de|brimframe\.de)(\/|$)/;
+for (const [page, html] of htmlOf) {
+  const name = rel(page);
+  const is404 = page.endsWith('404.html');
+  if (Buffer.byteLength(html) > BUDGETS.htmlBytes)
+    fail(
+      `${name}: ${Buffer.byteLength(html)} bytes of HTML exceed the budget of ${BUDGETS.htmlBytes}`,
+    );
+  const titleTags = html.match(/<title>/g) ?? [];
+  if (titleTags.length !== 1) fail(`${name}: expected exactly one <title>`);
+  const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '';
+  const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1];
+  if (!is404) {
+    if (description === undefined || description.length < 50 || description.length > 160)
+      fail(
+        `${name}: the description must be 50 to 160 characters (found ${description?.length ?? 'none'})`,
+      );
+    for (const [map, value, what] of [
+      [titles, title, 'title'],
+      [descriptions, description, 'description'],
+    ]) {
+      if (map.has(value)) fail(`${name}: the ${what} is also used by ${map.get(value)}`);
+      else map.set(value, name);
+    }
+    const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
+    const expected = origin ? `${origin}${rel(page).replace(/index\.html$/, '')}` : undefined;
+    if (!canonical || canonical !== expected)
+      fail(`${name}: canonical "${canonical}" is not the page's own address "${expected}"`);
+    if (
+      html.includes('property="og:url"') &&
+      !html.includes(`property="og:url" content="${canonical}"`)
+    )
+      fail(`${name}: og:url differs from the canonical address`);
+    for (const property of ['og:title', 'og:description', 'og:image', 'og:image:alt'])
+      if (!html.includes(`property="${property}"`)) fail(`${name}: missing ${property}`);
+  } else if (html.includes('rel="canonical"'))
+    fail(`${name}: the 404 page must not have a canonical address`);
+
+  // Content Security Policy: present, strict, and it names the hash of every inline script that is on the page.
+  const policy = /<meta http-equiv="content-security-policy" content="([^"]*)"/.exec(html)?.[1];
+  if (!policy) fail(`${name}: no Content Security Policy`);
+  else {
+    for (const must of [
+      "default-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+    ])
+      if (!policy.includes(must)) fail(`${name}: the policy lacks ${must}`);
+    if (/unsafe-eval|script-src[^;]*unsafe-inline|default-src[^;]*\*/.test(policy))
+      fail(`${name}: the policy allows unsafe script sources`);
+    if (/unsafe-inline/.test(policy))
+      fail(`${name}: the policy allows inline styles on a public page`);
+    const frame = /frame-src ([^;]*)/.exec(policy)?.[1];
+    if (frame !== undefined && frame.trim() !== 'https://www.youtube-nocookie.com')
+      fail(`${name}: frame-src is "${frame}"`);
+    if ((frame !== undefined) !== html.includes('data-video-facade'))
+      fail(`${name}: the frame source and the video player disagree`);
+    const outside = [...policy.matchAll(/https:\/\/[^\s;']+/g)]
+      .map((m) => m[0])
+      .filter((u) => u !== 'https://www.youtube-nocookie.com');
+    for (const url of outside)
+      if (url !== 'https://cdn.usefathom.com' || !html.includes('data-analytics-banner'))
+        fail(`${name}: the policy allows ${url}`);
+    let inlineTotal = 0;
+    for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/\ssrc="/.test(m[1]) || /type="application\/ld\+json"/.test(m[1])) continue;
+      inlineTotal += Buffer.byteLength(m[2]);
+      const hash = `'sha256-${createHash('sha256').update(m[2]).digest('base64')}'`;
+      if (!policy.includes(hash))
+        fail(`${name}: an inline script is not in the policy (${hash.slice(0, 20)}...)`);
+    }
+    if (inlineTotal > BUDGETS.inlineScriptBytes)
+      fail(
+        `${name}: ${inlineTotal} bytes of inline script exceed the budget of ${BUDGETS.inlineScriptBytes}`,
+      );
+  }
+}
+for (const { name, body } of structuredData) {
+  let data;
+  try {
+    data = JSON.parse(body);
+  } catch {
+    fail(`${name}: structured data is not valid JSON`);
+    continue;
+  }
+  if (data['@context'] !== 'https://schema.org' || !LD_TYPES.has(data['@type']))
+    fail(`${name}: structured data of type "${data['@type']}" is not one the site may state`);
+  const walk = (value) => {
+    if (typeof value === 'string' && /^https?:\/\//.test(value) && !ldAddress.test(value))
+      fail(`${name}: structured data points outside the site and the studio: ${value}`);
+    else if (value && typeof value === 'object')
+      for (const [key, inner] of Object.entries(value)) if (key !== '@context') walk(inner);
+  };
+  walk(data);
+  if (
+    /"(offers|aggregateRating|review|datePublished)":/.test(body) &&
+    data['@type'] !== 'BlogPosting'
+  )
+    fail(`${name}: structured data states a price, rating, review or date it cannot know`);
+}
+for (const f of files.filter((x) => /\.(css)$/.test(x)))
+  if (statSync(f).size > BUDGETS.cssBytes)
+    fail(`${rel(f)}: ${statSync(f).size} bytes of CSS exceed the budget of ${BUDGETS.cssBytes}`);
+for (const f of files.filter((x) => /\.woff2$/.test(x)))
+  if (statSync(f).size > BUDGETS.fontBytes)
+    fail(`${rel(f)}: a font file exceeds ${BUDGETS.fontBytes} bytes`);
+for (const f of files.filter(
+  (x) => /\.(png|webp|jpe?g)$/i.test(x) && !x.includes(`${join('press-kit', 'files')}`),
+))
+  if (statSync(f).size > BUDGETS.imageBytes)
+    fail(`${rel(f)}: ${statSync(f).size} bytes exceed the image budget of ${BUDGETS.imageBytes}`);
+if (files.some((f) => /\.map$/.test(f))) fail('source maps are served');
+for (const f of files.filter((x) => /\.(js|css)$/.test(x)))
+  if (/sourceMappingURL/.test(readFileSync(f, 'utf8'))) fail(`${rel(f)}: refers to a source map`);
+const robotsFile = join(dist, 'robots.txt');
+if (!existsSync(robotsFile)) fail('robots.txt is missing');
+else {
+  const robots = readFileSync(robotsFile, 'utf8');
+  if (!/^User-agent: \*$/m.test(robots) || /^Disallow:\s*\//m.test(robots))
+    fail('robots.txt must allow crawling (the noindex tag does the blocking)');
+  const sitemapUrls = existsSync(join(dist, 'sitemap.xml'))
+    ? (readFileSync(join(dist, 'sitemap.xml'), 'utf8').match(/<loc>/g) ?? []).length
+    : 0;
+  if (/^Sitemap:/m.test(robots) !== sitemapUrls > 0)
+    fail('robots.txt announces a sitemap only when the sitemap has pages');
+}
+
 // Internal links and anchors resolve to real files and ids.
 for (const [page, html] of htmlOf) {
   const name = rel(page);
   for (const m of html.matchAll(/\shref="([^"]+)"/g)) {
     const href = m[1].replace(/&amp;/g, '&');
-    if (/^(https?:|mailto:|tel:|\/\/)/.test(href)) continue;
+    if (/^(https?:|mailto:|tel:|\/\/)/.test(href) || href === 'data:,') continue; // data:, is the empty favicon
     const [pathPart, hash] = href.split('#');
     let target = page;
     if (pathPart) {

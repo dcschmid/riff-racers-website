@@ -87,6 +87,14 @@ export const EXTERNAL_LINKS = [
 ] as const satisfies readonly ExternalLink[];
 
 /** Verified, public links in one group, in registry order. */
+/** The studio behind the game, as structured data names it. Its address is the verified studio link. */
+const studioLink = EXTERNAL_LINKS.find((link) => link.id === 'brimframe-studio');
+export const STUDIO = {
+  name: 'BrimFrame',
+  url:
+    studioLink?.status === 'verified' && studioLink.url ? studioLink.url : 'https://brimframe.de/',
+} as const;
+
 export function getLinksByGroup(
   group: LinkGroup,
   links: readonly ExternalLink[] = EXTERNAL_LINKS,

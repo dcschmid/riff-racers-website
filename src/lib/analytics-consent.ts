@@ -6,7 +6,9 @@
  * missing, invalid, expired or unreadable means analytics stay off.
  */
 
-export const CONSENT_KEY = 'riff-racers.analytics-consent.v1';
+// The same name as on brimframe.de, which its privacy policy states. Browser storage is per address, so the two
+// websites do not share the value.
+export const CONSENT_KEY = 'brimframe.analytics-consent.v1';
 export const CONSENT_MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
 export const FATHOM_SCRIPT_URL = 'https://cdn.usefathom.com/script.js';
 /** Fathom's own local-storage opt-out flag; we set it on withdrawal and never remove one we did not set. */
