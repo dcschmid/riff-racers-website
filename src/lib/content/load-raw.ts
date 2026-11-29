@@ -3,13 +3,16 @@
  * scripts (`pnpm run content:check`, `content:register`). The site build reads the same files through
  * Astro's content layer (src/content.config.ts); both use the schemas in schemas.ts and the rules in rules.ts.
  */
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { ROUTES } from '../../config/routes';
 import { EXTERNAL_LINKS } from '../../config/site';
+import { imageSize } from './image-size';
 import { extensionOf, formatOf, mergeBody, splitFrontmatter } from './markdown';
+import type { FileInfo } from './manifest';
 import { formatIssues, validateContent } from './rules';
 import type { ContentContext, Issue } from './rules';
 import { COLLECTIONS, SCHEMAS } from './schemas';
@@ -97,3 +100,21 @@ export function validateContentOnDisk(root: string = REPO_ROOT): {
 }
 
 export { formatIssues };
+
+/** Size, pixel size and content hash of every image the media entries point at (a missing file is left out). */
+export function loadFileInfo(set: ContentSet, root: string = REPO_ROOT): Map<string, FileInfo> {
+  const files = new Map<string, FileInfo>();
+  for (const media of set.media) {
+    const path = join(root, 'src/assets', media.data.file);
+    if (!existsSync(path)) continue;
+    const bytes = readFileSync(path);
+    const size = imageSize(bytes);
+    files.set(media.data.file, {
+      bytes: bytes.length,
+      width: size?.width ?? 0,
+      height: size?.height ?? 0,
+      sha256: createHash('sha256').update(bytes).digest('hex'),
+    });
+  }
+  return files;
+}

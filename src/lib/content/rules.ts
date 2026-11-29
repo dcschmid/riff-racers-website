@@ -246,6 +246,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
         media?: string | readonly string[];
         gallery?: readonly string[];
         world?: string;
+        driver?: string;
         release?: string;
         dateSource?: string;
         derivedFrom?: string;
@@ -259,6 +260,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       ])
         requireRef(where, 'media', 'media', m);
       requireRef(where, 'world', 'worlds', d.world);
+      requireRef(where, 'driver', 'drivers', d.driver);
       requireRef(where, 'release', 'releases', d.release);
       requireRef(where, 'dateSource', 'sources', d.dateSource);
       requireRef(where, 'derivedFrom', 'media', d.derivedFrom);
@@ -280,6 +282,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       media?: string | readonly string[];
       gallery?: readonly string[];
       world?: string;
+      driver?: string;
       release?: string;
     };
     if (!d.sources || d.sources.length === 0)
@@ -289,7 +292,10 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       if (src && src.data.status !== 'verified')
         add('source-not-verified', where, `source "${s}" is ${src.data.status}, not verified`);
     }
-    const dependsOn = (target: 'media' | 'worlds' | 'releases', id: string | undefined) => {
+    const dependsOn = (
+      target: 'media' | 'worlds' | 'releases' | 'drivers',
+      id: string | undefined,
+    ) => {
       const entry = (byId(target) as Map<string, Entry<CollectionName>>).get(id ?? '');
       if (entry && !isPublic(target, entry.data as never))
         add('depends-on-unpublished', where, `${target}/${id} is not public`);
@@ -300,6 +306,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     ])
       dependsOn('media', m);
     dependsOn('worlds', d.world);
+    dependsOn('drivers', d.driver);
     if (c === 'roadmap' || c === 'features') dependsOn('releases', d.release);
   }
 
@@ -313,6 +320,41 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     if (m.data.derivedFrom && m.data.derivedFrom === m.id)
       add('media-derived', where, 'derivedFrom points at itself');
   }
+
+  // --- drivers and karts: pairs and pictures -----------------------------------------------------
+  // The game fixes one kart per driver. A driver has at most one kart, and a picture can only be used
+  // by the driver or the kart it shows, and by one of them only: no mislabelled and no duplicated image.
+  const kartOf = new Map<string, string>();
+  for (const k of set.karts) {
+    const clash = kartOf.get(k.data.driver);
+    if (clash)
+      add(
+        'pair-duplicate',
+        `karts/${k.id}`,
+        `driver ${k.data.driver} is already paired with ${clash}`,
+      );
+    kartOf.set(k.data.driver, k.id);
+  }
+  const pictureUsedBy = new Map<string, string>();
+  const checkPicture = (collection: 'drivers' | 'karts', e: Entry<typeof collection>) => {
+    const mediaId = e.data.media;
+    if (!mediaId) return;
+    const where = `${collection}/${e.id}`;
+    const media = byId('media').get(mediaId) as Entry<'media'> | undefined;
+    if (!media) return;
+    const shown = collection === 'drivers' ? media.data.shows?.driver : media.data.shows?.kart;
+    if (shown !== e.id)
+      add(
+        'media-subject',
+        where,
+        `media "${mediaId}" shows ${shown ? `"${shown}"` : 'nobody named'}, not "${e.id}"`,
+      );
+    const clash = pictureUsedBy.get(mediaId);
+    if (clash) add('media-reused', where, `media "${mediaId}" is also used by ${clash}`);
+    pictureUsedBy.set(mediaId, where);
+  };
+  for (const d of set.drivers) checkPicture('drivers', d);
+  for (const k of set.karts) checkPicture('karts', k);
 
   // --- tracks ------------------------------------------------------------------------------------
   for (const t of set.tracks) {

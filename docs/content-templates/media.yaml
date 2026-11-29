@@ -12,6 +12,8 @@ credit: '<who>'
 provenance: '<source and method>'
 # owner-supplied | ofl-1.1 | cc0-1.0
 license: owner-supplied
+# Optional: the driver or kart this image shows. A driver or kart can only use an image that shows it.
+shows: { driver: '<driver-id>' }
 # Required to publish.
 approval: { by: owner, on: <YYYY-MM-DD>, scope: website }
 # Only for derived files: the id of the media entry it was made from.

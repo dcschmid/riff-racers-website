@@ -185,6 +185,19 @@ describe('status-aware primary action', () => {
     expect(matchRoute('/nothing/here/')).toBeUndefined();
   });
 
+  it('matches a driver page and builds its breadcrumbs and active navigation item', () => {
+    expect(matchRoute('/drivers/mika-blaze/')?.id).toBe('driver');
+    expect(matchRoute('/drivers/')?.id).toBe('drivers');
+    expect(contentPath(getRoute('driver'), 'mika-blaze')).toBe('/drivers/mika-blaze/');
+    expect(getBreadcrumbs('/drivers/mika-blaze/', 'Mika Blaze')).toEqual([
+      { label: 'Home', href: '/' },
+      { label: 'Drivers', href: '/drivers/' },
+      { label: 'Mika Blaze' },
+    ]);
+    expect(getActiveState(getRoute('drivers'), '/drivers/mika-blaze/')).toBe('section');
+    expect(getActiveState(getRoute('drivers'), '/drivers/')).toBe('page');
+  });
+
   it('matches and fills a route with two parameters', () => {
     const track = getRoute('track');
     expect(matchRoute('/worlds/metal-world-1/tracks/iron-chorus/')?.id).toBe('track');

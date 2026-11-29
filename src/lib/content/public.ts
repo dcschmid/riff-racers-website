@@ -4,6 +4,7 @@
  */
 import { ROUTES, fillPath, isContentRoute } from '../../config/routes';
 import type { SiteRoute } from '../../config/routes';
+import { driverDescription, driverTitle } from './driver-meta';
 import { isPublic } from './rules';
 import type { ContentSet, Entry } from './schemas';
 
@@ -62,6 +63,16 @@ export function listPublicPages(
           path: fillPath(route.path, { world: world.id }),
           title: world.data.name,
           description: world.data.description,
+          kind: 'content',
+          routeId: route.id,
+        });
+      }
+    } else if (route.content === 'drivers') {
+      for (const driver of publicEntries(set, 'drivers')) {
+        pages.push({
+          path: fillPath(route.path, { driver: driver.id }),
+          title: driverTitle(driver.data),
+          description: driverDescription(driver.data),
           kind: 'content',
           routeId: route.id,
         });

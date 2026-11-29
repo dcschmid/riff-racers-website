@@ -158,7 +158,11 @@ export const driverSchema = z.strictObject({
   /** The music style the driver stands for. */
   genre: text(80).optional(),
 });
-export const kartSchema = z.strictObject(characterBase);
+export const kartSchema = z.strictObject({
+  ...characterBase,
+  /** The driver this kart is paired with. The game fixes the pair: nobody can drive another kart. */
+  driver: idSchema,
+});
 
 /**
  * A gameplay feature. `stage` is how far development is; `availability` is whether any public build
@@ -244,6 +248,8 @@ export const mediaSchema = z.strictObject({
     .optional(),
   /** For derived files: the media entry this one was made from. */
   derivedFrom: idSchema.optional(),
+  /** The driver or kart this image shows. A driver or kart can only use an image that shows it. */
+  shows: z.strictObject({ driver: idSchema.optional(), kart: idSchema.optional() }).optional(),
   sources,
 });
 

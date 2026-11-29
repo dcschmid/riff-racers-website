@@ -31,7 +31,7 @@ export interface SiteRoute {
   /** Parent route id, for breadcrumbs. */
   readonly parent?: string;
   /** Set on routes generated from a content collection; title and description come from the entry. */
-  readonly content?: 'worlds' | 'tracks';
+  readonly content?: 'worlds' | 'tracks' | 'drivers';
   /** Why it is not ready, and what unblocks it. Required unless ready. */
   readonly reason?: string;
 }
@@ -93,6 +93,15 @@ export const ROUTES: readonly SiteRoute[] = [
     description: 'Meet the twelve Riff Racers drivers and the music style each one comes with.',
     status: 'ready',
     nav: 'primary',
+  },
+  {
+    id: 'driver',
+    path: '/drivers/[driver]/',
+    label: 'Driver',
+    status: 'ready',
+    nav: null,
+    parent: 'drivers',
+    content: 'drivers',
   },
   {
     id: 'media',

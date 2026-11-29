@@ -22,8 +22,8 @@
     "test:e2e": "playwright test --grep-invert @capture",
     "test:capture": "playwright test --grep @capture",
     "check:dist": "node scripts/check-dist.mjs",
-    "content:check": "vitest run tests/content.test.ts tests/source-register.test.ts",
-    "content:register": "UPDATE_REGISTER=1 vitest run tests/source-register.test.ts",
+    "content:check": "vitest run tests/content.test.ts tests/source-register.test.ts tests/asset-manifest.test.ts",
+    "content:register": "UPDATE_REGISTER=1 vitest run tests/source-register.test.ts tests/asset-manifest.test.ts",
     "content:stale": "CONTENT_STALE_CHECK=1 vitest run tests/source-register.test.ts"
   },
   "dependencies": {

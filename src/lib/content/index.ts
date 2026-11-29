@@ -105,6 +105,27 @@ export async function getTrackContext(worldId: string, trackId: string) {
   };
 }
 
+export const getKarts = async () => publicEntries(await loadContent(), 'karts');
+
+/** One published driver with their fixed kart, portrait and the neighbours in roster order. */
+export async function getDriverContext(driverId: string) {
+  const set = await loadContent();
+  const drivers = publicEntries(set, 'drivers');
+  const index = drivers.findIndex((d) => d.id === driverId);
+  const driver = drivers[index];
+  if (!driver) throw new Error(`No published driver "${driverId}"`);
+  const kart = publicEntries(set, 'karts').find((k) => k.data.driver === driver.id);
+  return {
+    driver,
+    kart,
+    portrait: driver.data.media ? await getMedia(driver.data.media) : undefined,
+    kartImage: kart?.data.media ? await getMedia(kart.data.media) : undefined,
+    previous: drivers[index - 1],
+    next: drivers[index + 1],
+    count: drivers.length,
+  };
+}
+
 export const getDrivers = async () => publicEntries(await loadContent(), 'drivers');
 
 export const getFeatures = async () => publicEntries(await loadContent(), 'features');

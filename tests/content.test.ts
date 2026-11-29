@@ -18,11 +18,12 @@ import {
   REPO_ROOT,
   validateContentOnDisk,
 } from '../src/lib/content/load-raw';
+import { driverDescription } from '../src/lib/content/driver-meta';
 import { isPublic, validateContent } from '../src/lib/content/rules';
 import type { Issue } from '../src/lib/content/rules';
 import { COLLECTIONS, SCHEMAS, releaseSchema } from '../src/lib/content/schemas';
 import { parseWorlds } from '../src/lib/tokens';
-import { build, ctx } from './support/content-fixtures';
+import { baseRaw, build, ctx } from './support/content-fixtures';
 import type { Overrides } from './support/content-fixtures';
 
 const codes = (issues: readonly Issue[]) => [...new Set(issues.map((i) => i.code))].sort();
@@ -249,8 +250,95 @@ describe('the real content', () => {
     expect(paths(draftWorld)).not.toContain('/worlds/world-two/');
   });
 
-  it('has no karts yet: none is approved for the public site', () => {
-    expect(set.karts).toEqual([]);
+  // The twelve fixed driver and kart pairs as the game's registry (game/content/racers.json, checked 2026-11-29)
+  // states them: driver id, kart id, the kart's display name and its game id.
+  const GAME_PAIRS = [
+    ['mika-blaze', 'hard-rock-kart', 'Hard Rock Kart', 'hard_rock_kart'],
+    ['kira-pulse', 'pulse-kart', 'Pulse Kart', 'pulse_kart'],
+    ['tex-rivers', 'backroad-kart', 'Backroad Kart', 'backroad_kart'],
+    ['nia-solara', 'indie-pop-kart', 'Indie Pop Kart', 'indie_pop_kart'],
+    ['rhythm-kaur', 'dance-fusion-kart', 'Dance Fusion Kart', 'dance_fusion_kart'],
+    ['zoe-volt', 'drum-bass-kart', 'Drum & Bass Kart', 'drum_bass_kart'],
+    ['jax-monroe', 'punk-rock-kart', 'Punk Rock Kart', 'punk_rock_kart'],
+    ['luca-moretti', 'italo-disco-kart', 'Italo Disco Kart', 'italo_disco_kart'],
+    ['leo-cruz', 'latin-pop-kart', 'Latin Pop Kart', 'latin_pop_kart'],
+    ['sage-chen', 'lofi-kart', 'Lo-fi Kart', 'lofi_kart'],
+    ['valen-koa', 'percussion-kart', 'Percussion Kart', 'percussion_kart'],
+    ['imani-reed', 'neo-soul-kart', 'Neo Soul Kart', 'neo_soul_kart'],
+  ] as const;
+
+  it('lists the twelve karts in roster order, each paired with its own driver as the game fixes it', () => {
+    const karts = publicEntries(set, 'karts');
+    expect(karts.map((k) => [k.data.driver, k.id, k.data.name, k.data.gameId])).toEqual(
+      GAME_PAIRS.map((p) => [...p]),
+    );
+    expect(karts.map((k) => k.data.order)).toEqual(
+      publicEntries(set, 'drivers').map((d) => d.data.order),
+    );
+    expect(new Set(karts.map((k) => k.data.driver)).size).toBe(12);
+  });
+
+  it('publishes no kart text and no kart image: none is approved, and the absence is recorded', () => {
+    for (const k of publicEntries(set, 'karts')) {
+      expect(k.data.summary, k.id).toBeUndefined();
+      expect(k.data.media, k.id).toBeUndefined();
+      expect(k.data.sources, k.id).toContain('owner-a07-decisions');
+    }
+  });
+
+  it('gives every driver a unique portrait that shows them, and a page description of 50 to 160 characters', () => {
+    const used = new Set<string>();
+    for (const d of publicEntries(set, 'drivers')) {
+      const media = set.media.find((m) => m.id === d.data.media)!;
+      expect(media.data.shows, d.id).toEqual({ driver: d.id });
+      expect(used.has(media.id), `${d.id} reuses ${media.id}`).toBe(false);
+      used.add(media.id);
+      const description = driverDescription(d.data);
+      expect(description.length, d.id).toBeGreaterThanOrEqual(50);
+      expect(description.length, d.id).toBeLessThanOrEqual(160);
+    }
+    expect(used.size).toBe(12);
+  });
+
+  it('has no biography beyond the approved short one: no driver text is longer than a short biography', () => {
+    for (const d of publicEntries(set, 'drivers'))
+      expect(d.data.summary!.length, d.id).toBeLessThanOrEqual(160);
+  });
+
+  it('adds a thirteenth driver with their kart and pages from content alone, and never from a draft', () => {
+    const extra = (publish: string) => ({
+      media: {
+        'portrait-thirteen': {
+          ...baseRaw().media.shot,
+          order: 2,
+          file: 'media/shot.webp',
+          alt: 'A thirteenth driver in a red race suit and helmet.',
+          shows: { driver: 'thirteenth' },
+        },
+      },
+      drivers: {
+        thirteenth: {
+          publish,
+          order: 1,
+          name: 'Thirteenth Driver',
+          media: 'portrait-thirteen',
+          sources: ['ok-source'],
+        },
+      },
+      karts: {
+        'thirteenth-kart': {
+          publish,
+          order: 1,
+          name: 'Thirteenth Kart',
+          driver: 'thirteenth',
+          sources: ['ok-source'],
+        },
+      },
+    });
+    expect(check(extra('published'))).toEqual([]);
+    const pages = (publish: string) => listPublicPages(build(extra(publish))).map((p) => p.path);
+    expect(pages('published')).toContain('/drivers/thirteenth/');
+    expect(pages('draft')).not.toContain('/drivers/thirteenth/');
   });
 
   it('lists only features of the development build, none of them in a public build', () => {
@@ -351,6 +439,20 @@ describe('the real content', () => {
         '/',
         '/download/',
         '/drivers/',
+        ...[
+          'mika-blaze',
+          'kira-pulse',
+          'tex-rivers',
+          'nia-solara',
+          'rhythm-kaur',
+          'zoe-volt',
+          'jax-monroe',
+          'luca-moretti',
+          'leo-cruz',
+          'sage-chen',
+          'valen-koa',
+          'imani-reed',
+        ].map((id) => `/drivers/${id}/`),
         '/faq/',
         '/game/',
         '/roadmap/',
@@ -367,6 +469,117 @@ describe('the real content', () => {
 });
 
 describe('references and identity (criterion 1)', () => {
+  const PORTRAIT = (extra: Record<string, unknown> = {}) => ({
+    ...baseRaw().media.shot,
+    order: 2,
+    ...extra,
+  });
+
+  it('rejects karts that break the one-driver-one-kart rule', () => {
+    const kart = (extra: Record<string, unknown>) => ({
+      publish: 'published',
+      order: 1,
+      name: 'Kart',
+      driver: 'driver-one',
+      sources: ['ok-source'],
+      ...extra,
+    });
+    const driver = (extra: Record<string, unknown> = {}) => ({
+      publish: 'published',
+      order: 1,
+      name: 'Driver One',
+      sources: ['ok-source'],
+      ...extra,
+    });
+    expect(
+      codes(
+        check({
+          drivers: { 'driver-one': driver() },
+          karts: { 'kart-one': kart({ driver: 'nobody' }) },
+        }),
+      ),
+    ).toContain('ref-missing');
+    expect(
+      codes(
+        check({
+          drivers: { 'driver-one': driver() },
+          karts: { 'kart-one': kart({}), 'kart-two': kart({ order: 2, name: 'Kart Two' }) },
+        }),
+      ),
+    ).toContain('pair-duplicate');
+    expect(
+      codes(
+        check({
+          drivers: { 'driver-one': driver({ publish: 'draft' }) },
+          karts: { 'kart-one': kart({}) },
+        }),
+      ),
+    ).toContain('depends-on-unpublished');
+  });
+
+  it('only lets a driver or kart use an image that shows it, and each image once', () => {
+    const driver = (id: string, order: number, media: string) => ({
+      publish: 'published',
+      order,
+      name: `Driver ${id}`,
+      media,
+      sources: ['ok-source'],
+    });
+    // The image shows someone else, shows nobody, or shows a kart where a driver is expected.
+    expect(
+      codes(
+        check({
+          media: { 'portrait-a': PORTRAIT({ shows: { driver: 'other' } }) },
+          drivers: { a: driver('a', 1, 'portrait-a') },
+        }),
+      ),
+    ).toContain('media-subject');
+    expect(
+      codes(
+        check({
+          media: { 'portrait-a': PORTRAIT() },
+          drivers: { a: driver('a', 1, 'portrait-a') },
+        }),
+      ),
+    ).toContain('media-subject');
+    expect(
+      codes(
+        check({
+          media: { 'portrait-a': PORTRAIT({ shows: { kart: 'a' } }) },
+          drivers: { a: driver('a', 1, 'portrait-a') },
+        }),
+      ),
+    ).toContain('media-subject');
+    // One image for two drivers.
+    expect(
+      codes(
+        check({
+          media: { 'portrait-a': PORTRAIT({ shows: { driver: 'a' } }) },
+          drivers: { a: driver('a', 1, 'portrait-a'), b: driver('b', 2, 'portrait-a') },
+        }),
+      ),
+    ).toContain('media-reused');
+    // A kart picture must show the kart, not its driver.
+    expect(
+      codes(
+        check({
+          media: { 'kart-shot': PORTRAIT({ shows: { driver: 'a' } }) },
+          drivers: { a: { publish: 'published', order: 1, name: 'A', sources: ['ok-source'] } },
+          karts: {
+            'kart-a': {
+              publish: 'published',
+              order: 1,
+              name: 'Kart A',
+              driver: 'a',
+              media: 'kart-shot',
+              sources: ['ok-source'],
+            },
+          },
+        }),
+      ),
+    ).toContain('media-subject');
+  });
+
   it('rejects track captures that do not exist or are not public', () => {
     expect(codes(check({ tracks: { 'track-one': { gallery: ['no-such-media'] } } }))).toContain(
       'ref-missing',
