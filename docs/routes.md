@@ -7,29 +7,29 @@ destination anywhere.
 
 ## Ready (built, linked)
 
-| Route              | Nav            | Content source                                                                                                                       |
-| ------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `/`                | logo           | key art, status line, status-aware action, concept, build features, the world and its tracks, the twelve drivers, status and ways on |
-| `/game/`           | Game           | the concept, the build features with their stage, audience, limits of the Alpha, links to FAQ, download and roadmap                  |
-| `/worlds/`         | Worlds         | brief and game docs: worlds are genres, Metal World 1 first                                                                          |
-| `/worlds/[world]/` | (from Worlds)  | one page per published world, generated from `src/content/worlds`; today `/worlds/metal-world-1/`                                    |
-| `/drivers/`        | Drivers        | the twelve approved drivers: portrait, nickname, genre and short bio, all from `src/content/drivers`                                 |
-| `/roadmap/`        | Roadmap        | milestones from the brief: Alpha, Beta, final demo; targets, no dates                                                                |
-| `/faq/`            | FAQ            | six answers from the itch.io text and checked facts                                                                                  |
-| `/download/`       | action button  | status page: no downloadable build yet; links to the itch.io page                                                                    |
-| `/404.html`        | n/a            | custom not-found page listing the ready pages                                                                                        |
-| `/styleguide/`     | none, internal | dev or `PUBLIC_STYLEGUIDE=true` only, `noindex`, absent from production                                                              |
+| Route                             | Nav                   | Content source                                                                                                                       |
+| --------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`                               | logo                  | key art, status line, status-aware action, concept, build features, the world and its tracks, the twelve drivers, status and ways on |
+| `/game/`                          | Game                  | the concept, the build features with their stage, audience, limits of the Alpha, links to FAQ, download and roadmap                  |
+| `/worlds/`                        | Worlds                | brief and game docs: worlds are genres, Metal World 1 first                                                                          |
+| `/worlds/[world]/`                | (from Worlds)         | one page per published world, generated from `src/content/worlds`; today `/worlds/metal-world-1/`                                    |
+| `/worlds/[world]/tracks/[track]/` | (from the world page) | one page per published track, generated from `src/content/tracks`: profile, captures, neighbouring tracks; today five pages          |
+| `/drivers/`                       | Drivers               | the twelve approved drivers: portrait, nickname, genre and short bio, all from `src/content/drivers`                                 |
+| `/roadmap/`                       | Roadmap               | milestones from the brief: Alpha, Beta, final demo; targets, no dates                                                                |
+| `/faq/`                           | FAQ                   | six answers from the itch.io text and checked facts                                                                                  |
+| `/download/`                      | action button         | status page: no downloadable build yet; links to the itch.io page                                                                    |
+| `/404.html`                       | n/a                   | custom not-found page listing the ready pages                                                                                        |
+| `/styleguide/`                    | none, internal        | dev or `PUBLIC_STYLEGUIDE=true` only, `noindex`, absent from production                                                              |
 
 Detail pages (`/worlds/metal-world-1/`) show breadcrumbs: Home / Worlds / Metal World 1. Top-level
 pages do not.
 
 ## Planned (no page, not linked)
 
-| Route                     | Why it is not ready, and what unblocks it                                                                                      |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `/worlds/[world]/tracks/` | Per-track pages need approved captures and track facts per track. The five names are on the world page.                        |
-| `/media/`                 | Six captures are approved and already appear on the home and world pages. A media page needs more, or a reason to repeat them. |
-| `/changelog/`             | Nothing has been released. Becomes ready with the first public build; news lives in the devlog.                                |
+| Route         | Why it is not ready, and what unblocks it                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `/media/`     | Six captures are approved and already appear on the home and world pages. A media page needs more, or a reason to repeat them. |
+| `/changelog/` | Nothing has been released. Becomes ready with the first public build; news lives in the devlog.                                |
 
 ## Legal
 

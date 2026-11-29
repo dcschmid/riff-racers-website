@@ -24,7 +24,7 @@ Order is explicit (`order: 1, 2, 3`), never alphabetical. The structure is local
 | `sources`          | a place a fact comes from, with status `verified`, `planned` or `blocked` | register, never public                                                                  |
 | `copy`             | a sentence reused in several places (`{{copy:id}}`)                       | 10                                                                                      |
 | `worlds`           | a music world; its page `/worlds/<id>/` is generated                      | 1                                                                                       |
-| `tracks`           | a track inside a world                                                    | 5                                                                                       |
+| `tracks`           | a track inside a world                                                    | 5 (full profiles, 3 captures each)                                                      |
 | `drivers`, `karts` | a driver or kart                                                          | drivers **12** (name, nickname, genre, short bio, portrait), karts **0** (not approved) |
 | `features`         | a gameplay feature, with stage and availability kept apart                | **7** (development build only, none in a public build)                                  |
 | `releases`         | a release record: state, version, date, platforms, evidence               | 3 (all upcoming)                                                                        |
@@ -90,11 +90,9 @@ until it is rewritten.
 
 **Fix a typo or reword a sentence.** Edit the YAML, run `pnpm run content:check` and `pnpm run content:register`.
 
-**Add a track.** Copy `content-templates/tracks.yaml` to `src/content/tracks/<id>.yaml`, set `world`, `order`, `name`, `genre`,
-`gameId` and `sources` (use `game-tracks-registry`). The world page lists it. No component changes.
+**Add a track.** Copy `content-templates/tracks.yaml` to `src/content/tracks/<id>.yaml`. Required: `world`, `order`, `name`, `genre`, `summary` (the game's one-line description, 50 to 160 characters, also the meta description) and `sources` (use `game-tracks-registry` and the track doc). Optional and **only when a game source states it**: `setting`, `difficulty` (1 to 5), `sections` (in lap order), `hazards`, `jumps`, `shortcuts`, `pitLane`, a lead `media` and a `gallery` of captures that each show one part. Leave out whatever is not documented: a missing list is not shown, nothing is filled in. Do not publish lengths, heights, lap times or BPM, they differ between the game docs. The page `/worlds/<world>/tracks/<id>/` and the links from the world page, the start page and the worlds overview appear at the next build. No component changes.
 
-**Add a world.** Add `worlds/<id>.yaml` (and an accent block in `src/styles/worlds.css`, then `accent: <id>`). Its page
-`/worlds/<id>/` appears at the next build.
+**Add a world.** Add `worlds/<id>.yaml` (and an accent block in `src/styles/worlds.css`, then `accent: <id>`), optionally with a `visualDirection` from the game's art direction. Its page `/worlds/<id>/`, its entry on `/worlds/` and the pages of its published tracks appear at the next build; a world still in `draft` takes its tracks with it (a test proves both). The brand stays genre-neutral: only the world's blocks use its accent.
 
 **Add a question.** Add `faqs/<id>.yaml`. Use `{{release:alpha}}` for anything about availability.
 

@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (28)
+## Sources (29)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ How to add or change content: [docs/content.md](content.md).
 | `game-roster` | verified | game-doc | riff-racers: docs/roster.md | 2026-11-11 | 2026-11-29 | The game fixes a roster of exactly twelve drivers (decided 2026-10-17). The owner approved the names for this site on 2026-11-29; driver art, biographies and karts are not approved, and roster art maturity still differs between drivers. |
 | `game-tracks-registry` | verified | game-config | riff-racers: game/content/tracks.json | 2026-10-12 | 2026-11-29 | The five Metal World 1 tracks with their game ids and display names (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run), in registry order. |
 | `game-version-file` | verified | game-config | riff-racers: game/core/version.lua | 2026-11-06 | 2026-11-29 | GAME_VERSION is 0.1.0 and BUILD_CHANNEL is dev. This is a development build, not a release. |
+| `game-world-track-docs` | verified | game-doc | riff-racers: docs/worlds/iron-chorus.md, razorline-riot.md, cathedral-of-ash.md, machine-reign.md and frostfire-run.md | 2026-10-16 | 2026-11-29 | The named sections, hazards, jumps, shortcuts and pit lane of each Metal World 1 track, as the game's own track docs state them. Lengths, heights and lap times differ between these docs and the world doc, and the Iron Chorus doc still describes the earlier art direction, so no figures are used. |
 | `itch-page` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-11-29 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers no download. The key-art banner on this site is the page's header image. |
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
 | `owner-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the logo, the itch.io banner and the Cathedral Circuit capture for public use on this website. |
@@ -53,7 +54,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | Entry | Text or name | Sources | Relies on unconfirmed |
 | --- | --- | --- | --- |
 | `copy/alpha-scope-note` | Which of these features the Alpha will contain is not confirmed. | `project-brief` | `alpha-scope` |
+| `copy/alpha-track-note` | Whether this track is part of the Alpha is not confirmed. | `project-brief` | `alpha-scope` |
 | `copy/audience` | If you like arcade racers that reward a clean line, this is for you. I | `game-coop-doc`, `itch-page` | - |
+| `copy/captures-note` | The captures are from earlier development builds. The look of the game | `devlog-captures-documented`, `devlog-captures-undocumented`, `game-art-style` | - |
 | `copy/circuits` | Every circuit is designed to feel different, not just visually but in  | `itch-page` | - |
 | `copy/distribution-note` | itch.io comes first. Steam and a browser version are not confirmed. | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
@@ -70,14 +73,15 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/limit-gamepad` | Gamepad support has not been tested on real controllers yet. | `game-readme` | - |
 | `copy/roadmap-intro` | The milestones ahead are targets, not promises. | `project-brief` | - |
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
+| `copy/track-status` | This track is in the development version of the game. {{release:alpha} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme` | - |
 | `copy/worlds-intro` | Riff Racers is built around music worlds. Each world has its own genre | `project-brief`, `game-art-style` | - |
 | `copy/worlds-more` | Other genres are possible. No other world is confirmed yet. | `game-art-style` | - |
-| `worlds/metal-world-1` | Metal World 1 | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style` | - |
-| `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc` | - |
-| `tracks/razorline-riot` | Razorline Riot | `game-tracks-registry`, `game-metal-world-doc` | - |
-| `tracks/cathedral-circuit` | Cathedral Circuit | `game-tracks-registry`, `game-metal-world-doc` | - |
-| `tracks/thunderforge` | Thunderforge | `game-tracks-registry`, `game-metal-world-doc` | - |
-| `tracks/frostfire-run` | Frostfire Run | `game-tracks-registry`, `game-metal-world-doc` | - |
+| `worlds/metal-world-1` | Metal World 1 | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs` | - |
+| `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
+| `tracks/razorline-riot` | Razorline Riot | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
+| `tracks/cathedral-circuit` | Cathedral Circuit | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
+| `tracks/thunderforge` | Thunderforge | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
+| `tracks/frostfire-run` | Frostfire Run | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
 | `drivers/mika-blaze` | Mika Blaze | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
 | `drivers/kira-pulse` | Kira Pulse | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
 | `drivers/tex-rivers` | Tex Rivers | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
@@ -124,6 +128,21 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/track-cathedral-circuit` | media/tracks/cathedral-circuit.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
 | `media/track-thunderforge` | media/tracks/thunderforge.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
 | `media/track-frostfire-run` | media/tracks/frostfire-run.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-iron-chorus-amp-canyon` | media/tracks/iron-chorus-amp-canyon.webp | `devlog-captures-undocumented`, `owner-capture-approval` | - |
+| `media/track-iron-chorus-backstage-cut` | media/tracks/iron-chorus-backstage-cut.webp | `devlog-captures-undocumented`, `owner-capture-approval` | - |
+| `media/track-iron-chorus-service-lane` | media/tracks/iron-chorus-service-lane.webp | `devlog-captures-undocumented`, `owner-capture-approval` | - |
+| `media/track-razorline-riot-knife-alley` | media/tracks/razorline-riot-knife-alley.webp | `devlog-captures-undocumented`, `owner-capture-approval` | - |
+| `media/track-razorline-riot-razor-bridge` | media/tracks/razorline-riot-razor-bridge.webp | `devlog-captures-undocumented`, `owner-capture-approval` | - |
+| `media/track-razorline-riot-catwalk-jump` | media/tracks/razorline-riot-catwalk-jump.webp | `devlog-captures-undocumented`, `owner-capture-approval` | - |
+| `media/track-cathedral-circuit-grand-apse` | media/tracks/cathedral-circuit-grand-apse.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-cathedral-circuit-cloister-cut` | media/tracks/cathedral-circuit-cloister-cut.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-cathedral-circuit-broken-gallery` | media/tracks/cathedral-circuit-broken-gallery.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-thunderforge-lightning-climb` | media/tracks/thunderforge-lightning-climb.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-thunderforge-broken-bridge` | media/tracks/thunderforge-broken-bridge.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-thunderforge-furnace-cut` | media/tracks/thunderforge-furnace-cut.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-frostfire-run-dragons-maw` | media/tracks/frostfire-run-dragons-maw.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-frostfire-run-hellfire-leap` | media/tracks/frostfire-run-hellfire-leap.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-frostfire-run-glacier-cut` | media/tracks/frostfire-run-glacier-cut.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
 | `faqs/what` | What is Riff Racers? | `itch-page` | - |
 | `faqs/who` | Who makes it? | `itch-page` | - |
 | `faqs/tech` | What is it made with? | `itch-page` | - |
@@ -131,9 +150,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
 | `faqs/steam` | Is it on Steam, or in the browser? | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 
-78 published entries.
+96 published entries.
 
-## Assets that ship (21)
+## Assets that ship (36)
 
 | Media | File | Licence | Approval | Derived from | Sources |
 | --- | --- | --- | --- | --- | --- |
@@ -153,10 +172,25 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `key-art-banner` | `src/assets/brand/riff-racers-itch-banner.png` | owner-supplied | owner, 2026-11-29, website | - | `itch-page`, `owner-approval` |
 | `logo` | `src/assets/brand/riff-racers-logo.png` | owner-supplied | owner, 2026-11-29, website | - | `logo-record`, `owner-approval` |
 | `social-card` | `src/assets/brand/riff-racers-social-card.jpg` | owner-supplied | owner, 2026-11-29, website | `key-art-banner` | `itch-page`, `owner-approval` |
+| `track-cathedral-circuit-broken-gallery` | `src/assets/media/tracks/cathedral-circuit-broken-gallery.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-cathedral-circuit-cloister-cut` | `src/assets/media/tracks/cathedral-circuit-cloister-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-cathedral-circuit-grand-apse` | `src/assets/media/tracks/cathedral-circuit-grand-apse.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-cathedral-circuit` | `src/assets/media/tracks/cathedral-circuit.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-frostfire-run-dragons-maw` | `src/assets/media/tracks/frostfire-run-dragons-maw.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-frostfire-run-glacier-cut` | `src/assets/media/tracks/frostfire-run-glacier-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-frostfire-run-hellfire-leap` | `src/assets/media/tracks/frostfire-run-hellfire-leap.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-frostfire-run` | `src/assets/media/tracks/frostfire-run.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-iron-chorus-amp-canyon` | `src/assets/media/tracks/iron-chorus-amp-canyon.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-iron-chorus-backstage-cut` | `src/assets/media/tracks/iron-chorus-backstage-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-iron-chorus-service-lane` | `src/assets/media/tracks/iron-chorus-service-lane.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-iron-chorus` | `src/assets/media/tracks/iron-chorus.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-razorline-riot-catwalk-jump` | `src/assets/media/tracks/razorline-riot-catwalk-jump.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-razorline-riot-knife-alley` | `src/assets/media/tracks/razorline-riot-knife-alley.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-razorline-riot-razor-bridge` | `src/assets/media/tracks/razorline-riot-razor-bridge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-razorline-riot` | `src/assets/media/tracks/razorline-riot.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-thunderforge-broken-bridge` | `src/assets/media/tracks/thunderforge-broken-bridge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-thunderforge-furnace-cut` | `src/assets/media/tracks/thunderforge-furnace-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-thunderforge-lightning-climb` | `src/assets/media/tracks/thunderforge-lightning-climb.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-thunderforge` | `src/assets/media/tracks/thunderforge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 
 ## Release state (3)
