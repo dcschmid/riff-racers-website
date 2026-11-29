@@ -20,10 +20,12 @@ describe('buildMeta', () => {
     expect(buildMeta({ ...base, canonical: false }).canonicalUrl).toBeNull();
   });
 
-  it('is noindex while the site is pre-release, and when forced', () => {
-    expect(SITE.indexable).toBe(false);
-    expect(buildMeta(base).robots).toBe('noindex, nofollow');
-    expect(buildMeta({ ...base, noindex: true }).robots).toBe('noindex, nofollow');
+  it('is noindex while the site is pre-release, and whenever a page forces it', () => {
+    expect(buildMeta({ ...base, indexable: false }).robots).toBe('noindex, nofollow');
+    expect(buildMeta({ ...base, indexable: true, noindex: true }).robots).toBe('noindex, nofollow');
+    expect(buildMeta({ ...base, indexable: true }).robots).toBeNull();
+    // The real setting decides the default.
+    expect(buildMeta(base).robots).toBe(SITE.indexable ? null : 'noindex, nofollow');
   });
 
   it('adds social tags, with an image card only when there is an image', () => {

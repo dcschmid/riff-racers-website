@@ -13,8 +13,8 @@ describe('site settings', () => {
     expect(config).toContain(`site: '${SITE.url}'`);
   });
 
-  it('is not indexable before the public release gate', () => {
-    expect(SITE.indexable).toBe(false);
+  it('states plainly whether search engines may index the site', () => {
+    expect(typeof SITE.indexable).toBe('boolean');
   });
 });
 

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { SITE } from '../../src/config/site';
 import { PUBLIC_PAGES } from './helpers';
 
 // A10: the roadmap, the changelog and the devlog list, kept apart; plus the sitemap.
@@ -351,14 +352,22 @@ test.describe('trailers ask first', () => {
 });
 
 test.describe('sitemap and footer', () => {
-  test('the sitemap offers nothing while the site is pre-release', async ({ request }) => {
+  test('the sitemap lists exactly the public pages once the site is open, and nothing before', async ({
+    request,
+  }) => {
     const response = await request.get('/sitemap.xml');
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toMatch(/xml/);
     const xml = await response.text();
     expect(xml).toContain('<urlset');
-    expect(xml).not.toContain('<url>');
-    expect(xml).toContain('Pre-release');
+    const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).sort();
+    if (SITE.indexable) {
+      expect(listed).toEqual(PUBLIC_PAGES.map((p) => `${SITE.url}${p.path}`).sort());
+      expect(listed.some((url) => url?.includes('styleguide') || url?.includes('404'))).toBe(false);
+    } else {
+      expect(listed).toEqual([]);
+      expect(xml).toContain('Pre-release');
+    }
   });
 
   test('every page links the roadmap, the changelog and the devlog from the footer', async ({

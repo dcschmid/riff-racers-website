@@ -6,8 +6,7 @@ origin: `https://riff-racers.brimframe.de/`.
 This is an independent project. The game and the Brimframe Studio site/devlog are separate
 repositories and are not modified from here.
 
-**Status:** pre-alpha scaffold with a brand and design system (work packages A01, A02). The site is an under-construction placeholder,
-is marked `noindex`, and has not been deployed.
+**Status:** live at `https://riff-racers.brimframe.de/` and open to search engines (opened 2026-11-29). It says plainly that no build can be downloaded yet.
 
 ## Quick start
 

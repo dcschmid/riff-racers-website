@@ -22,6 +22,10 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
+// Whether the site is open to search engines is one setting, read from where the site reads it.
+const SITE_INDEXABLE = /indexable:\s*true/.test(
+  readFileSync(new URL('../src/config/site.ts', import.meta.url), 'utf8'),
+);
 const files = walk(dist);
 const rel = (f) => f.slice(dist.length);
 if (existsSync(join(dist, 'styleguide'))) fail('styleguide/ is present in the production build');
@@ -72,8 +76,13 @@ for (const [page, html] of htmlOf) {
   idsByPage.set(page, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
 
   if (!/<html lang="en"/.test(html)) fail(`${name}: missing lang="en"`);
-  if (!html.includes('name="robots" content="noindex'))
-    fail(`${name}: missing noindex while pre-release`);
+  // Pre-release every page is noindex; once the site is open only the 404 page is.
+  const noindex = html.includes('name="robots" content="noindex');
+  if (!SITE_INDEXABLE && !noindex) fail(`${name}: missing noindex while pre-release`);
+  if (SITE_INDEXABLE && name.endsWith('404.html') && !noindex)
+    fail(`${name}: the 404 page must be noindex`);
+  if (SITE_INDEXABLE && !name.endsWith('404.html') && noindex)
+    fail(`${name}: noindex although the site is open to search engines`);
   if (/fonts\.(googleapis|gstatic)\.com/.test(html))
     fail(`${name}: references a third-party font host`);
   if (/data-world="fixture"/.test(html)) fail(`${name}: test-fixture world used in public output`);

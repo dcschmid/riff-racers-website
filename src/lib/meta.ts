@@ -14,6 +14,8 @@ export interface MetaInput {
   readonly canonical?: boolean;
   /** Force noindex regardless of SITE.indexable (internal pages). */
   readonly noindex?: boolean;
+  /** Whether the site is open to search engines; the site setting unless a test says otherwise. */
+  readonly indexable?: boolean;
   /** Absolute URL of the social image, if any. */
   readonly imageUrl?: string;
   readonly imageAlt?: string;
@@ -36,7 +38,7 @@ export function formatTitle(title: string, siteName: string = SITE.name): string
 export function buildMeta(input: MetaInput): Meta {
   const title = formatTitle(input.title);
   const canonicalUrl = input.canonical === false ? null : new URL(input.pathname, SITE.url).href;
-  const noindex = input.noindex === true || !SITE.indexable;
+  const noindex = input.noindex === true || !(input.indexable ?? SITE.indexable);
   const og: Record<string, string> = {
     'og:type': 'website',
     'og:site_name': SITE.name,

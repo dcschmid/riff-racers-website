@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { BrowserContext, Page } from '@playwright/test';
-import { PUBLIC_PAGES, VIEWPORTS } from './helpers';
+import { SITE } from '../../src/config/site';
+import { PUBLIC_PAGES, VIEWPORTS, expectRobotsMeta } from './helpers';
 
 // Third-party requests and the Content Security Policy, on every public page. The site is first-party only: no
 // tracker, no font or script host, no embed before a click. The policy is what makes that enforceable in the
@@ -124,7 +125,7 @@ test('a policy blocks what it should: an injected script and a foreign frame do 
   expect(result).toContain('undefined');
 });
 
-test('robots.txt lets crawlers read the noindex tag, and every page carries it before release', async ({
+test('robots.txt blocks nothing, and the pages agree with the site setting about indexing', async ({
   page,
   request,
 }) => {
@@ -134,8 +135,10 @@ test('robots.txt lets crawlers read the noindex tag, and every page carries it b
   const text = await robots.text();
   expect(text).toContain('User-agent: *');
   expect(text).not.toMatch(/Disallow:\s*\//);
+  // The sitemap is announced exactly when the site is open; the pages carry noindex exactly when it is not.
+  expect(/^Sitemap: /m.test(text)).toBe(SITE.indexable);
   for (const path of ['/', '/devlog/riff-racers-thunderforge/', '/drivers/mika-blaze/']) {
     await page.goto(path);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expectRobotsMeta(page);
   }
 });

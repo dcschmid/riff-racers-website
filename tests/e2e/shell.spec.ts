@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
 import { getPrimaryNav } from '../../src/lib/navigation';
 import { ROUTES } from '../../src/config/routes';
 import { SITE } from '../../src/config/site';
-import { PUBLIC_PAGES, VIEWPORTS, css } from './helpers';
+import { PUBLIC_PAGES, VIEWPORTS, css, expectRobotsMeta } from './helpers';
 
 const READY = PUBLIC_PAGES;
 const DESKTOP = { width: 1280, height: 800 };
@@ -273,7 +273,7 @@ test.describe('structure', () => {
         'href',
         `${SITE.url}${route.path}`,
       );
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expectRobotsMeta(page);
       const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
       expect(ogImage).toMatch(/^https:\/\/riff-racers\.brimframe\.de\/.+\.jpe?g$/);
       await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(

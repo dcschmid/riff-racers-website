@@ -22,14 +22,16 @@ network or on a browser.
 
 ## Search and indexing
 
-- **Pre-release, every page is `noindex`** (`SITE.indexable` is false in `src/config/site.ts`). The sitemap is empty
-  and says why. `robots.txt` allows crawling on purpose: a crawler can only obey `noindex` if it may fetch the
-  page, and a `Disallow` would leave bare URLs in the index. Flipping `SITE.indexable` is a release-gate decision
-  that opens pages, fills the sitemap and adds its line to `robots.txt` in one change.
-- **Staging.** `noindex` is a request, not access control. The site has no staging deployment today. If one is
-  made (a Render preview or a second service), keep it behind real access control (the host's password
-  protection or an access proxy), not only `robots.txt`, and keep the Fathom allowed-domains list to the
-  production host so previews stay out of the statistics (owner decision 57).
+- **The site is open to search engines since 2026-11-29** (`SITE.indexable` is true in `src/config/site.ts`, set
+  on the owner's instruction). Every page except the 404 page is indexable, `sitemap.xml` lists exactly the 40
+  public pages, and `robots.txt` announces it. The dist gate reads the same setting: while it is false every page
+  must be `noindex` and the sitemap empty, once it is true only the 404 page may be `noindex` and the sitemap must
+  match the pages. `robots.txt` never blocks anything, so that `noindex` (before release, and on the 404 page) can be
+  read. **Search Console:** submitting the sitemap and confirming ownership of the domain needs the owner's Google
+  account; the agent cannot do it.
+- **Staging (decision 57).** No staging deployment exists, and the blueprint now sets `previews: generation: off`, so
+  Render creates no public preview copy of a pull request. `noindex` is a request, not access control: if a staging
+  copy is ever made, put it behind real access control and keep Fathom's allowed domains on the production host.
 - **Checked on every page by the dist gate:** one `<title>`; a 50 to 160 character description; title and
   description unique across the site; the canonical address equals the page's own address under the production
   origin; `og:url`, `og:title`, `og:description`, `og:image` and its alt text; `lang="en"`; one `h1`; no canonical on
@@ -106,8 +108,8 @@ Findings and what was done:
 - **Console error on every page** (Best Practices was 96, now 100): the browser asked for `/favicon.ico` and got a 404. The layout now declares an empty icon (`<link rel="icon" href="data:,">`) so no request is made. **A real
   favicon is an owner decision (54):** the only candidate in the brand sources is a crop of the approved logo's RR
   emblem, which would be a derived brand asset.
-- **SEO 69 on every page** (66 before `robots.txt` existed) is the intended `noindex` ("Page is blocked from indexing"). It cannot rise before
-  `SITE.indexable` is flipped at the release gate; the other SEO audits pass.
+- **SEO 69 on every page** was measured while the site was `noindex` ("Page is blocked from indexing", 66 before
+  `robots.txt` existed). The site is open since 2026-11-29; the other SEO audits passed. Re-measure on the live site.
 - **Layout shift** was 0.10 to 0.12 on `/worlds/` and `/media/` in the first run, in Chromium only. The culprit
   Lighthouse named was the web font: the banner text changed size when Lato arrived and pushed the page. The
   three font files are now preloaded (`<Font preload>` in the layout; the dist gate fails a page without them), and
@@ -205,15 +207,21 @@ the popover menu return focus to their opener.
 **Manual review: what a person still has to do** (`NEEDS MANUAL REVIEW` in the skill's report; none of it can be
 decided from the page's markup):
 
-- **Screen reader.** Not run. A real run (Orca on this machine is ready) would drive the owner's live desktop
-  session (speech, focus, keyboard), so it needs the owner's go. Until then there is no screen reader evidence.
-  Suggested pass: home, a driver page, the media viewer, the trailer button, the consent banner.
+- **Screen reader (decision 56): no valid evidence.** With the owner's go, Orca (Guidepup's bundled build, Firefox,
+  against the live site) was run on 2026-11-29. The harness's own test and the first run captured no speech because the
+  skill's script reads `spokenPhraseLog` as a property, but this Guidepup version offers it as a method; fixed for the
+  later runs. Those runs did capture speech, but **the keyboard commands went to the owner's other open windows**
+  (a file dialog in a browser window, Dolphin, KWrite) instead of the test browser: the expected page texts never
+  appeared, and the owner had to be told to check those windows for unintended input. The result is not a pass and not
+  a finding about the site. It is not repeated on a desktop in use. A valid run needs a separate session or machine
+  (for example a virtual machine or a second user session with its own display), where nothing else has focus.
 - **Trailers (1.2.x).** The eight trailers are on YouTube (47 s to 3:39). Their public player shows "Subtitles/closed
   captions unavailable" on all eight (read on 2026-11-29): **no captions exist.** Whether captions are needed
   depends on whether a trailer has speech or other meaningful sound; the agent cannot hear them. Each post's text
   describes the track, which is the usual text alternative for video (1.2.3, 1.2.5), but it is not a frame-exact
-  description. The owner decides: add captions or a transcript on YouTube, or accept the post text as the alternative
-  (decision 56).
+  description. The agent's decision, on the owner's delegation: **the post text is accepted as the text alternative**; the site
+  adds no captions it cannot see or hear. If a trailer has speech, captions have to be added on YouTube by whoever has
+  the file.
 - **Contrast of text on images**, the colour of focus rings against every background, and **forced-colours** mode
   were not reviewed by a person. Contrast of text on flat backgrounds is covered by axe.
 - **Cognitive review** (clear labels, consistent navigation, error text): the site has one form-like part, the
@@ -269,16 +277,21 @@ answer HTTP 200 (`links:check`).
 
 ## Release gate
 
-Before `SITE.indexable` is flipped and the site is announced, all of this has to be true, in this order:
+The gate was run on 2026-11-29 and the site was opened on the owner's instruction (decision 60). What was true,
+and what was not, when it was opened:
 
-1. `pnpm run verify` and `pnpm run test:e2e` pass on a fresh copy; `pnpm run links:check` and `pnpm run devlog:check`
-   pass against the live network.
-2. The game build the site names exists (release records), and the owner approved the roadmap wording.
-3. The privacy policy covers this subdomain (decision 55) and the imprint is current.
-4. First deployment. Done and measured on 2026-11-29 after the service was corrected (decision 59): the response
-   headers, the cache rules, the Fathom variable and the banner match `render.yaml`, and an old BrimFrame devlog
-   address redirects. Still to do by hand: accept analytics once and read the browser console (no violation, which
-   proves Fathom's host list) and see the pageview arrive in Fathom; Fathom's allowed domains are restricted to the
-   production host (done by the owner).
-5. A screen reader pass by a person, and the trailers' captions or the post text accepted as their alternative (decision 56).
-6. Flip `SITE.indexable`, build, check that the sitemap lists exactly the pages, and submit it.
+1. `pnpm run verify`, `pnpm run test:e2e` (390 tests) pass; `links:check`, `devlog:check` and `security:scan` pass
+   against the live network; the dist gate passes with the open setting and proves a stray `noindex` and a missing
+   404 `noindex` fail.
+2. The site says plainly that no build can be downloaded; roadmap and release records are unchanged by the opening.
+3. **Open, by the owner's choice to open anyway:** the privacy policy amendment was published with the BrimFrame
+   push (decision 55: the owner confirmed the facts, the text has not been confirmed as read or reviewed), and image
+   rights rest on the owner's statement (decision 53).
+4. First deployment: measured live after the owner corrected the service (decision 59): headers, cache rules, the
+   Fathom variable and the banner match `render.yaml`, and the old BrimFrame devlog addresses redirect. HSTS and
+   `previews: off` were added afterwards. To do by hand: accept analytics once, read the console (proves Fathom's host
+   list) and see the pageview arrive in Fathom.
+5. **No screen reader evidence (decision 56).** The one attempt was invalid (below) and is not repeated. The
+   trailers have no captions; the post text is accepted as their text alternative.
+6. After opening: check that the live `robots.txt` and the pages carry no `noindex`, and submit the sitemap in
+   Search Console (owner).

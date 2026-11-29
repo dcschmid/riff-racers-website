@@ -31,8 +31,8 @@ export const SITE = {
   url: 'https://riff-racers.brimframe.de',
   /** Document language. English only; no locale routes or switcher. */
   lang: 'en',
-  /** Pre-release pages must not be indexed. Flip only at the public release gate. */
-  indexable: false,
+  /** Whether search engines may index the pages. Pre-release it is false; it was opened at the public release (2026-11-29). */
+  indexable: true,
 } as const;
 
 export const EXTERNAL_LINKS = [
