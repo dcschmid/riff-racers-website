@@ -1,29 +1,58 @@
 ---
+/** Start page: key art, what the game is, status and the way into every section. All facts come from content. */
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
+import FeatureBlock from '../components/ui/FeatureBlock.astro';
+import Heading from '../components/ui/Heading.astro';
 import MediaFrame from '../components/ui/MediaFrame.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
-import WaveRule from '../components/ui/WaveRule.astro';
-import { getRoute } from '../config/routes';
+import TrackList from '../components/ui/TrackList.astro';
+import { contentPath, getRoute } from '../config/routes';
 import { SITE, getLinksByGroup } from '../config/site';
-import { getCopy, getMedia, getRoadmap } from '../lib/content';
+import { getPrimaryAction } from '../lib/navigation';
+import {
+  expandText,
+  getCopy,
+  getDrivers,
+  getFeatures,
+  getMedia,
+  getRoadmap,
+  getTracksWithMedia,
+  getWorlds,
+  isAlphaAvailable,
+} from '../lib/content';
 
 const route = getRoute('home');
-const links = [...getLinksByGroup('follow'), ...getLinksByGroup('studio')];
-const [lead, inDevelopment, banner, capture, roadmap] = await Promise.all([
-  getCopy('lead'),
-  getCopy('in-development'),
-  getMedia('key-art-banner'),
-  getMedia('cathedral-circuit-race-hud'),
-  getRoadmap(),
+const [heroLead, worldsIntro, circuits, banner, capture, roadmap, features, drivers, worlds] =
+  await Promise.all([
+    getCopy('hero-lead'),
+    getCopy('worlds-intro'),
+    getCopy('circuits'),
+    getMedia('key-art-banner'),
+    getMedia('cathedral-circuit-race-hud'),
+    getRoadmap(),
+    getFeatures(),
+    getDrivers(),
+    getWorlds(),
+  ]);
+const [world] = worlds;
+const [tracks, releaseSentence, alphaAvailable] = await Promise.all([
+  getTracksWithMedia(world.id),
+  expandText('{{release:alpha}}'),
+  isAlphaAvailable(),
 ]);
+const portraits = await Promise.all(
+  drivers.map((d) => (d.data.media ? getMedia(d.data.media) : undefined)),
+);
+const primary = getPrimaryAction(alphaAvailable);
+const worldPath = contentPath(getRoute('world'), world.id);
+const links = [...getLinksByGroup('follow'), ...getLinksByGroup('studio')];
 // Dates are only "not confirmed" while no roadmap step has a confirmed target date.
 const datesConfirmed = roadmap.some((item) => item.data.targetDate !== null);
 ---
 
-<Base title={route.title ?? SITE.name} description={route.description ?? lead}>
-  <h1 class="visually-hidden">{SITE.name}</h1>
+<Base title={route.title ?? SITE.name} description={route.description ?? heroLead}>
   <Image
     class="banner"
     src={banner.image}
@@ -33,18 +62,120 @@ const datesConfirmed = roadmap.some((item) => item.data.targetDate !== null);
     fetchpriority="high"
     alt={banner.entry.data.alt}
   />
-  <div class="split pad">
-    <div class="split__main">
-      <p class="lead">{lead}</p>
-      <WaveRule />
-      <p>{inDevelopment}</p>
+
+  <section class="hero pad" aria-labelledby="hero-title">
+    <Heading level={1} size="display" id="hero-title">
+      {route.title}
+    </Heading>
+    <p class="lead">{heroLead}</p>
+    <p class="status">
+      <StatusLabel status="planned">In development</StatusLabel>
+      <span>{releaseSentence}</span>
+    </p>
+    <ul class="actions">
+      <li>
+        <Button href={primary.href} data-cta="primary" data-cta-state={primary.state}>
+          {primary.label}
+        </Button>
+      </li>
+      <li>
+        <Button variant="secondary" href={worldPath} data-cta="secondary">
+          See Metal World 1
+        </Button>
+      </li>
+    </ul>
+  </section>
+
+  <div class="pad sections">
+    <FeatureBlock label="The idea" heading="Music worlds">
+      <p>{worldsIntro}</p>
+      <p>{circuits}</p>
+    </FeatureBlock>
+
+    <FeatureBlock label="In the build" heading="What the game does">
+      <ul class="features">
+        {features.map((feature) => (
+          <li>
+            <strong>{feature.data.title}</strong>
+            <span>{feature.data.summary}</span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        <a href={getRoute('game').path}>All features and limits</a>
+      </p>
+    </FeatureBlock>
+
+    <FeatureBlock label="World 1" heading={world.data.name} world={world.data.accent}>
+      <p>{world.data.summary}</p>
+      <TrackList
+        items={tracks.map(({ track, media }) => ({
+          order: track.data.order,
+          name: track.data.name,
+          genre: track.data.genre,
+          image: media?.image,
+          alt: media?.entry.data.alt,
+        }))}
+        credit={[
+          ...new Set(tracks.flatMap(({ media }) => (media ? [media.entry.data.credit] : []))),
+        ].join(', ')}
+      />
+      <MediaFrame caption={capture.entry.data.caption} credit={capture.entry.data.credit}>
+        <Image
+          src={capture.image}
+          widths={[480, 800, 1080]}
+          sizes="(min-width: 64rem) 40rem, 100vw"
+          alt={capture.entry.data.alt}
+        />
+      </MediaFrame>
+      <p>
+        <a href={worldPath}>About {world.data.name}</a>
+      </p>
+    </FeatureBlock>
+
+    <FeatureBlock label="The field" heading={`${drivers.length} drivers`}>
+      <ol class="field">
+        {drivers.map((driver, i) => (
+          <li>
+            {portraits[i] && (
+              <Image
+                class="field__face"
+                src={portraits[i].image}
+                width={192}
+                height={256}
+                sizes="(min-width: 40rem) 6rem, 28vw"
+                alt=""
+              />
+            )}
+            <span>{driver.data.name}</span>
+          </li>
+        ))}
+      </ol>
+      <p>
+        <a href={getRoute('drivers').path}>Meet the drivers</a>
+      </p>
+    </FeatureBlock>
+
+    <FeatureBlock label="Status" heading="Where it stands">
+      <p>{releaseSentence}</p>
       {!datesConfirmed && (
         <p>
           <StatusLabel status="planned">Release dates: not confirmed</StatusLabel>
         </p>
       )}
+      <ul class="plain">
+        <li>
+          <a href={getRoute('roadmap').path}>Roadmap</a>: Alpha, Beta and a final demo
+        </li>
+        <li>
+          <a href={getRoute('download').path}>Download</a>: the current release status
+        </li>
+        <li>
+          <a href={getRoute('faq').path}>Questions</a>: short answers
+        </li>
+      </ul>
       {links.length > 0 && (
-        <ul class="links">
+        <ul class="actions">
           {links.map((link, i) => (
             <li>
               <Button variant={i === 0 ? 'primary' : 'secondary'} href={link.url}>
@@ -54,17 +185,7 @@ const datesConfirmed = roadmap.some((item) => item.data.targetDate !== null);
           ))}
         </ul>
       )}
-    </div>
-    <div class="split__media">
-      <MediaFrame caption={capture.entry.data.caption} credit={capture.entry.data.credit}>
-        <Image
-          src={capture.image}
-          widths={[480, 800, 1080]}
-          sizes="(min-width: 64rem) 20rem, 100vw"
-          alt={capture.entry.data.alt}
-        />
-      </MediaFrame>
-    </div>
+    </FeatureBlock>
   </div>
 </Base>
 
@@ -75,32 +196,90 @@ const datesConfirmed = roadmap.some((item) => item.data.targetDate !== null);
     aspect-ratio: 3 / 1;
     object-fit: cover;
   }
-  .split {
+  .hero {
     display: grid;
-    gap: var(--space-6);
-    padding-block: var(--space-6) 0;
-  }
-  .split__main {
-    display: grid;
-    gap: var(--space-5);
-    align-content: start;
+    gap: var(--space-4);
+    padding-block: var(--space-5) var(--space-6);
+    max-width: var(--layout-max);
   }
   .lead {
+    max-width: var(--measure);
+    margin: 0;
     font-size: var(--step-1);
     font-weight: 700;
     line-height: var(--leading-snug);
   }
-  .links {
+  .status {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+    margin: 0;
     padding: 0;
     list-style: none;
   }
+  .sections {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .features,
+  .plain {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .features li {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .features span {
+    color: var(--color-text-muted);
+  }
+  .plain {
+    gap: var(--space-2);
+  }
+  .field {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .field li {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--step--1);
+  }
+  .field__face {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: top;
+    background: var(--color-surface);
+  }
   @media (min-width: 64rem) {
-    .split {
-      grid-template-columns: minmax(0, 1fr) 20rem;
-      gap: var(--space-7);
+    .banner {
+      aspect-ratio: 4 / 1;
+    }
+  }
+  @media (min-width: 40rem) {
+    .field {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .features li {
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+      gap: var(--space-4);
     }
   }
 </style>

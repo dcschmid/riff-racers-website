@@ -8,6 +8,7 @@ const OUT = 'docs/design/screenshots';
 // Shell QA at the five widths from the A03 brief (CSS pixels).
 const SHELL_PAGES = [
   ['home', '/'],
+  ['game', '/game/'],
   ['world', '/worlds/metal-world-1/'],
   ['download', '/download/'],
   ['drivers', '/drivers/'],

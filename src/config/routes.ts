@@ -106,7 +106,7 @@ export const ROUTES: readonly SiteRoute[] = [
     status: 'planned',
     nav: null,
     reason:
-      'Only one capture is approved for this site, and it already appears on the home and world pages. A media page needs more approved captures with credits.',
+      'Six captures are approved (one per track and the Cathedral Circuit race interface) and all of them already appear on the home and world pages. A media page needs more captures, or a reason to repeat these.',
   },
   {
     id: 'download',

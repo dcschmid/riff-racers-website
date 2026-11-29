@@ -6,7 +6,8 @@ import FeatureBlock from '../../components/ui/FeatureBlock.astro';
 import Heading from '../../components/ui/Heading.astro';
 import MediaFrame from '../../components/ui/MediaFrame.astro';
 import StatusLabel from '../../components/ui/StatusLabel.astro';
-import { getMedia, getTracks, getWorld, getWorlds } from '../../lib/content';
+import TrackList from '../../components/ui/TrackList.astro';
+import { getMedia, getTracksWithMedia, getWorld, getWorlds } from '../../lib/content';
 
 export async function getStaticPaths() {
   const worlds = await getWorlds();
@@ -29,7 +30,7 @@ const COUNT_WORDS = [
   'Ten',
 ];
 const [tracks, media] = await Promise.all([
-  getTracks(world.id),
+  getTracksWithMedia(world.id),
   Promise.all(world.data.media.map((id) => getMedia(id))),
 ]);
 ---
@@ -44,49 +45,45 @@ const [tracks, media] = await Promise.all([
       <StatusLabel status="planned">Work in progress</StatusLabel>
     </p>
   </div>
+  <div class="pad hero">
+    {media.map(({ entry, image }) => (
+      <MediaFrame caption={entry.data.caption} credit={entry.data.credit}>
+        <Image
+          src={image}
+          widths={[640, 1080, 1600]}
+          sizes="(min-width: 64rem) 64rem, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          alt={entry.data.alt}
+        />
+      </MediaFrame>
+    ))}
+  </div>
   <div class="pad">
     <FeatureBlock
       label="Tracks"
       heading={`${COUNT_WORDS[tracks.length] ?? tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`}
       world={world.data.accent}
     >
-      <ol class="tracks">
-        {tracks.map((track) => (
-          <li>
-            <strong>{track.data.name}</strong>
-            <span class="label">{track.data.genre}</span>
-          </li>
-        ))}
-      </ol>
-      {media.map(({ entry, image }) => (
-        <MediaFrame caption={entry.data.caption} credit={entry.data.credit}>
-          <Image
-            src={image}
-            widths={[480, 800, 1080]}
-            sizes="(min-width: 64rem) 40rem, 100vw"
-            alt={entry.data.alt}
-          />
-        </MediaFrame>
-      ))}
+      <TrackList
+        variant="large"
+        items={tracks.map(({ track, media }) => ({
+          order: track.data.order,
+          name: track.data.name,
+          genre: track.data.genre,
+          image: media?.image,
+          alt: media?.entry.data.alt,
+        }))}
+        credit={[
+          ...new Set(tracks.flatMap(({ media }) => (media ? [media.entry.data.credit] : []))),
+        ].join(', ')}
+      />
     </FeatureBlock>
   </div>
 </Base>
 
 <style>
-  .tracks {
-    display: grid;
-    gap: var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .tracks li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-1) var(--space-4);
-    padding-block: var(--space-2);
-    border-bottom: var(--border-width) solid var(--color-border);
+  .hero {
+    padding-block: var(--space-5) var(--space-6);
   }
 </style>

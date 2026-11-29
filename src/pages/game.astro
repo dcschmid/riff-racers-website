@@ -1,22 +1,41 @@
 ---
+/** Game overview: what exists, what does not, and what to expect. Every statement comes from content. */
 import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
+import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
 import RichText from '../components/ui/RichText.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import WaveRule from '../components/ui/WaveRule.astro';
-import { getRoute } from '../config/routes';
+import { contentPath, getRoute } from '../config/routes';
 import { getLinksByGroup } from '../config/site';
-import { getCopy } from '../lib/content';
+import { expandText, getCopy, getFeatures, getWorlds } from '../lib/content';
 
 const route = getRoute('game');
 const [itch] = getLinksByGroup('follow');
-const [lead, circuits, goal, studio] = await Promise.all([
+const [lead, circuits, goal, studio, featuresIntro, scopeNote, audience] = await Promise.all([
   getCopy('lead'),
   getCopy('circuits'),
   getCopy('goal'),
   getCopy('studio'),
+  getCopy('features-intro'),
+  getCopy('alpha-scope-note'),
+  getCopy('audience'),
 ]);
+const [features, worlds, releaseSentence, distributionNote, gamepad, artNote, change, worldsIntro] =
+  await Promise.all([
+    getFeatures(),
+    getWorlds(),
+    expandText('{{release:alpha}}'),
+    getCopy('distribution-note'),
+    getCopy('limit-gamepad'),
+    getCopy('drivers-art-note'),
+    getCopy('limit-change'),
+    getCopy('worlds-intro'),
+  ]);
+const [world] = worlds;
+const worldPath = contentPath(getRoute('world'), world.id);
+const stageLabel = { 'in-development': 'In development', planned: 'Planned' } as const;
 ---
 
 <Base title={route.title ?? route.label} description={route.description ?? lead}>
@@ -34,10 +53,90 @@ const [lead, circuits, goal, studio] = await Promise.all([
     <p>
       <StatusLabel status="planned">In development</StatusLabel>
     </p>
-    {itch && (
+  </div>
+
+  <div class="pad sections">
+    <FeatureBlock label="How it plays" heading="What the build contains">
+      <p>{featuresIntro}</p>
+      <ul class="features">
+        {features.map((feature) => (
+          <li>
+            <strong>{feature.data.title}</strong>
+            <span>{feature.data.summary}</span>
+            {feature.data.stage !== 'built' && (
+              <StatusLabel status="planned">{stageLabel[feature.data.stage]}</StatusLabel>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p>{scopeNote}</p>
+    </FeatureBlock>
+
+    <FeatureBlock label="The world" heading={world.data.name} world={world.data.accent}>
+      <p>{worldsIntro}</p>
       <p>
-        <Button href={itch.url}>{itch.label}</Button>
+        <a href={worldPath}>About {world.data.name} and its five tracks</a>
       </p>
-    )}
+    </FeatureBlock>
+
+    <FeatureBlock label="Audience" heading="Who it is for">
+      <p>{audience}</p>
+    </FeatureBlock>
+
+    <FeatureBlock label="Alpha" heading="Limits of the Alpha">
+      <ul class="plain">
+        <li>{releaseSentence}</li>
+        <li>{distributionNote}</li>
+        <li>{gamepad}</li>
+        <li>{artNote}</li>
+        <li>{change}</li>
+      </ul>
+    </FeatureBlock>
+
+    <FeatureBlock label="Next" heading="Keep going">
+      <ul class="plain">
+        <li>
+          <a href={getRoute('faq').path}>Questions and answers</a>
+        </li>
+        <li>
+          <a href={getRoute('download').path}>Download and release status</a>
+        </li>
+        <li>
+          <a href={getRoute('roadmap').path}>Roadmap</a>
+        </li>
+      </ul>
+      {itch && (
+        <p>
+          <Button href={itch.url}>{itch.label}</Button>
+        </p>
+      )}
+    </FeatureBlock>
   </div>
 </Base>
+
+<style>
+  .sections {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .features,
+  .plain {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .features li {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+    padding-block: var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .features span {
+    color: var(--color-text-muted);
+  }
+  .plain {
+    gap: var(--space-2);
+  }
+</style>
