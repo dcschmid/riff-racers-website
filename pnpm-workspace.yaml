@@ -1,0 +1,10 @@
+# pnpm 12 no longer reads these from .npmrc (verified 2026-11-29), so they live here.
+saveExact: true # `pnpm add` pins exact versions
+
+minimumReleaseAgeExclude:
+  - eslint-plugin-astro@3.2.3
+
+# Only these dependency build scripts may run (same policy as BrimFrame).
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
