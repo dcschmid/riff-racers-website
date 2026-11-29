@@ -6,24 +6,32 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (20)
+## Sources (28)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
+| `alpha-scope` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No source says which features the Alpha will contain. Blocked until the owner confirms the Alpha scope; until then features are shown as part of the development build only. |
 | `browser-build-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | A browser version is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
 | `capture-record` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-11-ui-sprint/README.md | 2026-11-18 | 2026-11-29 | Screenshots from the running game (Defold 1.14.1, Linux, debug build, input from a virtual gamepad), captured on 2026-11-18. Nothing is generated or composited. |
+| `devlog-captures-documented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit, 2026-10-thunderforge and 2026-10-frostfire-run (README.md in each) | 2026-10-16 | 2026-11-29 | Screenshots from the running game, selected from the owner's capture folders. Thunderforge and Frostfire Run are native 2560 by 1440 captures converted unchanged to 1920 by 1080 WebP; no source file was modified. Used in the published devlog posts. |
+| `devlog-captures-undocumented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-iron-chorus and 2026-10-razorline-riot; used in content/devlog/riff-racers-iron-chorus-reworked.mdx and riff-racers-razorline-riot.mdx | 2026-10-18 | 2026-11-29 | No capture note exists for these two folders. The images are used in the published devlog posts as in-game images; Iron Chorus shows the race interface, and the Razorline Riot image has the same engine look. Provenance rests on the devlog and on the owner's approval, not on a recorded capture build. |
 | `game-art-style` | verified | game-doc | riff-racers: docs/art-style.md | 2026-11-09 | 2026-11-29 | Global Riff Racers branding stays genre-neutral and Metal imagery belongs to its world. Rock, Punk, Country, Pop, Electronic, Hip-Hop, Funk, Soul and further genres can have their own worlds; none of them is confirmed. |
 | `game-changelog` | verified | game-doc | riff-racers: CHANGELOG.md | 2026-11-18 | 2026-11-29 | States that no release has been published; version 0.1.0 is a demo candidate and unreleased. This is the evidence that no build is available. |
+| `game-coop-doc` | verified | game-doc | riff-racers: docs/co-op-verification.md | 2026-10-09 | 2026-11-29 | The game supports Solo and two-player local co-op in one shared race, through gamepads. There is no networking, and online multiplayer is not implemented. |
+| `game-difficulty-doc` | verified | game-config | riff-racers: docs/difficulty.md and game/content/foundation/difficulties.json | 2026-11-18 | 2026-11-29 | Five tiers (Warm-Up, Opening Act, Headliner, Encore, Legendary Set) with 3, 5, 7, 9 and 11 laps and twelve racers on every tier. The configuration file and the doc agree. |
 | `game-distribution-doc` | verified | game-doc | riff-racers: docs/distribution.md | 2026-10-06 | 2026-11-29 | Store integration (itch.io, Steam) is optional and publishing is always a separate, explicit action. No accounts, URLs or uploads are created automatically. |
 | `game-driver-portraits` | verified | asset-record | riff-racers: assets/processed/ui/drivers/ and assets/licenses/registry.json (riff-career-presentation) | 2026-11-10 | 2026-11-29 | Twelve 384 by 512 portraits, one per driver, rendered with Cycles from the game's own driver models. The licence record lists them as CC0-1.0, created for the project, with no external mesh, texture or downloaded model. |
+| `game-gameplay-doc` | verified | game-doc | riff-racers: docs/gameplay.md | 2026-10-08 | 2026-11-29 | Describes the drift boost (charged by drifting, granted on release), boost pads, ramps, shortcut corridors, Groove and Amplify. Parts of it describe the earlier five-driver grid; only the mechanics are used here. |
 | `game-metal-world-doc` | verified | game-doc | riff-racers: docs/worlds/metal-world-1.md | 2026-10-12 | 2026-11-29 | Metal World 1 is the five-track demo world, and the document gives each track a genre label (Metal, Thrash, Doom, Industrial, Viking and folk metal). Lengths, tempos and heights in it are not published here because they change between builds. |
 | `game-racers-registry` | verified | game-config | riff-racers: game/content/racers.json | 2026-11-29 | 2026-11-29 | The single definition of the twelve drivers: permanent game id, display name and roster slot (Mika Blaze to Imani Reed). It also holds the kart definitions, which are not covered by the owner's approval yet. |
+| `game-readme` | verified | game-doc | riff-racers: README.md | 2026-11-12 | 2026-11-29 | Lists what the game contains today: Metal World 1 with five tracks, interchangeable drivers and karts, difficulty tiers, and two-player local co-op. Gives the keyboard and gamepad controls and states that real controller hardware still needs testing. |
 | `game-roster` | verified | game-doc | riff-racers: docs/roster.md | 2026-11-11 | 2026-11-29 | The game fixes a roster of exactly twelve drivers (decided 2026-10-17). The owner approved the names for this site on 2026-11-29; driver art, biographies and karts are not approved, and roster art maturity still differs between drivers. |
 | `game-tracks-registry` | verified | game-config | riff-racers: game/content/tracks.json | 2026-10-12 | 2026-11-29 | The five Metal World 1 tracks with their game ids and display names (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run), in registry order. |
 | `game-version-file` | verified | game-config | riff-racers: game/core/version.lua | 2026-11-06 | 2026-11-29 | GAME_VERSION is 0.1.0 and BUILD_CHANNEL is dev. This is a development build, not a release. |
 | `itch-page` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-11-29 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers no download. The key-art banner on this site is the page's header image. |
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
 | `owner-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the logo, the itch.io banner and the Cathedral Circuit capture for public use on this website. |
+| `owner-capture-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said more captures may be used on the site, including captures of the tracks. Used: one capture per track from the BrimFrame devlog assets, unchanged. |
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
 | `owner-roster-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the twelve drivers for the public site and noted that the art is not final yet. Only the names are published: no biography, no image and no kart is covered by this approval. |
@@ -31,10 +39,11 @@ How to add or change content: [docs/content.md](content.md).
 | `release-dates` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No date for the Alpha, the Beta or the final demo is confirmed. Do not state or imply one. |
 | `steam-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Steam is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
 
-## Claims that must not be made (3)
+## Claims that must not be made (4)
 
 Blocked and planned sources. No published entry may cite them as evidence; only a `blockedBy` list may name a blocked source, to say a thing is still unconfirmed.
 
+- `alpha-scope` (blocked): No source says which features the Alpha will contain. Blocked until the owner confirms the Alpha scope; until then features are shown as part of the development build only.
 - `browser-build-availability` (blocked): A browser version is not confirmed. Do not state it as a platform or link it until the owner confirms it.
 - `release-dates` (blocked): No date for the Alpha, the Beta or the final demo is confirmed. Do not state or imply one.
 - `steam-availability` (blocked): Steam is not confirmed. Do not state it as a platform or link it until the owner confirms it.
@@ -43,16 +52,22 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 
 | Entry | Text or name | Sources | Relies on unconfirmed |
 | --- | --- | --- | --- |
+| `copy/alpha-scope-note` | Which of these features the Alpha will contain is not confirmed. | `project-brief` | `alpha-scope` |
+| `copy/audience` | If you like arcade racers that reward a clean line, this is for you. I | `game-coop-doc`, `itch-page` | - |
 | `copy/circuits` | Every circuit is designed to feel different, not just visually but in  | `itch-page` | - |
 | `copy/distribution-note` | itch.io comes first. Steam and a browser version are not confirmed. | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
 | `copy/drivers-art-note` | The driver art is still a work in progress. | `owner-roster-approval` | - |
 | `copy/drivers-intro` | The field has exactly twelve drivers. Each one comes with a music styl | `game-roster`, `owner-driver-profiles` | - |
+| `copy/features-intro` | These features are built in the development version of the game. {{rel | `game-readme`, `game-gameplay-doc`, `game-difficulty-doc`, `game-coop-doc` | - |
 | `copy/footer-note` | A solo project under BrimFrame. | `itch-page` | - |
 | `copy/goal` | The goal is simple: races that are easy to understand, hard to master, | `itch-page` | - |
+| `copy/hero-lead` | Races that are easy to understand and hard to master, on tracks that e | `itch-page` | - |
 | `copy/in-development` | Currently in development. | `itch-page`, `game-version-file` | - |
 | `copy/itch-first` | itch.io is the first distribution target. | `project-brief`, `game-distribution-doc` | - |
 | `copy/lead` | Riff Racers is a fast arcade racing game built around speed, heavy mus | `itch-page` | - |
+| `copy/limit-change` | Anything described here can still change before a release. | `project-brief`, `itch-page` | - |
+| `copy/limit-gamepad` | Gamepad support has not been tested on real controllers yet. | `game-readme` | - |
 | `copy/roadmap-intro` | The milestones ahead are targets, not promises. | `project-brief` | - |
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
 | `copy/worlds-intro` | Riff Racers is built around music worlds. Each world has its own genre | `project-brief`, `game-art-style` | - |
@@ -75,6 +90,13 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `drivers/sage-chen` | Sage Chen | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
 | `drivers/valen-koa` | Valen Koa | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
 | `drivers/imani-reed` | Imani Reed | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
+| `features/drift-boost` | Drift boost | `game-gameplay-doc`, `game-readme` | - |
+| `features/boost-pads-ramps` | Boost pads, ramps and shortcuts | `game-gameplay-doc`, `game-readme` | - |
+| `features/groove-amplify` | Groove and Amplify | `game-gameplay-doc`, `game-readme` | - |
+| `features/difficulty-tiers` | Five difficulty tiers | `game-difficulty-doc` | - |
+| `features/full-field` | A full field | `game-difficulty-doc`, `game-racers-registry` | - |
+| `features/local-coop` | Two-player local co-op | `game-coop-doc`, `game-readme` | - |
+| `features/keyboard-gamepad` | Keyboard and gamepad | `game-readme`, `game-gameplay-doc` | - |
 | `releases/alpha` | Alpha | `project-brief`, `game-changelog`, `game-distribution-doc` | - |
 | `releases/beta` | Beta | `project-brief`, `game-changelog` | - |
 | `releases/final-demo` | Final demo | `project-brief`, `game-changelog` | - |
@@ -97,6 +119,11 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/driver-sage-chen` | media/drivers/sage-chen.png | `game-driver-portraits`, `owner-portrait-approval` | - |
 | `media/driver-valen-koa` | media/drivers/valen-koa.png | `game-driver-portraits`, `owner-portrait-approval` | - |
 | `media/driver-imani-reed` | media/drivers/imani-reed.png | `game-driver-portraits`, `owner-portrait-approval` | - |
+| `media/track-iron-chorus` | media/tracks/iron-chorus.webp | `devlog-captures-undocumented`, `owner-capture-approval` | - |
+| `media/track-razorline-riot` | media/tracks/razorline-riot.webp | `devlog-captures-undocumented`, `owner-capture-approval` | - |
+| `media/track-cathedral-circuit` | media/tracks/cathedral-circuit.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-thunderforge` | media/tracks/thunderforge.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/track-frostfire-run` | media/tracks/frostfire-run.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
 | `faqs/what` | What is Riff Racers? | `itch-page` | - |
 | `faqs/who` | Who makes it? | `itch-page` | - |
 | `faqs/tech` | What is it made with? | `itch-page` | - |
@@ -104,9 +131,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
 | `faqs/steam` | Is it on Steam, or in the browser? | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 
-60 published entries.
+78 published entries.
 
-## Assets that ship (16)
+## Assets that ship (21)
 
 | Media | File | Licence | Approval | Derived from | Sources |
 | --- | --- | --- | --- | --- | --- |
@@ -126,6 +153,11 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `key-art-banner` | `src/assets/brand/riff-racers-itch-banner.png` | owner-supplied | owner, 2026-11-29, website | - | `itch-page`, `owner-approval` |
 | `logo` | `src/assets/brand/riff-racers-logo.png` | owner-supplied | owner, 2026-11-29, website | - | `logo-record`, `owner-approval` |
 | `social-card` | `src/assets/brand/riff-racers-social-card.jpg` | owner-supplied | owner, 2026-11-29, website | `key-art-banner` | `itch-page`, `owner-approval` |
+| `track-cathedral-circuit` | `src/assets/media/tracks/cathedral-circuit.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-frostfire-run` | `src/assets/media/tracks/frostfire-run.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-iron-chorus` | `src/assets/media/tracks/iron-chorus.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-razorline-riot` | `src/assets/media/tracks/razorline-riot.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-thunderforge` | `src/assets/media/tracks/thunderforge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 
 ## Release state (3)
 

@@ -26,10 +26,10 @@ Order is explicit (`order: 1, 2, 3`), never alphabetical. The structure is local
 | `worlds`           | a music world; its page `/worlds/<id>/` is generated                      | 1                                                                                       |
 | `tracks`           | a track inside a world                                                    | 5                                                                                       |
 | `drivers`, `karts` | a driver or kart                                                          | drivers **12** (name, nickname, genre, short bio, portrait), karts **0** (not approved) |
-| `features`         | a gameplay feature, with stage and availability kept apart                | **0**                                                                                   |
+| `features`         | a gameplay feature, with stage and availability kept apart                | **7** (development build only, none in a public build)                                  |
 | `releases`         | a release record: state, version, date, platforms, evidence               | 3 (all upcoming)                                                                        |
 | `roadmap`          | a public roadmap step tied to a release                                   | 3                                                                                       |
-| `media`            | an image that ships, with provenance and the owner's approval             | 4                                                                                       |
+| `media`            | an image that ships, with provenance and the owner's approval             | 21 (banner, logo, social card, 6 captures, 12 driver portraits)                         |
 | `faqs`             | a question and answer                                                     | 6                                                                                       |
 
 Templates for each collection are in [content-templates/](content-templates/README.md).
@@ -98,6 +98,8 @@ until it is rewritten.
 
 **Add a question.** Add `faqs/<id>.yaml`. Use `{{release:alpha}}` for anything about availability.
 
+**Add or change a feature.** Copy `content-templates/features.yaml` to `src/content/features/<id>.yaml`. Give it a `stage` (`planned`, `in-development`, `built`), keep `availability: not-in-public-build` until a public release contains it, and cite at least one verified game source (`sources`). Do not write numbers or key bindings that may still change, and never describe the Alpha's contents (the scope is blocked). Pages show features by `order`; the home page and `/game/` read the same entries.
+
 **Record the Alpha when a build exists.**
 
 1. In the game, note the version and the build id. Add a verified source proving the build exists (a changelog entry,
@@ -146,7 +148,7 @@ a copy entry; none states a date, a platform or an availability by itself.
 | `pnpm run content:stale`    | release gate: lists verified sources last checked more than 30 days ago |
 | `pnpm run build`            | validates again and fails on any problem; drafts never reach `dist/`    |
 
-Astro prints "collection does not exist or is empty" for `drivers`, `karts` and `features` until they have entries. That is
+Astro prints "collection does not exist or is empty" for `karts` until it has entries. That is
 expected.
 
 ## Current gaps
@@ -155,7 +157,7 @@ These are deliberate, not oversights. Nothing below is invented to fill them.
 
 - **Drivers:** the twelve are approved (owner, 2026-11-29). Published: name, nickname, music genre, short bio (the owner's German website bios, translated to English) and the portrait from the game repository. **Not published:** the long biographies, relationships, quotes, goals, weaknesses and colours, which the owner's draft calls proposals that are not canon yet. The English wording is a translation; the owner read it and accepted it for now (2026-11-29). Driver art is still a work in progress.
 - **Karts:** not approved for the public site; no entries.
-- **Features:** no gameplay feature is approved for public description. The structure exists and is tested.
+- **Features:** seven are published, each traced to a game source (README, gameplay, difficulty and co-op docs, checked 2026-11-29) and shown as part of the **development build only**. The scope of the Alpha is **not confirmed** (blocked source `alpha-scope`), so no page says what the Alpha contains. Wording was taken from those docs and has not been read by the owner. The game's gameplay doc is partly older than the code (it still mentions a five-driver grid), so only mechanics were used. Controls are not published yet.
 - **Releases:** all three are `upcoming` with no version, date or platform. The game reports version 0.1.0 on the `dev` channel and no
   published release.
 - **Dates and platforms:** no release date and no platform (Steam, browser) is confirmed. Blocked sources `release-dates`,

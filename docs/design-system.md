@@ -149,7 +149,7 @@ Verified widths: 320, 375, 768, 1024 and 1440 CSS pixels (no horizontal overflow
 ## Assets and provenance
 
 See `docs/brand-audit.md` (sources, hashes, licence notes) and `src/assets/fonts/README.md`. The logo,
-key-art banner and the one capture are approved by the owner for public use on this site (2026-11-29).
+key-art banner and the captures (one per track, plus the Cathedral Circuit race interface) are approved by the owner for public use on this site (2026-11-29).
 
 ## Style guide gating
 
