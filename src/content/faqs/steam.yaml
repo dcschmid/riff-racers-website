@@ -1,0 +1,6 @@
+publish: published
+order: 6
+question: Is it on Steam, or in the browser?
+answer: '{{copy:distribution-note}}'
+sources: [project-brief, game-distribution-doc]
+blockedBy: [steam-availability, browser-build-availability]

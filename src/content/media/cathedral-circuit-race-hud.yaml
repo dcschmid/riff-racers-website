@@ -1,0 +1,15 @@
+publish: published
+order: 4
+kind: image
+file: media/cathedral-circuit-race-hud.webp
+alt: >-
+  Night race on Cathedral Circuit: a red kart on a curving road beside tall glowing stained-glass windows,
+  a second kart at the lower right, and the race interface showing first place.
+caption: Cathedral Circuit, from a development build (captured 18 November 2026).
+credit: BrimFrame
+provenance: >-
+  Screenshot from the running game (development build, captured 2026-11-18), copied unchanged from the
+  BrimFrame devlog assets.
+license: owner-supplied
+approval: { by: owner, on: 2026-11-29, scope: website }
+sources: [capture-record, owner-approval]

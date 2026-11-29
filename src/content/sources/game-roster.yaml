@@ -1,0 +1,11 @@
+kind: game-doc
+title: Driver roster of the game
+location: docs/roster.md
+repo: riff-racers
+checkedOn: 2026-11-29
+sourceDate: 2026-11-11
+status: verified
+summary: >-
+  The game fixes a roster of exactly twelve drivers (decided 2026-10-17). The owner approved the names for this
+  site on 2026-11-29; driver art, biographies and karts are not approved, and roster art maturity still differs
+  between drivers.

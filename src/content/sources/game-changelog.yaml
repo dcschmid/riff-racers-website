@@ -1,0 +1,10 @@
+kind: game-doc
+title: Changelog of the game
+location: CHANGELOG.md
+repo: riff-racers
+checkedOn: 2026-11-29
+sourceDate: 2026-11-18
+status: verified
+summary: >-
+  States that no release has been published; version 0.1.0 is a demo candidate and unreleased. This is the
+  evidence that no build is available.

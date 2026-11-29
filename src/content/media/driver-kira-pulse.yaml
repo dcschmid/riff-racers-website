@@ -1,0 +1,13 @@
+publish: published
+order: 6
+kind: image
+file: media/drivers/kira-pulse.png
+alt: >-
+  Low-poly portrait of Kira Pulse: a purple helmet with cyan details and large expressive eyes, and a purple, pink and black racing suit with white shoulder pads.
+credit: BrimFrame
+provenance: >-
+  Render of the game's own driver model (Cycles, from Blender), copied unchanged from
+  assets/processed/ui/drivers/kira_pulse.png of the game repository (2026-11-10).
+license: cc0-1.0
+approval: { by: owner, on: 2026-11-29, scope: website }
+sources: [game-driver-portraits, owner-portrait-approval]

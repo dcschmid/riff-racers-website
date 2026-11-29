@@ -1,0 +1,13 @@
+publish: published
+order: 15
+kind: image
+file: media/drivers/valen-koa.png
+alt: >-
+  Low-poly portrait of Valen Koa: a white helmet with a visor, a short beard, and an orange, teal and black armoured racing suit.
+credit: BrimFrame
+provenance: >-
+  Render of the game's own driver model (Cycles, from Blender), copied unchanged from
+  assets/processed/ui/drivers/valen_koa.png of the game repository (2026-11-10).
+license: cc0-1.0
+approval: { by: owner, on: 2026-11-29, scope: website }
+sources: [game-driver-portraits, owner-portrait-approval]

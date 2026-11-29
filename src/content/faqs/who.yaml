@@ -1,0 +1,5 @@
+publish: published
+order: 2
+question: Who makes it?
+answer: '{{copy:studio}}'
+sources: [itch-page]

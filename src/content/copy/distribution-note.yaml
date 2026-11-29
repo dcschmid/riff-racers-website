@@ -1,0 +1,4 @@
+publish: published
+text: itch.io comes first. Steam and a browser version are not confirmed.
+sources: [project-brief, game-distribution-doc]
+blockedBy: [steam-availability, browser-build-availability]

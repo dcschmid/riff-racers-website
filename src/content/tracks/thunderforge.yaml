@@ -1,0 +1,7 @@
+publish: published
+order: 4
+world: metal-world-1
+name: Thunderforge
+genre: Industrial
+gameId: machine_reign
+sources: [game-tracks-registry, game-metal-world-doc]

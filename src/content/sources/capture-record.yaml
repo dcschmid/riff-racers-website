@@ -1,0 +1,11 @@
+kind: asset-record
+title: Provenance of the Cathedral Circuit capture
+location: apps/brimframe/src/assets/devlog/2026-11-ui-sprint/README.md
+repo: brimframe
+checkedOn: 2026-11-29
+sourceDate: 2026-11-18
+status: verified
+summary: >-
+  Screenshots from the running game (Defold 1.14.1, Linux, debug build, input from a virtual gamepad),
+  captured on 2026-11-18. Nothing is generated or composited.
+license: Owner-supplied capture; copyright remains with its owners.

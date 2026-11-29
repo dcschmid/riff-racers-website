@@ -1,0 +1,6 @@
+publish: published
+order: 3
+phase: demo
+progress: planned
+release: final-demo
+sources: [project-brief]

@@ -1,0 +1,6 @@
+publish: published
+order: 4
+question: Can I play it?
+answer: '{{release:alpha}} See the {{route:download|download page}} for the current status.'
+sources: [game-changelog, project-brief]
+blockedBy: [release-dates]

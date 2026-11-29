@@ -1,0 +1,10 @@
+kind: game-doc
+title: Distribution document of the game
+location: docs/distribution.md
+repo: riff-racers
+checkedOn: 2026-11-29
+sourceDate: 2026-10-06
+status: verified
+summary: >-
+  Store integration (itch.io, Steam) is optional and publishing is always a separate, explicit action. No
+  accounts, URLs or uploads are created automatically.

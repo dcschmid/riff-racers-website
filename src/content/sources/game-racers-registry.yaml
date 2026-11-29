@@ -1,0 +1,10 @@
+kind: game-config
+title: Driver and kart definitions of the game
+location: game/content/racers.json
+repo: riff-racers
+checkedOn: 2026-11-29
+sourceDate: 2026-11-29
+status: verified
+summary: >-
+  The single definition of the twelve drivers: permanent game id, display name and roster slot (Mika Blaze
+  to Imani Reed). It also holds the kart definitions, which are not covered by the owner's approval yet.

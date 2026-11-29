@@ -1,0 +1,11 @@
+kind: asset-record
+title: Licence note of the official logo
+location: assets/licenses/RIFF-LOGO.txt
+repo: riff-racers
+checkedOn: 2026-11-29
+sourceDate: 2026-10-08
+status: verified
+summary: >-
+  The logo is owner-supplied project artwork. The game's note covers the game and asserts no public
+  redistribution licence; the owner approved its public use on this website on 2026-11-29.
+license: User-supplied project artwork; copyright remains with its owners.

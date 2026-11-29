@@ -1,0 +1,13 @@
+publish: published
+order: 2
+kind: image
+file: brand/riff-racers-logo.png
+alt: >-
+  Riff Racers logo: chrome, orange and pink lettering with a cyan outline and a small equaliser.
+credit: BrimFrame
+provenance: >-
+  Owner-supplied logo (2172 x 724), copied unchanged from the BrimFrame repository. It is the same artwork
+  as the game's logo.
+license: owner-supplied
+approval: { by: owner, on: 2026-11-29, scope: website }
+sources: [logo-record, owner-approval]

@@ -1,0 +1,11 @@
+kind: game-doc
+title: Metal World 1 document
+location: docs/worlds/metal-world-1.md
+repo: riff-racers
+checkedOn: 2026-11-29
+sourceDate: 2026-10-12
+status: verified
+summary: >-
+  Metal World 1 is the five-track demo world, and the document gives each track a genre label (Metal,
+  Thrash, Doom, Industrial, Viking and folk metal). Lengths, tempos and heights in it are not published
+  here because they change between builds.

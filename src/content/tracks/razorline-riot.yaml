@@ -1,0 +1,7 @@
+publish: published
+order: 2
+world: metal-world-1
+name: Razorline Riot
+genre: Thrash
+gameId: razorline_riot
+sources: [game-tracks-registry, game-metal-world-doc]

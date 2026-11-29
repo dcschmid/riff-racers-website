@@ -1,0 +1,7 @@
+publish: published
+order: 3
+world: metal-world-1
+name: Cathedral Circuit
+genre: Doom
+gameId: cathedral_of_ash
+sources: [game-tracks-registry, game-metal-world-doc]

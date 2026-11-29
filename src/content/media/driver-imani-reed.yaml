@@ -1,0 +1,13 @@
+publish: published
+order: 16
+kind: image
+file: media/drivers/imani-reed.png
+alt: >-
+  Low-poly portrait of Imani Reed: large natural curls under a white helmet, a purple vest with gold trim, and green sleeves.
+credit: BrimFrame
+provenance: >-
+  Render of the game's own driver model (Cycles, from Blender), copied unchanged from
+  assets/processed/ui/drivers/imani_reed.png of the game repository (2026-11-10).
+license: cc0-1.0
+approval: { by: owner, on: 2026-11-29, scope: website }
+sources: [game-driver-portraits, owner-portrait-approval]

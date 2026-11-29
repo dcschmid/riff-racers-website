@@ -1,0 +1,13 @@
+publish: published
+order: 5
+kind: image
+file: media/drivers/mika-blaze.png
+alt: >-
+  Low-poly portrait of Mika Blaze: a black helmet with a red stripe and headphones, a wide grin, and a red and black racing suit with grey shoulder pads and a gold belt.
+credit: BrimFrame
+provenance: >-
+  Render of the game's own driver model (Cycles, from Blender), copied unchanged from
+  assets/processed/ui/drivers/mika_blaze.png of the game repository (2026-11-10).
+license: cc0-1.0
+approval: { by: owner, on: 2026-11-29, scope: website }
+sources: [game-driver-portraits, owner-portrait-approval]

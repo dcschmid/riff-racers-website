@@ -1,0 +1,6 @@
+state: upcoming
+order: 1
+phase: alpha
+title: Alpha
+summary: The first milestone. Distribution starts on itch.io, once a build exists.
+sources: [project-brief, game-changelog, game-distribution-doc]

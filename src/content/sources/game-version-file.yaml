@@ -1,0 +1,8 @@
+kind: game-config
+title: Version file of the game
+location: game/core/version.lua
+repo: riff-racers
+checkedOn: 2026-11-29
+sourceDate: 2026-11-06
+status: verified
+summary: GAME_VERSION is 0.1.0 and BUILD_CHANNEL is dev. This is a development build, not a release.

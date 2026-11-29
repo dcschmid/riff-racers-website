@@ -1,0 +1,10 @@
+kind: game-config
+title: Track registry of the game
+location: game/content/tracks.json
+repo: riff-racers
+checkedOn: 2026-11-29
+sourceDate: 2026-10-12
+status: verified
+summary: >-
+  The five Metal World 1 tracks with their game ids and display names (Iron Chorus, Razorline Riot,
+  Cathedral Circuit, Thunderforge, Frostfire Run), in registry order.

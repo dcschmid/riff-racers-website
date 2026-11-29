@@ -1,0 +1,6 @@
+state: upcoming
+order: 2
+phase: beta
+title: Beta
+summary: The second milestone.
+sources: [project-brief, game-changelog]
