@@ -2,6 +2,7 @@
 // Fails if the internal style guide, unexpected scripts or fonts leak into a production build,
 // if analytics appear without a consent banner (or Fathom is requested by markup before consent),
 // if a page breaks the shell contract, or if any internal link or in-page anchor is broken.
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
@@ -24,6 +25,15 @@ const files = walk(dist);
 const rel = (f) => f.slice(dist.length);
 if (existsSync(join(dist, 'styleguide'))) fail('styleguide/ is present in the production build');
 const MENU_SCRIPT = (body) => body.includes('data-menu-button') && body.length < 600;
+// The gallery viewer: a small inline script that only upgrades links to a native dialog. It must stay small, load
+// nothing from anywhere, and never build markup from strings or evaluate code.
+const LIGHTBOX_SCRIPT = (body) =>
+  body.includes('data-lightbox-dialog') &&
+  body.length < 3000 &&
+  !/https?:\/\//.test(body) &&
+  !/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|fetch\(|XMLHttpRequest/.test(
+    body,
+  );
 const ANALYTICS_SCRIPT = (body) =>
   body.includes('cdn.usefathom.com/script.js') && body.includes('riff-racers.analytics-consent');
 const analyticsBuild = files.some(
@@ -69,7 +79,7 @@ for (const [page, html] of htmlOf) {
   // Text must not touch a link: Astro collapses whitespace across a line break before inline
   // elements, which silently glues words to links ("underBrimFrame").
   const markup = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '');
-  for (const m of markup.matchAll(/[A-Za-z.,;:!?]<a[\s>]|<\/a>[A-Za-z]/g)) {
+  for (const m of markup.matchAll(/[A-Za-z.,;:!?]<(?:a|code)[\s>]|<\/(?:a|code)>[A-Za-z]/g)) {
     fail(
       `${name}: text touches a link near "${markup.slice(Math.max(0, m.index - 20), m.index + 24).replace(/\s+/g, ' ')}"`,
     );
@@ -99,7 +109,11 @@ for (const [page, html] of htmlOf) {
         existsSync(file) &&
         ANALYTICS_SCRIPT(readFileSync(file, 'utf8'));
       if (!ok) fail(`${name}: external script ${src}`);
-    } else if (!(MENU_SCRIPT(body) || (hasBanner && ANALYTICS_SCRIPT(body)))) {
+    } else if (!(
+      MENU_SCRIPT(body) ||
+      (hasBanner && ANALYTICS_SCRIPT(body)) ||
+      (html.includes('data-lightbox-dialog') && LIGHTBOX_SCRIPT(body))
+    )) {
       fail(`${name}: unexpected inline script (${body.length} bytes)`);
     }
   }
@@ -128,6 +142,83 @@ for (const [page, html] of htmlOf) {
     }
     if (hash && idsByPage.has(target) && !idsByPage.get(target).has(hash))
       fail(`${name}: missing anchor "#${hash}" in ${rel(target)}`);
+  }
+}
+
+// Images: no metadata and no local path in anything that is served (a render can carry the author's folders).
+const PNG_META = new Set(['tEXt', 'zTXt', 'iTXt', 'eXIf', 'tIME']);
+const WEBP_META = new Set(['EXIF', 'XMP ']);
+function metadataOf(bytes) {
+  const found = new Set();
+  if (bytes[0] === 0x89 && bytes.toString('latin1', 1, 4) === 'PNG') {
+    for (let o = 8; o + 12 <= bytes.length;) {
+      const type = bytes.toString('latin1', o + 4, o + 8);
+      if (PNG_META.has(type)) found.add(type);
+      o += 12 + bytes.readUInt32BE(o);
+    }
+  } else if (
+    bytes.toString('latin1', 0, 4) === 'RIFF' &&
+    bytes.toString('latin1', 8, 12) === 'WEBP'
+  ) {
+    for (let o = 12; o + 8 <= bytes.length;) {
+      const type = bytes.toString('latin1', o, o + 4);
+      const size = bytes.readUInt32LE(o + 4);
+      if (WEBP_META.has(type)) found.add(type);
+      o += 8 + size + (size & 1);
+    }
+  } else if (bytes[0] === 0xff && bytes[1] === 0xd8) {
+    for (let o = 2; o + 4 <= bytes.length && bytes[o] === 0xff && bytes[o + 1] !== 0xda;) {
+      const marker = bytes[o + 1];
+      if (
+        marker === 0xe1 ||
+        (marker >= 0xe3 && marker <= 0xed) ||
+        marker === 0xef ||
+        marker === 0xfe
+      )
+        found.add(`FF${marker.toString(16)}`);
+      o += 2 + bytes.readUInt16BE(o + 2);
+    }
+  }
+  return [...found];
+}
+const LOCAL_PATH =
+  /\/home\/[A-Za-z0-9._-]+|\/Users\/[A-Za-z0-9._ -]+|[A-Za-z]:\\(?:Users|Documents)/;
+for (const f of files.filter((x) => /\.(png|webp|jpe?g)$/i.test(x))) {
+  const bytes = readFileSync(f);
+  const meta = metadataOf(bytes);
+  if (meta.length > 0) fail(`${rel(f)}: image metadata (${meta.join(', ')})`);
+  if (LOCAL_PATH.test(bytes.toString('latin1')))
+    fail(`${rel(f)}: a local file path inside the image`);
+}
+
+// The press kit: the checksum list covers exactly the downloads, every hash matches the served bytes, and the
+// files are real images, so a page can never promise a download that is missing or different.
+const pressDir = join(dist, 'press-kit', 'files');
+if (existsSync(pressDir)) {
+  const listed = new Map();
+  const sums = join(pressDir, 'SHA256SUMS.txt');
+  if (!existsSync(sums)) fail('press-kit/files/SHA256SUMS.txt is missing');
+  else {
+    for (const line of readFileSync(sums, 'utf8').split('\n').filter(Boolean)) {
+      const m = /^([0-9a-f]{64}) {2}([A-Za-z0-9._-]+)$/.exec(line);
+      if (!m) fail(`press-kit checksum list: malformed line "${line.slice(0, 40)}"`);
+      else listed.set(m[2], m[1]);
+    }
+  }
+  const served = readdirSync(pressDir).filter((n) => n !== 'SHA256SUMS.txt');
+  for (const name of served)
+    if (!listed.has(name)) fail(`press-kit/files/${name} is not in the checksum list`);
+  for (const [name, hash] of listed) {
+    const file = join(pressDir, name);
+    if (!existsSync(file)) fail(`press-kit checksum list names a missing file: ${name}`);
+    else if (createHash('sha256').update(readFileSync(file)).digest('hex') !== hash)
+      fail(`press-kit/files/${name}: checksum does not match the file`);
+  }
+  for (const [page, html] of htmlOf) {
+    if (!page.endsWith(join('press-kit', 'index.html'))) continue;
+    for (const [name, hash] of listed)
+      if (!html.includes(hash) || !html.includes(`/press-kit/files/${name}`))
+        fail(`press-kit page does not list ${name} with its checksum`);
   }
 }
 

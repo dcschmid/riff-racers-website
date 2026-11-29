@@ -121,6 +121,9 @@ function textFields<K extends CollectionName>(collection: K, data: EntryData<K>)
         ...(typeof d.caption === 'string'
           ? [{ field: 'caption', text: d.caption, allowDates: true }]
           : []),
+        ...(typeof d.context === 'string'
+          ? [{ field: 'context', text: d.context, allowDates: true }]
+          : []),
       ];
     case 'faqs':
       return pick('question', 'answer');
@@ -319,6 +322,17 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       add('media-file-missing', where, `src/assets/${m.data.file} does not exist`);
     if (m.data.derivedFrom && m.data.derivedFrom === m.id)
       add('media-derived', where, 'derivedFrom points at itself');
+    // A screenshot must say which build and situation it shows; a download must be approved separately.
+    if (m.data.category === 'screenshot' && !m.data.context)
+      add(
+        'media-context',
+        where,
+        'a screenshot needs a context (the build and situation it shows, or that the build is not recorded)',
+      );
+    if (m.data.press && !['logo', 'key-art', 'screenshot'].includes(m.data.category))
+      add('press-category', where, `a ${m.data.category} cannot be offered as a press download`);
+    if (m.data.press && !m.data.approval)
+      add('press-approval', where, 'a press download needs the site approval as well');
   }
 
   // --- drivers and karts: pairs and pictures -----------------------------------------------------
@@ -568,7 +582,8 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       if (PLACEHOLDER.test(text)) add('placeholder-text', where, `${at} contains placeholder text`);
       if (FIXTURE.test(text)) add('fixture-in-content', where, `${at} mentions a fixture`);
       const key = text.toLowerCase().replace(/\s+/g, ' ').trim();
-      if (key.length >= 25 && field !== 'credit') {
+      // A credit and a build context are meant to repeat across images: the same build is the same sentence.
+      if (key.length >= 25 && field !== 'credit' && field !== 'context') {
         const clash = seenText.get(key);
         if (clash && clash !== `${where}.${at}`)
           add(

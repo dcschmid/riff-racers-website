@@ -120,3 +120,42 @@ describe('imageSize', () => {
     expect(imageSize(lossless)).toEqual({ width: 100, height: 50, format: 'webp' });
   });
 });
+
+describe('press kit downloads', () => {
+  const pressed = publicEntries(set, 'media').filter((m) => m.data.press);
+
+  it('offers exactly the logo, the key art and the screenshots, and no portrait or card', () => {
+    expect(new Set(pressed.map((m) => m.data.category))).toEqual(
+      new Set(['logo', 'key-art', 'screenshot']),
+    );
+    expect(pressed).toHaveLength(23);
+    expect(
+      publicEntries(set, 'media').filter(
+        (m) => ['character', 'social-card'].includes(m.data.category) && m.data.press,
+      ),
+    ).toEqual([]);
+    expect(generated).toContain('## Press kit downloads (23)');
+  });
+
+  it('serves the unchanged original: same bytes as the source, clean, and the checksum matches', async () => {
+    const { readPressFile, renderChecksums } = await import('../src/lib/press');
+    const served = pressed.map(readPressFile);
+    for (const file of served) {
+      const source = readFileSync(join(REPO_ROOT, 'src/assets', file.entry.data.file));
+      expect(Buffer.from(file.bytes).equals(source), `${file.name} is not the original`).toBe(true);
+      expect(file.sha256, file.name).toBe(files.get(file.entry.data.file)!.sha256);
+      expect(file.name).toMatch(/^riff-racers-[a-z0-9-]+\.(png|webp|jpg)$/);
+    }
+    expect(new Set(served.map((f) => f.name)).size).toBe(served.length);
+    const sums = renderChecksums(served);
+    for (const line of sums.trim().split('\n'))
+      expect(line).toMatch(/^[0-9a-f]{64} {2}riff-racers-[a-z0-9-]+\.(png|webp|jpg)$/);
+    expect(sums.trim().split('\n')).toHaveLength(23);
+  });
+
+  it('refuses a record that points outside the asset folder', async () => {
+    const { readPressFile } = await import('../src/lib/press');
+    const bad = { ...pressed[0]!, data: { ...pressed[0]!.data, file: '../package.json' } };
+    expect(() => readPressFile(bad)).toThrow(/outside the asset folder|unsupported/);
+  });
+});

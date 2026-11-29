@@ -1,6 +1,8 @@
 publish: draft
 order: '<1, 2, 3: unique>'
 kind: image
+# screenshot | character | logo | key-art | social-card. Decides where the image is shown and whether it can be a press download.
+category: screenshot
 # A path inside src/assets. The file must exist and be listed here: unregistered images fail the tests.
 file: '<media/example.webp>'
 # What the image shows, for people who cannot see it. English, specific, 10 to 300 characters.
@@ -10,12 +12,18 @@ caption: '<caption>'
 credit: '<who>'
 # How it was captured or produced. Do not guess; write what is documented.
 provenance: '<source and method>'
+# The game build and situation the image shows, as recorded. Required for screenshots; say "the build is not recorded" when it is not.
+context: '<build and situation>'
+# Optional: the day it was captured or rendered, when a source records it.
+capturedOn: <YYYY-MM-DD>
 # owner-supplied | ofl-1.1 | cc0-1.0
 license: owner-supplied
 # Optional: the driver or kart this image shows. A driver or kart can only use an image that shows it.
 shows: { driver: '<driver-id>' }
 # Required to publish.
 approval: { by: owner, on: <YYYY-MM-DD>, scope: website }
+# Optional, only for logos, key art and screenshots: the owner approved the original as a press-kit download.
+press: { by: owner, on: <YYYY-MM-DD> }
 # Only for derived files: the id of the media entry it was made from.
 derivedFrom: '<media-id>'
 sources: ['<source-id>']

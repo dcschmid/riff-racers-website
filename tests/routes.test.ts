@@ -106,7 +106,7 @@ describe('navigation', () => {
   });
 
   it('never includes planned routes even if they ask for navigation', () => {
-    const sneaky: SiteRoute = { ...getRoute('media'), nav: 'primary' };
+    const sneaky: SiteRoute = { ...getRoute('changelog'), nav: 'primary' };
     expect(getPrimaryNav([sneaky])).toEqual([]);
   });
 

@@ -235,17 +235,40 @@ export const mediaSchema = z.strictObject({
   publish,
   order,
   kind: z.literal('image'),
-  /** Path inside src/assets. */
-  file: z.string().regex(/^[a-z0-9][a-z0-9/._-]*\.(png|jpe?g|webp)$/i),
+  /**
+   * What kind of image this is: it decides where it is shown (gallery, press kit) and what it may be used for.
+   * `social-card` is the derived link-preview card; it is not a promotional asset and is never offered for download.
+   */
+  category: z.enum(['screenshot', 'character', 'logo', 'key-art', 'social-card']),
+  /**
+   * Path inside src/assets. No `..`, no leading slash and no backslash, so a record can never point at a file
+   * outside the asset folder (the press kit serves files from this path).
+   */
+  file: z
+    .string()
+    .regex(/^[a-z0-9][a-z0-9/._-]*\.(png|jpe?g|webp)$/i)
+    .refine(
+      (value) => !value.includes('..') && !value.includes('//'),
+      'no .. and no empty path segment',
+    ),
   alt: z.string().trim().min(10).max(300),
   caption: text(200).optional(),
   credit: text(80),
   /** How it was captured or produced. */
   provenance: text(300),
+  /** The game build and situation the image shows, as recorded. A screenshot must say; a date is allowed here. */
+  context: text(160).optional(),
+  /** The day it was captured or rendered, when a source records it. */
+  capturedOn: isoDate.optional(),
   license: z.enum(['owner-supplied', 'ofl-1.1', 'cc0-1.0']),
   approval: z
     .strictObject({ by: z.literal('owner'), on: isoDate, scope: z.literal('website') })
     .optional(),
+  /**
+   * Approval to offer the original as a press-kit download. It is a separate decision from showing the image on
+   * the site, because a download allows reuse. Only logos, key art and screenshots can be offered.
+   */
+  press: z.strictObject({ by: z.literal('owner'), on: isoDate }).optional(),
   /** For derived files: the media entry this one was made from. */
   derivedFrom: idSchema.optional(),
   /** The driver or kart this image shows. A driver or kart can only use an image that shows it. */

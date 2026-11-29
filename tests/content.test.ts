@@ -313,6 +313,7 @@ describe('the real content', () => {
           order: 2,
           file: 'media/shot.webp',
           alt: 'A thirteenth driver in a red race suit and helmet.',
+          context: 'Render of the thirteenth driver.',
           shows: { driver: 'thirteenth' },
         },
       },
@@ -455,6 +456,8 @@ describe('the real content', () => {
         ].map((id) => `/drivers/${id}/`),
         '/faq/',
         '/game/',
+        '/media/',
+        '/press-kit/',
         '/roadmap/',
         '/worlds/',
         '/worlds/metal-world-1/',
@@ -469,6 +472,55 @@ describe('the real content', () => {
 });
 
 describe('references and identity (criterion 1)', () => {
+  it('rejects a screenshot without a build context, and a press download that is not allowed', () => {
+    const shot = (extra: Record<string, unknown>) => ({ ...baseRaw().media.shot, ...extra });
+    expect(() => check({ media: { shot: shot({ context: undefined }) } })).not.toThrow();
+    expect(codes(check({ media: { shot: shot({ context: undefined }) } }))).toContain(
+      'media-context',
+    );
+    expect(
+      codes(check({ media: { shot: shot({ press: { by: 'owner', on: '2026-11-29' } }) } })),
+    ).not.toContain('press-category');
+    // A character render or the social card cannot be offered as a download.
+    expect(
+      codes(
+        check({
+          media: {
+            shot: shot({ category: 'character', press: { by: 'owner', on: '2026-11-29' } }),
+          },
+        }),
+      ),
+    ).toContain('press-category');
+    expect(
+      codes(
+        check({
+          media: {
+            shot: shot({ category: 'social-card', press: { by: 'owner', on: '2026-11-29' } }),
+          },
+        }),
+      ),
+    ).toContain('press-category');
+    // A download needs the site approval as well.
+    expect(
+      codes(
+        check({
+          media: { shot: shot({ approval: undefined, press: { by: 'owner', on: '2026-11-29' } }) },
+        }),
+      ),
+    ).toContain('press-approval');
+  });
+
+  it('refuses an image path that could leave the asset folder', () => {
+    for (const file of [
+      '../secret.png',
+      'media/../../x.png',
+      '/etc/passwd.png',
+      'media//x.png',
+      'media\\x.png',
+    ])
+      expect(() => check({ media: { shot: { ...baseRaw().media.shot, file } } }), file).toThrow();
+  });
+
   const PORTRAIT = (extra: Record<string, unknown> = {}) => ({
     ...baseRaw().media.shot,
     order: 2,

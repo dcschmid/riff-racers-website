@@ -126,6 +126,14 @@ export async function getDriverContext(driverId: string) {
   };
 }
 
+/** Published images the owner approved as press downloads, in media order. */
+export const getPressMedia = async () =>
+  publicEntries(await loadContent(), 'media').filter((m) => m.data.press);
+
+/** Every published image of one category, in media order. */
+export const getMediaByCategory = async (category: Entry<'media'>['data']['category']) =>
+  publicEntries(await loadContent(), 'media').filter((m) => m.data.category === category);
+
 export const getDrivers = async () => publicEntries(await loadContent(), 'drivers');
 
 export const getFeatures = async () => publicEntries(await loadContent(), 'features');

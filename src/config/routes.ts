@@ -27,7 +27,7 @@ export interface SiteRoute {
   readonly description?: string;
   readonly status: RouteStatus;
   /** Where it appears: the main navigation, or not at all (reached from a parent page). */
-  readonly nav: 'primary' | null;
+  readonly nav: 'primary' | 'footer' | null;
   /** Parent route id, for breadcrumbs. */
   readonly parent?: string;
   /** Set on routes generated from a content collection; title and description come from the entry. */
@@ -108,11 +108,20 @@ export const ROUTES: readonly SiteRoute[] = [
     path: '/media/',
     label: 'Media',
     title: 'Media',
-    description: 'Screenshots and trailers.',
-    status: 'planned',
-    nav: null,
-    reason:
-      'Six captures are approved (one per track and the Cathedral Circuit race interface) and all of them already appear on the home and world pages. A media page needs more captures, or a reason to repeat these.',
+    description:
+      'Screenshots, key art and the logo for Riff Racers, with captions, the build each image shows and where it comes from.',
+    status: 'ready',
+    nav: 'footer',
+  },
+  {
+    id: 'press-kit',
+    path: '/press-kit/',
+    label: 'Press kit',
+    title: 'Press kit',
+    description:
+      'Facts about Riff Racers, a short description, the studio and downloadable logo, key art and screenshots for writing about the game.',
+    status: 'ready',
+    nav: 'footer',
   },
   {
     id: 'download',

@@ -45,6 +45,11 @@ export function getPrimaryNav(routes: readonly SiteRoute[] = ROUTES): readonly S
   return routes.filter((r) => r.status === 'ready' && r.nav === 'primary');
 }
 
+/** Pages that are linked from the footer only (the header has no room): media and the press kit. */
+export function getFooterNav(routes: readonly SiteRoute[] = ROUTES): readonly SiteRoute[] {
+  return routes.filter((r) => r.status === 'ready' && r.nav === 'footer');
+}
+
 /**
  * The status-aware call to action. Always points at the Download page, which is the one place
  * that explains the real state; only the wording changes when a build exists.
@@ -112,7 +117,7 @@ export function getBreadcrumbs(
 export function getFooterGroups(
   links: readonly ExternalLink[] = EXTERNAL_LINKS,
 ): readonly FooterGroup[] {
-  const pages = [...getPrimaryNav(), getRoute('download')];
+  const pages = [...getPrimaryNav(), getRoute('download'), ...getFooterNav()];
   const ext = (group: ExternalLink['group']) =>
     getLinksByGroup(group, links).map((l) => ({ label: l.label, href: l.url, external: true }));
   return [

@@ -31,6 +31,14 @@ const NOT_PUBLISHED: readonly { what: string; why: string }[] = [
     why: 'No verified source; omitted on purpose.',
   },
   {
+    what: 'Video and trailers',
+    why: 'Six trailers exist as YouTube embeds in the BrimFrame devlog. The owner chose no video for now (2026-11-29), so the media page and the press kit show none and fake none.',
+  },
+  {
+    what: 'The twelve driver portraits as press downloads',
+    why: 'The owner approved the logo, the key art and the screenshots for download, not the portraits, because the driver art is still a work in progress (2026-11-29).',
+  },
+  {
     what: 'Artwork from a later redesign of the drivers or karts',
     why: 'The game docs record no such redesign; the portraits show the current models.',
   },
@@ -84,8 +92,10 @@ export function renderAssetManifest(set: ContentSet, files: ReadonlyMap<string, 
   // --- images ------------------------------------------------------------------------------------
   line(`## Images (${media.length})`);
   line();
-  line('| Id | File | Shows | Pixels | Size | Licence | Approved | Sources | Used by |');
-  line('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  line(
+    '| Id | Category | File | Shows | Pixels | Size | Licence | Approved | Press | Context | Sources | Used by |',
+  );
+  line('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
   const row = (m: Entry<'media'>) => {
     const f = files.get(m.data.file);
     const shows = m.data.shows
@@ -97,9 +107,30 @@ export function renderAssetManifest(set: ContentSet, files: ReadonlyMap<string, 
           .join(', ')
       : '-';
     const a = m.data.approval;
-    return `| \`${m.id}\` | \`${m.data.file}\` | ${shows} | ${f ? `${f.width} x ${f.height}` : '**missing**'} | ${f ? kb(f.bytes) : '-'} | ${m.data.license} | ${a ? `${a.by}, ${a.on}, ${a.scope}` : '**none**'} | ${m.data.sources.map((s) => `\`${s}\``).join(', ')} | ${usedBy(set, m.id).join(', ') || 'page code'} |`;
+    const press = m.data.press ? `${m.data.press.by}, ${m.data.press.on}` : 'no';
+    const context = m.data.context ? esc(m.data.context) : 'not stated';
+    return `| \`${m.id}\` | ${m.data.category} | \`${m.data.file}\` | ${shows} | ${f ? `${f.width} x ${f.height}` : '**missing**'} | ${f ? kb(f.bytes) : '-'} | ${m.data.license} | ${a ? `${a.by}, ${a.on}, ${a.scope}` : '**none**'} | ${press} | ${context} | ${m.data.sources.map((s) => `\`${s}\``).join(', ')} | ${usedBy(set, m.id).join(', ') || 'page code'} |`;
   };
   for (const m of media) line(row(m));
+  line();
+
+  // --- press downloads ---------------------------------------------------------------------------
+  const pressed = media.filter((m) => m.data.press);
+  line(`## Press kit downloads (${pressed.length})`);
+  line();
+  line(
+    'The originals of the images the owner approved as downloads, served unchanged from `/press-kit/files/` with a `SHA256SUMS.txt`. The driver portraits and the link-preview card are not offered.',
+  );
+  line();
+  line('| Download | Category | SHA-256 |');
+  line('| --- | --- | --- |');
+  for (const m of pressed) {
+    const f = files.get(m.data.file);
+    const extension = (m.data.file.split('.').pop() ?? '').toLowerCase().replace('jpeg', 'jpg');
+    line(
+      `| \`riff-racers-${m.id}.${extension}\` | ${m.data.category} | \`${f?.sha256 ?? 'missing'}\` |`,
+    );
+  }
   line();
 
   // --- not available -----------------------------------------------------------------------------
