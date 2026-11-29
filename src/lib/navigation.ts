@@ -3,7 +3,15 @@
  * the shell shows is testable without a browser. Only `ready` routes and verified links can
  * ever be returned.
  */
-import { ROUTES, getRoute, matchRoute, readyRoutes } from '../config/routes';
+import {
+  ROUTES,
+  fillPath,
+  getRoute,
+  isContentRoute,
+  matchRoute,
+  readyRoutes,
+  routeParams,
+} from '../config/routes';
 import type { SiteRoute } from '../config/routes';
 import { EXTERNAL_LINKS, getLinksByGroup } from '../config/site';
 import type { ExternalLink } from '../config/site';
@@ -71,23 +79,32 @@ export function getActiveState(route: SiteRoute, pathname: string): ActiveState 
 
 /**
  * Breadcrumb trail for detail pages (routes with a parent); empty for top-level pages. `currentLabel` names
- * the current page when it comes from content (a world's name); static routes use their own label.
+ * the current page when it comes from content (a track's name). `labels` names the content pages above it by
+ * route id (`{ world: 'Metal World 1' }`); their links are filled from the current path, so a parent that
+ * comes from content always links to a real page.
  */
-export function getBreadcrumbs(pathname: string, currentLabel?: string): readonly Crumb[] {
-  const route = matchRoute(normalizePath(pathname));
+export function getBreadcrumbs(
+  pathname: string,
+  currentLabel?: string,
+  labels: Readonly<Record<string, string>> = {},
+): readonly Crumb[] {
+  const path = normalizePath(pathname);
+  const route = matchRoute(path);
   if (!route || route.status !== 'ready' || !route.parent) return [];
   const trail: SiteRoute[] = [];
   for (let r: SiteRoute | undefined = route; r; r = r.parent ? getRoute(r.parent) : undefined) {
     trail.unshift(r);
   }
+  const params = routeParams(route, path);
   const home = getRoute('home');
   return [
     { label: home.label, href: home.path },
-    ...trail.map((r, i) =>
-      i === trail.length - 1
-        ? { label: currentLabel ?? r.label }
-        : { label: r.label, href: r.path },
-    ),
+    ...trail.map((r, i) => {
+      if (i === trail.length - 1) return { label: currentLabel ?? r.label };
+      if (isContentRoute(r) && labels[r.id] === undefined)
+        throw new Error(`Breadcrumb: pass a label for the content route "${r.id}"`);
+      return { label: labels[r.id] ?? r.label, href: fillPath(r.path, params) };
+    }),
   ];
 }
 

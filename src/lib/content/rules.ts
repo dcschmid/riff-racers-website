@@ -77,6 +77,23 @@ interface TextField {
   readonly allowDates?: boolean;
 }
 
+const PART_LISTS = ['sections', 'hazards', 'jumps', 'shortcuts'] as const;
+type Part = { name?: string; note?: string };
+
+/** The text of every named part of a track, so the claim rules read them like any other public text. */
+function trackPartFields(d: Record<string, unknown>): TextField[] {
+  const parts: [string, Part][] = [
+    ...PART_LISTS.flatMap((list) =>
+      ((d[list] as Part[] | undefined) ?? []).map((p, i): [string, Part] => [`${list}[${i}]`, p]),
+    ),
+    ...(d.pitLane ? ([['pitLane', d.pitLane as Part]] as [string, Part][]) : []),
+  ];
+  return parts.flatMap(([where, p]) => [
+    ...(p.name ? [{ field: `${where}.name`, text: p.name }] : []),
+    ...(p.note ? [{ field: `${where}.note`, text: p.note }] : []),
+  ]);
+}
+
 function textFields<K extends CollectionName>(collection: K, data: EntryData<K>): TextField[] {
   const d = data as Record<string, unknown>;
   const pick = (...fields: string[]): TextField[] =>
@@ -87,7 +104,9 @@ function textFields<K extends CollectionName>(collection: K, data: EntryData<K>)
     case 'copy':
       return pick('text');
     case 'worlds':
-      return pick('summary', 'description');
+      return pick('summary', 'description', 'visualDirection');
+    case 'tracks':
+      return [...pick('name', 'genre', 'summary', 'setting'), ...trackPartFields(d)];
     case 'drivers':
       return pick('name', 'epithet', 'genre', 'summary');
     case 'karts':
@@ -225,6 +244,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
         sources?: readonly string[];
         blockedBy?: readonly string[];
         media?: string | readonly string[];
+        gallery?: readonly string[];
         world?: string;
         release?: string;
         dateSource?: string;
@@ -233,7 +253,10 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       const where = `${c}/${e.id}`;
       for (const s of d.sources ?? []) requireRef(where, 'source', 'sources', s);
       for (const s of d.blockedBy ?? []) requireRef(where, 'blockedBy', 'sources', s);
-      for (const m of typeof d.media === 'string' ? [d.media] : (d.media ?? []))
+      for (const m of [
+        ...(typeof d.media === 'string' ? [d.media] : (d.media ?? [])),
+        ...(d.gallery ?? []),
+      ])
         requireRef(where, 'media', 'media', m);
       requireRef(where, 'world', 'worlds', d.world);
       requireRef(where, 'release', 'releases', d.release);
@@ -255,6 +278,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     const d = e.data as {
       sources?: readonly string[];
       media?: string | readonly string[];
+      gallery?: readonly string[];
       world?: string;
       release?: string;
     };
@@ -270,7 +294,10 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       if (entry && !isPublic(target, entry.data as never))
         add('depends-on-unpublished', where, `${target}/${id} is not public`);
     };
-    for (const m of typeof d.media === 'string' ? [d.media] : (d.media ?? []))
+    for (const m of [
+      ...(typeof d.media === 'string' ? [d.media] : (d.media ?? [])),
+      ...(d.gallery ?? []),
+    ])
       dependsOn('media', m);
     dependsOn('worlds', d.world);
     if (c === 'roadmap' || c === 'features') dependsOn('releases', d.release);

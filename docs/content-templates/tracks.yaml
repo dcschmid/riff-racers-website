@@ -6,6 +6,29 @@ name: '<Track name as in the game>'
 genre: '<genre label>'
 # The id the game uses (snake_case), for traceability.
 gameId: '<game_track_id>'
+# The game's own one-line description; also the meta description (50 to 160 characters).
+summary: '<50 to 160 characters>'
+# Optional: where and when the track is set.
+setting: '<time of day and landmark>'
+# Optional: the game's difficulty rating, 1 to 5.
+difficulty: 3
+# Optional named parts, each stated by the game's track docs. `note` is optional. Leave a list out when nothing is documented.
+sections:
+  - name: '<section>'
+hazards:
+  - name: '<hazard>'
+    note: '<short note>'
+jumps:
+  - name: '<jump>'
+    note: '<short note>'
+shortcuts:
+  - name: '<shortcut>'
+    note: '<short note>'
+pitLane:
+  name: '<pit lane name>'
+  note: '<short note>'
 # Optional: id of published media (a capture of this track).
 media: '<media-id>'
+# Optional: ids of published captures that each show one part of the track.
+gallery: []
 sources: ['<source-id>']

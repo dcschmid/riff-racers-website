@@ -1,7 +1,16 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ROUTES, getRoute, isContentRoute, matchRoute } from '../src/config/routes';
+import {
+  ROUTES,
+  contentPath,
+  fillPath,
+  getRoute,
+  isContentRoute,
+  matchRoute,
+  paramNames,
+  routeParams,
+} from '../src/config/routes';
 import type { SiteRoute } from '../src/config/routes';
 import { EXTERNAL_LINKS } from '../src/config/site';
 import {
@@ -97,7 +106,7 @@ describe('navigation', () => {
   });
 
   it('never includes planned routes even if they ask for navigation', () => {
-    const sneaky: SiteRoute = { ...getRoute('tracks'), nav: 'primary' };
+    const sneaky: SiteRoute = { ...getRoute('media'), nav: 'primary' };
     expect(getPrimaryNav([sneaky])).toEqual([]);
   });
 
@@ -134,7 +143,26 @@ describe('navigation', () => {
   });
 
   it('has no breadcrumbs for routes that are not ready', () => {
-    expect(getBreadcrumbs('/worlds/metal-world-1/tracks/')).toEqual([]);
+    expect(getBreadcrumbs('/media/')).toEqual([]);
+  });
+
+  it('builds the breadcrumbs of a track page from the real world, never from a placeholder', () => {
+    const trail = getBreadcrumbs('/worlds/metal-world-1/tracks/iron-chorus/', 'Iron Chorus', {
+      world: 'Metal World 1',
+    });
+    expect(trail).toEqual([
+      { label: 'Home', href: '/' },
+      { label: 'Worlds', href: '/worlds/' },
+      { label: 'Metal World 1', href: '/worlds/metal-world-1/' },
+      { label: 'Iron Chorus' },
+    ]);
+    for (const crumb of trail) expect(crumb.href ?? '').not.toContain('[');
+  });
+
+  it('refuses a breadcrumb for a content page above the current one when its name is missing', () => {
+    expect(() =>
+      getBreadcrumbs('/worlds/metal-world-1/tracks/iron-chorus/', 'Iron Chorus'),
+    ).toThrow(/label for the content route "world"/);
   });
 });
 
@@ -155,6 +183,20 @@ describe('status-aware primary action', () => {
     expect(matchRoute('/worlds/some-future-world/')?.id).toBe('world');
     expect(matchRoute('/worlds/')?.id).toBe('worlds');
     expect(matchRoute('/nothing/here/')).toBeUndefined();
+  });
+
+  it('matches and fills a route with two parameters', () => {
+    const track = getRoute('track');
+    expect(matchRoute('/worlds/metal-world-1/tracks/iron-chorus/')?.id).toBe('track');
+    expect(matchRoute('/worlds/metal-world-1/tracks/')).toBeUndefined();
+    expect(paramNames(track.path)).toEqual(['world', 'track']);
+    expect(routeParams(track, '/worlds/a-world/tracks/a-track/')).toEqual({
+      world: 'a-world',
+      track: 'a-track',
+    });
+    expect(contentPath(track, 'a-world', 'a-track')).toBe('/worlds/a-world/tracks/a-track/');
+    expect(() => contentPath(track, 'only-one')).toThrow(/needs 2/);
+    expect(() => fillPath(track.path, { world: 'x' })).toThrow(/No value for \[track\]/);
   });
 });
 

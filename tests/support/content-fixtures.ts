@@ -85,6 +85,8 @@ export function baseRaw(): RawSet {
         world: 'world-one',
         name: 'Track One',
         genre: 'Metal',
+        summary:
+          'The first track of the first world, written long enough to be a real meta description.',
         sources: ['ok-source'],
       },
       'track-two': {
@@ -93,6 +95,8 @@ export function baseRaw(): RawSet {
         world: 'world-one',
         name: 'Track Two',
         genre: 'Thrash',
+        summary:
+          'The second track of the first world, written long enough to be a real meta description.',
         sources: ['ok-source'],
       },
     },

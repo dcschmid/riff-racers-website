@@ -6,6 +6,8 @@ genre: '<genre label>'
 summary: '<one or two sentences>'
 # Meta description, 50 to 160 characters.
 description: '<50 to 160 characters>'
+# Optional: the look of the world, from the game's art direction.
+visualDirection: '<one or two sentences>'
 # Optional: the accent block in src/styles/worlds.css, for example `metal`.
 accent: '<accent-id>'
 # Optional: ids of published media shown on the page.

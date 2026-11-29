@@ -2,7 +2,7 @@
  * What the public site is allowed to contain, derived from content. Everything a route, sitemap or feed
  * needs goes through here, so a draft can never leak into any of them (see tests/content.test.ts).
  */
-import { ROUTES, contentPath, isContentRoute } from '../../config/routes';
+import { ROUTES, fillPath, isContentRoute } from '../../config/routes';
 import type { SiteRoute } from '../../config/routes';
 import { isPublic } from './rules';
 import type { ContentSet, Entry } from './schemas';
@@ -59,9 +59,21 @@ export function listPublicPages(
     } else if (route.content === 'worlds') {
       for (const world of publicEntries(set, 'worlds')) {
         pages.push({
-          path: contentPath(route, world.id),
+          path: fillPath(route.path, { world: world.id }),
           title: world.data.name,
           description: world.data.description,
+          kind: 'content',
+          routeId: route.id,
+        });
+      }
+    } else if (route.content === 'tracks') {
+      const worlds = new Set(publicEntries(set, 'worlds').map((w) => w.id));
+      for (const track of publicEntries(set, 'tracks')) {
+        if (!worlds.has(track.data.world)) continue;
+        pages.push({
+          path: fillPath(route.path, { world: track.data.world, track: track.id }),
+          title: track.data.name,
+          description: track.data.summary,
           kind: 'content',
           routeId: route.id,
         });

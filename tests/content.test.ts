@@ -142,6 +142,113 @@ describe('the real content', () => {
     }
   });
 
+  // The names, the order and the game ids of the five tracks, as the game's own registry
+  // (game/content/tracks.json, checked 2026-11-29) states them. The devlog article "Into the Cathedral" is
+  // about the track the game calls "Cathedral Circuit"; the game's name is the one shown.
+  const GAME_TRACKS = [
+    ['iron-chorus', 'Iron Chorus', 'iron_chorus', 2],
+    ['razorline-riot', 'Razorline Riot', 'razorline_riot', 4],
+    ['cathedral-circuit', 'Cathedral Circuit', 'cathedral_of_ash', 3],
+    ['thunderforge', 'Thunderforge', 'machine_reign', 4],
+    ['frostfire-run', 'Frostfire Run', 'frostfire_run', 5],
+  ] as const;
+
+  it('publishes the five Metal World 1 tracks with the game names, order, ids and difficulty', () => {
+    const tracks = publicEntries(set, 'tracks').filter((t) => t.data.world === 'metal-world-1');
+    expect(tracks.map((t) => [t.id, t.data.name, t.data.gameId, t.data.difficulty])).toEqual(
+      GAME_TRACKS.map((t) => [...t]),
+    );
+    expect(tracks.map((t) => t.data.order)).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('gives every track a complete, sourced profile: summary, setting, sections, a lead capture and three captures', () => {
+    for (const t of publicEntries(set, 'tracks')) {
+      expect(t.data.summary.length, t.id).toBeGreaterThanOrEqual(50);
+      expect(t.data.summary.length, t.id).toBeLessThanOrEqual(160);
+      expect(t.data.setting, t.id).toBeTruthy();
+      expect(t.data.sections.length, t.id).toBeGreaterThanOrEqual(5);
+      expect(t.data.jumps.length + t.data.shortcuts.length, t.id).toBeGreaterThan(0);
+      expect(t.data.pitLane, t.id).toBeDefined();
+      expect(t.data.media, t.id).toBeTruthy();
+      expect(t.data.gallery, t.id).toHaveLength(3);
+      expect(t.data.sources, t.id).toContain('game-tracks-registry');
+      expect(t.data.sources, t.id).toContain('game-world-track-docs');
+    }
+  });
+
+  it('has unique part names inside a track and unique track summaries', () => {
+    const summaries = new Set<string>();
+    for (const t of publicEntries(set, 'tracks')) {
+      for (const list of ['sections', 'hazards', 'jumps', 'shortcuts'] as const) {
+        const names = t.data[list].map((p) => p.name);
+        expect(new Set(names).size, `${t.id} ${list}`).toBe(names.length);
+      }
+      expect(summaries.has(t.data.summary), t.id).toBe(false);
+      summaries.add(t.data.summary);
+    }
+  });
+
+  it('shows every track capture with provenance, the owner approval and a recorded devlog source', () => {
+    for (const t of publicEntries(set, 'tracks')) {
+      for (const id of [t.data.media!, ...t.data.gallery]) {
+        const m = set.media.find((x) => x.id === id)!;
+        expect(m, `${t.id} ${id}`).toBeDefined();
+        expect(m.data.approval?.by, id).toBe('owner');
+        expect(
+          m.data.sources.some((s) => s.startsWith('devlog-captures-')),
+          id,
+        ).toBe(true);
+        expect(m.data.alt, id).toContain(t.data.name.split(' ')[0]);
+        expect(m.data.alt.length, id).toBeGreaterThan(40);
+      }
+    }
+  });
+
+  it('does not describe layout changes as shipped: no redesign, rebuild or sprint wording in public track text', () => {
+    const text = JSON.stringify(publicEntries(set, 'tracks').map((t) => t.data));
+    expect(text).not.toMatch(/redesign|rebuil|sprint|v2|polish/i);
+  });
+
+  it('gives a further world its own pages without any code change, and never a draft one', () => {
+    const second = {
+      worlds: {
+        'world-two': {
+          publish: 'published',
+          order: 2,
+          name: 'World Two',
+          genre: 'Funk',
+          summary: 'The second world.',
+          description:
+            'World Two is the second world, with tracks that each have their own genre flavour.',
+          sources: ['ok-source'],
+        },
+      },
+      tracks: {
+        'other-track': {
+          publish: 'published',
+          order: 1,
+          world: 'world-two',
+          name: 'Other Track',
+          genre: 'Funk',
+          summary:
+            'A track of the second world, written long enough to be a real meta description.',
+          sources: ['ok-source'],
+        },
+      },
+    };
+    const paths = (overrides: Parameters<typeof build>[0]) =>
+      listPublicPages(build(overrides)).map((p) => p.path);
+    expect(paths(second)).toEqual(
+      expect.arrayContaining(['/worlds/world-two/', '/worlds/world-two/tracks/other-track/']),
+    );
+    const draftWorld = {
+      ...second,
+      worlds: { 'world-two': { ...second.worlds['world-two'], publish: 'draft' } },
+    };
+    expect(paths(draftWorld)).not.toContain('/worlds/world-two/tracks/other-track/');
+    expect(paths(draftWorld)).not.toContain('/worlds/world-two/');
+  });
+
   it('has no karts yet: none is approved for the public site', () => {
     expect(set.karts).toEqual([]);
   });
@@ -249,12 +356,59 @@ describe('the real content', () => {
         '/roadmap/',
         '/worlds/',
         '/worlds/metal-world-1/',
+        '/worlds/metal-world-1/tracks/cathedral-circuit/',
+        '/worlds/metal-world-1/tracks/frostfire-run/',
+        '/worlds/metal-world-1/tracks/iron-chorus/',
+        '/worlds/metal-world-1/tracks/razorline-riot/',
+        '/worlds/metal-world-1/tracks/thunderforge/',
       ].sort(),
     );
   });
 });
 
 describe('references and identity (criterion 1)', () => {
+  it('rejects track captures that do not exist or are not public', () => {
+    expect(codes(check({ tracks: { 'track-one': { gallery: ['no-such-media'] } } }))).toContain(
+      'ref-missing',
+    );
+    expect(codes(check({ tracks: { 'track-one': { media: 'no-such-media' } } }))).toContain(
+      'ref-missing',
+    );
+    expect(
+      codes(
+        check({
+          media: { shot: { publish: 'draft' } },
+          tracks: { 'track-one': { gallery: ['shot'] } },
+        }),
+      ),
+    ).toContain('depends-on-unpublished');
+  });
+
+  it('rejects an invalid track profile: short summary, difficulty out of range, empty part name', () => {
+    expect(() => check({ tracks: { 'track-one': { summary: 'Too short.' } } })).toThrow();
+    expect(() => check({ tracks: { 'track-one': { difficulty: 6 } } })).toThrow();
+    expect(() => check({ tracks: { 'track-one': { difficulty: 0 } } })).toThrow();
+    expect(() => check({ tracks: { 'track-one': { jumps: [{ name: '' }] } } })).toThrow();
+    expect(() => check({ tracks: { 'track-one': { speed: 'fast' } } })).toThrow();
+  });
+
+  it('reads the parts of a track like any other public text: no availability claim, no date', () => {
+    expect(
+      codes(
+        check({
+          tracks: { 'track-one': { shortcuts: [{ name: 'Cut', note: 'Play now on itch.io.' }] } },
+        }),
+      ),
+    ).toContain('availability-claim');
+    expect(
+      codes(
+        check({
+          tracks: { 'track-one': { jumps: [{ name: 'Leap', note: 'Added in October 2026.' }] } },
+        }),
+      ),
+    ).toContain('date-in-copy');
+  });
+
   it('rejects a reference to something that does not exist', () => {
     expect(codes(check({ tracks: { 'track-one': { world: 'no-such-world' } } }))).toContain(
       'ref-missing',
@@ -325,6 +479,8 @@ describe('references and identity (criterion 1)', () => {
           world: 'world-two',
           name: 'Other Track',
           genre: 'Funk',
+          summary:
+            'A track of the second world, written long enough to be a real meta description.',
           sources: ['ok-source'],
         },
       },

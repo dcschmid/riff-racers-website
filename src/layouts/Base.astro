@@ -27,9 +27,18 @@ interface Props {
   noindex?: boolean;
   /** Name of the current page when it comes from content (a world's name), for the breadcrumb. */
   crumbLabel?: string;
+  /** Names of the content pages above this one, by route id (`{ world: 'Metal World 1' }`), for the breadcrumb. */
+  crumbLabels?: Record<string, string>;
 }
 
-const { title, description, canonical = true, noindex = false, crumbLabel } = Astro.props;
+const {
+  title,
+  description,
+  canonical = true,
+  noindex = false,
+  crumbLabel,
+  crumbLabels,
+} = Astro.props;
 const pathname = normalizePath(Astro.url.pathname);
 
 // Social image: the owner's key-art banner centred on a 1200x630 card, nothing cropped. The file, its alt text
@@ -47,7 +56,7 @@ const meta = buildMeta({
   imageUrl: new URL(social.src, SITE.url).href,
   imageAlt,
 });
-const crumbs = getBreadcrumbs(pathname, crumbLabel);
+const crumbs = getBreadcrumbs(pathname, crumbLabel, crumbLabels);
 // Analytics exist only when a Fathom site ID is configured; the style guide never gets them.
 const analyticsSiteId = noindex ? null : getFathomSiteId();
 // The browser chrome colour must be a literal; derive it from the tokens so it cannot drift.

@@ -31,7 +31,7 @@ export interface SiteRoute {
   /** Parent route id, for breadcrumbs. */
   readonly parent?: string;
   /** Set on routes generated from a content collection; title and description come from the entry. */
-  readonly content?: 'worlds';
+  readonly content?: 'worlds' | 'tracks';
   /** Why it is not ready, and what unblocks it. Required unless ready. */
   readonly reason?: string;
 }
@@ -77,16 +77,13 @@ export const ROUTES: readonly SiteRoute[] = [
     content: 'worlds',
   },
   {
-    id: 'tracks',
-    path: '/worlds/[world]/tracks/',
-    label: 'Tracks',
-    title: 'Tracks',
-    description: 'Individual track pages.',
-    status: 'planned',
+    id: 'track',
+    path: '/worlds/[world]/tracks/[track]/',
+    label: 'Track',
+    status: 'ready',
     nav: null,
     parent: 'world',
-    reason:
-      'Per-track pages need approved captures and track facts per track. The five track names are listed on the world page.',
+    content: 'tracks',
   },
   {
     id: 'drivers',
@@ -187,7 +184,38 @@ export function matchRoute(path: string): SiteRoute | undefined {
   );
 }
 
-/** Concrete path of a content route for one entry id. */
-export function contentPath(route: SiteRoute, id: string): string {
-  return route.path.replace(/\[[a-z-]+\]/, id);
+const PARAM = /\[([a-z-]+)\]/g;
+
+/** The parameter names of a pattern, in order: `/worlds/[world]/tracks/[track]/` -> `['world', 'track']`. */
+export function paramNames(path: string): string[] {
+  return [...path.matchAll(PARAM)].map((m) => m[1] as string);
+}
+
+/** The parameter values of a concrete path that fits the route's pattern. Empty for a static route. */
+export function routeParams(route: SiteRoute, path: string): Record<string, string> {
+  const want = route.path.split('/');
+  const got = path.split('/');
+  const params: Record<string, string> = {};
+  want.forEach((segment, i) => {
+    const name = /^\[([a-z-]+)\]$/.exec(segment)?.[1];
+    if (name) params[name] = got[i] ?? '';
+  });
+  return params;
+}
+
+/** Fill a pattern with named values. A missing value is an error, so no `[placeholder]` ever becomes a link. */
+export function fillPath(path: string, params: Readonly<Record<string, string>>): string {
+  return path.replace(PARAM, (_, name: string) => {
+    const value = params[name];
+    if (value === undefined) throw new Error(`No value for [${name}] in ${path}`);
+    return value;
+  });
+}
+
+/** Concrete path of a content route: one id per parameter, in the order of the pattern. */
+export function contentPath(route: SiteRoute, ...ids: string[]): string {
+  const names = paramNames(route.path);
+  if (ids.length !== names.length)
+    throw new Error(`${route.path} needs ${names.length} id(s), got ${ids.length}`);
+  return fillPath(route.path, Object.fromEntries(names.map((name, i) => [name, ids[i] as string])));
 }

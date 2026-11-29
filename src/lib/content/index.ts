@@ -80,6 +80,31 @@ export async function getTracksWithMedia(worldId: string) {
   );
 }
 
+/** Every published track whose world is published, in world and track order. */
+export async function getAllTracks(): Promise<Entry<'tracks'>[]> {
+  const set = await loadContent();
+  const worlds = publicEntries(set, 'worlds');
+  return worlds.flatMap((world) =>
+    publicEntries(set, 'tracks').filter((t) => t.data.world === world.id),
+  );
+}
+
+/** One published track with its world and its neighbours inside the world (for previous and next links). */
+export async function getTrackContext(worldId: string, trackId: string) {
+  const world = await getWorld(worldId);
+  const tracks = await getTracks(worldId);
+  const index = tracks.findIndex((t) => t.id === trackId);
+  const track = tracks[index];
+  if (!track) throw new Error(`No published track "${trackId}" in world "${worldId}"`);
+  return {
+    world,
+    track,
+    previous: tracks[index - 1],
+    next: tracks[index + 1],
+    count: tracks.length,
+  };
+}
+
 export const getDrivers = async () => publicEntries(await loadContent(), 'drivers');
 
 export const getFeatures = async () => publicEntries(await loadContent(), 'features');

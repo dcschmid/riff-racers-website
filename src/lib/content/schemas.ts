@@ -96,10 +96,15 @@ export const worldSchema = z.strictObject({
   description: z.string().trim().min(50).max(160),
   /** Name of the accent block in src/styles/worlds.css (for example `metal`). Optional: no accent means the core look. */
   accent: idSchema.optional(),
+  /** The look of the world, from the game's art direction. Optional. */
+  visualDirection: text(300).optional(),
   /** Media shown on the world page (ids of published media). */
   media: z.array(idSchema).default([]),
   sources,
 });
+
+/** A named part of a track (a section, hazard, jump, shortcut or the pit lane) with an optional short note. */
+const trackPart = z.strictObject({ name: text(60), note: text(120).optional() });
 
 export const trackSchema = z.strictObject({
   publish,
@@ -113,8 +118,22 @@ export const trackSchema = z.strictObject({
     .string()
     .regex(/^[a-z0-9]+(?:_[a-z0-9]+)*$/)
     .optional(),
-  /** Id of a published capture of this track. */
+  /** What the track is, in one sentence; also its meta description. The game's own one-line description. */
+  summary: z.string().trim().min(50).max(160),
+  /** Where and when the track is set, for example the time of day and the landmark. */
+  setting: text(100).optional(),
+  /** The game's difficulty rating for the track, 1 (easiest) to 5. */
+  difficulty: z.number().int().min(1).max(5).optional(),
+  /** Named parts, each stated by the game's track docs. Leave a list empty when nothing is documented. */
+  sections: z.array(trackPart).default([]),
+  hazards: z.array(trackPart).default([]),
+  jumps: z.array(trackPart).default([]),
+  shortcuts: z.array(trackPart).default([]),
+  pitLane: trackPart.optional(),
+  /** Id of a published capture of this track (the lead image). */
   media: idSchema.optional(),
+  /** More captures, each showing one part of the track (ids of published media). */
+  gallery: z.array(idSchema).default([]),
   sources,
 });
 
