@@ -28,4 +28,6 @@ export const collections = {
   roadmap: collection('roadmap'),
   media: collection('media'),
   faqs: collection('faqs'),
+  devlog: collection('devlog'),
+  changelog: collection('changelog'),
 };
