@@ -1,12 +1,10 @@
-{
-  kind: game-config,
-  title: Difficulty tiers,
-  location: docs/difficulty.md and game/content/foundation/difficulties.json,
-  repo: riff-racers,
-  checkedOn: '2026-11-29',
-  sourceDate: '2026-11-18',
-  status: verified,
-  summary: 'Five tiers (Warm-Up,
-    Opening Act, Headliner, Encore, Legendary Set) with 3, 5, 7, 9 and 11 laps and twelve racers on every tier.
-    The configuration file and the doc agree.',
-}
+kind: game-config
+title: Difficulty tiers
+location: docs/difficulty.md and game/content/foundation/difficulties.json
+repo: riff-racers
+checkedOn: '2026-11-29'
+sourceDate: '2026-11-18'
+status: verified
+summary: >-
+  Five tiers (Warm-Up, Opening Act, Headliner, Encore, Legendary Set) with 3, 5, 7, 9 and 11 laps and twelve racers
+  on every tier. The configuration file and the doc agree.

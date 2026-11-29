@@ -1,9 +1,8 @@
-{
-  kind: owner-statement,
-  title: Owner approval of more captures,
-  location: 'Owner message, 2026-11-29',
-  checkedOn: '2026-11-29',
-  status: verified,
-  summary: 'The owner said more captures may be used on the site, including captures of the tracks.
-    Used: one capture per track from the BrimFrame devlog assets, unchanged.',
-}
+kind: owner-statement
+title: Owner approval of more captures
+location: Owner message, 2026-11-29
+checkedOn: '2026-11-29'
+status: verified
+summary: >-
+  The owner said more captures may be used on the site, including captures of the tracks. Used: one capture per
+  track from the BrimFrame devlog assets, unchanged.
