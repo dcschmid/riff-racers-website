@@ -1,0 +1,206 @@
+---
+/** One page per published driver: portrait, nickname, genre, short biography, the fixed kart and the status. */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import FeatureBlock from '../../components/ui/FeatureBlock.astro';
+import Heading from '../../components/ui/Heading.astro';
+import MediaFrame from '../../components/ui/MediaFrame.astro';
+import StatusLabel from '../../components/ui/StatusLabel.astro';
+import { contentPath, getRoute } from '../../config/routes';
+import { getCopy, getDriverContext, getDrivers } from '../../lib/content';
+import { driverDescription, driverTitle } from '../../lib/content/driver-meta';
+
+export async function getStaticPaths() {
+  return (await getDrivers()).map((driver) => ({ params: { driver: driver.id } }));
+}
+
+const { driver: driverId } = Astro.params;
+const { driver, kart, portrait, kartImage, previous, next, count } = await getDriverContext(
+  driverId as string,
+);
+const data = driver.data;
+const [status, scopeNote, artNote, pairing, handling, imageNote] = await Promise.all([
+  getCopy('driver-status'),
+  getCopy('alpha-driver-note'),
+  getCopy('drivers-art-note'),
+  getCopy('kart-pairing'),
+  getCopy('kart-handling'),
+  getCopy('kart-image-note'),
+]);
+const driverRoute = getRoute('driver');
+const pathOf = (id: string) => contentPath(driverRoute, id);
+const paragraphs = data.summary?.split('\n\n') ?? [];
+---
+
+<Base title={driverTitle(data)} description={driverDescription(data)} crumbLabel={data.name}>
+  <div class="pad profile">
+    {portrait && (
+      <Image
+        class="profile__portrait"
+        src={portrait.image}
+        width={384}
+        height={512}
+        sizes="(min-width: 40rem) 24rem, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        alt={portrait.entry.data.alt}
+      />
+    )}
+    <div class="profile__text">
+      <p class="label">
+        Driver {data.order} of {count}
+      </p>
+      <Heading level={1} size="display">
+        {data.name}
+      </Heading>
+      {data.epithet && <p class="label epithet">{data.epithet}</p>}
+      {paragraphs.map((paragraph) => (
+        <p class="lead">{paragraph}</p>
+      ))}
+      <dl class="facts">
+        {data.genre && (
+          <>
+            <dt class="label">Music style</dt>
+            <dd>{data.genre}</dd>
+          </>
+        )}
+        {kart && (
+          <>
+            <dt class="label">Kart</dt>
+            <dd>{kart.data.name}</dd>
+          </>
+        )}
+      </dl>
+      <p>
+        <StatusLabel status="planned">In the development build</StatusLabel>
+      </p>
+      <p>{status}</p>
+      <p>{scopeNote}</p>
+      <p>{artNote}</p>
+    </div>
+  </div>
+
+  <div class="pad sections">
+    {kart && (
+      <FeatureBlock label="Kart" heading={kart.data.name}>
+        <p>{pairing}</p>
+        <p>{handling}</p>
+        {kartImage ? (
+          <MediaFrame caption={kartImage.entry.data.caption} credit={kartImage.entry.data.credit}>
+            <Image
+              src={kartImage.image}
+              widths={[480, 800]}
+              sizes="(min-width: 64rem) 40rem, 100vw"
+              alt={kartImage.entry.data.alt}
+            />
+          </MediaFrame>
+        ) : (
+          <>
+            <p>
+              <StatusLabel status="blocked">Kart image not available</StatusLabel>
+            </p>
+            <p>{imageNote}</p>
+          </>
+        )}
+      </FeatureBlock>
+    )}
+
+    <FeatureBlock label="More" heading="Keep going">
+      <nav aria-label="Drivers">
+        <ul class="plain">
+          {previous && (
+            <li>
+              Previous driver: <a href={pathOf(previous.id)}>{previous.data.name}</a>
+            </li>
+          )}
+          {next && (
+            <li>
+              Next driver: <a href={pathOf(next.id)}>{next.data.name}</a>
+            </li>
+          )}
+          <li>
+            <a href={getRoute('drivers').path}>All {count} drivers</a>
+          </li>
+        </ul>
+      </nav>
+      <ul class="plain">
+        <li>
+          <a href={getRoute('roadmap').path}>Roadmap</a>: Alpha, Beta and a final demo
+        </li>
+        <li>
+          <a href={getRoute('download').path}>Download</a>: the current release status
+        </li>
+      </ul>
+    </FeatureBlock>
+  </div>
+</Base>
+
+<style>
+  .profile {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-6);
+    align-items: start;
+  }
+  .profile__portrait {
+    width: 100%;
+    max-width: 24rem;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    background: var(--color-surface);
+    border-top: var(--edge-width) solid var(--color-border-strong);
+  }
+  .profile__text {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+  .profile__text p {
+    margin: 0;
+  }
+  .profile__text :global(h1) {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: var(--step-3);
+  }
+  .epithet {
+    color: var(--world-accent-text, var(--color-text-muted));
+  }
+  .lead {
+    max-width: var(--measure);
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: var(--leading-snug);
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    padding-block: var(--space-3);
+    border-block: var(--border-width) solid var(--color-border);
+  }
+  .facts dd {
+    margin: 0;
+  }
+  .sections {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .plain {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    .profile {
+      grid-template-columns: 24rem minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+    .profile__text :global(h1) {
+      font-size: var(--step-4);
+    }
+  }
+</style>

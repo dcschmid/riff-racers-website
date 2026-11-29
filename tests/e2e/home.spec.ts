@@ -410,3 +410,150 @@ test.describe('music worlds and track pages', () => {
     }
   });
 });
+
+// A07: the driver directory and the twelve driver pages.
+const DRIVERS = [
+  ['mika-blaze', 'Mika Blaze', 'Hard Rock Kart'],
+  ['kira-pulse', 'Kira Pulse', 'Pulse Kart'],
+  ['tex-rivers', 'Tex Rivers', 'Backroad Kart'],
+  ['nia-solara', 'Nia Solara', 'Indie Pop Kart'],
+  ['rhythm-kaur', 'Rhythm Kaur', 'Dance Fusion Kart'],
+  ['zoe-volt', 'Zoe Volt', 'Drum & Bass Kart'],
+  ['jax-monroe', 'Jax Monroe', 'Punk Rock Kart'],
+  ['luca-moretti', 'Luca Moretti', 'Italo Disco Kart'],
+  ['leo-cruz', 'Leo Cruz', 'Latin Pop Kart'],
+  ['sage-chen', 'Sage Chen', 'Lo-fi Kart'],
+  ['valen-koa', 'Valen Koa', 'Percussion Kart'],
+  ['imani-reed', 'Imani Reed', 'Neo Soul Kart'],
+] as const;
+
+test.describe('driver directory and driver pages', () => {
+  test('the directory lists twelve unique drivers with their kart and a link to each page', async ({
+    page,
+  }) => {
+    await page.goto('/drivers/');
+    const cards = page.locator('main .driver');
+    await expect(cards).toHaveCount(12);
+    for (const [id, name, kart] of DRIVERS) {
+      const card = cards.filter({ hasText: name });
+      await expect(card, name).toHaveCount(1);
+      await expect(card.locator(`a[href="/drivers/${id}/"]`)).toHaveText(name);
+      await expect(card.getByText(`Kart: ${kart}`)).toBeVisible();
+    }
+    // Twelve different portraits (the src attribute is set for lazy images that are not loaded yet).
+    const sources = await page
+      .locator('main .driver img')
+      .evaluateAll((els) => els.map((el) => (el as HTMLImageElement).getAttribute('src') ?? ''));
+    expect(new Set(sources).size).toBe(12);
+    await expect(page.getByText('Each driver has one fixed kart.')).toBeVisible();
+  });
+
+  for (const [id, name, kart] of DRIVERS) {
+    test(`${name}: breadcrumbs, portrait, kart and honest status`, async ({ page }) => {
+      await page.goto(`/drivers/${id}/`);
+      const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
+      await expect(crumbs.getByRole('link', { name: 'Drivers' })).toHaveAttribute(
+        'href',
+        '/drivers/',
+      );
+      await expect(crumbs.locator('[aria-current="page"]')).toHaveText(name);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+      const portrait = page.locator('main img').first();
+      expect(await portrait.getAttribute('alt')).toContain(name);
+      expect(await portrait.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+      await expect(page.getByRole('heading', { level: 2, name: kart })).toBeVisible();
+      // No kart image exists yet, and the page says so instead of showing a stand-in.
+      await expect(page.getByText('Kart image not available')).toBeVisible();
+      await expect(page.locator('main img')).toHaveCount(1);
+      // Status: development build only, Alpha not available, Alpha membership not confirmed.
+      await expect(page.getByText('The Alpha is not available yet.')).toBeVisible();
+      await expect(
+        page.getByText('Whether this driver is part of the Alpha is not confirmed.'),
+      ).toBeVisible();
+      await expect(page.getByText('The driver art is still a work in progress.')).toBeVisible();
+    });
+  }
+
+  test('drivers link to their neighbours in roster order and back to the directory', async ({
+    page,
+  }) => {
+    await page.goto('/drivers/mika-blaze/');
+    await expect(page.getByText('Previous driver:')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Kira Pulse' }).click();
+    await expect(page).toHaveURL(/\/drivers\/kira-pulse\/$/);
+    await expect(page.getByText('Previous driver:')).toContainText('Mika Blaze');
+    await expect(page.getByText('Next driver:')).toContainText('Tex Rivers');
+    await page.goto('/drivers/imani-reed/');
+    await expect(page.getByText('Next driver:')).toHaveCount(0);
+    await page.getByRole('link', { name: 'All 12 drivers' }).click();
+    await expect(page).toHaveURL(/\/drivers\/$/);
+  });
+
+  test('is usable with the keyboard alone: tab reaches a driver link and Enter opens the page', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/drivers/');
+    await page.locator('main a[href="/drivers/mika-blaze/"]').focus();
+    await expect(page.locator('main a[href="/drivers/mika-blaze/"]')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/drivers\/mika-blaze\/$/);
+    // On the page the previous/next links and the directory link are real links in the tab order.
+    await page.getByRole('link', { name: 'Kira Pulse' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/drivers\/kira-pulse\/$/);
+  });
+
+  test('works without JavaScript and has unique titles, descriptions and canonicals', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const [id, name] of DRIVERS) {
+      await page.goto(`/drivers/${id}/`);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(name);
+      const title = await page.title();
+      const description =
+        (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
+      expect(titles.has(title), title).toBe(false);
+      expect(descriptions.has(description), description).toBe(false);
+      titles.add(title);
+      descriptions.add(description);
+      expect(description.length).toBeGreaterThanOrEqual(50);
+      expect(description.length).toBeLessThanOrEqual(160);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `https://riff-racers.brimframe.de/drivers/${id}/`,
+      );
+    }
+    await context.close();
+  });
+
+  test('has no filter, configurator or script on the driver pages, and no invented traits', async ({
+    page,
+  }) => {
+    for (const path of ['/drivers/', '/drivers/mika-blaze/']) {
+      await page.goto(path);
+      await expect(
+        page.locator('main select, main [role="tablist"], main input[type="search"], main canvas'),
+      ).toHaveCount(0);
+      const text = (await page.locator('main').innerText()).toLowerCase();
+      expect(text, path).not.toMatch(/rival|weakness|strength|top speed|acceleration|stats?\b/);
+    }
+  });
+
+  test('a driver page keeps one column and no horizontal scroll on a small phone', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const [id] of DRIVERS) {
+      await page.goto(`/drivers/${id}/`);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        id,
+      ).toBeLessThanOrEqual(320);
+    }
+  });
+});

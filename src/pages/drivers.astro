@@ -4,15 +4,19 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Heading from '../components/ui/Heading.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
-import { getRoute } from '../config/routes';
-import { getCopy, getDrivers, getMedia } from '../lib/content';
+import { contentPath, getRoute } from '../config/routes';
+import { getCopy, getDrivers, getKarts, getMedia } from '../lib/content';
 
 const route = getRoute('drivers');
-const [intro, artNote, drivers] = await Promise.all([
+const driverRoute = getRoute('driver');
+const [intro, artNote, pairing, drivers, karts] = await Promise.all([
   getCopy('drivers-intro'),
   getCopy('drivers-art-note'),
+  getCopy('kart-pairing'),
   getDrivers(),
+  getKarts(),
 ]);
+const kartOf = (driverId: string) => karts.find((k) => k.data.driver === driverId);
 const portraits = await Promise.all(
   drivers.map((d) => (d.data.media ? getMedia(d.data.media) : undefined)),
 );
@@ -28,6 +32,7 @@ const portraits = await Promise.all(
       <StatusLabel status="planned">Work in progress</StatusLabel>
     </p>
     <p class="note">{artNote}</p>
+    <p class="note">{pairing}</p>
   </div>
   <div class="pad">
     <ol class="field">
@@ -45,10 +50,13 @@ const portraits = await Promise.all(
           )}
           <div class="driver__text">
             <Heading level={2} size="md">
-              {driver.data.name}
+              <a href={contentPath(driverRoute, driver.id)}>{driver.data.name}</a>
             </Heading>
             {driver.data.epithet && <p class="label">{driver.data.epithet}</p>}
             {driver.data.genre && <p class="driver__genre">{driver.data.genre}</p>}
+            {kartOf(driver.id) && (
+              <p class="driver__kart label">Kart: {kartOf(driver.id)?.data.name}</p>
+            )}
             {driver.data.summary?.split('\n\n').map((paragraph) => (
               <p>{paragraph}</p>
             ))}
@@ -98,6 +106,9 @@ const portraits = await Promise.all(
   }
   .driver__text p {
     margin: 0;
+  }
+  .driver__kart {
+    color: var(--color-text-muted);
   }
   .driver__genre {
     color: var(--color-text-muted);

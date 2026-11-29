@@ -148,7 +148,7 @@ const datesConfirmed = roadmap.some((item) => item.data.targetDate !== null);
                 alt=""
               />
             )}
-            <span>{driver.data.name}</span>
+            <a href={contentPath(getRoute('driver'), driver.id)}>{driver.data.name}</a>
           </li>
         ))}
       </ol>
