@@ -1,0 +1,63 @@
+---
+/**
+ * MediaFrame: a figure for approved game media. Pass an <img>/<Image> with real `alt`
+ * text in the default slot. `placeholder` renders a labelled empty frame instead; it makes
+ * the missing-asset state visible and must never stand in for a real capture on a public page.
+ * `credit` records provenance next to the media.
+ */
+interface Props {
+  ratio?: '16/9' | '4/3' | '1/1';
+  caption?: string;
+  credit?: string;
+  placeholder?: boolean;
+}
+
+const { ratio = '16/9', caption, credit, placeholder = false } = Astro.props;
+---
+
+<figure class="frame">
+  <div class="frame__media" style={`aspect-ratio: ${ratio}`}>
+    {placeholder ? (
+      <p class="label frame__placeholder">Placeholder: no approved capture yet</p>
+    ) : (
+      <slot />
+    )}
+  </div>
+  {(caption || credit) && (
+    <figcaption class="frame__caption">
+      {caption && <span>{caption}</span>}
+      {credit && <span class="label">Credit: {credit}</span>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .frame {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .frame__media {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border-strong);
+    background: var(--color-bg);
+  }
+  .frame__media :global(img),
+  .frame__media :global(video) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .frame__placeholder {
+    padding: var(--space-4);
+    text-align: center;
+  }
+  .frame__caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,26 @@
+/*
+ * World accent layer: content-level accents for individual music worlds.
+ *
+ * A world may set ONLY these properties; everything else (type, spacing, neutrals, shape,
+ * layout, motion) stays the core brand. tests/tokens.test.ts enforces the allow-list and
+ * verifies contrast for every world.
+ *
+ *   --world-accent       fill colour (buttons, bars)
+ *   --world-on-accent    text/icon colour on that fill (>= 4.5:1)
+ *   --world-accent-text  accent used as text or line on bg/surface (>= 4.5:1)
+ *   --world-texture      optional background-image value; `none` until an approved asset exists
+ *
+ * Apply with data-world="<id>" on a section, never on <html> or <body>.
+ */
+
+/*
+ * Metal World 1. Accent is the game's own Metal theme accent (game/content/ui_themes.lua,
+ * world "metal": accent 1, .22, .045 = #ff380b). The theme's secondary (#ff7a14) and
+ * background (#1b1d37) are not used yet. Textures: none until approved art exists.
+ */
+[data-world='metal'] {
+  --world-accent: #ff380b;
+  --world-on-accent: #0b0b12;
+  --world-accent-text: #ff380b;
+  --world-texture: none;
+}

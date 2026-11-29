@@ -1,0 +1,53 @@
+---
+/**
+ * Heading: semantic level and visual size are separate. Level follows document outline,
+ * size follows content rank. Display face is uppercase condensed; `sm` switches to the
+ * body face for in-text subheads.
+ */
+interface Props {
+  level: 1 | 2 | 3 | 4 | 5 | 6;
+  size?: 'display' | 'xl' | 'lg' | 'md' | 'sm';
+  id?: string;
+}
+
+const { level, size = level === 1 ? 'display' : level === 2 ? 'lg' : 'md', id } = Astro.props;
+const Tag = `h${level}` as const;
+---
+
+<Tag class:list={['heading', `heading--${size}`]} id={id}>
+  <slot />
+</Tag>
+
+<style>
+  .heading {
+    margin: 0;
+    font-family: var(--font-display-stack);
+    font-style: italic;
+    font-weight: 900;
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--color-text);
+  }
+  .heading--display {
+    font-size: var(--step-4);
+    line-height: var(--leading-display);
+  }
+  .heading--xl {
+    font-size: var(--step-3);
+    line-height: 1;
+  }
+  .heading--lg {
+    font-size: var(--step-2);
+  }
+  .heading--md {
+    font-size: var(--step-1);
+  }
+  .heading--sm {
+    font-family: var(--font-body-stack);
+    font-size: var(--step-0);
+    font-style: normal;
+    font-weight: 700;
+    text-transform: none;
+  }
+</style>

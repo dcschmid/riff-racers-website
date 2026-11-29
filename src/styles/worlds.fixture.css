@@ -1,0 +1,11 @@
+/*
+ * TEST FIXTURE ONLY. Not a planned world and never used in public pages. It exists to
+ * prove that a different world can be added without touching the core system. Imported
+ * by the style guide page only.
+ */
+[data-world='fixture'] {
+  --world-accent: #b6e83a;
+  --world-on-accent: #0b0b12;
+  --world-accent-text: #b6e83a;
+  --world-texture: none;
+}

@@ -1,0 +1,134 @@
+/*
+ * Riff Racers design tokens (source of truth). Dark only: the game UI and the itch.io page
+ * are dark-native, and a light theme would be an unbranded invention.
+ *
+ * Provenance of the values (see docs/brand-audit.md):
+ *   - surfaces, text, border: the itch.io page theme (brimframe.itch.io/riff-racers)
+ *   - accent coral: the itch.io accent (owner decision, 2026-11-29)
+ *   - amber focus, cyan info, pink/orange/cyan brand trio, status colours: the game's
+ *     genre-neutral Core tokens (game/ui/common/tokens.lua), converted to hex
+ *
+ * Three tiers:
+ *   1. Primitives  --p-*       raw values, no meaning. Only the semantic tier may use them.
+ *   2. Semantic    --color-*   meaning. Components and pages use ONLY this tier.
+ *   3. World layer --world-*   optional per-world accent, see worlds.css.
+ *
+ * tests/tokens.test.ts parses this file, so keep declarations one per line and use hex.
+ * Contrast pairs are verified there (WCAG 2.2 AA).
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- 1. Primitives -------------------------------------------------- */
+  /* night: violet-black neutrals from the itch.io theme */
+  --p-night-950: #0b0b12;
+  --p-night-900: #17141f;
+  --p-night-800: #2e2b36;
+  --p-night-700: #3a344a;
+  --p-night-400: #8a849c;
+  --p-night-200: #b3b1bd;
+  --p-night-50: #f2f2f5;
+  /* itch.io accent: links, primary actions */
+  --p-coral-500: #ff5a5f;
+  /* game Core roles */
+  --p-cyan-400: #5de4ff;
+  --p-amber-300: #ffd166;
+  --p-ok-300: #80f2a6;
+  --p-stop-300: #ff8b91;
+  /* logo / brand trio: decorative only (waveform, key-art echoes); never carries meaning */
+  --p-brand-cyan: #0ad9ff;
+  --p-brand-pink: #ff0fa6;
+  --p-brand-orange: #ff7a14;
+
+  /* ---- 2. Semantic color ---------------------------------------------- */
+  --color-bg: var(--p-night-950);
+  --color-surface: var(--p-night-900);
+  --color-raised: var(--p-night-800);
+  --color-text: var(--p-night-50);
+  --color-text-muted: var(--p-night-200);
+  /* decorative dividers only; never the sole boundary of a control */
+  --color-border: var(--p-night-700);
+  /* control boundaries and meaningful lines (>= 3:1) */
+  --color-border-strong: var(--p-night-400);
+  --color-focus: var(--p-amber-300);
+  --color-status-ok: var(--p-ok-300);
+  --color-status-info: var(--p-cyan-400);
+  --color-status-stop: var(--p-stop-300);
+  --color-brand-cyan: var(--p-brand-cyan);
+  --color-brand-pink: var(--p-brand-pink);
+  --color-brand-orange: var(--p-brand-orange);
+
+  /* ---- Typography ------------------------------------------------------ */
+  /* One family (Lato), as in the game UI and on itch.io: 400 text, 700 emphasis,
+     900 italic display. --font-lato is injected by the Astro Fonts API. */
+  --font-display-stack: var(--font-lato);
+  --font-body-stack: var(--font-lato);
+  --step--1: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.625rem, 1.4rem + 1vw, 2.25rem);
+  --step-3: clamp(2.25rem, 1.8rem + 2vw, 3.25rem);
+  --step-4: clamp(2.75rem, 2rem + 3.6vw, 4.75rem);
+  --leading-display: 0.95;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-label: 0.14em;
+  --measure: 62ch;
+
+  /* ---- Spacing (4px base, named by step) ------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  /* Breakpoints cannot be custom properties; the only allowed values are 40rem and
+     64rem (enforced in tests/tokens.test.ts). Components prefer container queries. */
+  --layout-max: 64rem;
+  --layout-gutter: clamp(1rem, 4vw, 2rem);
+  --layout-rail: 9rem;
+  --header-h: 3.5rem;
+
+  /* ---- Shape ------------------------------------------------------------ */
+  --radius-control: 0.125rem;
+  --border-width: 2px;
+  --edge-width: 4px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --target-min: 2.75rem;
+  --shadow-lift: 0.25rem 0.25rem 0 var(--color-text);
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 1600ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+}
+
+/*
+ * Accent trio: a world may replace these (see worlds.css). Declared on :root AND on
+ * [data-world] on purpose: custom properties substitute var() where they are declared and
+ * then inherit the resolved value, so a world set on a descendant would otherwise never
+ * reach --color-accent. Core accent = the itch.io coral. Text on the fill is ink, not white
+ * (white on coral is 3.05:1; ink is 6.42:1).
+ */
+:root,
+[data-world] {
+  --color-accent: var(--world-accent, var(--p-coral-500));
+  --color-on-accent: var(--world-on-accent, var(--p-night-950));
+  --color-accent-text: var(--world-accent-text, var(--p-coral-500));
+}

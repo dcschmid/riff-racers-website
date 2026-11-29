@@ -1,0 +1,72 @@
+---
+/**
+ * WaveRule: the signature divider. A small waveform that echoes the equaliser in the Riff
+ * Racers logo and the game's default "waveform" motif. Decorative (aria-hidden); colours are
+ * the brand trio and carry no meaning. `animated` pulses the bars; it is stopped under
+ * prefers-reduced-motion.
+ */
+interface Props {
+  animated?: boolean;
+}
+const { animated = false } = Astro.props;
+
+// Deterministic envelope (no randomness, so builds are reproducible): quiet, rising to a
+// peak, then falling away, like a track's waveform.
+const BARS = 64;
+const bars = Array.from({ length: BARS }, (_, i) => {
+  const t = i / (BARS - 1);
+  const envelope = Math.sin(Math.PI * t) ** 1.5;
+  const ripple = 0.55 + 0.45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.45));
+  const h = Math.max(0.12, envelope * ripple);
+  const tone = t < 0.34 ? 'pink' : t < 0.67 ? 'cyan' : 'orange';
+  return { x: i * 4, h: Math.round(h * 100) / 100, tone, delay: Math.round(((i * 37) % 11) * 90) };
+});
+---
+
+<div class="wave" data-animated={animated ? 'true' : undefined} aria-hidden="true">
+  <svg viewBox={`0 0 ${BARS * 4 - 1} 24`} preserveAspectRatio="none" focusable="false">
+    {bars.map((b) => (
+      <rect
+        class={`wave__bar wave__bar--${b.tone}`}
+        x={b.x}
+        y={12 - b.h * 12}
+        width="3"
+        height={b.h * 24}
+        style={`animation-delay: ${b.delay}ms`}
+      />
+    ))}
+  </svg>
+</div>
+
+<style>
+  .wave {
+    height: 1.75rem;
+  }
+  .wave svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .wave__bar--pink {
+    fill: var(--color-brand-pink);
+  }
+  .wave__bar--cyan {
+    fill: var(--color-brand-cyan);
+  }
+  .wave__bar--orange {
+    fill: var(--color-brand-orange);
+  }
+  .wave[data-animated='true'] .wave__bar {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wave-pulse var(--motion-slow) ease-in-out infinite alternate;
+  }
+  @keyframes wave-pulse {
+    from {
+      transform: scaleY(1);
+    }
+    to {
+      transform: scaleY(0.35);
+    }
+  }
+</style>

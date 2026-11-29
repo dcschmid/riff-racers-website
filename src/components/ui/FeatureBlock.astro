@@ -1,0 +1,79 @@
+---
+/**
+ * FeatureBlock: a "bar" of the page. A narrow label rail on the left, content on the right,
+ * joined by a bar line. Not a card: there is no surface, shadow or radius. Setting `world`
+ * scopes that world's accent to this block only (rail marker + bar line); the rest of the
+ * page is untouched. Collapses to one column from container width, not viewport width.
+ */
+import Heading from './Heading.astro';
+
+interface Props {
+  label: string;
+  heading: string;
+  headingLevel?: 2 | 3 | 4;
+  headingSize?: 'xl' | 'lg' | 'md';
+  world?: string;
+  id?: string;
+}
+
+const { label, heading, headingLevel = 2, headingSize = 'lg', world, id } = Astro.props;
+const headingId = id ?? `feature-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const hasMedia = Astro.slots.has('media');
+---
+
+<section class="feature" data-world={world} aria-labelledby={headingId}>
+  <div class="feature__grid">
+    <p class="label feature__rail">{label}</p>
+    <div class="feature__body">
+      <Heading level={headingLevel} size={headingSize} id={headingId}>
+        {heading}
+      </Heading>
+      <div class="feature__content">
+        <slot />
+      </div>
+    </div>
+    {hasMedia && (
+      <div class="feature__media">
+        <slot name="media" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .feature {
+    container-type: inline-size;
+    padding-block: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .feature[data-world] {
+    border-top: var(--edge-width) solid var(--color-accent);
+  }
+  .feature__grid {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+  }
+  .feature__rail {
+    padding-top: var(--space-1);
+  }
+  .feature[data-world] .feature__rail {
+    color: var(--color-accent-text);
+  }
+  .feature__body {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+  .feature__content {
+    display: grid;
+    gap: var(--space-4);
+  }
+  @container (min-width: 40rem) {
+    .feature__grid {
+      grid-template-columns: var(--layout-rail) minmax(0, 1fr);
+    }
+    .feature__media {
+      grid-column: 2;
+    }
+  }
+</style>
