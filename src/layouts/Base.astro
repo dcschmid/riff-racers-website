@@ -1,0 +1,96 @@
+---
+/**
+ * Document shell for every page: head metadata, skip link, header, main, footer.
+ * Pages pass a title and description; canonical, robots, social tags and breadcrumbs
+ * are derived (src/lib/meta.ts, src/lib/navigation.ts).
+ */
+import { Font, getImage } from 'astro:assets';
+import socialCard from '../assets/brand/riff-racers-social-card.jpg';
+import '../styles/global.css';
+import tokensCss from '../styles/tokens.css?raw';
+import AnalyticsConsent from '../components/site/AnalyticsConsent.astro';
+import Breadcrumbs from '../components/site/Breadcrumbs.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import { SITE } from '../config/site';
+import { buildMeta } from '../lib/meta';
+import { parseCustomProps, resolveToken } from '../lib/tokens';
+import { getFathomSiteId } from '../lib/analytics-consent';
+import { getBreadcrumbs, normalizePath } from '../lib/navigation';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Pages that are not real destinations (404) opt out of a canonical URL. */
+  canonical?: boolean;
+  /** Force noindex regardless of SITE.indexable (internal pages such as the style guide). */
+  noindex?: boolean;
+}
+
+const { title, description, canonical = true, noindex = false } = Astro.props;
+const pathname = normalizePath(Astro.url.pathname);
+
+// Social image: the owner's key-art banner centred on a 1200x630 card, nothing cropped.
+// JPEG on purpose: several link-preview crawlers do not accept WebP for og:image.
+const social = await getImage({ src: socialCard, format: 'jpeg' });
+const imageAlt =
+  'Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd.';
+const meta = buildMeta({
+  title,
+  description,
+  pathname,
+  canonical,
+  noindex,
+  imageUrl: new URL(social.src, SITE.url).href,
+  imageAlt,
+});
+const crumbs = getBreadcrumbs(pathname);
+// Analytics exist only when a Fathom site ID is configured; the style guide never gets them.
+const analyticsSiteId = noindex ? null : getFathomSiteId();
+// The browser chrome colour must be a literal; derive it from the tokens so it cannot drift.
+const themeColor = resolveToken('--color-surface', parseCustomProps(tokensCss));
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    {meta.canonicalUrl && <link rel="canonical" href={meta.canonicalUrl} />}
+    {meta.robots && <meta name="robots" content={meta.robots} />}
+    <meta name="theme-color" content={themeColor} />
+    {Object.entries(meta.og).map(([property, content]) => (
+      <meta property={property} content={content} />
+    ))}
+    {Object.entries(meta.twitter).map(([name, content]) => (
+      <meta name={name} content={content} />
+    ))}
+    <Font cssVariable="--font-lato" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <div class="page">
+      <SiteHeader pathname={pathname} />
+      {analyticsSiteId && <AnalyticsConsent siteId={analyticsSiteId} />}
+      <main id="main" tabindex="-1">
+        {crumbs.length > 1 && (
+          <div class="pad crumbs-bar">
+            <Breadcrumbs crumbs={crumbs} />
+          </div>
+        )}
+        <slot />
+      </main>
+      <SiteFooter analytics={analyticsSiteId !== null} />
+    </div>
+  </body>
+</html>
+
+<style>
+  .crumbs-bar {
+    padding-top: var(--space-5);
+  }
+</style>

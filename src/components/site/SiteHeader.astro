@@ -1,0 +1,278 @@
+---
+/**
+ * Site header: logo (home link), primary navigation, status-aware action.
+ *
+ * Mobile menu: a native popover (no JavaScript needed): the button toggles it, Escape and a
+ * click outside close it, and focus returns to the button. Tab moves through the menu and out
+ * of it, so there is no focus trap. Without JavaScript everything still works; a small script
+ * only mirrors `aria-expanded` onto the button for assistive technology. Browsers without the
+ * Popover API get the links shown inline (see the @supports rule).
+ */
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/riff-racers-logo.png';
+import { getRoute } from '../../config/routes';
+import { SITE } from '../../config/site';
+import {
+  getActiveState,
+  getMenuExtras,
+  getPrimaryAction,
+  getPrimaryNav,
+} from '../../lib/navigation';
+import Button from '../ui/Button.astro';
+
+interface Props {
+  pathname: string;
+}
+
+const { pathname } = Astro.props;
+const nav = getPrimaryNav();
+const action = getPrimaryAction();
+const extras = getMenuExtras();
+const homeActive = getActiveState(getRoute('home'), pathname) === 'page';
+const downloadActive = getActiveState(getRoute('download'), pathname) === 'page';
+---
+
+<header class="site-header">
+  <a
+    class="site-header__home"
+    href="/"
+    aria-label={`${SITE.name}, home`}
+    aria-current={homeActive ? 'page' : undefined}
+  >
+    <Image
+      src={logo}
+      widths={[120, 240, 360]}
+      sizes="7.5rem"
+      alt=""
+      class="site-header__logo"
+      loading="eager"
+    />
+  </a>
+
+  <button
+    class="site-header__toggle"
+    type="button"
+    popovertarget="site-menu"
+    aria-controls="site-menu"
+    data-menu-button
+  >
+    Menu
+  </button>
+
+  <nav id="site-menu" class="site-nav" popover aria-label="Main">
+    <ul class="site-nav__list">
+      {nav.map((route) => {
+        const state = getActiveState(route, pathname);
+        return (
+          <li>
+            <a
+              class="site-nav__link"
+              href={route.path}
+              aria-current={state === 'page' ? 'page' : state === 'section' ? 'true' : undefined}
+            >
+              {route.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    {extras.length > 0 && (
+      <div class="site-nav__extras">
+        <p class="label">Elsewhere</p>
+        <ul class="site-nav__list site-nav__list--extras">
+          {extras.map((link) => (
+            <li>
+              <a class="site-nav__link" href={link.url}>
+                {link.label}
+                <span class="visually-hidden"> (external site)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    <div class="site-nav__action" data-state={action.state}>
+      <Button href={action.href} aria-current={downloadActive ? 'page' : undefined}>
+        {action.label}
+      </Button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Progressive enhancement only: expose the popover state on the button (APG disclosure).
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.getElementById('site-menu');
+  if (button && menu && 'showPopover' in menu) {
+    const sync = () => button.setAttribute('aria-expanded', String(menu.matches(':popover-open')));
+    sync();
+    menu.addEventListener('toggle', sync);
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: var(--header-h);
+    padding-inline: var(--layout-gutter);
+    background: var(--color-surface);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .site-header__home {
+    display: flex;
+    align-items: center;
+    min-height: var(--target-min);
+    margin-right: auto;
+  }
+  .site-header__home :global(.site-header__logo) {
+    width: auto;
+    height: 2.5rem;
+  }
+  .site-header__home[aria-current='page'] {
+    outline-offset: 0.125rem;
+  }
+  .site-header__toggle {
+    min-height: var(--target-min);
+    min-width: var(--target-min);
+    padding: var(--space-2) var(--space-4);
+    background: transparent;
+    color: var(--color-text);
+    border: var(--border-width) solid var(--color-text);
+    border-radius: var(--radius-control);
+    font: italic 900 var(--step-0) / 1 var(--font-body-stack);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .site-header__toggle:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  /* Mobile: the menu is a panel under the header. */
+  .site-nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
+    width: 100%;
+    max-height: calc(100dvh - var(--header-h));
+    margin: 0;
+    padding: var(--space-4) var(--layout-gutter) var(--space-5);
+    overflow-y: auto;
+    background: var(--color-raised);
+    color: var(--color-text);
+    border: 0;
+    border-bottom: var(--edge-width) solid var(--color-accent);
+  }
+  .site-nav:popover-open {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .site-nav__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-nav__list li {
+    max-width: none;
+  }
+  .site-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--target-min);
+    padding: var(--space-2) var(--space-3);
+    border-left: var(--edge-width) solid transparent;
+    color: var(--color-text);
+    font-size: var(--step-1);
+    font-style: italic;
+    font-weight: 900;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .site-nav__link:hover {
+    background: var(--color-surface);
+    border-left-color: var(--color-border-strong);
+  }
+  .site-nav__link[aria-current] {
+    background: var(--color-surface);
+    border-left-color: var(--color-accent);
+  }
+  .site-nav__extras .site-nav__link {
+    font-size: var(--step-0);
+    font-style: normal;
+    font-weight: 700;
+    text-transform: none;
+  }
+  .site-nav__extras .label {
+    margin-bottom: var(--space-1);
+  }
+
+  /* Desktop: inline navigation; the popover button disappears. */
+  @media (min-width: 64rem) {
+    .site-header__toggle {
+      display: none;
+    }
+    .site-nav {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      width: auto;
+      max-height: none;
+      padding: 0;
+      overflow: visible;
+      background: transparent;
+      border: 0;
+    }
+    .site-nav__list {
+      display: flex;
+      gap: var(--space-4);
+    }
+    .site-nav__link {
+      min-height: var(--header-h);
+      padding: 0 var(--space-1);
+      border-left: 0;
+      border-bottom: var(--edge-width) solid transparent;
+      font-size: var(--step-0);
+    }
+    .site-nav__link:hover {
+      background: transparent;
+      border-bottom-color: var(--color-border-strong);
+    }
+    /* These links are as tall as the header, so an outside ring would be clipped by the top of
+       the viewport. Draw the ring inside the link instead. */
+    .site-nav__link:focus-visible {
+      outline-offset: calc(var(--focus-width) * -1);
+    }
+    .site-nav__link[aria-current] {
+      background: transparent;
+      border-bottom-color: var(--color-accent);
+    }
+    .site-nav__extras {
+      display: none;
+    }
+  }
+
+  /* No Popover API: show the links inline instead of a button that does nothing. */
+  @supports not selector(:popover-open) {
+    .site-header {
+      flex-wrap: wrap;
+    }
+    .site-header__toggle {
+      display: none;
+    }
+    .site-nav {
+      position: static;
+      display: block;
+      width: 100%;
+      max-height: none;
+      background: transparent;
+      border: 0;
+    }
+  }
+</style>

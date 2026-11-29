@@ -1,0 +1,41 @@
+---
+/** Milestone targets from the project brief; no dates and no sprint numbers are published. */
+import Base from '../layouts/Base.astro';
+import FeatureBlock from '../components/ui/FeatureBlock.astro';
+import Heading from '../components/ui/Heading.astro';
+import StatusLabel from '../components/ui/StatusLabel.astro';
+import { getRoute } from '../config/routes';
+import { RELEASE } from '../config/site';
+
+const route = getRoute('roadmap');
+const labels = { alpha: 'Alpha', beta: 'Beta', demo: 'Final demo' } as const;
+const blurbs = {
+  alpha: 'The first build people can try. Distribution starts on itch.io.',
+  beta: 'A wider, more complete build.',
+  demo: 'The public demo that closes the first phase.',
+} as const;
+---
+
+<Base title={route.title} description={route.description}>
+  <div class="content">
+    <Heading level={1} size="display">
+      Roadmap
+    </Heading>
+    <p class="lead">Three milestones lie ahead. They are targets, not promises.</p>
+    <p>
+      <StatusLabel status="planned">No release dates confirmed</StatusLabel>
+    </p>
+  </div>
+  <div class="pad">
+    {RELEASE.milestones.map((m, i) => (
+      <FeatureBlock label={`Step ${i + 1}`} heading={labels[m.phase]}>
+        <p>{blurbs[m.phase]}</p>
+        <p>
+          <StatusLabel status="planned">
+            {m.date ? `Target: ${m.date}` : 'Planned, no date'}
+          </StatusLabel>
+        </p>
+      </FeatureBlock>
+    ))}
+  </div>
+</Base>

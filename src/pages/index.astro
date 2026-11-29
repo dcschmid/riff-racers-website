@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import banner from '../assets/brand/riff-racers-itch-banner.png';
+import capture from '../assets/media/cathedral-circuit-race-hud.webp';
+import Base from '../layouts/Base.astro';
+import Button from '../components/ui/Button.astro';
+import MediaFrame from '../components/ui/MediaFrame.astro';
+import StatusLabel from '../components/ui/StatusLabel.astro';
+import WaveRule from '../components/ui/WaveRule.astro';
+import { SITE, getLinksByGroup } from '../config/site';
+
+const links = [...getLinksByGroup('follow'), ...getLinksByGroup('studio')];
+---
+
+<Base
+  title={`${SITE.name} | A fast arcade racing game (in development)`}
+  description="Riff Racers is a fast arcade racing game built around speed, heavy music and tracks with their own personality. Currently in development."
+>
+  <h1 class="visually-hidden">{SITE.name}</h1>
+  <Image
+    class="banner"
+    src={banner}
+    widths={[640, 1080, 1600, 2172]}
+    sizes="(min-width: 64rem) 64rem, 100vw"
+    loading="eager"
+    fetchpriority="high"
+    alt="Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd and stacks of speakers."
+  />
+  <div class="split pad">
+    <div class="split__main">
+      <p class="lead">
+        Riff Racers is a fast arcade racing game built around speed, heavy music and tracks with
+        their own personality.
+      </p>
+      <WaveRule />
+      <p>Currently in development.</p>
+      <p>
+        <StatusLabel status="planned">Release dates: not confirmed</StatusLabel>
+      </p>
+      {links.length > 0 && (
+        <ul class="links">
+          {links.map((link, i) => (
+            <li>
+              <Button variant={i === 0 ? 'primary' : 'secondary'} href={link.url}>
+                {link.label}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+    <div class="split__media">
+      <MediaFrame
+        caption="Cathedral Circuit, from a development build (captured 18 November 2026)."
+        credit="BrimFrame"
+      >
+        <Image
+          src={capture}
+          widths={[480, 800, 1080]}
+          sizes="(min-width: 64rem) 20rem, 100vw"
+          alt="Night race on Cathedral Circuit: a red kart on a curving road beside tall glowing stained-glass windows, a second kart at the lower right, and the race interface showing first place."
+        />
+      </MediaFrame>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .banner {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 1;
+    object-fit: cover;
+  }
+  .split {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-6) 0;
+  }
+  .split__main {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+  .lead {
+    font-size: var(--step-1);
+    font-weight: 700;
+    line-height: var(--leading-snug);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 64rem) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: var(--space-7);
+    }
+  }
+</style>

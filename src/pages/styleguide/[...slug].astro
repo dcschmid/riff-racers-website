@@ -1,0 +1,413 @@
+---
+/**
+ * Internal style guide. NOT part of the public site:
+ *  - emitted only in `astro dev` or when PUBLIC_STYLEGUIDE=true (a normal build emits nothing),
+ *  - always noindex, never linked from navigation.
+ * Every token value and contrast ratio below is computed from the shipped CSS.
+ */
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/riff-racers-logo.png';
+import tokensCss from '../../styles/tokens.css?raw';
+import worldsCss from '../../styles/worlds.css?raw';
+import fixtureCss from '../../styles/worlds.fixture.css?raw';
+import '../../styles/worlds.fixture.css';
+import Base from '../../layouts/Base.astro';
+import Heading from '../../components/ui/Heading.astro';
+import Button from '../../components/ui/Button.astro';
+import StatusLabel from '../../components/ui/StatusLabel.astro';
+import WaveRule from '../../components/ui/WaveRule.astro';
+import MediaFrame from '../../components/ui/MediaFrame.astro';
+import FeatureBlock from '../../components/ui/FeatureBlock.astro';
+import { evaluateContrast, parseCustomProps, parseWorlds, resolveToken } from '../../lib/tokens';
+
+export function getStaticPaths() {
+  const enabled = import.meta.env.DEV || import.meta.env.PUBLIC_STYLEGUIDE === 'true';
+  return enabled ? [{ params: { slug: undefined } }] : [];
+}
+
+const props = parseCustomProps(tokensCss);
+const worlds = new Map([...parseWorlds(worldsCss), ...parseWorlds(fixtureCss)]);
+const primitives = [...props].filter(([k]) => k.startsWith('--p-'));
+const semanticColors = [...props.keys()].filter((k) => k.startsWith('--color-'));
+const results = evaluateContrast(props, worlds);
+const failing = results.filter((r) => !r.pass).length;
+const steps = [
+  ['--step-4', 'display (h1)', 'display'],
+  ['--step-3', 'xl', 'display'],
+  ['--step-2', 'lg (h2)', 'display'],
+  ['--step-1', 'md, lead', 'display'],
+  ['--step-0', 'body', 'body'],
+  ['--step--1', 'label', 'body'],
+] as const;
+const spaces = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const worldList = [
+  { id: undefined, name: 'Core (no world)', note: 'itch.io coral, genre-neutral.' },
+  { id: 'metal', name: 'Metal World 1', note: 'The game’s own Metal accent (ember red).' },
+  {
+    id: 'fixture',
+    name: 'Test fixture',
+    note: 'Not a real world. Proves a new world needs no core change.',
+  },
+] as const;
+---
+
+<Base
+  title="Style guide (internal) | Riff Racers"
+  description="Internal design system reference for the Riff Racers website."
+  canonical={false}
+  noindex
+>
+  <header class="head pad">
+    <p class="label">Internal reference · not linked from the site · noindex</p>
+    <Heading level={1} size="display">
+      Style guide
+    </Heading>
+    <WaveRule />
+    <p>
+      Direction: <strong>Tempo Grid</strong>, aligned to the existing brand. A score-like layout of
+      bars, a waveform divider that echoes the logo, Lato throughout, and the itch.io page's
+      violet-black surfaces and coral accent. The core is genre-neutral; a music world supplies only
+      an accent.
+    </p>
+    <p>
+      Contrast check from the shipped CSS: {results.length} measurements, {failing} failing.
+    </p>
+  </header>
+
+  <div class="pad">
+    <FeatureBlock label="Sources" heading="Brand sources">
+      <p>
+        The logo is the owner-supplied artwork, used unchanged. It is shown here on the page surface
+        with its alt text. Colours and type follow the game UI and the itch.io page; the full audit
+        is in <code>docs/brand-audit.md</code>.
+      </p>
+      <div class="logo-demo">
+        <Image
+          src={logo}
+          widths={[480, 900]}
+          sizes="(min-width: 40rem) 28rem, 90vw"
+          alt="Riff Racers logo: chrome, orange and pink lettering with cyan outline and a small equaliser."
+        />
+      </div>
+      <p class="note">
+        The owner confirmed on 2026-11-29 that the logo, the itch.io banner and the Cathedral
+        Circuit capture may be used publicly on this site.
+      </p>
+    </FeatureBlock>
+
+    <FeatureBlock label="Type" heading="Typography">
+      <p>
+        Lato (OFL-1.1, self-hosted, Latin subset), as in the game UI and on itch.io: 400 for text,
+        700 for emphasis, 900 italic uppercase for display.
+      </p>
+      <div class="specimens">
+        {steps.map(([token, name, face]) => (
+          <div class="specimen">
+            <p class="label">
+              {name} · <code>{token}</code>
+            </p>
+            <p
+              class="specimen__text"
+              style={`font-size: var(${token}); ${face === 'display' ? 'font-style: italic; text-transform: uppercase; font-weight: 900; line-height: var(--leading-display);' : ''}`}
+            >
+              {face === 'display'
+                ? 'Riff Racers'
+                : 'The quick brown kart takes the corner on the beat.'}
+            </p>
+          </div>
+        ))}
+      </div>
+    </FeatureBlock>
+
+    <FeatureBlock label="Color" heading="Palette and contrast">
+      <p>
+        Three tiers: primitives, semantic tokens, world accents. Components use semantic tokens
+        only. The brand trio (cyan, pink, orange) is decorative and never carries meaning.
+      </p>
+      <h3 class="sub">Primitives</h3>
+      <ul class="swatches">
+        {primitives.map(([name, value]) => (
+          <li class="swatch">
+            <span class="swatch__chip" style={`background: var(${name})`} />
+            <code>{name.replace('--p-', '')}</code>
+            <span class="label">{value}</span>
+          </li>
+        ))}
+      </ul>
+      <h3 class="sub">Semantic</h3>
+      <ul class="swatches">
+        {semanticColors.map((name) => (
+          <li class="swatch">
+            <span class="swatch__chip" style={`background: var(${name})`} />
+            <code>{name.replace('--color-', '')}</code>
+            <span class="label">{resolveToken(name, props)}</span>
+          </li>
+        ))}
+      </ul>
+      <h3 class="sub">Contrast results</h3>
+      <p>Text needs 4.5:1 (WCAG 1.4.3); control borders, focus rings and markers need 3:1.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Contrast results table">
+        <table>
+          <caption class="label">Measured from tokens.css and the world files</caption>
+          <thead>
+            <tr>
+              <th scope="col">World</th>
+              <th scope="col">Pair</th>
+              <th scope="col">Ratio</th>
+              <th scope="col">Needs</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            {results.map((r) => (
+              <tr>
+                <td>{r.world}</td>
+                <td>{r.rule.label}</td>
+                <td>{r.ratio.toFixed(2)}</td>
+                <td>{r.rule.min}</td>
+                <td>{r.pass ? 'Pass' : 'FAIL'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </FeatureBlock>
+
+    <FeatureBlock label="Space" heading="Spacing, layout, shape, motion">
+      <p>
+        4px base. Column max 64rem on a violet-black page; label rail 9rem. Breakpoints: 40rem (rail
+        appears) and 64rem (copy beside media). Components use container queries where they can.
+        Radius 0.125rem, borders 2px, accent edge 4px, focus ring 3px with 3px offset. Motion: 120ms
+        for state changes, a 1600ms pulse for the waveform; all durations become 0 under reduced
+        motion.
+      </p>
+      <ul class="spaces">
+        {spaces.map((n) => (
+          <li>
+            <code>--space-{n}</code>
+            <span class="space-bar" style={`width: var(--space-${n})`} />
+          </li>
+        ))}
+      </ul>
+    </FeatureBlock>
+
+    <FeatureBlock label="Parts" heading="Components">
+      <h3 class="sub">Headings (level and size are separate)</h3>
+      <div class="stack">
+        <Heading level={2} size="xl">
+          xl heading
+        </Heading>
+        <Heading level={3} size="lg">
+          lg heading
+        </Heading>
+        <Heading level={4} size="md">
+          md heading
+        </Heading>
+        <Heading level={5} size="sm">
+          sm heading (regular case)
+        </Heading>
+      </div>
+      <h3 class="sub">Links and buttons</h3>
+      <p>
+        Inline links keep an underline in every state; the accent only colours the underline.{' '}
+        <a href="https://brimframe.de/devlog/">An example link</a> to the devlog.
+      </p>
+      <div class="row">
+        <Button href="#feature-parts">Primary link-button</Button>
+        <Button variant="secondary" href="#feature-parts">
+          Secondary
+        </Button>
+        <Button>Primary button</Button>
+        <Button variant="secondary">Secondary button</Button>
+        <Button disabled>Disabled</Button>
+      </div>
+      <p class="note">
+        Hover, press and keyboard focus are real states; try them. A destination that is not
+        available is shown as a status label, never as a dead button.
+      </p>
+      <h3 class="sub">Status labels</h3>
+      <div class="row">
+        <StatusLabel status="verified" />
+        <StatusLabel status="planned" />
+        <StatusLabel status="blocked" />
+      </div>
+      <h3 class="sub">Wave rule</h3>
+      <WaveRule />
+      <WaveRule animated />
+      <h3 class="sub">Media frame</h3>
+      <div class="media-demo">
+        <MediaFrame
+          placeholder
+          caption="Captions describe what the capture shows."
+          credit="Example credit"
+        />
+      </div>
+      <p class="note">
+        Forms are not built: nothing on the site collects input yet. Add them with the first need.
+      </p>
+    </FeatureBlock>
+
+    <FeatureBlock label="Worlds" heading="One system, many worlds">
+      <p>
+        A world sets only an accent (fill, on-fill, accent text, optional texture) on a single
+        block. The same components below are rendered in each world.
+      </p>
+      <div class="matrix">
+        {worldList.map((w) => (
+          <div class="matrix__row">
+            <p class="label">{w.name}</p>
+            <p class="matrix__note">{w.note}</p>
+            <div class="panel">
+              <FeatureBlock
+                label={w.id ?? 'core'}
+                heading="Sample block"
+                headingLevel={4}
+                headingSize="md"
+                world={w.id}
+                id={`wb-${w.id ?? 'core'}`}
+              >
+                <div data-world={w.id} class="row">
+                  <Button>Primary</Button>
+                  <Button variant="secondary">Secondary</Button>
+                </div>
+                <p>
+                  Body text and{' '}
+                  <a href="#feature-worlds" data-world={w.id}>
+                    a link
+                  </a>
+                  .
+                </p>
+              </FeatureBlock>
+            </div>
+          </div>
+        ))}
+      </div>
+    </FeatureBlock>
+
+    <FeatureBlock label="Rules" heading="Usage">
+      <ul class="rules">
+        <li>Use semantic tokens. A primitive or a hex value in a component is a bug (tested).</li>
+        <li>
+          Set a world on a block (<code>data-world</code>), never on html or body.
+        </li>
+        <li>
+          The logo and key art are owner-supplied and used unchanged. Never redraw or retype them.
+        </li>
+        <li>Imagery is approved game captures with credit and an honest alt text, or nothing.</li>
+        <li>One primary action per view. Do not repeat the same card eight times.</li>
+      </ul>
+    </FeatureBlock>
+  </div>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+  .sub {
+    margin: var(--space-4) 0 0;
+    font-size: var(--step-0);
+  }
+  .stack,
+  .specimens {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .specimen__text {
+    margin: 0;
+    max-width: none;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: center;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+  .swatch {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .swatch__chip {
+    height: 2.5rem;
+    border: var(--border-width) solid var(--color-border-strong);
+  }
+  .panel {
+    padding: var(--space-4);
+    background: var(--color-bg);
+    border: var(--border-width) solid var(--color-border-strong);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-top: var(--border-width) solid var(--color-border);
+    text-align: left;
+    white-space: nowrap;
+  }
+  caption {
+    text-align: left;
+    padding-bottom: var(--space-2);
+  }
+  .spaces {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+  .spaces li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    max-width: none;
+  }
+  .spaces code {
+    min-width: 9rem;
+  }
+  .space-bar {
+    height: 0.75rem;
+    background: var(--color-accent);
+  }
+  .note {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+  .logo-demo {
+    max-width: 28rem;
+  }
+  .media-demo {
+    max-width: 28rem;
+  }
+  .matrix {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .matrix__row {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .matrix__note {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  .rules {
+    display: grid;
+    gap: var(--space-3);
+    padding-left: var(--space-5);
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+/** Breadcrumb trail for detail pages. The last item is the current page and is not a link. */
+import type { Crumb } from '../../lib/navigation';
+
+interface Props {
+  crumbs: readonly Crumb[];
+}
+
+const { crumbs } = Astro.props;
+---
+
+{crumbs.length > 1 && (
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>
+      {crumbs.map((crumb) => (
+        <li>
+          {crumb.href ? (
+            <a href={crumb.href}>{crumb.label}</a>
+          ) : (
+            <span aria-current="page">{crumb.label}</span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--step--1);
+  }
+  .crumbs li {
+    display: flex;
+    gap: var(--space-2);
+    max-width: none;
+  }
+  .crumbs li + li::before {
+    content: '/';
+    color: var(--color-text-muted);
+  }
+  .crumbs [aria-current] {
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Button from '../components/ui/Button.astro';
+import FeatureBlock from '../components/ui/FeatureBlock.astro';
+import Heading from '../components/ui/Heading.astro';
+import StatusLabel from '../components/ui/StatusLabel.astro';
+import { getRoute } from '../config/routes';
+import { RELEASE, getLinksByGroup } from '../config/site';
+
+const route = getRoute('download');
+const [itch] = getLinksByGroup('follow');
+const alpha = RELEASE.alphaAvailable;
+---
+
+<Base title={route.title} description={route.description}>
+  <div class="content">
+    <Heading level={1} size="display">
+      Download and play
+    </Heading>
+    {alpha ? (
+      <p class="lead">The Riff Racers Alpha is available.</p>
+    ) : (
+      <p class="lead">There is no downloadable build yet.</p>
+    )}
+    <p>
+      <StatusLabel status={alpha ? 'verified' : 'planned'}>
+        {alpha ? 'Alpha: available' : 'Alpha: not available yet'}
+      </StatusLabel>
+    </p>
+    {!alpha && (
+      <p>
+        The Alpha is a target milestone. No release date is confirmed. The best way to hear about it
+        is to follow the game on itch.io and read the devlog.
+      </p>
+    )}
+    {itch && (
+      <p>
+        <Button href={itch.url}>{alpha ? 'Get it on itch.io' : itch.label}</Button>
+      </p>
+    )}
+  </div>
+  <div class="pad">
+    <FeatureBlock label="Where" heading="Platforms">
+      <ul class="platforms">
+        <li>
+          <strong>itch.io</strong>
+          <span>The first distribution target. The page exists; it offers no download yet.</span>
+        </li>
+        <li>
+          <strong>Steam</strong>
+          <StatusLabel status="blocked" />
+        </li>
+        <li>
+          <strong>In the browser</strong>
+          <StatusLabel status="blocked" />
+        </li>
+      </ul>
+      <p class="note">Steam and a browser version are not confirmed, so they are not linked.</p>
+    </FeatureBlock>
+  </div>
+</Base>
+
+<style>
+  .platforms {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .platforms li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    max-width: none;
+  }
+  .note {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+</style>

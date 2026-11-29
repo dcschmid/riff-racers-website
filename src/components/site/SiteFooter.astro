@@ -1,0 +1,96 @@
+---
+/**
+ * Site footer: grouped links (pages, follow, studio, legal). Every external link comes from
+ * the verified list in src/config/site.ts, so Steam, HTML5 or community links can never
+ * appear before they are confirmed. Footer links are not marked as the current page, so a
+ * page never shows two "active" items.
+ */
+import { getFooterGroups } from '../../lib/navigation';
+
+interface Props {
+  /** Show the analytics settings control (only when analytics are configured). */
+  analytics?: boolean;
+}
+
+const { analytics = false } = Astro.props;
+const groups = getFooterGroups();
+---
+
+<footer class="site-footer">
+  <nav class="site-footer__nav pad" aria-label="Footer">
+    {groups.map((group) => (
+      <div class="site-footer__group">
+        <h2 class="label">{group.title}</h2>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              <a href={item.href}>
+                {item.label}
+                {item.external && <span class="visually-hidden"> (external site)</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+  <p class="site-footer__note pad">
+    Riff Racers is a solo project under BrimFrame.
+    {analytics && (
+      <button
+        class="site-footer__settings"
+        type="button"
+        data-analytics-settings
+        aria-expanded="false"
+        hidden
+      >
+        Cookie settings
+      </button>
+    )}
+  </p>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-9);
+    padding-block: var(--space-6);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-5) var(--space-6);
+  }
+  .site-footer__group h2 {
+    margin-bottom: var(--space-2);
+  }
+  .site-footer__group ul {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-footer__group a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+  .site-footer__settings {
+    min-height: var(--target-min);
+    margin-left: var(--space-3);
+    padding: var(--space-1);
+    background: none;
+    border: 0;
+    color: var(--color-text);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-text);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .site-footer__note {
+    margin-top: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+</style>
