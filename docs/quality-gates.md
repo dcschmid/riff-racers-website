@@ -242,7 +242,7 @@ repository to say.** What was compared (read-only, `brimframe.de/datenschutz/`, 
 | This subdomain, the separate Fathom site of this site             | **draft written, not published:** the amendment is committed in the BrimFrame repository (`84017d4`, local, not pushed)                                     |
 | itch.io (a link only)                                             | not mentioned; a link sends nothing                                                                                                                         |
 
-**Decision 55, state:** the owner confirmed on 2026-11-29 that the operator and controller are the same for both
+**Decision 55, state (closed by the owner's confirmation on 2026-11-29):** the owner confirmed on 2026-11-29 that the operator and controller are the same for both
 websites, that hosting (Render) and the Fathom account are the same, and that the imprint is current. The agent then
 drafted an amendment to the policy page in the BrimFrame repository (commit `84017d4`, not pushed): it names
 `riff-racers.brimframe.de` as a second website of the same controller, says it is hosted the same way as a separate
@@ -284,9 +284,9 @@ and what was not, when it was opened:
    against the live network; the dist gate passes with the open setting and proves a stray `noindex` and a missing
    404 `noindex` fail.
 2. The site says plainly that no build can be downloaded; roadmap and release records are unchanged by the opening.
-3. **Open, by the owner's choice to open anyway:** the privacy policy amendment was published with the BrimFrame
-   push (decision 55: the owner confirmed the facts, the text has not been confirmed as read or reviewed), and image
-   rights rest on the owner's statement (decision 53).
+3. **Confirmed by the owner right after the opening (2026-11-29):** the privacy policy amendment, which was published
+   with the BrimFrame push, was read and confirmed (decision 55), and the image rights rest on the owner's
+   confirmation (decision 53). Neither is a separate legal review, and neither is legal advice.
 4. First deployment: measured live after the owner corrected the service (decision 59): headers, cache rules, the
    Fathom variable and the banner match `render.yaml`, and the old BrimFrame devlog addresses redirect. HSTS and
    `previews: off` were added afterwards. To do by hand: accept analytics once, read the console (proves Fathom's host
