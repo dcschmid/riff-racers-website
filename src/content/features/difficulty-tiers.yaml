@@ -1,0 +1,9 @@
+publish: published
+order: 4
+title: Five difficulty tiers
+summary:
+  Warm-Up, Opening Act, Headliner, Encore and Legendary Set set the length of a race, from three to eleven
+  laps.
+stage: built
+availability: not-in-public-build
+sources: [game-difficulty-doc]

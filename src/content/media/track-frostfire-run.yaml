@@ -1,0 +1,15 @@
+publish: published
+order: 21
+kind: image
+file: media/tracks/frostfire-run.webp
+alt:
+  'Frostfire Run from above: a winding road through snowy rock and glowing blue ice crystals, with a kart on
+  the track under a night sky.'
+caption: Frostfire Run, from a development build.
+credit: BrimFrame
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-frostfire-run. Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-hero.webp.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [devlog-captures-documented, owner-capture-approval]

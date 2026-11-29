@@ -1,0 +1,16 @@
+{
+  kind: asset-record,
+  title: 'Devlog captures with a capture note (Cathedral Circuit, Thunderforge, Frostfire Run)',
+  location:
+    'apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit, 2026-10-thunderforge and 2026-10-frostfire-run
+    (README.md in each)',
+  repo: brimframe,
+  checkedOn: '2026-11-29',
+  sourceDate: '2026-10-16',
+  status: verified,
+  summary:
+    "Screenshots from the running game, selected from the owner's capture folders. Thunderforge and Frostfire
+    Run are native 2560 by 1440 captures converted unchanged to 1920 by 1080 WebP; no source file was modified.
+    Used in the published devlog posts.",
+  license: Owner-supplied captures; copyright remains with its owners.,
+}

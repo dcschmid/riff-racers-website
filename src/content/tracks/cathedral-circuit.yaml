@@ -4,4 +4,5 @@ world: metal-world-1
 name: Cathedral Circuit
 genre: Doom
 gameId: cathedral_of_ash
+media: track-cathedral-circuit
 sources: [game-tracks-registry, game-metal-world-doc]

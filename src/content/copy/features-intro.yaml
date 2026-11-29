@@ -1,0 +1,3 @@
+publish: published
+text: These features are built in the development version of the game. {{release:alpha}}
+sources: [game-readme, game-gameplay-doc, game-difficulty-doc, game-coop-doc]

@@ -1,0 +1,15 @@
+publish: published
+order: 18
+kind: image
+file: media/tracks/razorline-riot.webp
+alt:
+  'Razorline Riot at dusk: karts racing along a curving road under a purple sky and a full moon, with flaming
+  torches and a crowd in the stands.'
+caption: Razorline Riot, from a development build.
+credit: BrimFrame
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-razorline-riot. Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-arena-hero.webp.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [devlog-captures-undocumented, owner-capture-approval]

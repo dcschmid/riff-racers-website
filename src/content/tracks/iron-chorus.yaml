@@ -4,4 +4,5 @@ world: metal-world-1
 name: Iron Chorus
 genre: Metal
 gameId: iron_chorus
+media: track-iron-chorus
 sources: [game-tracks-registry, game-metal-world-doc]

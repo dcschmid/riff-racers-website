@@ -1,0 +1,4 @@
+publish: published
+text: Which of these features the Alpha will contain is not confirmed.
+sources: [project-brief]
+blockedBy: [alpha-scope]

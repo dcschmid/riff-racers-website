@@ -1,0 +1,12 @@
+{
+  kind: game-doc,
+  title: 'Game README: contents, controls and limits',
+  location: README.md,
+  repo: riff-racers,
+  checkedOn: '2026-11-29',
+  sourceDate: '2026-11-12',
+  status: verified,
+  summary: 'Lists what the game contains today: Metal World 1 with five
+    tracks, interchangeable drivers and karts, difficulty tiers, and two-player local co-op. Gives the keyboard
+    and gamepad controls and states that real controller hardware still needs testing.',
+}

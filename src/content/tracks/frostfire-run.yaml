@@ -4,4 +4,5 @@ world: metal-world-1
 name: Frostfire Run
 genre: Viking and folk metal
 gameId: frostfire_run
+media: track-frostfire-run
 sources: [game-tracks-registry, game-metal-world-doc]

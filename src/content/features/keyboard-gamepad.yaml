@@ -1,0 +1,9 @@
+publish: published
+order: 7
+title: Keyboard and gamepad
+summary:
+  The game is driven from the keyboard. Gamepad support uses the engine's own controller mapping and has
+  not been tested on real controllers yet.
+stage: in-development
+availability: not-in-public-build
+sources: [game-readme, game-gameplay-doc]

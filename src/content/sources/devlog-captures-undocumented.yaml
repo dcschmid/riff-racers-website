@@ -1,0 +1,16 @@
+{
+  kind: asset-record,
+  title: 'Devlog captures without a capture note (Iron Chorus, Razorline Riot)',
+  location: apps/brimframe/src/assets/devlog/2026-10-iron-chorus
+    and 2026-10-razorline-riot; used in content/devlog/riff-racers-iron-chorus-reworked.mdx and riff-racers-razorline-riot.mdx,
+  repo: brimframe,
+  checkedOn: '2026-11-29',
+  sourceDate: '2026-10-18',
+  status: verified,
+  summary: "No capture note
+    exists for these two folders. The images are used in the published devlog posts as in-game images; Iron Chorus
+    shows the race interface, and the Razorline Riot image has the same engine look. Provenance rests on the devlog
+    and on the owner's approval, not on a recorded capture build.",
+  license: Owner-supplied captures; copyright
+    remains with its owners.,
+}

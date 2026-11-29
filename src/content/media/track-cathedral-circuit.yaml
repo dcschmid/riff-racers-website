@@ -1,0 +1,15 @@
+publish: published
+order: 19
+kind: image
+file: media/tracks/cathedral-circuit.webp
+alt:
+  'Cathedral Circuit at night: a pack of karts racing toward a long blue-lit cathedral arcade under a starry
+  sky.'
+caption: Cathedral Circuit, from a development build.
+credit: BrimFrame
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-into-the-cathedral.
+  Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-hero.webp.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [devlog-captures-documented, owner-capture-approval]

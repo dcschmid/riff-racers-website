@@ -1,0 +1,12 @@
+{
+  kind: game-doc,
+  title: 'Gameplay doc: drift, boosts, Groove',
+  location: docs/gameplay.md,
+  repo: riff-racers,
+  checkedOn: '2026-11-29',
+  sourceDate: '2026-10-08',
+  status: verified,
+  summary: 'Describes the drift boost (charged by drifting, granted
+    on release), boost pads, ramps, shortcut corridors, Groove and Amplify. Parts of it describe the earlier five-driver
+    grid; only the mechanics are used here.',
+}

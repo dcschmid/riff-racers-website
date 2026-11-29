@@ -1,0 +1,7 @@
+publish: published
+order: 5
+title: A full field
+summary: A race fields all twelve drivers, on every difficulty tier.
+stage: built
+availability: not-in-public-build
+sources: [game-difficulty-doc, game-racers-registry]

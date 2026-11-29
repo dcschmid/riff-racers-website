@@ -1,0 +1,9 @@
+{
+  kind: project-brief,
+  title: Feature scope of the Alpha,
+  location: 'Work package brief (owner), 2026-11-29',
+  checkedOn: '2026-11-29',
+  status: blocked,
+  summary: No source says which features the Alpha will contain. Blocked until the owner confirms
+    the Alpha scope; until then features are shown as part of the development build only.,
+}

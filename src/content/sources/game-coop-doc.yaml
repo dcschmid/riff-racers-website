@@ -1,0 +1,11 @@
+{
+  kind: game-doc,
+  title: Local co-op implementation and verification,
+  location: docs/co-op-verification.md,
+  repo: riff-racers,
+  checkedOn: '2026-11-29',
+  sourceDate: '2026-10-09',
+  status: verified,
+  summary: 'The game supports Solo and two-player
+    local co-op in one shared race, through gamepads. There is no networking, and online multiplayer is not implemented.',
+}
