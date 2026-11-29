@@ -4,15 +4,17 @@ import FeatureBlock from '../../components/ui/FeatureBlock.astro';
 import Heading from '../../components/ui/Heading.astro';
 import StatusLabel from '../../components/ui/StatusLabel.astro';
 import { contentPath, getRoute } from '../../config/routes';
-import { getCopy, getWorlds } from '../../lib/content';
+import { getCopy, getTracks, getWorlds } from '../../lib/content';
 
 const route = getRoute('worlds');
 const worldRoute = getRoute('world');
+const trackRoute = getRoute('track');
 const [intro, more, worlds] = await Promise.all([
   getCopy('worlds-intro'),
   getCopy('worlds-more'),
   getWorlds(),
 ]);
+const trackLists = await Promise.all(worlds.map((world) => getTracks(world.id)));
 ---
 
 <Base title={route.title ?? route.label} description={route.description ?? intro}>
@@ -23,11 +25,19 @@ const [intro, more, worlds] = await Promise.all([
     <p class="lead">{intro}</p>
   </div>
   <div class="pad">
-    {worlds.map((world) => (
+    {worlds.map((world, i) => (
       <FeatureBlock label={`World ${world.data.order}`} heading={world.data.name}>
         <p>
           {world.data.summary} <a href={contentPath(worldRoute, world.id)}>See the world</a>.
         </p>
+        <ol class="tracklist">
+          {trackLists[i]?.map((track) => (
+            <li>
+              <a href={contentPath(trackRoute, world.id, track.id)}>{track.data.name}</a>
+              <span class="label">{track.data.genre}</span>
+            </li>
+          ))}
+        </ol>
       </FeatureBlock>
     ))}
     <FeatureBlock label="More" heading="Other worlds">
@@ -38,3 +48,21 @@ const [intro, more, worlds] = await Promise.all([
     </FeatureBlock>
   </div>
 </Base>
+
+<style>
+  .tracklist {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tracklist li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+</style>

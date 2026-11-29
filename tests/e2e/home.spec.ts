@@ -297,3 +297,116 @@ test.describe('game overview', () => {
     }
   });
 });
+
+// A06: the music worlds overview, the world page and the five track pages.
+const TRACK_PAGES = [
+  { id: 'iron-chorus', name: 'Iron Chorus', difficulty: 2, group: 'Backstage Cut' },
+  { id: 'razorline-riot', name: 'Razorline Riot', difficulty: 4, group: 'Catwalk Cut' },
+  { id: 'cathedral-circuit', name: 'Cathedral Circuit', difficulty: 3, group: 'Cloister Cut' },
+  { id: 'thunderforge', name: 'Thunderforge', difficulty: 4, group: 'Furnace Cut' },
+  { id: 'frostfire-run', name: 'Frostfire Run', difficulty: 5, group: 'Glacier Cut' },
+] as const;
+
+test.describe('music worlds and track pages', () => {
+  test('the worlds overview links every track of the world', async ({ page }) => {
+    await page.goto('/worlds/');
+    for (const { id, name } of TRACK_PAGES)
+      await expect(
+        page.locator(`main a[href="/worlds/metal-world-1/tracks/${id}/"]`),
+        name,
+      ).toHaveText(name);
+    await expect(page.getByText('No other world is confirmed yet.')).toBeVisible();
+  });
+
+  test('the world page links every track and states the visual direction', async ({ page }) => {
+    await page.goto('/worlds/metal-world-1/');
+    for (const { id, name } of TRACK_PAGES)
+      await expect(
+        page.locator(`main a[href="/worlds/metal-world-1/tracks/${id}/"]`).first(),
+        name,
+      ).toHaveText(name);
+    await expect(page.getByRole('heading', { name: 'Visual direction' })).toBeVisible();
+    await expect(page.getByText('stylized low-poly look')).toBeVisible();
+  });
+
+  for (const track of TRACK_PAGES) {
+    test(`${track.name}: breadcrumbs, profile, honest status and captures`, async ({ page }) => {
+      await page.goto(`/worlds/metal-world-1/tracks/${track.id}/`);
+      const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
+      await expect(crumbs.getByRole('link', { name: 'Metal World 1' })).toHaveAttribute(
+        'href',
+        '/worlds/metal-world-1/',
+      );
+      await expect(crumbs.locator('[aria-current="page"]')).toHaveText(track.name);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(track.name);
+      await expect(page.getByText(`Difficulty ${track.difficulty} of 5`)).toBeVisible();
+      await expect(page.getByText(track.group, { exact: true }).first()).toBeVisible();
+      // The status is honest: development build only, Alpha not available, Alpha membership unconfirmed.
+      await expect(page.getByText('The Alpha is not available yet.')).toBeVisible();
+      await expect(
+        page.getByText('Whether this track is part of the Alpha is not confirmed.'),
+      ).toBeVisible();
+      // One lead capture (eager) and three described captures (lazy), each with credit.
+      const images = page.locator('main img');
+      await expect(images).toHaveCount(4);
+      for (const alt of await images.evaluateAll((els) =>
+        els.map((el) => el.getAttribute('alt') ?? ''),
+      ))
+        expect(alt.length, alt).toBeGreaterThan(40);
+      expect(await page.locator('main img:not([loading="lazy"])').count()).toBe(1);
+      await expect(page.getByText('Credit: BrimFrame')).toHaveCount(4);
+      // No invented geometry: no map, canvas or svg track drawing.
+      await expect(
+        page.locator('main canvas, main svg:not(.status__marker), main [class*="map"]'),
+      ).toHaveCount(0);
+    });
+  }
+
+  test('tracks link to their neighbours and back to the world, in game order', async ({ page }) => {
+    await page.goto('/worlds/metal-world-1/tracks/iron-chorus/');
+    await expect(page.getByText('Previous track:')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Razorline Riot' }).click();
+    await expect(page).toHaveURL(/\/tracks\/razorline-riot\/$/);
+    await expect(page.getByText('Previous track:')).toContainText('Iron Chorus');
+    await expect(page.getByText('Next track:')).toContainText('Cathedral Circuit');
+    await page.goto('/worlds/metal-world-1/tracks/frostfire-run/');
+    await expect(page.getByText('Next track:')).toHaveCount(0);
+    await page.getByRole('link', { name: 'All 5 tracks of Metal World 1' }).click();
+    await expect(page).toHaveURL(/\/worlds\/metal-world-1\/$/);
+  });
+
+  test('has unique titles and descriptions and one h1 on every track page', async ({ page }) => {
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const { id } of TRACK_PAGES) {
+      await page.goto(`/worlds/metal-world-1/tracks/${id}/`);
+      const title = await page.title();
+      const description =
+        (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
+      expect(titles.has(title), title).toBe(false);
+      expect(descriptions.has(description), description).toBe(false);
+      titles.add(title);
+      descriptions.add(description);
+      expect(description.length).toBeGreaterThanOrEqual(50);
+      expect(description.length).toBeLessThanOrEqual(160);
+      expect(await page.locator('h1').count()).toBe(1);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        'href',
+        `https://riff-racers.brimframe.de/worlds/metal-world-1/tracks/${id}/`,
+      );
+    }
+  });
+
+  test('a track page keeps one column and no horizontal scroll on a small phone', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const { id } of TRACK_PAGES) {
+      await page.goto(`/worlds/metal-world-1/tracks/${id}/`);
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+        id,
+      ).toBeLessThanOrEqual(320);
+    }
+  });
+});

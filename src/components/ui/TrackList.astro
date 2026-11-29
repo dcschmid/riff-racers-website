@@ -13,6 +13,8 @@ interface Item {
   order: number;
   name: string;
   genre: string;
+  /** Page of the track; the name becomes a link to it. */
+  href?: string;
   image?: ImageMetadata;
   alt?: string;
 }
@@ -49,10 +51,12 @@ const large = variant === 'large';
         {large && <span class="label track__no">Track {item.order}</span>}
         {large ? (
           <Heading level={3} size="md">
-            {item.name}
+            {item.href ? <a href={item.href}>{item.name}</a> : item.name}
           </Heading>
         ) : (
-          <strong class="track__name">{item.name}</strong>
+          <strong class="track__name">
+            {item.href ? <a href={item.href}>{item.name}</a> : item.name}
+          </strong>
         )}
         <span class="label">{item.genre}</span>
       </div>

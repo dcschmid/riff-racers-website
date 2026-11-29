@@ -1,0 +1,297 @@
+---
+/** One page per published track: its profile, its captures and the way to the neighbouring tracks. */
+import { Image } from 'astro:assets';
+import Base from '../../../../layouts/Base.astro';
+import FeatureBlock from '../../../../components/ui/FeatureBlock.astro';
+import Heading from '../../../../components/ui/Heading.astro';
+import MediaFrame from '../../../../components/ui/MediaFrame.astro';
+import StatusLabel from '../../../../components/ui/StatusLabel.astro';
+import { contentPath, getRoute } from '../../../../config/routes';
+import { getAllTracks, getCopy, getMedia, getTrackContext } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getAllTracks()).map((track) => ({
+    params: { world: track.data.world, track: track.id },
+  }));
+}
+
+const { world: worldId, track: trackId } = Astro.params;
+const { world, track, previous, next, count } = await getTrackContext(
+  worldId as string,
+  trackId as string,
+);
+const data = track.data;
+const [status, scopeNote, capturesNote, changeNote, hero, gallery] = await Promise.all([
+  getCopy('track-status'),
+  getCopy('alpha-track-note'),
+  getCopy('captures-note'),
+  getCopy('limit-change'),
+  data.media ? getMedia(data.media) : undefined,
+  Promise.all(data.gallery.map((id) => getMedia(id))),
+]);
+const trackRoute = getRoute('track');
+const worldPath = contentPath(getRoute('world'), world.id);
+const pathOf = (id: string) => contentPath(trackRoute, world.id, id);
+
+// The groups of the profile, in a fixed order. A group with nothing documented is left out.
+const groups = [
+  { title: 'Jumps', items: data.jumps },
+  { title: 'Shortcuts', items: data.shortcuts },
+  { title: 'Hazards', items: data.hazards },
+  { title: 'Pit lane', items: data.pitLane ? [data.pitLane] : [] },
+].filter((group) => group.items.length > 0);
+---
+
+<Base
+  title={`${data.name}: ${world.data.name}`}
+  description={data.summary}
+  crumbLabel={data.name}
+  crumbLabels={{ world: world.data.name }}
+>
+  <div class="content">
+    <p class="label">
+      Track {data.order} of {count}
+    </p>
+    <Heading level={1} size="display">
+      {data.name}
+    </Heading>
+    <p class="lead">{data.summary}</p>
+    <p class="facts">
+      <span class="label">{data.genre}</span>
+      {data.difficulty && (
+        <span class="difficulty">
+          <span class="difficulty__pips" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <span class:list={['pip', { 'pip--on': n <= (data.difficulty ?? 0) }]} />
+            ))}
+          </span>
+          <span>Difficulty {data.difficulty} of 5</span>
+        </span>
+      )}
+    </p>
+    {data.setting && <p>{data.setting}</p>}
+    <p>
+      <StatusLabel status="planned">In the development build</StatusLabel>
+    </p>
+    <p>{status}</p>
+    <p>{scopeNote}</p>
+  </div>
+
+  {hero && (
+    <div class="pad hero">
+      <MediaFrame caption={hero.entry.data.caption} credit={hero.entry.data.credit}>
+        <Image
+          src={hero.image}
+          widths={[640, 1080, 1600]}
+          sizes="(min-width: 64rem) 64rem, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          alt={hero.entry.data.alt}
+        />
+      </MediaFrame>
+    </div>
+  )}
+
+  <div class="pad sections">
+    {data.sections.length > 0 && (
+      <FeatureBlock label="The lap" heading="Sections, in lap order" world={world.data.accent}>
+        <ol class="lap">
+          {data.sections.map((section) => (
+            <li>{section.name}</li>
+          ))}
+        </ol>
+      </FeatureBlock>
+    )}
+
+    {groups.length > 0 && (
+      <FeatureBlock
+        label="On the track"
+        heading="Jumps, shortcuts and more"
+        world={world.data.accent}
+      >
+        <dl class="parts">
+          {groups.map((group) => (
+            <>
+              <dt class="label">{group.title}</dt>
+              <dd>
+                <ul>
+                  {group.items.map((item) => (
+                    <li>
+                      {item.name === group.title ? null : <strong>{item.name}</strong>}
+                      {item.note && <span>{item.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </>
+          ))}
+        </dl>
+      </FeatureBlock>
+    )}
+
+    {gallery.length > 0 && (
+      <FeatureBlock label="Captures" heading="Around the lap" world={world.data.accent}>
+        <ul class="gallery">
+          {gallery.map(({ entry, image }) => (
+            <li>
+              <MediaFrame caption={entry.data.caption} credit={entry.data.credit}>
+                <Image
+                  src={image}
+                  widths={[480, 800]}
+                  sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 50vw, 100vw"
+                  alt={entry.data.alt}
+                />
+              </MediaFrame>
+            </li>
+          ))}
+        </ul>
+        <p>{capturesNote}</p>
+        <p>{changeNote}</p>
+      </FeatureBlock>
+    )}
+
+    <FeatureBlock label="More" heading="Keep going" world={world.data.accent}>
+      <nav aria-label="Tracks of this world">
+        <ul class="plain">
+          {previous && (
+            <li>
+              Previous track: <a href={pathOf(previous.id)}>{previous.data.name}</a>
+            </li>
+          )}
+          {next && (
+            <li>
+              Next track: <a href={pathOf(next.id)}>{next.data.name}</a>
+            </li>
+          )}
+          <li>
+            <a href={worldPath}>
+              All {count} tracks of {world.data.name}
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <ul class="plain">
+        <li>
+          <a href={getRoute('roadmap').path}>Roadmap</a>: Alpha, Beta and a final demo
+        </li>
+        <li>
+          <a href={getRoute('download').path}>Download</a>: the current release status
+        </li>
+      </ul>
+    </FeatureBlock>
+  </div>
+</Base>
+
+<style>
+  /* A long one-word name (THUNDERFORGE) must fit a 320 px screen; from tablet width the display size returns. */
+  .content :global(.heading--display) {
+    font-size: var(--step-3);
+  }
+  @media (min-width: 40rem) {
+    .content :global(.heading--display) {
+      font-size: var(--step-4);
+    }
+  }
+  .hero {
+    padding-block: var(--space-5) var(--space-6);
+  }
+  .sections {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-5);
+  }
+  .difficulty {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .difficulty__pips {
+    display: inline-flex;
+    gap: var(--space-1);
+  }
+  /* Filled and empty are told apart by fill and outline, never by colour alone; the text says it too. */
+  .pip {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: var(--border-width) solid var(--color-text);
+    background: transparent;
+    transform: skewX(-12deg);
+  }
+  .pip--on {
+    background: var(--color-text);
+  }
+  .lap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: lap;
+  }
+  .lap li {
+    max-width: none;
+    counter-increment: lap;
+  }
+  .lap li::before {
+    content: counter(lap, decimal-leading-zero) ' ';
+    color: var(--world-accent-text, var(--color-text-muted));
+    font-size: var(--step--1);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+  }
+  .parts {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+  .parts dd {
+    margin: 0;
+  }
+  .parts ul,
+  .plain {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .parts li {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .parts li span {
+    color: var(--color-text-muted);
+  }
+  .gallery {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  .gallery li {
+    max-width: none;
+  }
+  @media (min-width: 40rem) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .parts li {
+      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+  }
+  @media (min-width: 64rem) {
+    .gallery {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

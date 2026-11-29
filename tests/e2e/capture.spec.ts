@@ -12,6 +12,8 @@ const SHELL_PAGES = [
   ['world', '/worlds/metal-world-1/'],
   ['download', '/download/'],
   ['drivers', '/drivers/'],
+  ['track', '/worlds/metal-world-1/tracks/thunderforge/'],
+  ['worlds', '/worlds/'],
 ] as const;
 
 for (const width of WIDTHS) {

@@ -7,7 +7,8 @@ import Heading from '../../components/ui/Heading.astro';
 import MediaFrame from '../../components/ui/MediaFrame.astro';
 import StatusLabel from '../../components/ui/StatusLabel.astro';
 import TrackList from '../../components/ui/TrackList.astro';
-import { getMedia, getTracksWithMedia, getWorld, getWorlds } from '../../lib/content';
+import { contentPath, getRoute } from '../../config/routes';
+import { getCopy, getMedia, getTracksWithMedia, getWorld, getWorlds } from '../../lib/content';
 
 export async function getStaticPaths() {
   const worlds = await getWorlds();
@@ -29,9 +30,10 @@ const COUNT_WORDS = [
   'Nine',
   'Ten',
 ];
-const [tracks, media] = await Promise.all([
+const [tracks, media, capturesNote] = await Promise.all([
   getTracksWithMedia(world.id),
   Promise.all(world.data.media.map((id) => getMedia(id))),
+  getCopy('captures-note'),
 ]);
 ---
 
@@ -60,6 +62,12 @@ const [tracks, media] = await Promise.all([
     ))}
   </div>
   <div class="pad">
+    {world.data.visualDirection && (
+      <FeatureBlock label="Look" heading="Visual direction" world={world.data.accent}>
+        <p>{world.data.visualDirection}</p>
+        <p>{capturesNote}</p>
+      </FeatureBlock>
+    )}
     <FeatureBlock
       label="Tracks"
       heading={`${COUNT_WORDS[tracks.length] ?? tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`}
@@ -69,6 +77,7 @@ const [tracks, media] = await Promise.all([
         variant="large"
         items={tracks.map(({ track, media }) => ({
           order: track.data.order,
+          href: contentPath(getRoute('track'), world.id, track.id),
           name: track.data.name,
           genre: track.data.genre,
           image: media?.image,

@@ -111,6 +111,7 @@ const datesConfirmed = roadmap.some((item) => item.data.targetDate !== null);
       <TrackList
         items={tracks.map(({ track, media }) => ({
           order: track.data.order,
+          href: contentPath(getRoute('track'), world.id, track.id),
           name: track.data.name,
           genre: track.data.genre,
           image: media?.image,
