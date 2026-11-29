@@ -275,7 +275,7 @@ Before `SITE.indexable` is flipped and the site is announced, all of this has to
    pass against the live network.
 2. The game build the site names exists (release records), and the owner approved the roadmap wording.
 3. The privacy policy covers this subdomain (decision 55) and the imprint is current.
-4. First deployment: the console of a page is clean after "Accept analytics" (Fathom host list), Fathom's allowed
+4. First deployment (measured 2026-11-29, **not yet as intended**, decision 59): the live headers and the Fathom variable must match `render.yaml`; the console of a page is clean after "Accept analytics" (Fathom host list), Fathom's allowed
    domains are restricted to the production host, the response headers match `render.yaml`
    (`curl -sI`), and an old BrimFrame devlog address redirects.
 5. A screen reader pass by a person, and the trailers' captions or the post text accepted as their alternative (decision 56).
