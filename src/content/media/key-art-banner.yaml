@@ -1,14 +1,18 @@
 publish: published
 order: 1
 kind: image
+category: key-art
 file: brand/riff-racers-itch-banner.png
-alt: >-
-  Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd
-  and stacks of speakers.
+alt:
+  'Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd and
+  stacks of speakers.'
+caption: Riff Racers key art, as published on the itch.io page.
 credit: BrimFrame
-provenance: >-
-  Header image of the owner's itch.io page, downloaded unchanged. How it was produced (render, composite or
-  concept art) is not documented.
+provenance:
+  Header image of the owner's itch.io page, downloaded unchanged. How it was produced (render, composite
+  or concept art) is not documented.
+context: Official key art as published on the itch.io page. How it was made is not recorded.
 license: owner-supplied
 approval: { by: owner, on: 2026-11-29, scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [itch-page, owner-approval]

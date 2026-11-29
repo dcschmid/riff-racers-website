@@ -1,13 +1,17 @@
 publish: published
 order: 7
 kind: image
+category: character
 file: media/drivers/tex-rivers.png
-alt: >-
-  Low-poly portrait of Tex Rivers: a brown and white striped helmet with a headset microphone, a tan vest over a blue jumpsuit and white cuffs.
+alt:
+  'Low-poly portrait of Tex Rivers: a brown and white striped helmet with a headset microphone, a tan vest over
+  a blue jumpsuit and white cuffs.'
 credit: BrimFrame
-provenance: >-
-  Render of the game's own driver model (Cycles, from Blender), copied unchanged from
-  assets/processed/ui/drivers/tex_rivers.png of the game repository (2026-11-10).
+provenance:
+  Render of the game's own driver model (Cycles, from Blender), copied unchanged from assets/processed/ui/drivers/tex_rivers.png
+  of the game repository (2026-11-10).
+context: "Render of the game's driver model, 2026-11-09. It shows the current model."
+capturedOn: '2026-11-09'
 license: cc0-1.0
 shows: { driver: tex-rivers }
 approval: { by: owner, on: 2026-11-29, scope: website }

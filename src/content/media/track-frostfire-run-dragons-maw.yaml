@@ -1,6 +1,7 @@
 publish: published
 order: 34
 kind: image
+category: screenshot
 file: media/tracks/frostfire-run-dragons-maw.webp
 alt:
   "The Dragon's Maw on Frostfire Run: a gate shaped like a dragon skull with flames on both sides, seen from
@@ -10,9 +11,8 @@ credit: BrimFrame
 provenance:
   Screenshot from the running game, used in the BrimFrame devlog post riff-racers-frostfire-run (October
   2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-dragons-maw.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
-approval:
-  by: owner
-  'on': '2026-11-29'
-  scope: website
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-documented, owner-capture-approval]

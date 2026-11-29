@@ -1,11 +1,13 @@
 kind: asset-record
-title: Provenance of the Cathedral Circuit capture
+title: Provenance of the Cathedral Circuit capture (showcase footage still)
 location: apps/brimframe/src/assets/devlog/2026-11-ui-sprint/README.md
 repo: brimframe
 checkedOn: 2026-11-29
 sourceDate: 2026-11-18
 status: verified
 summary: >-
-  Screenshots from the running game (Defold 1.14.1, Linux, debug build, input from a virtual gamepad),
-  captured on 2026-11-18. Nothing is generated or composited.
+  The devlog images of the UI sprint are screenshots from the running game (Defold 1.14.1, Linux, debug build,
+  input from a virtual gamepad), captured on 2026-11-18; nothing is generated or composited. The Cathedral
+  Circuit image used here is the exception that the README names: the poster still of the showcase footage
+  (game build main@4de82a8, race driven by the game's AI).
 license: Owner-supplied capture; copyright remains with its owners.

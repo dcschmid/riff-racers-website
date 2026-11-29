@@ -1,18 +1,18 @@
 publish: published
 order: 29
 kind: image
+category: screenshot
 file: media/tracks/cathedral-circuit-cloister-cut.webp
-alt: >-
-  The Cloister Cut on Cathedral Circuit: a narrow stone route runs beside a pointed archway at night, with a kart
-  on it.
+alt:
+  'The Cloister Cut on Cathedral Circuit: a narrow stone route runs beside a pointed archway at night, with a
+  kart on it.'
 caption: Cloister Cut, Cathedral Circuit.
 credit: BrimFrame
-provenance: >-
-  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-into-the-cathedral (October 2026).
-  Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-cloister-shortcut.webp.
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-into-the-cathedral (October
+  2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-cloister-shortcut.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
-approval:
-  by: owner
-  'on': '2026-11-29'
-  scope: website
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-documented, owner-capture-approval]

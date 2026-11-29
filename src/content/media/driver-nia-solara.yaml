@@ -1,13 +1,15 @@
 publish: published
 order: 8
 kind: image
+category: character
 file: media/drivers/nia-solara.png
-alt: >-
-  Low-poly portrait of Nia Solara: a white helmet with a red band, and a red and black top with green sleeves.
+alt: 'Low-poly portrait of Nia Solara: a white helmet with a red band, and a red and black top with green sleeves.'
 credit: BrimFrame
-provenance: >-
-  Render of the game's own driver model (Cycles, from Blender), copied unchanged from
-  assets/processed/ui/drivers/nia_solara.png of the game repository (2026-11-10).
+provenance:
+  Render of the game's own driver model (Cycles, from Blender), copied unchanged from assets/processed/ui/drivers/nia_solara.png
+  of the game repository (2026-11-10).
+context: "Render of the game's driver model, 2026-11-10. It shows the current model."
+capturedOn: '2026-11-10'
 license: cc0-1.0
 shows: { driver: nia-solara }
 approval: { by: owner, on: 2026-11-29, scope: website }

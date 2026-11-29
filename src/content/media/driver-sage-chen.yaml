@@ -1,13 +1,17 @@
 publish: published
 order: 14
 kind: image
+category: character
 file: media/drivers/sage-chen.png
-alt: >-
-  Low-poly portrait of Sage Chen: a lavender helmet and a sage green jacket with lavender stripes and silver shoulder details.
+alt:
+  'Low-poly portrait of Sage Chen: a lavender helmet and a sage green jacket with lavender stripes and silver
+  shoulder details.'
 credit: BrimFrame
-provenance: >-
-  Render of the game's own driver model (Cycles, from Blender), copied unchanged from
-  assets/processed/ui/drivers/sage_chen.png of the game repository (2026-11-10).
+provenance:
+  Render of the game's own driver model (Cycles, from Blender), copied unchanged from assets/processed/ui/drivers/sage_chen.png
+  of the game repository (2026-11-10).
+context: "Render of the game's driver model, 2026-11-10. It shows the current model."
+capturedOn: '2026-11-10'
 license: cc0-1.0
 shows: { driver: sage-chen }
 approval: { by: owner, on: 2026-11-29, scope: website }

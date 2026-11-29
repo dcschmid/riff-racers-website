@@ -1,13 +1,17 @@
 publish: published
 order: 11
 kind: image
+category: character
 file: media/drivers/jax-monroe.png
-alt: >-
-  Low-poly portrait of Jax Monroe: a white and red striped helmet, a wide grin, and a black racing suit with red accents and pale sleeves.
+alt:
+  'Low-poly portrait of Jax Monroe: a white and red striped helmet, a wide grin, and a black racing suit with
+  red accents and pale sleeves.'
 credit: BrimFrame
-provenance: >-
-  Render of the game's own driver model (Cycles, from Blender), copied unchanged from
-  assets/processed/ui/drivers/jax_monroe.png of the game repository (2026-11-10).
+provenance:
+  Render of the game's own driver model (Cycles, from Blender), copied unchanged from assets/processed/ui/drivers/jax_monroe.png
+  of the game repository (2026-11-10).
+context: "Render of the game's driver model, 2026-11-09. It shows the current model."
+capturedOn: '2026-11-09'
 license: cc0-1.0
 shows: { driver: jax-monroe }
 approval: { by: owner, on: 2026-11-29, scope: website }

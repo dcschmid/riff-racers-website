@@ -1,13 +1,13 @@
 publish: published
 order: 3
 kind: image
+category: social-card
 file: brand/riff-racers-social-card.jpg
-alt: >-
-  Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd.
+alt: 'Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd.'
 credit: BrimFrame
-provenance: >-
-  Derived from the key-art banner: the unaltered banner scaled to 1200 wide and centred on a 1200 x 630
-  card in the page background colour. Nothing is cropped or retouched.
+provenance:
+  'Derived from the key-art banner: the unaltered banner scaled to 1200 wide and centred on a 1200 x 630
+  card in the page background colour. Nothing is cropped or retouched.'
 license: owner-supplied
 approval: { by: owner, on: 2026-11-29, scope: website }
 derivedFrom: key-art-banner

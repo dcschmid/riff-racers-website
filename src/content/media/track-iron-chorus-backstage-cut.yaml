@@ -1,18 +1,18 @@
 publish: published
 order: 23
 kind: image
+category: screenshot
 file: media/tracks/iron-chorus-backstage-cut.webp
-alt: >-
-  The Backstage Cut on Iron Chorus: a lit BACKSTAGE gate beside the road with a striped barrier in front of it,
-  and a kart ahead.
+alt:
+  'The Backstage Cut on Iron Chorus: a lit BACKSTAGE gate beside the road with a striped barrier in front of
+  it, and a kart ahead.'
 caption: Backstage Cut, Iron Chorus.
 credit: BrimFrame
-provenance: >-
-  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-iron-chorus-reworked (October
-  2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-backstage-shortcut.webp.
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-iron-chorus-reworked
+  (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-backstage-shortcut.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
-approval:
-  by: owner
-  'on': '2026-11-29'
-  scope: website
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-undocumented, owner-capture-approval]

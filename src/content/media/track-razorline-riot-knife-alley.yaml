@@ -1,6 +1,7 @@
 publish: published
 order: 25
 kind: image
+category: screenshot
 file: media/tracks/razorline-riot-knife-alley.webp
 alt:
   'Knife Alley on Razorline Riot: karts racing through a curve lined with large white chevron signs under red
@@ -10,9 +11,8 @@ credit: BrimFrame
 provenance:
   Screenshot from the running game, used in the BrimFrame devlog post riff-racers-razorline-riot (October
   2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-knife-alley.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
-approval:
-  by: owner
-  'on': '2026-11-29'
-  scope: website
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-undocumented, owner-capture-approval]

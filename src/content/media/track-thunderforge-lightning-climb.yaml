@@ -1,17 +1,18 @@
 publish: published
 order: 31
 kind: image
+category: screenshot
 file: media/tracks/thunderforge-lightning-climb.webp
-alt: >-
-  The Lightning Climb on Thunderforge: a rising road beside dark rock under a stormy night sky, with a kart on it.
+alt:
+  'The Lightning Climb on Thunderforge: a rising road beside dark rock under a stormy night sky, with a kart
+  on it.'
 caption: Lightning Climb, Thunderforge.
 credit: BrimFrame
-provenance: >-
-  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-thunderforge (October 2026). Copied
-  unchanged from apps/brimframe/src/assets/devlog/2026-10-thunderforge/thunderforge-lightning-climb.webp.
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-thunderforge (October
+  2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-thunderforge/thunderforge-lightning-climb.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
-approval:
-  by: owner
-  'on': '2026-11-29'
-  scope: website
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-documented, owner-capture-approval]

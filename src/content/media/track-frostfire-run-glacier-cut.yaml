@@ -1,18 +1,18 @@
 publish: published
 order: 36
 kind: image
+category: screenshot
 file: media/tracks/frostfire-run-glacier-cut.webp
-alt: >-
-  The Glacier Cut on Frostfire Run: a narrow route between large blue ice blocks with orange marks, with a kart
-  on it.
+alt:
+  'The Glacier Cut on Frostfire Run: a narrow route between large blue ice blocks with orange marks, with a kart
+  on it.'
 caption: Glacier Cut, Frostfire Run.
 credit: BrimFrame
-provenance: >-
-  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-frostfire-run (October 2026).
-  Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-glacier-cut.webp.
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-frostfire-run (October
+  2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-glacier-cut.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
-approval:
-  by: owner
-  'on': '2026-11-29'
-  scope: website
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-documented, owner-capture-approval]

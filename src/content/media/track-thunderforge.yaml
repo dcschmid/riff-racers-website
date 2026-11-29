@@ -1,6 +1,7 @@
 publish: published
 order: 20
 kind: image
+category: screenshot
 file: media/tracks/thunderforge.webp
 alt:
   'Thunderforge from above: a kart on the road below an orange-lit archway that reads THE FORGE, between dark
@@ -10,6 +11,8 @@ credit: BrimFrame
 provenance:
   Screenshot from the running game, used in the BrimFrame devlog post riff-racers-thunderforge. Copied
   unchanged from apps/brimframe/src/assets/devlog/2026-10-thunderforge/thunderforge-hero.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-documented, owner-capture-approval]

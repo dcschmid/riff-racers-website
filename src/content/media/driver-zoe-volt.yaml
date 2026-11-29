@@ -1,13 +1,17 @@
 publish: published
 order: 10
 kind: image
+category: character
 file: media/drivers/zoe-volt.png
-alt: >-
-  Low-poly portrait of Zoe Volt: a lime green helmet with a tinted visor and blue hair, and a racing suit split into black and lime green halves with a blue belt.
+alt:
+  'Low-poly portrait of Zoe Volt: a lime green helmet with a tinted visor and blue hair, and a racing suit split
+  into black and lime green halves with a blue belt.'
 credit: BrimFrame
-provenance: >-
-  Render of the game's own driver model (Cycles, from Blender), copied unchanged from
-  assets/processed/ui/drivers/zoe_volt.png of the game repository (2026-11-10).
+provenance:
+  Render of the game's own driver model (Cycles, from Blender), copied unchanged from assets/processed/ui/drivers/zoe_volt.png
+  of the game repository (2026-11-10).
+context: "Render of the game's driver model, 2026-11-09. It shows the current model."
+capturedOn: '2026-11-09'
 license: cc0-1.0
 shows: { driver: zoe-volt }
 approval: { by: owner, on: 2026-11-29, scope: website }

@@ -1,15 +1,22 @@
 publish: published
 order: 4
 kind: image
+category: screenshot
 file: media/cathedral-circuit-race-hud.webp
-alt: >-
-  Night race on Cathedral Circuit: a red kart on a curving road beside tall glowing stained-glass windows,
-  a second kart at the lower right, and the race interface showing first place.
+alt:
+  'Night race on Cathedral Circuit: a red kart on a curving road beside tall glowing stained-glass windows, a
+  second kart at the lower right, and the race interface showing first place.'
 caption: Cathedral Circuit, from a development build (captured 18 November 2026).
 credit: BrimFrame
 provenance: >-
-  Screenshot from the running game (development build, captured 2026-11-18), copied unchanged from the
-  BrimFrame devlog assets.
+  Still frame from the showcase footage of the BrimFrame devlog post riff-racers-the-interface-joins-the-race (the
+  footage poster image, Cathedral Circuit, race driven by the game's AI). Copied unchanged from the BrimFrame devlog
+  assets; the other images of that post are screenshots.
+context:
+  Still from the UI sprint showcase footage. Game build main@4de82a8, captured 2026-11-18, race driven by
+  the game's AI.
+capturedOn: '2026-11-18'
 license: owner-supplied
 approval: { by: owner, on: 2026-11-29, scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [capture-record, owner-approval]

@@ -1,6 +1,7 @@
 publish: published
 order: 17
 kind: image
+category: screenshot
 file: media/tracks/iron-chorus.webp
 alt:
   'Iron Chorus: a red kart and a yellow kart racing along a straight toward a lit main stage with a RIFF RACERS
@@ -10,6 +11,8 @@ credit: BrimFrame
 provenance:
   Screenshot from the running game, used in the BrimFrame devlog post riff-racers-iron-chorus-reworked.
   Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-main-stage.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
+press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-undocumented, owner-capture-approval]
