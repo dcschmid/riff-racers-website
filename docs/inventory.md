@@ -31,13 +31,13 @@ was modified. The audit (what was read, what was copied, licence notes, stale cl
 
 ## External links
 
-| Link                                  | Status                                                            | Source |
-| ------------------------------------- | ----------------------------------------------------------------- | ------ |
-| https://brimframe.de/                 | verified (URL from the A01 brief)                                 | brief  |
-| https://brimframe.de/devlog/          | verified (URL from the A01 brief)                                 | brief  |
-| https://brimframe.itch.io/riff-racers | verified: supplied by the owner, fetched on 2026-11-29 (HTTP 200) | owner  |
-| Steam                                 | blocked until confirmed                                           | n/a    |
-| HTML5 build                           | blocked until confirmed                                           | n/a    |
+| Link                                  | Status                                                                                                        | Source |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------ |
+| https://brimframe.de/                 | verified (URL from the A01 brief)                                                                             | brief  |
+| https://brimframe.de/devlog/          | no longer linked: the posts live on this site (`/devlog/`); its feed `rss.xml` is only read by `devlog:check` | brief  |
+| https://brimframe.itch.io/riff-racers | verified: supplied by the owner, fetched on 2026-11-29 (HTTP 200)                                             | owner  |
+| Steam                                 | blocked until confirmed                                                                                       | n/a    |
+| HTML5 build                           | blocked until confirmed                                                                                       | n/a    |
 
 Reachability of the two brimframe.de URLs was **not** tested; the itch.io URL was (HTTP 200).
 

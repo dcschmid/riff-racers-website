@@ -130,18 +130,18 @@ rail label), not by colour alone (ADR 0007).
 
 ## Site shell (A03)
 
-| Part                     | Behaviour                                                                                                                                                                                                  |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Skip link                | First focusable element; jumps to `main`.                                                                                                                                                                  |
-| Header                   | Sticky, `--header-h` 3.5rem. Logo (home link), primary navigation, status-aware action.                                                                                                                    |
-| Navigation, 64rem and up | Inline links; the current page has a 4px accent edge under it, hover a grey edge.                                                                                                                          |
-| Navigation, below 64rem  | A "Menu" button opens a native popover panel under the header: links, an "Elsewhere" group (Devlog, BrimFrame Studio) and the action. Escape or a click outside closes it and returns focus to the button. |
-| Active state             | `aria-current="page"` on the current link; `aria-current="true"` on the section link of a detail page. At most one item is active; the footer never marks one.                                             |
-| Action                   | "Alpha status" until `RELEASE.alphaAvailable` is true, then "Play Alpha"; always links to `/download/`.                                                                                                    |
-| Footer                   | Groups: Explore, Follow, Studio, Legal. External links carry a visually hidden "(external site)". With analytics configured it also has a "Cookie settings" button.                                        |
-| Consent banner           | Only when a Fathom site ID is set. In normal document flow under the header (never an overlay); "Reject analytics" and "Accept analytics" are identical secondary buttons.                                 |
-| Breadcrumbs              | Detail pages only, as an ordered list; the last item is plain text with `aria-current="page"`.                                                                                                             |
-| Content width            | One column up to 64rem; copy and media sit side by side from 64rem.                                                                                                                                        |
+| Part                     | Behaviour                                                                                                                                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Skip link                | First focusable element; jumps to `main`.                                                                                                                                                          |
+| Header                   | Sticky, `--header-h` 3.5rem. Logo (home link), primary navigation, status-aware action.                                                                                                            |
+| Navigation, 64rem and up | Inline links; the current page has a 4px accent edge under it, hover a grey edge.                                                                                                                  |
+| Navigation, below 64rem  | A "Menu" button opens a native popover panel under the header: links, an "Elsewhere" group (BrimFrame Studio) and the action. Escape or a click outside closes it and returns focus to the button. |
+| Active state             | `aria-current="page"` on the current link; `aria-current="true"` on the section link of a detail page. At most one item is active; the footer never marks one.                                     |
+| Action                   | "Alpha status" until `RELEASE.alphaAvailable` is true, then "Play Alpha"; always links to `/download/`.                                                                                            |
+| Footer                   | Groups: Explore, Follow, Studio, Legal. External links carry a visually hidden "(external site)". With analytics configured it also has a "Cookie settings" button.                                |
+| Consent banner           | Only when a Fathom site ID is set. In normal document flow under the header (never an overlay); "Reject analytics" and "Accept analytics" are identical secondary buttons.                         |
+| Breadcrumbs              | Detail pages only, as an ordered list; the last item is plain text with `aria-current="page"`.                                                                                                     |
+| Content width            | One column up to 64rem; copy and media sit side by side from 64rem.                                                                                                                                |
 
 Verified widths: 320, 375, 768, 1024 and 1440 CSS pixels (no horizontal overflow, readable type,
 44px targets). See `docs/adr/0008-site-shell-and-navigation.md` and `docs/routes.md`.

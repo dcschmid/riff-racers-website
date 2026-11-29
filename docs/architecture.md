@@ -8,11 +8,11 @@ Status: A01 baseline. Tier 1 layout (small site); grows only when a work package
 
 ## Repository boundaries
 
-| Project                   | Location                                                | Relationship                                                   |
-| ------------------------- | ------------------------------------------------------- | -------------------------------------------------------------- |
-| This site                 | `riff-racers-website`                                   | Owns everything under this repo.                               |
-| Riff Racers game (Defold) | separate repo                                           | Source of approved assets and facts. Never modified from here. |
-| Brimframe Studio / devlog | `https://brimframe.de/`, `https://brimframe.de/devlog/` | Linked only.                                                   |
+| Project                   | Location                                                | Relationship                                                        |
+| ------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------- |
+| This site                 | `riff-racers-website`                                   | Owns everything under this repo.                                    |
+| Riff Racers game (Defold) | separate repo                                           | Source of approved assets and facts. Never modified from here.      |
+| Brimframe Studio / devlog | `https://brimframe.de/`, `https://brimframe.de/devlog/` | The studio is linked; the Riff Racers posts live here (`/devlog/`). |
 
 Sibling repositories exist next to this one on the author's machine, but their contents were
 **not inspected** in A01 (no authorisation was given). See `docs/inventory.md`.

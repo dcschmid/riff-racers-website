@@ -6,12 +6,13 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (34)
+## Sources (36)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
 | `alpha-scope` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No source says which features the Alpha will contain. Blocked until the owner confirms the Alpha scope; until then features are shown as part of the development build only. |
-| `brimframe-devlog-feed` | verified | public-page | brimframe: https://brimframe.de/devlog/ and https://brimframe.de/rss.xml | n/a | 2026-11-29 | The studio's own devlog (HTTP 200) and its RSS feed (HTTP 200, eleven posts, all tagged riff-racers). Used for the title, the day and the address of each post; nothing of an article is copied. |
+| `brimframe-devlog-assets` | verified | asset-record | brimframe: apps/brimframe/src/content/devlog/riff-racers-*.mdx and apps/brimframe/src/assets/devlog/ | 2026-11-18 | 2026-11-29 | The eleven published Riff Racers posts of the studio's devlog (11 October to 18 November 2026) with the images and trailer posters they use. Posts and images were copied unchanged except for the translation of the MDX components; the capture notes (README.md) in the image folders record how the captures were made, where they exist. |
+| `brimframe-devlog-feed` | verified | public-page | brimframe: https://brimframe.de/devlog/ and https://brimframe.de/rss.xml | n/a | 2026-11-29 | The studio's own devlog (HTTP 200) and its RSS feed (HTTP 200, eleven posts, all tagged riff-racers). Used as a release-gate comparison: a post that appears there but not here is reported by `pnpm run devlog:check`. |
 | `browser-build-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | A browser version is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
 | `capture-record` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-11-ui-sprint/README.md | 2026-11-18 | 2026-11-29 | The devlog images of the UI sprint are screenshots from the running game (Defold 1.14.1, Linux, debug build, input from a virtual gamepad), captured on 2026-11-18; nothing is generated or composited. The Cathedral Circuit image used here is the exception that the README names: the poster still of the showcase footage (game build main@4de82a8, race driven by the game's AI). |
 | `devlog-captures-documented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit, 2026-10-thunderforge and 2026-10-frostfire-run (README.md in each) | 2026-10-16 | 2026-11-29 | Screenshots from the running game, selected from the owner's capture folders. Thunderforge and Frostfire Run are native 2560 by 1440 captures converted unchanged to 1920 by 1080 WebP; no source file was modified. Used in the published devlog posts. |
@@ -38,6 +39,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-alpha-progress` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said on 2026-11-29 that the Alpha is in progress. The owner hopes to finish it within about a week; that is a hope and not a confirmed date, so no date is published. |
 | `owner-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the logo, the itch.io banner and the Cathedral Circuit capture for public use on this website. |
 | `owner-capture-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said more captures may be used on the site, including captures of the tracks. Used: one capture per track from the BrimFrame devlog assets, unchanged. |
+| `owner-devlog-migration` | verified | owner-statement | Owner messages, 2026-11-29 | n/a | 2026-11-29 | The owner decided to keep the eleven Riff Racers devlog posts in this repository, to take the click-to-load video embed from BrimFrame, and asked for the migration. This covers the posts, their images and the trailer links. |
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
 | `owner-roster-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the twelve drivers for the public site and noted that the art is not final yet. Only the names are published: no biography, no image and no kart is covered by this approval. |
@@ -66,7 +68,8 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/changelog-intro` | Release notes appear here for every official release, with its version | `project-brief` | - |
 | `copy/changelog-until` | Until a release exists, the roadmap shows what is planned and the devl | `project-brief` | - |
 | `copy/circuits` | Every circuit is designed to feel different, not just visually but in  | `itch-page` | - |
-| `copy/devlog-intro` | The studio writes the devlog and keeps it on its own site. These are i | `brimframe-devlog-feed`, `project-brief` | - |
+| `copy/devlog-intro` | How Riff Racers is made, told in posts from development, newest first. | `owner-devlog-migration`, `project-brief` | - |
+| `copy/devlog-post-note` | This post shows the game on the day it was written. Plans in it may ha | `owner-devlog-migration`, `project-brief` | - |
 | `copy/distribution-note` | itch.io comes first. Steam and a browser version are not confirmed. | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
 | `copy/driver-status` | This driver is in the development version of the game. {{release:alpha | `game-racers-registry`, `game-roster-doc` | - |
@@ -93,7 +96,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
 | `copy/track-status` | This track is in the development version of the game. {{release:alpha} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme` | - |
 | `copy/updates-changelog` | The changelog lists what an official release contains. | `project-brief` | - |
-| `copy/updates-devlog` | The devlog tells how the game is made. The studio writes it and keeps  | `brimframe-devlog-feed` | - |
+| `copy/updates-devlog` | The devlog tells how the game is made, one post at a time. | `owner-devlog-migration` | - |
 | `copy/updates-roadmap` | The roadmap shows what is planned. Milestones are targets, not promise | `project-brief` | - |
 | `copy/worlds-intro` | Riff Racers is built around music worlds. Each world has its own genre | `project-brief`, `game-art-style` | - |
 | `copy/worlds-more` | Other genres are possible. No other world is confirmed yet. | `game-art-style` | - |
@@ -176,31 +179,169 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/track-frostfire-run-dragons-maw` | media/tracks/frostfire-run-dragons-maw.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
 | `media/track-frostfire-run-hellfire-leap` | media/tracks/frostfire-run-hellfire-leap.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
 | `media/track-frostfire-run-glacier-cut` | media/tracks/frostfire-run-glacier-cut.webp | `devlog-captures-documented`, `owner-capture-approval` | - |
+| `media/devlog-first-demo-gameplay-wip` | devlog/2026-10-first-demo/riff-racers-devlog-gameplay-wip.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-first-demo-track-wip` | devlog/2026-10-first-demo/riff-racers-devlog-track-wip.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-first-demo-driver-kart-wip` | devlog/2026-10-first-demo/riff-racers-devlog-driver-kart-wip.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-under-the-hood-image` | devlog/2026-10-under-the-hood/riff-racers-devlog-under-the-hood.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-iron-chorus-trailer-poster` | devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-trailer-poster.jpg | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-iron-chorus-crowd` | devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-crowd.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-iron-chorus-forge` | devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-forge.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-iron-chorus-hero-jump` | devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-hero-jump.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-iron-chorus-finale` | devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-finale.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-razorline-riot-core-pit-hazards` | devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-core-pit-hazards.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-razorline-riot-outer-ring` | devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-outer-ring.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-razorline-riot-pitlane` | devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-pitlane.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-razorline-riot-finale` | devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-finale.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-cathedral-circuit-bell-tower` | devlog/2026-10-cathedral-circuit/cathedral-circuit-bell-tower.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-cathedral-circuit-close-racing` | devlog/2026-10-cathedral-circuit/cathedral-circuit-close-racing.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-cathedral-circuit-pitlane` | devlog/2026-10-cathedral-circuit/cathedral-circuit-pitlane.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-cathedral-circuit-final-approach` | devlog/2026-10-cathedral-circuit/cathedral-circuit-final-approach.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-frostfire-run-trailer-poster` | devlog/2026-10-frostfire-run/frostfire-run-trailer-poster.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-frostfire-run-frozen-fang` | devlog/2026-10-frostfire-run/frostfire-run-frozen-fang.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-frostfire-run-inferno-rift` | devlog/2026-10-frostfire-run/frostfire-run-inferno-rift.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-frostfire-run-split-rune-pass` | devlog/2026-10-frostfire-run/frostfire-run-split-rune-pass.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-frostfire-run-pitlane` | devlog/2026-10-frostfire-run/frostfire-run-pitlane.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-frostfire-run-valhalla-descent` | devlog/2026-10-frostfire-run/frostfire-run-valhalla-descent.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-thunderforge-trailer-poster` | devlog/2026-10-thunderforge/thunderforge-trailer-poster.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-thunderforge-the-hammer` | devlog/2026-10-thunderforge/thunderforge-the-hammer.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-thunderforge-forge-interior` | devlog/2026-10-thunderforge/thunderforge-forge-interior.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-thunderforge-maintenance-tunnel` | devlog/2026-10-thunderforge/thunderforge-maintenance-tunnel.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-thunderforge-start-finish` | devlog/2026-10-thunderforge/thunderforge-start-finish.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-thunderforge-thunder-run` | devlog/2026-10-thunderforge/thunderforge-thunder-run.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-grid-fights-back-hero` | devlog/2026-10-grid-fights-back/grid-fights-back-hero.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-grid-fights-back-trailer-poster` | devlog/2026-10-grid-fights-back/grid-fights-back-trailer-poster.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-grid-fights-back-catwalk-cut` | devlog/2026-10-grid-fights-back/grid-fights-back-catwalk-cut.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-grid-fights-back-cathedral-pack` | devlog/2026-10-grid-fights-back/grid-fights-back-cathedral-pack.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-grid-fights-back-frostfire-attack` | devlog/2026-10-grid-fights-back/grid-fights-back-frostfire-attack.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-grid-fights-back-iron-chorus-side-by-side` | devlog/2026-10-grid-fights-back/grid-fights-back-iron-chorus-side-by-side.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-grid-fights-back-thunderforge-pass` | devlog/2026-10-grid-fights-back/grid-fights-back-thunderforge-pass.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-grid-fights-back-thunderforge-photo-finish` | devlog/2026-10-grid-fights-back/grid-fights-back-thunderforge-photo-finish.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-hero` | devlog/2026-10-dynamic-weather/dynamic-weather-hero.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-trailer-poster` | devlog/2026-10-dynamic-weather/dynamic-weather-trailer-poster.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-sunny-race` | devlog/2026-10-dynamic-weather/dynamic-weather-sunny-race.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-overcast` | devlog/2026-10-dynamic-weather/dynamic-weather-overcast.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-wet-road` | devlog/2026-10-dynamic-weather/dynamic-weather-wet-road.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-rain-and-lightning` | devlog/2026-10-dynamic-weather/dynamic-weather-rain-and-lightning.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-after-the-rain` | devlog/2026-10-dynamic-weather/dynamic-weather-after-the-rain.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-snow-tracks` | devlog/2026-10-dynamic-weather/dynamic-weather-snow-tracks.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-snow-spray` | devlog/2026-10-dynamic-weather/dynamic-weather-snow-spray.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-packed-snow` | devlog/2026-10-dynamic-weather/dynamic-weather-packed-snow.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-wet-drift` | devlog/2026-10-dynamic-weather/dynamic-weather-wet-drift.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-dynamic-weather-clear-skies` | devlog/2026-10-dynamic-weather/dynamic-weather-clear-skies.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-championship-career-championship-driver-selection` | devlog/2026-11-championship-career/riff-racers-championship-driver-selection.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-championship-career-championship-world-selection` | devlog/2026-11-championship-career/riff-racers-championship-world-selection.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-championship-career-championship-race-results` | devlog/2026-11-championship-career/riff-racers-championship-race-results.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-championship-career-championship-standings` | devlog/2026-11-championship-career/riff-racers-championship-standings.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-championship-career-racing-career` | devlog/2026-11-championship-career/riff-racers-racing-career.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-championship-career-racing-career-records` | devlog/2026-11-championship-career/riff-racers-racing-career-records.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-championship-career-championship-victory` | devlog/2026-11-championship-career/riff-racers-championship-victory.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-championship-career-trophy-collection` | devlog/2026-11-championship-career/riff-racers-trophy-collection.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-grid-forecast-and-tyres` | devlog/2026-11-ui-sprint/riff-racers-ui-grid-forecast-and-tyres.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-driver-select-before-720p` | devlog/2026-11-ui-sprint/riff-racers-ui-driver-select-before-720p.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-driver-select-after-720p` | devlog/2026-11-ui-sprint/riff-racers-ui-driver-select-after-720p.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-track-select-before` | devlog/2026-11-ui-sprint/riff-racers-ui-track-select-before.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-track-select-after` | devlog/2026-11-ui-sprint/riff-racers-ui-track-select-after.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-race-hud-before` | devlog/2026-11-ui-sprint/riff-racers-ui-race-hud-before.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-race-hud-after` | devlog/2026-11-ui-sprint/riff-racers-ui-race-hud-after.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-championship-hub-series-card` | devlog/2026-11-ui-sprint/riff-racers-ui-championship-hub-series-card.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-photo-finish-podium` | devlog/2026-11-ui-sprint/riff-racers-ui-photo-finish-podium.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-riff-rewind-offer` | devlog/2026-11-ui-sprint/riff-racers-ui-riff-rewind-offer.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-handheld-track-select-1280x800` | devlog/2026-11-ui-sprint/riff-racers-ui-handheld-track-select-1280x800.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-ui-sprint-accessibility-options` | devlog/2026-11-ui-sprint/riff-racers-ui-accessibility-options.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `faqs/what` | What is Riff Racers? | `itch-page` | - |
 | `faqs/who` | Who makes it? | `itch-page` | - |
 | `faqs/tech` | What is it made with? | `itch-page` | - |
 | `faqs/play` | Can I play it? | `game-changelog`, `project-brief` | `release-dates` |
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
 | `faqs/steam` | Is it on Steam, or in the browser? | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
-| `devlog/riff-racers-beyond-the-finish-line-championship-career` | Beyond the Finish Line – Building Championships and a Racing Career in Riff Racers | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-frostfire-run` | Riff Racers – Building Frostfire Run | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-into-the-cathedral` | Riff Racers Devlog: Into the Cathedral | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-iron-chorus-reworked` | Iron Chorus: From Demo Track to Real Circuit | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-razorline-riot` | Razorline Riot – Faster, Tighter, Meaner | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-road-to-first-demo` | Riff Racers: The Road to the First Demo | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-the-grid-fights-back` | The Grid Fights Back – Making Racing AI Feel Alive | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-the-interface-joins-the-race` | The Interface Joins the Race – Fixing the Riff Racers UI in One Week | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-thunderforge` | Thunderforge – When a Track Starts to Feel Like a Place | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-under-the-hood` | Under the Hood: How I’m Building Riff Racers | `brimframe-devlog-feed` | - |
-| `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-feed` | - |
+| `devlog/riff-racers-beyond-the-finish-line-championship-career` | Beyond the Finish Line – Building Championships and a Racing Career in Riff Racers | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-frostfire-run` | Riff Racers – Building Frostfire Run | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-into-the-cathedral` | Riff Racers Devlog: Into the Cathedral | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-iron-chorus-reworked` | Iron Chorus: From Demo Track to Real Circuit | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-razorline-riot` | Razorline Riot – Faster, Tighter, Meaner | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-road-to-first-demo` | Riff Racers: The Road to the First Demo | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-the-grid-fights-back` | The Grid Fights Back – Making Racing AI Feel Alive | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-the-interface-joins-the-race` | The Interface Joins the Race – Fixing the Riff Racers UI in One Week | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-thunderforge` | Thunderforge – When a Track Starts to Feel Like a Place | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-under-the-hood` | Under the Hood: How I’m Building Riff Racers | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 
-135 published entries.
+205 published entries.
 
-## Assets that ship (36)
+## Assets that ship (105)
 
 | Media | File | Licence | Approval | Derived from | Sources |
 | --- | --- | --- | --- | --- | --- |
 | `cathedral-circuit-race-hud` | `src/assets/media/cathedral-circuit-race-hud.webp` | owner-supplied | owner, 2026-11-29, website | - | `capture-record`, `owner-approval` |
+| `devlog-cathedral-circuit-bell-tower` | `src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-bell-tower.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-cathedral-circuit-close-racing` | `src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-close-racing.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-cathedral-circuit-final-approach` | `src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-final-approach.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-cathedral-circuit-pitlane` | `src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-pitlane.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-championship-career-championship-driver-selection` | `src/assets/devlog/2026-11-championship-career/riff-racers-championship-driver-selection.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-championship-career-championship-race-results` | `src/assets/devlog/2026-11-championship-career/riff-racers-championship-race-results.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-championship-career-championship-standings` | `src/assets/devlog/2026-11-championship-career/riff-racers-championship-standings.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-championship-career-championship-victory` | `src/assets/devlog/2026-11-championship-career/riff-racers-championship-victory.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-championship-career-championship-world-selection` | `src/assets/devlog/2026-11-championship-career/riff-racers-championship-world-selection.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-championship-career-racing-career-records` | `src/assets/devlog/2026-11-championship-career/riff-racers-racing-career-records.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-championship-career-racing-career` | `src/assets/devlog/2026-11-championship-career/riff-racers-racing-career.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-championship-career-trophy-collection` | `src/assets/devlog/2026-11-championship-career/riff-racers-trophy-collection.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-after-the-rain` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-after-the-rain.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-clear-skies` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-clear-skies.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-hero` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-hero.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-overcast` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-overcast.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-packed-snow` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-packed-snow.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-rain-and-lightning` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-rain-and-lightning.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-snow-spray` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-snow-spray.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-snow-tracks` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-snow-tracks.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-sunny-race` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-sunny-race.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-trailer-poster` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-trailer-poster.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-wet-drift` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-wet-drift.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-dynamic-weather-wet-road` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-wet-road.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-first-demo-driver-kart-wip` | `src/assets/devlog/2026-10-first-demo/riff-racers-devlog-driver-kart-wip.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-first-demo-gameplay-wip` | `src/assets/devlog/2026-10-first-demo/riff-racers-devlog-gameplay-wip.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-first-demo-track-wip` | `src/assets/devlog/2026-10-first-demo/riff-racers-devlog-track-wip.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-frostfire-run-frozen-fang` | `src/assets/devlog/2026-10-frostfire-run/frostfire-run-frozen-fang.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-frostfire-run-inferno-rift` | `src/assets/devlog/2026-10-frostfire-run/frostfire-run-inferno-rift.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-frostfire-run-pitlane` | `src/assets/devlog/2026-10-frostfire-run/frostfire-run-pitlane.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-frostfire-run-split-rune-pass` | `src/assets/devlog/2026-10-frostfire-run/frostfire-run-split-rune-pass.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-frostfire-run-trailer-poster` | `src/assets/devlog/2026-10-frostfire-run/frostfire-run-trailer-poster.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-frostfire-run-valhalla-descent` | `src/assets/devlog/2026-10-frostfire-run/frostfire-run-valhalla-descent.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-grid-fights-back-cathedral-pack` | `src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-cathedral-pack.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-grid-fights-back-catwalk-cut` | `src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-catwalk-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-grid-fights-back-frostfire-attack` | `src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-frostfire-attack.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-grid-fights-back-hero` | `src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-hero.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-grid-fights-back-iron-chorus-side-by-side` | `src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-iron-chorus-side-by-side.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-grid-fights-back-thunderforge-pass` | `src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-thunderforge-pass.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-grid-fights-back-thunderforge-photo-finish` | `src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-thunderforge-photo-finish.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-grid-fights-back-trailer-poster` | `src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-trailer-poster.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-iron-chorus-crowd` | `src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-crowd.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-iron-chorus-finale` | `src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-finale.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-iron-chorus-forge` | `src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-forge.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-iron-chorus-hero-jump` | `src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-hero-jump.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-iron-chorus-trailer-poster` | `src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-trailer-poster.jpg` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-razorline-riot-core-pit-hazards` | `src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-core-pit-hazards.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-razorline-riot-finale` | `src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-finale.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-razorline-riot-outer-ring` | `src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-outer-ring.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-razorline-riot-pitlane` | `src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-pitlane.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-thunderforge-forge-interior` | `src/assets/devlog/2026-10-thunderforge/thunderforge-forge-interior.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-thunderforge-maintenance-tunnel` | `src/assets/devlog/2026-10-thunderforge/thunderforge-maintenance-tunnel.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-thunderforge-start-finish` | `src/assets/devlog/2026-10-thunderforge/thunderforge-start-finish.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-thunderforge-the-hammer` | `src/assets/devlog/2026-10-thunderforge/thunderforge-the-hammer.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-thunderforge-thunder-run` | `src/assets/devlog/2026-10-thunderforge/thunderforge-thunder-run.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-thunderforge-trailer-poster` | `src/assets/devlog/2026-10-thunderforge/thunderforge-trailer-poster.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-accessibility-options` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-accessibility-options.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-championship-hub-series-card` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-championship-hub-series-card.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-driver-select-after-720p` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-driver-select-after-720p.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-driver-select-before-720p` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-driver-select-before-720p.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-grid-forecast-and-tyres` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-grid-forecast-and-tyres.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-handheld-track-select-1280x800` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-handheld-track-select-1280x800.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-photo-finish-podium` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-photo-finish-podium.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-race-hud-after` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-race-hud-after.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-race-hud-before` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-race-hud-before.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-riff-rewind-offer` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-riff-rewind-offer.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-track-select-after` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-track-select-after.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-ui-sprint-track-select-before` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-track-select-before.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-under-the-hood-image` | `src/assets/devlog/2026-10-under-the-hood/riff-racers-devlog-under-the-hood.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `driver-imani-reed` | `src/assets/media/drivers/imani-reed.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
 | `driver-jax-monroe` | `src/assets/media/drivers/jax-monroe.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
 | `driver-kira-pulse` | `src/assets/media/drivers/kira-pulse.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
