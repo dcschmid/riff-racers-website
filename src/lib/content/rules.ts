@@ -127,6 +127,18 @@ function textFields<K extends CollectionName>(collection: K, data: EntryData<K>)
       ];
     case 'faqs':
       return pick('question', 'answer');
+    case 'devlog':
+      return pick('title');
+    case 'changelog':
+      return [
+        ...pick('summary'),
+        ...(['added', 'changed', 'fixed', 'knownIssues'] as const).flatMap((list) =>
+          ((d[list] as string[] | undefined) ?? []).map((text, i) => ({
+            field: `${list}[${i}]`,
+            text,
+          })),
+        ),
+      ];
     default:
       return [];
   }
@@ -456,6 +468,73 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     if (clash)
       add('roadmap-phase-duplicate', where, `phase ${item.data.phase} is already used by ${clash}`);
     roadmapPhases.set(item.data.phase, item.id);
+  }
+
+  // --- the devlog list: links to the studio's posts, checked, never copied ----------------------
+  const devlogUrls = new Map<string, string>();
+  for (const post of set.devlog) {
+    const where = `devlog/${post.id}`;
+    const clash = devlogUrls.get(post.data.url);
+    if (clash)
+      add('devlog-duplicate', where, `the address ${post.data.url} is also used by ${clash}`);
+    devlogUrls.set(post.data.url, post.id);
+    if (post.data.publish !== 'published') continue;
+    if (!post.data.checkedOn || post.data.httpStatus === undefined)
+      add(
+        'devlog-link-unchecked',
+        where,
+        'a published post needs a link check (pnpm run devlog:check -- --write)',
+      );
+    else if (post.data.httpStatus !== 200)
+      add(
+        'devlog-link-status',
+        where,
+        `the last check answered HTTP ${post.data.httpStatus}, not 200`,
+      );
+  }
+
+  // --- the changelog: only real releases, never plans -------------------------------------------
+  const INTERNAL = /\b(sprint|work package|package \d+|ui\/ux|handover|milestone|roadmap)\b/i;
+  const versions = new Map<string, string>();
+  for (const entry of set.changelog) {
+    const where = `changelog/${entry.id}`;
+    const clash = versions.get(entry.data.version);
+    if (clash)
+      add('changelog-duplicate', where, `version ${entry.data.version} is also used by ${clash}`);
+    versions.set(entry.data.version, entry.id);
+    if (entry.data.publish !== 'published') continue;
+    const release = releases.get(entry.data.release);
+    if (release && release.data.state !== 'available' && release.data.state !== 'archived')
+      add(
+        'changelog-unreleased',
+        where,
+        `release ${entry.data.release} is ${release.data.state}: release notes exist only for a release that can be obtained`,
+      );
+    if (release && release.data.version !== entry.data.version)
+      add(
+        'changelog-version',
+        where,
+        `version ${entry.data.version} does not match release ${entry.data.release} (${release.data.version ?? 'none'})`,
+      );
+    if (release && release.data.releaseDate !== entry.data.date)
+      add(
+        'changelog-date',
+        where,
+        `date ${entry.data.date} does not match the release date of ${entry.data.release}`,
+      );
+    if (entry.data.added.length + entry.data.changed.length + entry.data.fixed.length === 0)
+      add('changelog-empty', where, 'release notes need at least one added, changed or fixed note');
+    for (const list of ['summary', 'added', 'changed', 'fixed', 'knownIssues'] as const) {
+      const notes =
+        list === 'summary' ? (entry.data.summary ? [entry.data.summary] : []) : entry.data[list];
+      for (const note of notes)
+        if (INTERNAL.test(note))
+          add(
+            'changelog-internal',
+            where,
+            `${list} mentions internal planning ("${INTERNAL.exec(note)![0]}"); release notes describe the build, not the plan`,
+          );
+    }
   }
 
   // --- features: stage and availability are separate ---------------------------------------------

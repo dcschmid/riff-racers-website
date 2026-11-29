@@ -5,6 +5,8 @@ phase: alpha
 progress: planned
 # Title and summary come from this release record; nothing is written twice.
 release: '<release-id>'
+# The game development sprint after which the milestone is targeted (from the owner's plan). A target, not a date.
+targetSprint: 4
 # Optional. Any date needs a dateSource.
 targetDate: '<YYYY-MM-DD>'
 dateSource: '<source-id>'

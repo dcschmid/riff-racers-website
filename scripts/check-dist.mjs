@@ -222,6 +222,35 @@ if (existsSync(pressDir)) {
   }
 }
 
+// The sitemap lists exactly the pages that are open to search engines: no noindex page, no missing page, no unknown
+// address. While every page is noindex (pre-release) it must be empty.
+const sitemapFile = join(dist, 'sitemap.xml');
+if (existsSync(sitemapFile)) {
+  const pathOf = (page) => rel(page).replace(/index\.html$/, '');
+  const open = new Set(
+    [...htmlOf]
+      .filter(
+        ([page, html]) =>
+          !page.endsWith('404.html') && !html.includes('name="robots" content="noindex'),
+      )
+      .map(([page]) => pathOf(page)),
+  );
+  const known = new Set([...htmlOf.keys()].filter((p) => !p.endsWith('404.html')).map(pathOf));
+  const listed = [...readFileSync(sitemapFile, 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => {
+    try {
+      return new URL(m[1].replace(/&amp;/g, '&')).pathname;
+    } catch {
+      return m[1];
+    }
+  });
+  for (const path of listed) {
+    if (!known.has(path)) fail(`sitemap lists ${path}, which is not a page of the build`);
+    else if (!open.has(path)) fail(`sitemap lists ${path}, which is noindex`);
+  }
+  for (const path of open)
+    if (!listed.includes(path)) fail(`sitemap is missing the open page ${path}`);
+}
+
 if (problems.length > 0) {
   console.error(`check-dist FAILED:\n- ${[...new Set(problems)].join('\n- ')}`);
   process.exit(1);

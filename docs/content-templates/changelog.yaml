@@ -1,0 +1,15 @@
+# Release notes for ONE official release. This entry may only be published when its release record is `available`
+# or `archived`, with the same version and date. Describe the player-visible build; internal sprint plans, work
+# packages and engineering reports are not release notes. The file name becomes the stable anchor (#<file-name>).
+publish: draft
+# The id of the release record (releases/<id>.yaml).
+release: '<release-id>'
+version: '<0.1.0>'
+date: <YYYY-MM-DD>
+summary: '<one sentence>'
+added: ['<a note>']
+changed: []
+fixed: []
+# Known problems of this release, stated plainly. Leave empty only when none is recorded.
+knownIssues: []
+sources: ['<source-id>']

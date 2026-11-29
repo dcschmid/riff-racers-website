@@ -21,6 +21,8 @@ export const COLLECTIONS = [
   'roadmap',
   'media',
   'faqs',
+  'devlog',
+  'changelog',
 ] as const;
 export type CollectionName = (typeof COLLECTIONS)[number];
 
@@ -227,6 +229,11 @@ export const roadmapSchema = z.strictObject({
   release: idSchema,
   targetDate: isoDate.nullable().default(null),
   dateSource: idSchema.optional(),
+  /**
+   * The game development sprint after which the milestone is targeted, from the owner's plan (Alpha after sprint 4,
+   * Beta after sprint 8, final demo after sprint 14). A target, never a date and never a promise.
+   */
+  targetSprint: z.number().int().positive().nullable().default(null),
   sources,
 });
 
@@ -286,6 +293,49 @@ export const faqSchema = z.strictObject({
   blockedBy,
 });
 
+/**
+ * A post of the studio's devlog about this game. The post lives on the studio's site; this record only links
+ * to it (title, day, address). Nothing of the article is copied. `checkedOn` and `httpStatus` are the last link
+ * check, written by `pnpm run devlog:check -- --write`; a published entry needs a successful one.
+ */
+export const devlogSchema = z.strictObject({
+  publish,
+  /** The day the post was published on the studio's site. */
+  date: isoDate,
+  title: text(140),
+  /** Only a post under the studio's devlog: https://brimframe.de/devlog/<slug>/ */
+  url: z
+    .string()
+    .regex(
+      /^https:\/\/brimframe\.de\/devlog\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/,
+      'a post address on brimframe.de/devlog/',
+    ),
+  checkedOn: isoDate.optional(),
+  httpStatus: z.number().int().min(100).max(599).optional(),
+  sources,
+});
+
+const noteList = z.array(text(200)).default([]);
+
+/**
+ * The release notes of one official release. It exists only for a release that can really be obtained
+ * (state available or archived) and repeats that release's version and date. Notes are about the player-visible
+ * build; internal sprint plans, work packages and engineering reports are not release notes (rules.ts).
+ */
+export const changelogSchema = z.strictObject({
+  publish,
+  release: idSchema,
+  version: z.string().regex(/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/),
+  date: isoDate,
+  summary: text(240).optional(),
+  added: noteList,
+  changed: noteList,
+  fixed: noteList,
+  /** Known problems of this release, stated plainly. */
+  knownIssues: noteList,
+  sources,
+});
+
 export const SCHEMAS = {
   sources: sourceSchema,
   copy: copySchema,
@@ -298,6 +348,8 @@ export const SCHEMAS = {
   roadmap: roadmapSchema,
   media: mediaSchema,
   faqs: faqSchema,
+  devlog: devlogSchema,
+  changelog: changelogSchema,
 } as const satisfies Record<CollectionName, z.ZodType>;
 
 export type EntryData<K extends CollectionName> = z.infer<(typeof SCHEMAS)[K]>;

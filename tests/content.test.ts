@@ -430,6 +430,53 @@ describe('the real content', () => {
     }
   });
 
+  it('plans Alpha after sprint 4, Beta after sprint 8 and the final demo after sprint 14, none of them done', () => {
+    const items = publicEntries(set, 'roadmap');
+    expect(items.map((i) => [i.data.phase, i.data.targetSprint])).toEqual([
+      ['alpha', 4],
+      ['beta', 8],
+      ['demo', 14],
+    ]);
+    for (const item of items) {
+      // Only a release that can be obtained may be shown as released: nothing is, so nothing is done.
+      expect(item.data.progress, item.id).toBe('planned');
+      expect(item.data.targetDate, item.id).toBeNull();
+      expect(item.data.sources, item.id).toContain('project-brief');
+    }
+  });
+
+  it('publishes no release notes while no release can be obtained, and no plan as a release note', () => {
+    expect(
+      isPhaseAvailable(set, 'alpha') ||
+        isPhaseAvailable(set, 'beta') ||
+        isPhaseAvailable(set, 'demo'),
+    ).toBe(false);
+    expect(publicEntries(set, 'changelog')).toEqual([]);
+  });
+
+  it('links the eleven posts of the studio devlog, each checked and answering 200, none copied', () => {
+    const posts = publicEntries(set, 'devlog');
+    expect(posts).toHaveLength(11);
+    expect(new Set(posts.map((p) => p.data.url)).size).toBe(11);
+    expect(new Set(posts.map((p) => p.data.title)).size).toBe(11);
+    for (const post of posts) {
+      expect(post.data.url, post.id).toBe(`https://brimframe.de/devlog/${post.id}/`);
+      expect(post.data.httpStatus, post.id).toBe(200);
+      expect(post.data.checkedOn, post.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(post.data.sources, post.id).toContain('brimframe-devlog-feed');
+      // A record is a title, a day and an address: no text of the article.
+      expect(Object.keys(post.data).sort(), post.id).toEqual([
+        'checkedOn',
+        'date',
+        'httpStatus',
+        'publish',
+        'sources',
+        'title',
+        'url',
+      ]);
+    }
+  });
+
   it('lists exactly the expected public pages', () => {
     expect(
       listPublicPages(set)
@@ -438,6 +485,8 @@ describe('the real content', () => {
     ).toEqual(
       [
         '/',
+        '/changelog/',
+        '/devlog/',
         '/download/',
         '/drivers/',
         ...[
@@ -472,6 +521,131 @@ describe('the real content', () => {
 });
 
 describe('references and identity (criterion 1)', () => {
+  const RELEASED = {
+    ...AVAILABLE,
+    state: 'available',
+    order: 1,
+    phase: 'alpha',
+    title: 'Alpha',
+    summary: 'The first milestone.',
+    sources: ['ok-source'],
+  };
+  const NOTES = {
+    publish: 'published',
+    release: 'alpha',
+    version: '0.1.0',
+    date: '2026-12-01',
+    added: ['A new track.'],
+    sources: ['ok-source'],
+  };
+
+  it('accepts release notes only for a release that can be obtained, with its version and date', () => {
+    expect(codes(check({ releases: { alpha: RELEASED }, changelog: { 'v0-1-0': NOTES } }))).toEqual(
+      [],
+    );
+    // The release is only announced: no notes.
+    expect(codes(check({ changelog: { 'v0-1-0': NOTES } }))).toContain('changelog-unreleased');
+    expect(
+      codes(
+        check({
+          releases: { alpha: RELEASED },
+          changelog: { 'v0-1-0': { ...NOTES, version: '0.2.0' } },
+        }),
+      ),
+    ).toContain('changelog-version');
+    expect(
+      codes(
+        check({
+          releases: { alpha: RELEASED },
+          changelog: { 'v0-1-0': { ...NOTES, date: '2026-12-02' } },
+        }),
+      ),
+    ).toContain('changelog-date');
+    expect(
+      codes(
+        check({ releases: { alpha: RELEASED }, changelog: { 'v0-1-0': { ...NOTES, added: [] } } }),
+      ),
+    ).toContain('changelog-empty');
+    expect(
+      codes(
+        check({
+          releases: { alpha: RELEASED },
+          changelog: { 'v0-1-0': NOTES, 'v0-1-0-again': NOTES },
+        }),
+      ),
+    ).toContain('changelog-duplicate');
+  });
+
+  it('refuses internal planning as release notes', () => {
+    for (const note of [
+      'Finished UI/UX sprint 2 package 19.',
+      'Work package A05 done.',
+      'The roadmap milestone is reached.',
+      'Sprint 4 content.',
+    ])
+      expect(
+        codes(
+          check({
+            releases: { alpha: RELEASED },
+            changelog: { 'v0-1-0': { ...NOTES, added: [note] } },
+          }),
+        ),
+        note,
+      ).toContain('changelog-internal');
+  });
+
+  it('lets a draft changelog entry wait for its release, and keeps a draft out of the page', () => {
+    const draft = { ...NOTES, publish: 'draft' };
+    expect(codes(check({ changelog: { 'v0-1-0': draft } }))).toEqual([]);
+    expect(publicEntries(build({ changelog: { 'v0-1-0': draft } }), 'changelog')).toEqual([]);
+  });
+
+  const POST = {
+    publish: 'published',
+    date: '2026-10-14',
+    title: 'A post',
+    url: 'https://brimframe.de/devlog/a-post/',
+    checkedOn: '2026-11-29',
+    httpStatus: 200,
+    sources: ['ok-source'],
+  };
+
+  it('publishes a devlog link only after a successful check, only on the studio devlog, and once', () => {
+    expect(codes(check({ devlog: { 'a-post': POST } }))).toEqual([]);
+    expect(
+      codes(
+        check({ devlog: { 'a-post': { ...POST, checkedOn: undefined, httpStatus: undefined } } }),
+      ),
+    ).toContain('devlog-link-unchecked');
+    expect(codes(check({ devlog: { 'a-post': { ...POST, httpStatus: 404 } } }))).toContain(
+      'devlog-link-status',
+    );
+    expect(codes(check({ devlog: { 'a-post': { ...POST, httpStatus: 301 } } }))).toContain(
+      'devlog-link-status',
+    );
+    expect(
+      codes(check({ devlog: { 'a-post': POST, 'same-post': { ...POST, title: 'Same' } } })),
+    ).toContain('devlog-duplicate');
+    // A draft may be unchecked; any other address is refused by the schema.
+    expect(
+      codes(
+        check({
+          devlog: {
+            'a-post': { ...POST, publish: 'draft', checkedOn: undefined, httpStatus: undefined },
+          },
+        }),
+      ),
+    ).toEqual([]);
+    for (const url of [
+      'https://example.com/devlog/a-post/',
+      'https://brimframe.de/about/',
+      'http://brimframe.de/devlog/a-post/',
+      'https://brimframe.de/devlog/a-post',
+      'https://brimframe.de/devlog/../x/',
+    ])
+      expect(() => check({ devlog: { 'a-post': { ...POST, url } } }), url).toThrow();
+  });
+
   it('rejects a screenshot without a build context, and a press download that is not allowed', () => {
     const shot = (extra: Record<string, unknown>) => ({ ...baseRaw().media.shot, ...extra });
     expect(() => check({ media: { shot: shot({ context: undefined }) } })).not.toThrow();

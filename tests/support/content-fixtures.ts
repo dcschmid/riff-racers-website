@@ -147,6 +147,8 @@ export function baseRaw(): RawSet {
         sources: ['ok-source'],
       },
     },
+    devlog: {},
+    changelog: {},
     faqs: {
       what: {
         publish: 'published',

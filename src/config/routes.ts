@@ -148,11 +148,20 @@ export const ROUTES: readonly SiteRoute[] = [
     path: '/changelog/',
     label: 'Changelog',
     title: 'Changelog',
-    description: 'Release notes.',
-    status: 'planned',
-    nav: null,
-    reason:
-      'Nothing has been released. Becomes ready with the first public build; development news lives in the devlog.',
+    description:
+      'Release notes for official Riff Racers releases, with version, date and known issues. What is only planned lives on the roadmap.',
+    status: 'ready',
+    nav: 'footer',
+  },
+  {
+    id: 'devlog',
+    path: '/devlog/',
+    label: 'Devlog posts',
+    title: 'Devlog',
+    description:
+      "Posts from the BrimFrame devlog about making Riff Racers, listed here and kept on the studio's own site.",
+    status: 'ready',
+    nav: 'footer',
   },
   {
     id: 'faq',

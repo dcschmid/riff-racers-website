@@ -29,7 +29,9 @@ export function publicEntries<
     | 'media'
     | 'faqs'
     | 'copy'
-    | 'releases',
+    | 'releases'
+    | 'devlog'
+    | 'changelog',
 >(set: ContentSet, collection: K): Entry<K>[] {
   const entries = (set[collection] as readonly Entry<K>[]).filter((e) =>
     isPublic(collection, e.data as never),

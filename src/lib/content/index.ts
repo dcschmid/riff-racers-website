@@ -134,6 +134,19 @@ export const getPressMedia = async () =>
 export const getMediaByCategory = async (category: Entry<'media'>['data']['category']) =>
   publicEntries(await loadContent(), 'media').filter((m) => m.data.category === category);
 
+/** The studio's devlog posts about the game that are published here, newest first. */
+export const getDevlog = async () =>
+  [...publicEntries(await loadContent(), 'devlog')].sort(
+    (a, b) => b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id),
+  );
+
+/** Release notes of official releases, newest first. */
+export const getChangelog = async () =>
+  [...publicEntries(await loadContent(), 'changelog')].sort(
+    (a, b) =>
+      b.data.date.localeCompare(a.data.date) || b.data.version.localeCompare(a.data.version),
+  );
+
 export const getDrivers = async () => publicEntries(await loadContent(), 'drivers');
 
 export const getFeatures = async () => publicEntries(await loadContent(), 'features');
