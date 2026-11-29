@@ -22,6 +22,9 @@ pnpm run check:dist    # post-build gate: shell contract, broken links, scripts,
 pnpm run test:e2e      # browser lane (Firefox + axe + state checks); builds into dist-e2e
 pnpm run test:capture  # regenerate screenshots in docs/design/screenshots
 pnpm run verify        # check + lint + format:check + test + build + check:dist (what CI runs)
+pnpm run content:check    # validate content and the source register (fast, no build)
+pnpm run content:register # regenerate docs/source-register.md
+pnpm run content:stale    # release gate: verified sources checked more than 30 days ago
 ```
 
 ## Pinned dependencies (verified from the npm registry on 2026-11-29)

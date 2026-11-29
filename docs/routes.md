@@ -1,35 +1,35 @@
 # Route plan
 
-The registry in `src/config/routes.ts` is the single source of truth. Only **ready** routes have a
+The registry in `src/config/routes.ts` is the single source of truth for which pages exist; the pages of a content route (`[world]`) come from `src/content` (see [content.md](content.md)). Only **ready** routes have a
 page file and can appear in navigation, the footer, breadcrumbs or any link; `tests/routes.test.ts`
 and `pnpm run check:dist` enforce that. Planned routes have no page, so there is no dead or empty
 destination anywhere.
 
 ## Ready (built, linked)
 
-| Route                    | Nav            | Content source                                                          |
-| ------------------------ | -------------- | ----------------------------------------------------------------------- |
-| `/`                      | logo           | itch.io-shaped start page: banner, the owner's copy, one capture, links |
-| `/game/`                 | Game           | adapted from the owner's itch.io text                                   |
-| `/worlds/`               | Worlds         | brief and game docs: worlds are genres, Metal World 1 first             |
-| `/worlds/metal-world-1/` | (from Worlds)  | five track names and genre labels from the game's `metal-world-1.md`    |
-| `/roadmap/`              | Roadmap        | milestones from the brief: Alpha, Beta, final demo; targets, no dates   |
-| `/faq/`                  | FAQ            | six answers from the itch.io text and checked facts                     |
-| `/download/`             | action button  | status page: no downloadable build yet; links to the itch.io page       |
-| `/404.html`              | n/a            | custom not-found page listing the ready pages                           |
-| `/styleguide/`           | none, internal | dev or `PUBLIC_STYLEGUIDE=true` only, `noindex`, absent from production |
+| Route              | Nav            | Content source                                                                                       |
+| ------------------ | -------------- | ---------------------------------------------------------------------------------------------------- |
+| `/`                | logo           | itch.io-shaped start page: banner, the owner's copy, one capture, links                              |
+| `/game/`           | Game           | adapted from the owner's itch.io text                                                                |
+| `/worlds/`         | Worlds         | brief and game docs: worlds are genres, Metal World 1 first                                          |
+| `/worlds/[world]/` | (from Worlds)  | one page per published world, generated from `src/content/worlds`; today `/worlds/metal-world-1/`    |
+| `/drivers/`        | Drivers        | the twelve approved drivers: portrait, nickname, genre and short bio, all from `src/content/drivers` |
+| `/roadmap/`        | Roadmap        | milestones from the brief: Alpha, Beta, final demo; targets, no dates                                |
+| `/faq/`            | FAQ            | six answers from the itch.io text and checked facts                                                  |
+| `/download/`       | action button  | status page: no downloadable build yet; links to the itch.io page                                    |
+| `/404.html`        | n/a            | custom not-found page listing the ready pages                                                        |
+| `/styleguide/`     | none, internal | dev or `PUBLIC_STYLEGUIDE=true` only, `noindex`, absent from production                              |
 
 Detail pages (`/worlds/metal-world-1/`) show breadcrumbs: Home / Worlds / Metal World 1. Top-level
 pages do not.
 
 ## Planned (no page, not linked)
 
-| Route                           | Why it is not ready, and what unblocks it                                                                  |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `/worlds/metal-world-1/tracks/` | Per-track pages need approved captures and track facts per track. The five names are on the world page.    |
-| `/drivers/`                     | Roster size and art maturity differ between documents and builds; no driver art is approved for this site. |
-| `/media/`                       | One approved capture exists and already appears on the home and world pages. Needs more, with credits.     |
-| `/changelog/`                   | Nothing has been released. Becomes ready with the first public build; news lives in the devlog.            |
+| Route                     | Why it is not ready, and what unblocks it                                                               |
+| ------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `/worlds/[world]/tracks/` | Per-track pages need approved captures and track facts per track. The five names are on the world page. |
+| `/media/`                 | One approved capture exists and already appears on the home and world pages. Needs more, with credits.  |
+| `/changelog/`             | Nothing has been released. Becomes ready with the first public build; news lives in the devlog.         |
 
 ## Legal
 

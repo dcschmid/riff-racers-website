@@ -26,9 +26,11 @@ src/
   pages/        routes only; thin. styleguide/ is internal and gated (see design-system.md)
   components/site SiteHeader (popover menu), SiteFooter, Breadcrumbs, AnalyticsConsent (only with a site ID)
   components/ui design-system primitives (Heading, Button, StatusLabel, WaveRule, MediaFrame, FeatureBlock)
-  content/      content collections (empty; collections arrive with content packages)
+  content/      YAML (drivers: Markdown) content: sources, copy, worlds, tracks, drivers, karts, features, releases, roadmap, media, faqs
   assets/       fonts/ (Lato, OFL), brand/ (logo, banner), media/ (captures); all with provenance in docs/brand-audit.md
   styles/       tokens.css, worlds.css, base.css, global.css (+ worlds.fixture.css, style guide only)
+  content.config.ts  Astro collections (schemas shared with tests)
+  lib/content/  schemas, rules, rich-text tokens, release sentences, public-page derivation, register (see docs/content.md)
   lib/          pure helpers: tokens.ts (contrast), navigation.ts (active state, breadcrumbs, action), meta.ts, analytics-consent.ts
 public/         files served as-is (currently none)
 scripts/        check-dist.mjs: post-build gate
