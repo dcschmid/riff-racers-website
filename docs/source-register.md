@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (36)
+## Sources (37)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -41,6 +41,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-capture-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said more captures may be used on the site, including captures of the tracks. Used: one capture per track from the BrimFrame devlog assets, unchanged. |
 | `owner-devlog-migration` | verified | owner-statement | Owner messages, 2026-11-29 | n/a | 2026-11-29 | The owner decided to keep the eleven Riff Racers devlog posts in this repository, to take the click-to-load video embed from BrimFrame, and asked for the migration. This covers the posts, their images and the trailer links. |
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
+| `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
 | `owner-roster-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the twelve drivers for the public site and noted that the art is not final yet. Only the names are published: no biography, no image and no kart is covered by this approval. |
 | `project-brief` | verified | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Alpha, Beta and a final demo are target milestones, not promised dates. itch.io comes first; Steam and a browser version only after they are actually confirmed. The brand is genre-neutral and Metal World 1 is the first world. |
@@ -182,7 +183,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/devlog-first-demo-gameplay-wip` | devlog/2026-10-first-demo/riff-racers-devlog-gameplay-wip.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `media/devlog-first-demo-track-wip` | devlog/2026-10-first-demo/riff-racers-devlog-track-wip.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `media/devlog-first-demo-driver-kart-wip` | devlog/2026-10-first-demo/riff-racers-devlog-driver-kart-wip.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
-| `media/devlog-under-the-hood-image` | devlog/2026-10-under-the-hood/riff-racers-devlog-under-the-hood.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-under-the-hood-image` | devlog/2026-10-under-the-hood/riff-racers-devlog-under-the-hood.webp | `brimframe-devlog-assets`, `owner-devlog-migration`, `owner-image-rights` | - |
 | `media/devlog-iron-chorus-trailer-poster` | devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-trailer-poster.jpg | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `media/devlog-iron-chorus-crowd` | devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-crowd.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `media/devlog-iron-chorus-forge` | devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-forge.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
@@ -341,7 +342,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog-ui-sprint-riff-rewind-offer` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-riff-rewind-offer.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-ui-sprint-track-select-after` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-track-select-after.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-ui-sprint-track-select-before` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-track-select-before.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
-| `devlog-under-the-hood-image` | `src/assets/devlog/2026-10-under-the-hood/riff-racers-devlog-under-the-hood.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-under-the-hood-image` | `src/assets/devlog/2026-10-under-the-hood/riff-racers-devlog-under-the-hood.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration`, `owner-image-rights` |
 | `driver-imani-reed` | `src/assets/media/drivers/imani-reed.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
 | `driver-jax-monroe` | `src/assets/media/drivers/jax-monroe.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
 | `driver-kira-pulse` | `src/assets/media/drivers/kira-pulse.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |

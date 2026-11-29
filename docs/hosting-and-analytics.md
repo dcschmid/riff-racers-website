@@ -24,8 +24,11 @@ and its tooling. Response headers it sets:
 | `Cache-Control` for HTML                                | `public, max-age=0, must-revalidate` (needs both `/*.html` and `/**/*.html`) |
 | `Cache-Control` for `robots.txt`, favicon, social image | one hour or one day                                                          |
 
-BrimFrame sets no `Content-Security-Policy`. A CSP for this site (including the Fathom script origin) is a
-separate decision (open decision 9).
+BrimFrame sets no `Content-Security-Policy`. This site goes further (A11): its own headers add
+`Cross-Origin-Opener-Policy: same-origin`, and every page carries a Content Security Policy as a `<meta>` element
+(Astro's `security.csp`, with a hash for every script and style). The directives, the two outside hosts it allows
+(Fathom, only in the analytics build; YouTube's no-cookie player, only on pages with a trailer) and what could not
+be verified are in [quality-gates.md](quality-gates.md).
 
 `render.yaml` in this repository follows that blueprint (validated against Render's official schema, 2026-11-29):
 service `riff-racers`, static runtime, `npx --yes pnpm@12.14.0 install --frozen-lockfile`, then `run build` and `run check:dist` (the gate fails the build,
@@ -77,5 +80,8 @@ banner and no analytics**.
 1. In Fathom, restrict **Allowed domains** for site `IAROVUNW` to `riff-racers.brimframe.de`, so previews and local
    runs stay out of the statistics (BrimFrame does the same for its site).
 2. Create the Render Blueprint and attach the domain; change DNS.
-3. Check the privacy policy wording against this site. It says "BrimFrame" and "Cookie settings in the footer";
+3. After the first deployment, open a page, accept analytics and read the browser console: there must be no
+   Content Security Policy violation, and the pageview must arrive in Fathom. If a violation names another Fathom
+   host, add it to `withFathom` in `astro.config.mjs` (the host list is unverified, see quality-gates.md).
+4. Check the privacy policy wording against this site. It says "BrimFrame" and "Cookie settings in the footer";
    the banner here uses the same control name. The owner decided the policy applies to this site.
