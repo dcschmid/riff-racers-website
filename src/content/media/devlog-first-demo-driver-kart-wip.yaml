@@ -1,0 +1,18 @@
+publish: published
+order: 39
+kind: image
+category: devlog
+file: devlog/2026-10-first-demo/riff-racers-devlog-driver-kart-wip.webp
+alt: >-
+  A Riff Racers driver sitting in a red, white and black kart, with two other drivers and karts lined up behind.
+caption:
+  An early look at the drivers and karts. The goal is for every pairing to have its own character rather
+  than feel like a simple colour swap.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-road-to-first-demo (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-first-demo/riff-racers-devlog-driver-kart-wip.webp.
+context: Real screenshot supplied by the owner on 2026-10-11. The game build is not recorded.
+capturedOn: '2026-10-11'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

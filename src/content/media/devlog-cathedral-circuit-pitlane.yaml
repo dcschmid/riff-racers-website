@@ -1,0 +1,15 @@
+publish: published
+order: 52
+kind: image
+category: devlog
+file: devlog/2026-10-cathedral-circuit/cathedral-circuit-pitlane.webp
+alt: >-
+  A red kart driving along the illuminated pit lane beside stone service bays, with the cathedral nave visible ahead.
+caption: The pit lane is built into the cathedral's architecture.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-into-the-cathedral (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-pitlane.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

@@ -1,0 +1,15 @@
+publish: published
+order: 48
+kind: image
+category: devlog
+file: devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-pitlane.webp
+alt: >-
+  A kart driving through the pit lane, with the pit wall on the left, service bays on the right and the exit ahead.
+caption: The pit lane is in place. Actual pit-stop mechanics are still something to explore later.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-razorline-riot (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-pitlane.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

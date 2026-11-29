@@ -1,0 +1,19 @@
+publish: published
+order: 94
+kind: image
+category: devlog
+file: devlog/2026-11-ui-sprint/riff-racers-ui-grid-forecast-and-tyres.webp
+alt: >-
+  Riff Racers starting grid on Iron Chorus in heavy rain: a forecast panel on the left, a tyre panel on the right
+  and the player’s red kart still visible between them.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-interface-joins-the-race (November 2026). Copied unchanged from
+  apps/brimframe/src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-grid-forecast-and-tyres.webp.
+context:
+  Game build 0.1.0-dev-b045062-2aa6a7458793, captured 2026-11-18. Rain forced with a developer switch; the
+  grid, so no kart is driving.
+capturedOn: '2026-11-18'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

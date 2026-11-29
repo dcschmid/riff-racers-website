@@ -1,0 +1,19 @@
+publish: published
+order: 90
+kind: image
+category: devlog
+file: devlog/2026-11-championship-career/riff-racers-racing-career.webp
+alt: >-
+  My Racing Career overview using a 120-point Headliner test profile, with one world title, four race wins, five
+  podium finishes and one earned difficulty trophy.
+caption:
+  The career overview, shown with a controlled 120-point test profile to review the earned trophy and statistics
+  layout.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-beyond-the-finish-line-championship-career (November 2026). Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-11-championship-career/riff-racers-racing-career.webp.
+context: From the BrimFrame devlog, November 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

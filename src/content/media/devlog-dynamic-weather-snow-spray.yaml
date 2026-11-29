@@ -1,0 +1,17 @@
+publish: published
+order: 82
+kind: image
+category: devlog
+file: devlog/2026-10-dynamic-weather/dynamic-weather-snow-spray.webp
+alt: >-
+  Several karts racing around a snowy Frostfire Run corner, throwing up broad clouds of powder beneath falling snow
+  and strings of flags.
+caption: Several karts together make the snow spray much easier to appreciate.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-when-the-weather-changes-the-race (October 2026). Copied unchanged
+  from apps/brimframe/src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-snow-spray.webp.
+context: Actual gameplay, as the devlog README states. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

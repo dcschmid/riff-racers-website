@@ -1,0 +1,16 @@
+publish: published
+order: 76
+kind: image
+category: devlog
+file: devlog/2026-10-dynamic-weather/dynamic-weather-sunny-race.webp
+alt: >-
+  A pack of karts entering a dry corner on Iron Chorus beneath a blue sky, with the main stage ahead.
+caption: A dry race on Iron Chorus. Sometimes the sun stays out.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-when-the-weather-changes-the-race (October 2026). Copied unchanged
+  from apps/brimframe/src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-sunny-race.webp.
+context: Actual gameplay, as the devlog README states. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

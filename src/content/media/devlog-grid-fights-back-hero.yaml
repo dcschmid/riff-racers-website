@@ -1,0 +1,17 @@
+publish: published
+order: 66
+kind: image
+category: devlog
+file: devlog/2026-10-grid-fights-back/grid-fights-back-hero.webp
+alt: >-
+  Twelve karts launching from the start line on Iron Chorus under the RIFF RACERS gantry, with packed grandstands
+  on both sides and a blue boost pad on the road.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-grid-fights-back (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-hero.webp.
+context:
+  'Frame from the running game (Defold 1.14.0): a 12-racer Headliner race, every kart driven by the AI, recorded
+  at three laps.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

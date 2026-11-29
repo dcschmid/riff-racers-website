@@ -1,0 +1,20 @@
+publish: published
+order: 104
+kind: image
+category: devlog
+file: devlog/2026-11-ui-sprint/riff-racers-ui-handheld-track-select-1280x800.webp
+alt: >-
+  Track select at 1280×800: the title, the track description, the large preview and the five named tiles are all
+  fully inside the frame, with controller hints at the bottom.
+caption:
+  Track select at 1280×800. The layout audit measures real text rectangles at 1280×800, 1280×720 and 1920×1080.
+  It says nothing about how this looks on a handheld screen in your hands.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-interface-joins-the-race (November 2026). Copied unchanged from
+  apps/brimframe/src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-handheld-track-select-1280x800.webp.
+context: Game build 0.1.0-dev-b045062-2aa6a7458793, captured 2026-11-18. 1280×800 (16:10), shown uncropped.
+capturedOn: '2026-11-18'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

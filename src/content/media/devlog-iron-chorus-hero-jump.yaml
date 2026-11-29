@@ -1,0 +1,17 @@
+publish: published
+order: 44
+kind: image
+category: devlog
+file: devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-hero-jump.webp
+alt: >-
+  A kart mid-air on the hero jump of Iron Chorus, with the festival arena and crowd visible in the background.
+caption:
+  'The hero jump: one of the moments that makes the longer lap feel like actual racing instead of a longer
+  road.'
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-iron-chorus-reworked (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-hero-jump.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

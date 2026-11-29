@@ -1,0 +1,20 @@
+publish: published
+order: 69
+kind: image
+category: devlog
+file: devlog/2026-10-grid-fights-back/grid-fights-back-cathedral-pack.webp
+alt: >-
+  Several karts side by side on a dark Cathedral Circuit straight, with a stone wall on the left and a spiked gothic
+  skyline in the distance.
+caption:
+  A tight pack on Cathedral Circuit. The camera follows Jax Monroe, with Luca Moretti and Mika Blaze within
+  about four meters.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-grid-fights-back (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-cathedral-pack.webp.
+context:
+  'Frame from the running game (Defold 1.14.0): a 12-racer Headliner race, every kart driven by the AI, recorded
+  at three laps.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

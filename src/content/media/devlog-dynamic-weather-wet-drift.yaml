@@ -1,0 +1,17 @@
+publish: published
+order: 84
+kind: image
+category: devlog
+file: devlog/2026-10-dynamic-weather/dynamic-weather-wet-drift.webp
+alt: >-
+  A close rear view of Riff's red kart sliding through a wet Iron Chorus corner, with water spraying from the tires
+  and more karts ahead.
+caption: Water spray around the tyres in a wet corner.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-when-the-weather-changes-the-race (October 2026). Copied unchanged
+  from apps/brimframe/src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-wet-drift.webp.
+context: Actual gameplay, as the devlog README states. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

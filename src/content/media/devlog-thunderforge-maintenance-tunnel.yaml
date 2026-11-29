@@ -1,0 +1,16 @@
+publish: published
+order: 63
+kind: image
+category: devlog
+file: devlog/2026-10-thunderforge/thunderforge-maintenance-tunnel.webp
+alt: >-
+  A kart driving through the narrow Maintenance Tunnel, with overhead lights, close steel walls and orange and blue
+  strips.
+caption: The Maintenance Tunnel is one of the tighter routes through Thunderforge.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-thunderforge (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-thunderforge/thunderforge-maintenance-tunnel.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

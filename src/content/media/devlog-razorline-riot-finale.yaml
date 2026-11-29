@@ -1,0 +1,15 @@
+publish: published
+order: 49
+kind: image
+category: devlog
+file: devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-finale.webp
+alt: >-
+  Karts rounding the final arena corner past packed grandstands, glowing chevrons and flame towers.
+caption: Back into the Riot Arena for the final part of the lap.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-razorline-riot (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-finale.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

@@ -1,0 +1,16 @@
+publish: published
+order: 55
+kind: image
+category: devlog
+file: devlog/2026-10-frostfire-run/frostfire-run-frozen-fang.webp
+alt: >-
+  A red kart rounding Frozen Fang beneath a tall frozen waterfall, with snow-covered rocks and blue crystals beside
+  the road.
+caption: Frozen Fang, on the cold side of the lap.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-frostfire-run (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-frozen-fang.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

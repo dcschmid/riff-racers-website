@@ -1,0 +1,15 @@
+publish: published
+order: 65
+kind: image
+category: devlog
+file: devlog/2026-10-thunderforge/thunderforge-thunder-run.webp
+alt: >-
+  A kart following Thunder Run past industrial towers as branching lightning crosses the dark blue sky.
+caption: Thunder Run brings the storm back into view on the way through the complex.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-thunderforge (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-thunderforge/thunderforge-thunder-run.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

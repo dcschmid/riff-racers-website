@@ -1,0 +1,17 @@
+publish: published
+order: 81
+kind: image
+category: devlog
+file: devlog/2026-10-dynamic-weather/dynamic-weather-snow-tracks.webp
+alt: >-
+  A kart leaving parallel tire tracks on Frostfire Run's snowy High Road, with falling snow and the firelit Dragon's
+  Maw ahead.
+caption: Tire tracks across the snow on High Road.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-when-the-weather-changes-the-race (October 2026). Copied unchanged
+  from apps/brimframe/src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-snow-tracks.webp.
+context: Actual gameplay, as the devlog README states. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

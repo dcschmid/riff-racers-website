@@ -1,0 +1,20 @@
+publish: published
+order: 97
+kind: image
+category: devlog
+file: devlog/2026-11-ui-sprint/riff-racers-ui-track-select-before.webp
+alt: >-
+  Track select in an earlier build: Iron Chorus is shown large with its preview, and below it five tiles marked
+  only with the numbers 01 to 05.
+caption: 'Before: build 27ee798 from 14 November. The tiles carry numbers only.'
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-interface-joins-the-race (November 2026). Copied unchanged from
+  apps/brimframe/src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-track-select-before.webp.
+context:
+  Game build 0.1.0-dev-27ee798-0159c7452555, captured 2026-11-18. QA archive of an earlier build (14 November
+  2026).
+capturedOn: '2026-11-18'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

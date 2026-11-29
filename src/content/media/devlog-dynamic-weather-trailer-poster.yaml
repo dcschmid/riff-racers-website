@@ -1,0 +1,16 @@
+publish: published
+order: 75
+kind: image
+category: devlog
+file: devlog/2026-10-dynamic-weather/dynamic-weather-trailer-poster.webp
+alt: >-
+  Several karts racing through falling snow on Frostfire Run, with the title Riff Racers Dynamic Weather.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-when-the-weather-changes-the-race (October 2026). Copied unchanged
+  from apps/brimframe/src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-trailer-poster.webp. It is the poster
+  image shown before the trailer is played.
+context: Actual gameplay, as the devlog README states. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

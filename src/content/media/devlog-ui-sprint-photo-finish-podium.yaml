@@ -1,0 +1,20 @@
+publish: published
+order: 102
+kind: image
+category: devlog
+file: devlog/2026-11-ui-sprint/riff-racers-ui-photo-finish-podium.webp
+alt: >-
+  The podium after a race on Iron Chorus: Sage Chen first, Imani Reed second, Valen Koa third, with a plate reading
+  Race to the line, win by 0.271 seconds; the player’s own result, fourth place, sits on the left.
+caption:
+  The plate names the margin between the winner and second place, 0.271 seconds. The player’s kart, driven
+  by the game’s AI, finished fourth.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-interface-joins-the-race (November 2026). Copied unchanged from
+  apps/brimframe/src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-photo-finish-podium.webp.
+context: Game build 0.1.0-dev-b045062-2aa6a7458793, captured 2026-11-18. Race driven by the game’s AI.
+capturedOn: '2026-11-18'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

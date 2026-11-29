@@ -1,0 +1,20 @@
+publish: published
+order: 96
+kind: image
+category: devlog
+file: devlog/2026-11-ui-sprint/riff-racers-ui-driver-select-after-720p.webp
+alt: >-
+  The same driver select in the current build: Leo Cruz and the Latin Pop Kart sit fully inside the frame, and a
+  BACK / KEEP MIKA BLAZE button has appeared under the portraits.
+caption:
+  'After: main at 4de82a8, same screen, same size, same driver. The kart has room to spare and the new BACK
+  button is below the grid.'
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-interface-joins-the-race (November 2026). Copied unchanged from
+  apps/brimframe/src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-driver-select-after-720p.webp.
+context: Game build 0.1.0-dev-b045062-2aa6a7458793, captured 2026-11-18.
+capturedOn: '2026-11-18'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

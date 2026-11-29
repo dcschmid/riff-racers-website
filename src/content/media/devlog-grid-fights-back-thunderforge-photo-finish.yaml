@@ -1,0 +1,19 @@
+publish: published
+order: 73
+kind: image
+category: devlog
+file: devlog/2026-10-grid-fights-back/grid-fights-back-thunderforge-photo-finish.webp
+alt: >-
+  Three red karts running nose to tail past the pit wall on rainy Thunderforge, just after the finish line.
+caption:
+  A moment after the line on Thunderforge. Leo Cruz, Luca Moretti and Valen Koa finished within 0.28 seconds
+  of each other.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-grid-fights-back (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-thunderforge-photo-finish.webp.
+context:
+  'Frame from the running game (Defold 1.14.0): a 12-racer Headliner race, every kart driven by the AI, recorded
+  at three laps.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

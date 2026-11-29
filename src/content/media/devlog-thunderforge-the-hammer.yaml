@@ -1,0 +1,15 @@
+publish: published
+order: 61
+kind: image
+category: devlog
+file: devlog/2026-10-thunderforge/thunderforge-the-hammer.webp
+alt: >-
+  A kart jumping beside the elevated road at The Hammer, with orange forge lights against a dark storm sky.
+caption: The Hammer is the other big jump, built into the industrial track layout.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-thunderforge (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-thunderforge/thunderforge-the-hammer.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

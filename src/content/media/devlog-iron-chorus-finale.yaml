@@ -1,0 +1,15 @@
+publish: published
+order: 45
+kind: image
+category: devlog
+file: devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-finale.webp
+alt: >-
+  Riff Racers karts racing past the main stage on Iron Chorus as the sun sets over the festival arena.
+caption: The rebuilt Iron Chorus, with the main stage and the full festival around the start and finish straight.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-iron-chorus-reworked (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-finale.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

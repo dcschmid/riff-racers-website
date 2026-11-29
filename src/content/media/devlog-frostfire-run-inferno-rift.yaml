@@ -1,0 +1,15 @@
+publish: published
+order: 56
+kind: image
+category: devlog
+file: devlog/2026-10-frostfire-run/frostfire-run-inferno-rift.webp
+alt: >-
+  The winding road through Inferno Rift, surrounded by basalt columns, orange lava fissures and volcanic peaks.
+caption: Inferno Rift brings the road down into the volcanic landscape.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-frostfire-run (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-inferno-rift.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

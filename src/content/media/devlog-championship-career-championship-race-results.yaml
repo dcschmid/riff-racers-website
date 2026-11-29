@@ -1,0 +1,19 @@
+publish: published
+order: 88
+kind: image
+category: devlog
+file: devlog/2026-11-championship-career/riff-racers-championship-race-results.webp
+alt: >-
+  In-game race-results test showing Mika Blaze first with 25 points, all twelve driver entries, and zero points
+  for the disqualified and non-finishing drivers.
+caption:
+  Testing the results presentation, including DNF and disqualification. These finishing times and positions
+  are controlled test data.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-beyond-the-finish-line-championship-career (November 2026). Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-11-championship-career/riff-racers-championship-race-results.webp.
+context: From the BrimFrame devlog, November 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

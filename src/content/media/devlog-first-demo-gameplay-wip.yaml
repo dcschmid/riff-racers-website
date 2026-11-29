@@ -1,0 +1,16 @@
+publish: published
+order: 37
+kind: image
+category: devlog
+file: devlog/2026-10-first-demo/riff-racers-devlog-gameplay-wip.webp
+alt: >-
+  Gameplay from Riff Racers showing several karts racing through a brightly lit track at sunset with the race HUD
+  visible.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-road-to-first-demo (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-first-demo/riff-racers-devlog-gameplay-wip.webp.
+context: Real screenshot supplied by the owner on 2026-10-11. The game build is not recorded.
+capturedOn: '2026-10-11'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

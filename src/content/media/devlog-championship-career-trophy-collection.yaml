@@ -1,0 +1,17 @@
+publish: published
+order: 93
+kind: image
+category: devlog
+file: devlog/2026-11-championship-career/riff-racers-trophy-collection.webp
+alt: >-
+  3D Metal Champion Trophy inspection for a Headliner test record of 120 points with Mika Blaze, showing one world
+  title, four race wins and five podiums.
+caption: Inspecting an earned Metal Champion Trophy using the same Headliner test profile as the career overview.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-beyond-the-finish-line-championship-career (November 2026). Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-11-championship-career/riff-racers-trophy-collection.webp.
+context: From the BrimFrame devlog, November 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

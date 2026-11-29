@@ -1,0 +1,19 @@
+publish: published
+order: 38
+kind: image
+category: devlog
+file: devlog/2026-10-first-demo/riff-racers-devlog-track-wip.webp
+alt: >-
+  Work-in-progress Riff Racers track at night, with a curved road running past a large building with glowing stained-glass
+  windows.
+caption:
+  'Work in progress: one of the current tracks taking shape. Layout, lighting and visual details are still
+  being refined.'
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-road-to-first-demo (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-first-demo/riff-racers-devlog-track-wip.webp.
+context: Real screenshot supplied by the owner on 2026-10-11. The game build is not recorded.
+capturedOn: '2026-10-11'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

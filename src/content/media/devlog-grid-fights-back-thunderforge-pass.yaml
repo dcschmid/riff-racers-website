@@ -1,0 +1,18 @@
+publish: published
+order: 72
+kind: image
+category: devlog
+file: devlog/2026-10-grid-fights-back/grid-fights-back-thunderforge-pass.webp
+alt: >-
+  The Riff Racers HUD on Thunderforge showing 3rd of 12 and the banner Position Lost, 3rd, Mika Blaze passes, with
+  a kart approaching the glowing Furnace Cut gate in the rain.
+caption: The HUD on Thunderforge. The camera follows Luca Moretti as Mika Blaze takes the place back.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-grid-fights-back (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-thunderforge-pass.webp.
+context:
+  'Frame from the running game (Defold 1.14.0): a 12-racer Headliner race, every kart driven by the AI, recorded
+  at three laps.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

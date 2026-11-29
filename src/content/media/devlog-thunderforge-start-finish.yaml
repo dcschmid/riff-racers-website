@@ -1,0 +1,16 @@
+publish: published
+order: 64
+kind: image
+category: devlog
+file: devlog/2026-10-thunderforge/thunderforge-start-finish.webp
+alt: >-
+  A kart on the main straight beneath the glowing Thunderforge start and finish gantry, with the service area on
+  the right.
+caption: The start and finish straight, with the service area alongside it.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-thunderforge (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-thunderforge/thunderforge-start-finish.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

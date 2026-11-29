@@ -1,0 +1,16 @@
+publish: published
+order: 86
+kind: image
+category: devlog
+file: devlog/2026-11-championship-career/riff-racers-championship-driver-selection.webp
+alt: >-
+  Riff Racers championship setup with Kira Pulse’s own 3D model, twelve driver cards, five difficulty choices and
+  a Start Championship button; five driver models are marked 3D pending.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-beyond-the-finish-line-championship-career (November 2026). Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-11-championship-career/riff-racers-championship-driver-selection.webp.
+context: From the BrimFrame devlog, November 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

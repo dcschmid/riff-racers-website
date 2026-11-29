@@ -1,0 +1,19 @@
+publish: published
+order: 87
+kind: image
+category: devlog
+file: devlog/2026-11-championship-career/riff-racers-championship-world-selection.webp
+alt: >-
+  Metal Championship world selection with a concert-stage illustration and five course previews, from Iron Chorus
+  to Frostfire Run; the completed results are test data.
+caption:
+  One world, five races. This in-game menu preview uses test results; the large stage image is interface
+  artwork, with actual track views beneath it.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-beyond-the-finish-line-championship-career (November 2026). Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-11-championship-career/riff-racers-championship-world-selection.webp.
+context: From the BrimFrame devlog, November 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

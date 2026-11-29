@@ -1,0 +1,19 @@
+publish: published
+order: 103
+kind: image
+category: devlog
+file: devlog/2026-11-ui-sprint/riff-racers-ui-riff-rewind-offer.webp
+alt: >-
+  The Riff Rewind offer: Watch Highlights and Skip buttons on the left, a list of five highlights with drivers,
+  laps and seven seconds each on the right, and the note that skipping discards the highlights and nothing is saved
+  unless you choose it.
+caption: The Riff Rewind offer after a solo race, main at 4de82a8.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-interface-joins-the-race (November 2026). Copied unchanged from
+  apps/brimframe/src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-riff-rewind-offer.webp.
+context: Game build 0.1.0-dev-b045062-2aa6a7458793, captured 2026-11-18. Race driven by the game’s AI.
+capturedOn: '2026-11-18'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

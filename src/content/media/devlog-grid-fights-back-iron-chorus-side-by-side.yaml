@@ -1,0 +1,18 @@
+publish: published
+order: 71
+kind: image
+category: devlog
+file: devlog/2026-10-grid-fights-back/grid-fights-back-iron-chorus-side-by-side.webp
+alt: >-
+  Two karts side by side on an Iron Chorus straight in daylight, in front of stacked speaker towers and a yellow
+  chevron sign.
+caption: Imani Reed and Zoe Volt side by side on Iron Chorus. Imani held ninth place through this stretch.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-grid-fights-back (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-iron-chorus-side-by-side.webp.
+context:
+  'Frame from the running game (Defold 1.14.0): a 12-racer Headliner race, every kart driven by the AI, recorded
+  at three laps.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

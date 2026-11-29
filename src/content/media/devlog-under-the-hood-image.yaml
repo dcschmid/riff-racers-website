@@ -1,0 +1,16 @@
+publish: published
+order: 40
+kind: image
+category: devlog
+file: devlog/2026-10-under-the-hood/riff-racers-devlog-under-the-hood.webp
+alt: >-
+  Developer with headphones at a laptop showing Riff Racers gameplay, with the Riff Racers logo and a neon race
+  track scene behind.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-under-the-hood (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-under-the-hood/riff-racers-devlog-under-the-hood.webp.
+  It is a header illustration, not a game capture; how it was produced is not documented.
+context: Header illustration of the post, not a game capture. How it was made is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

@@ -1,0 +1,18 @@
+publish: published
+order: 105
+kind: image
+category: devlog
+file: devlog/2026-11-ui-sprint/riff-racers-ui-accessibility-options.webp
+alt: >-
+  The Settings screen on the Accessibility page, listing HUD Scale at 100 per cent, Strong UI Focus, Reduced Stage
+  Flashes, Reduced Bright Effects, Reduced Fog and Reduced Motion all off, and HUD Detail set to Full.
+caption: The seven Accessibility options, all at their defaults.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-interface-joins-the-race (November 2026). Copied unchanged from
+  apps/brimframe/src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-accessibility-options.webp.
+context: Game build 0.1.0-dev-b045062-2aa6a7458793, captured 2026-11-18.
+capturedOn: '2026-11-18'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

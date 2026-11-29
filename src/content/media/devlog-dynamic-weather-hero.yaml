@@ -1,0 +1,16 @@
+publish: published
+order: 74
+kind: image
+category: devlog
+file: devlog/2026-10-dynamic-weather/dynamic-weather-hero.webp
+alt: >-
+  Several Riff Racers karts throwing up water spray on the wet Iron Chorus track, with heavy rain falling in front
+  of the illuminated main stage.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-when-the-weather-changes-the-race (October 2026). Copied unchanged
+  from apps/brimframe/src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-hero.webp.
+context: Actual gameplay, as the devlog README states. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

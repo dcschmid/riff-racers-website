@@ -1,0 +1,17 @@
+publish: published
+order: 78
+kind: image
+category: devlog
+file: devlog/2026-10-dynamic-weather/dynamic-weather-wet-road.webp
+alt: >-
+  Karts leaving white water spray across the wet guitar bridge on Iron Chorus, with reflections beneath the tires
+  and rain streaking through the scene.
+caption: Rain, reflections and water spray on the guitar bridge.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-when-the-weather-changes-the-race (October 2026). Copied unchanged
+  from apps/brimframe/src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-wet-road.webp.
+context: Actual gameplay, as the devlog README states. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

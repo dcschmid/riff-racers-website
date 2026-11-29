@@ -1,0 +1,17 @@
+publish: published
+order: 91
+kind: image
+category: devlog
+file: devlog/2026-11-championship-career/riff-racers-racing-career-records.webp
+alt: >-
+  Reloaded Metal Championship career records showing Mika Blaze’s actual Warm-Up best of 63 points, third overall
+  and zero difficulty trophies, with no completed records at the other difficulties.
+caption: 'The saved result from the full championship test: 63 points, third overall, and no world-title trophy.'
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-beyond-the-finish-line-championship-career (November 2026). Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-11-championship-career/riff-racers-racing-career-records.webp.
+context: From the BrimFrame devlog, November 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

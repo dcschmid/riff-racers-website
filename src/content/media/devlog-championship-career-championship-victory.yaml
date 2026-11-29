@@ -1,0 +1,19 @@
+publish: published
+order: 92
+kind: image
+category: devlog
+file: devlog/2026-11-championship-career/riff-racers-championship-victory.webp
+alt: >-
+  Native-rendered ceremony test with Mika Blaze raising a gold trophy on the centre podium, Kira Pulse second and
+  Tex Rivers third, beneath cyan and pink stage lights and confetti.
+caption:
+  Mika’s real model and trophy-lift animation in the running game. This ceremony uses controlled test standings,
+  separate from the Valen-winning race run.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-beyond-the-finish-line-championship-career (November 2026). Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-11-championship-career/riff-racers-championship-victory.webp.
+context: From the BrimFrame devlog, November 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

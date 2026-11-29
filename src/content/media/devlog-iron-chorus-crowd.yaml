@@ -1,0 +1,16 @@
+publish: published
+order: 42
+kind: image
+category: devlog
+file: devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-crowd.webp
+alt: >-
+  The rebuilt crowd and grandstands around the Iron Chorus main stage, with the Riff Racers screen and speaker towers
+  behind the start straight.
+caption: The crowd now reads as spectators instead of rows of coloured blocks, even at racing speed.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-iron-chorus-reworked (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-crowd.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

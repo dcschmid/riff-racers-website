@@ -1,0 +1,17 @@
+publish: published
+order: 43
+kind: image
+category: devlog
+file: devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-forge.webp
+alt: >-
+  The forge section of Iron Chorus with flames, industrial machinery and a moving hazard beside the racing line.
+caption:
+  'The forge section: hazards that make the line more interesting without turning the track into an obstacle
+  course.'
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-iron-chorus-reworked (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-forge.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

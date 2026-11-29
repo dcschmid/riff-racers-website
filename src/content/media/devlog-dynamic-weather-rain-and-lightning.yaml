@@ -1,0 +1,16 @@
+publish: published
+order: 79
+kind: image
+category: devlog
+file: devlog/2026-10-dynamic-weather/dynamic-weather-rain-and-lightning.webp
+alt: >-
+  A lightning bolt above Thunderforge as a kart leaves a wake of water spray on the rain-soaked road.
+caption: Heavy rain and lightning on Thunderforge.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-when-the-weather-changes-the-race (October 2026). Copied unchanged
+  from apps/brimframe/src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-rain-and-lightning.webp.
+context: Actual gameplay, as the devlog README states. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

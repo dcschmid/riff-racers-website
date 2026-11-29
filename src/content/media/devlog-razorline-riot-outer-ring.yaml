@@ -1,0 +1,15 @@
+publish: published
+order: 47
+kind: image
+category: devlog
+file: devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-outer-ring.webp
+alt: >-
+  A pack of karts following the Outer Ring’s long curve beside the arrow-covered driftwall and flame towers.
+caption: The faster Outer Ring, with the driftwall marking the curve and pyro along the inside.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-razorline-riot (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-outer-ring.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

@@ -1,0 +1,15 @@
+publish: published
+order: 54
+kind: image
+category: devlog
+file: devlog/2026-10-frostfire-run/frostfire-run-trailer-poster.webp
+alt: >-
+  A kart driving towards the blue-and-orange Frostfire Gate beneath falling snow.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-frostfire-run (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-trailer-poster.webp.
+  It is the poster image shown before the trailer is played.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

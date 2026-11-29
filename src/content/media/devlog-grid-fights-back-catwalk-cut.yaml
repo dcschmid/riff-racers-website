@@ -1,0 +1,18 @@
+publish: published
+order: 68
+kind: image
+category: devlog
+file: devlog/2026-10-grid-fights-back/grid-fights-back-catwalk-cut.webp
+alt: >-
+  A red kart in mid-air above the Razorline Riot arena after leaving a kicker on the Catwalk Cut, with flames in
+  the foreground and red chevron signs against a purple sunset.
+caption: Rhythm Kaur airborne off the Catwalk Cut kicker on Razorline Riot.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-grid-fights-back (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-grid-fights-back/grid-fights-back-catwalk-cut.webp.
+context:
+  'Frame from the running game (Defold 1.14.0): a 12-racer Headliner race, every kart driven by the AI, recorded
+  at three laps.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

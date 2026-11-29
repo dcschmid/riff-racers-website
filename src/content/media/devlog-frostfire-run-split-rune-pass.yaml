@@ -1,0 +1,16 @@
+publish: published
+order: 57
+kind: image
+category: devlog
+file: devlog/2026-10-frostfire-run/frostfire-run-split-rune-pass.webp
+alt: >-
+  An elevated view of Split Rune Pass showing the narrow High Road branching left while the wider Low Road curves
+  around a frozen waterfall.
+caption: High Road and Low Road at Split Rune Pass.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-frostfire-run (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-split-rune-pass.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

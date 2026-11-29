@@ -1,0 +1,17 @@
+publish: published
+order: 89
+kind: image
+category: devlog
+file: devlog/2026-11-championship-career/riff-racers-championship-standings.webp
+alt: >-
+  Final standings from a completed five-race Warm-Up test: Valen Koa wins with 85 points, Nia Solara takes second
+  with 68, and Mika Blaze finishes third with 63.
+caption: The settled final standings from that actual five-race engine test, after reloading the completed championship.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-beyond-the-finish-line-championship-career (November 2026). Copied
+  unchanged from apps/brimframe/src/assets/devlog/2026-11-championship-career/riff-racers-championship-standings.webp.
+context: From the BrimFrame devlog, November 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

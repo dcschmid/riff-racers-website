@@ -1,0 +1,16 @@
+publish: published
+order: 58
+kind: image
+category: devlog
+file: devlog/2026-10-frostfire-run/frostfire-run-pitlane.webp
+alt: >-
+  The Frostfire start and finish straight beneath its ice-and-fire gate, with a separated pit lane and illuminated
+  service bays on the right.
+caption: The pit lane and service bays alongside Frostfire Gate.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-frostfire-run (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-pitlane.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

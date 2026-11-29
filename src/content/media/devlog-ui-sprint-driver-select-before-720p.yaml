@@ -1,0 +1,20 @@
+publish: published
+order: 95
+kind: image
+category: devlog
+file: devlog/2026-11-ui-sprint/riff-racers-ui-driver-select-before-720p.webp
+alt: >-
+  The Riff Racers driver select at 1280×720 in an earlier build: twelve driver portraits on the left, Leo Cruz on
+  the podium with the Latin Pop Kart running into the right edge of the screen.
+caption: 'Before: build 7c62d59 from 14 November, driver select at 1280×720. The kart runs into the right edge.'
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-the-interface-joins-the-race (November 2026). Copied unchanged from
+  apps/brimframe/src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-driver-select-before-720p.webp.
+context:
+  Game build 0.1.0-dev-7c62d59-e514a2b61d85, captured 2026-11-18. QA archive of an earlier build (14 November
+  2026).
+capturedOn: '2026-11-18'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

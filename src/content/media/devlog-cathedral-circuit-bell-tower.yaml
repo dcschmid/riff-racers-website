@@ -1,0 +1,15 @@
+publish: published
+order: 50
+kind: image
+category: devlog
+file: devlog/2026-10-cathedral-circuit/cathedral-circuit-bell-tower.webp
+alt: >-
+  A red kart approaching a large golden bell suspended over the road between stone towers and firelit arches.
+caption: The Bell Tower mixes verticality, movement and one of the track's environmental hazards.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-into-the-cathedral (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-bell-tower.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

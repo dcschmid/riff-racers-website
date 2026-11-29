@@ -1,0 +1,15 @@
+publish: published
+order: 41
+kind: image
+category: devlog
+file: devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-trailer-poster.jpg
+alt: >-
+  A Riff Racers kart driving through the industrial pitlane section of Iron Chorus, shown as the trailer poster.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-iron-chorus-reworked (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-trailer-poster.jpg.
+  It is the poster image shown before the trailer is played.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

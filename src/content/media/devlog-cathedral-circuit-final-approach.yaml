@@ -1,0 +1,14 @@
+publish: published
+order: 53
+kind: image
+category: devlog
+file: devlog/2026-10-cathedral-circuit/cathedral-circuit-final-approach.webp
+alt: >-
+  A red kart approaching the illuminated Riff Racers finish gantry, with the cathedral nave rising behind it.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-into-the-cathedral (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-final-approach.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]

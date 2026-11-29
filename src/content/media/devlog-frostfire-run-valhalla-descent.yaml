@@ -1,0 +1,16 @@
+publish: published
+order: 59
+kind: image
+category: devlog
+file: devlog/2026-10-frostfire-run/frostfire-run-valhalla-descent.webp
+alt: >-
+  A wide view down Valhalla Descent, with a kart on the open road, snow-covered mountains, trackside spectators
+  and firelit arches leading towards Frostfire Gate.
+caption: Valhalla Descent opens the landscape on the way back to the line.
+credit: BrimFrame
+provenance: >-
+  Used in the BrimFrame devlog post riff-racers-frostfire-run (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-valhalla-descent.webp.
+context: From the BrimFrame devlog, October 2026. The game build is not recorded.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-11-29', scope: website }
+sources: [brimframe-devlog-assets, owner-devlog-migration]
