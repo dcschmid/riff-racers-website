@@ -2,6 +2,5 @@ publish: published
 order: 2
 phase: beta
 progress: planned
-targetSprint: 8
 release: beta
 sources: [project-brief]

@@ -1,7 +1,6 @@
 publish: published
 order: 1
 phase: alpha
-progress: planned
-targetSprint: 4
+progress: in-progress
 release: alpha
-sources: [project-brief]
+sources: [project-brief, owner-alpha-progress]

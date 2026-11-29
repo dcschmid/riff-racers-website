@@ -13,12 +13,11 @@ import { getChangelog, getCopy, getReleases, getRoadmap } from '../lib/content';
 import { formatDate } from '../lib/content/release-text';
 
 const route = getRoute('roadmap');
-const [items, releases, changelog, intro, sprints] = await Promise.all([
+const [items, releases, changelog, intro] = await Promise.all([
   getRoadmap(),
   getReleases(),
   getChangelog(),
   getCopy('roadmap-intro'),
-  getCopy('roadmap-sprints'),
 ]);
 const releaseById = new Map(releases.map((r) => [r.id, r]));
 const datesConfirmed = items.some((item) => item.data.targetDate !== null);
@@ -38,7 +37,6 @@ const PROGRESS = {
       Roadmap
     </Heading>
     <p class="lead">{intro}</p>
-    <p>{sprints}</p>
     {!datesConfirmed && (
       <p>
         <StatusLabel status="planned">No release dates confirmed</StatusLabel>
@@ -58,9 +56,6 @@ const PROGRESS = {
             <StatusLabel status={progress.status}>{progress.label}</StatusLabel>
           </p>
           <ul class="facts">
-            {item.data.targetSprint !== null && (
-              <li>Target: after sprint {item.data.targetSprint}.</li>
-            )}
             <li>
               {item.data.targetDate
                 ? `Target date: ${formatDate(item.data.targetDate)}.`

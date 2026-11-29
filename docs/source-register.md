@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (33)
+## Sources (34)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ How to add or change content: [docs/content.md](content.md).
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
 | `owner-a07-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Driver detail pages show the short biography only; the long biographies wait until the owner declares them canon. The twelve karts are listed with name and driver and no image until the owner supplies or approves renderings. |
 | `owner-a08-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Press downloads: the logo, the key art and the game screenshots, not the driver portraits. No video for now. The only press contact is the link to BrimFrame's imprint. |
+| `owner-alpha-progress` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said on 2026-11-29 that the Alpha is in progress. The owner hopes to finish it within about a week; that is a hope and not a confirmed date, so no date is published. |
 | `owner-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the logo, the itch.io banner and the Cathedral Circuit capture for public use on this website. |
 | `owner-capture-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said more captures may be used on the site, including captures of the tracks. Used: one capture per track from the BrimFrame devlog assets, unchanged. |
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
@@ -89,7 +90,6 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/press-genre` | Arcade racing game | `itch-page` | - |
 | `copy/press-usage` | Please credit BrimFrame. The screenshots are from development builds a | `owner-a08-decisions` | - |
 | `copy/roadmap-intro` | The milestones ahead are targets, not promises. | `project-brief` | - |
-| `copy/roadmap-sprints` | Each milestone is targeted after a numbered sprint of game development | `project-brief` | `release-dates` |
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
 | `copy/track-status` | This track is in the development version of the game. {{release:alpha} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme` | - |
 | `copy/updates-changelog` | The changelog lists what an official release contains. | `project-brief` | - |
@@ -137,7 +137,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `releases/alpha` | Alpha | `project-brief`, `game-changelog`, `game-distribution-doc` | - |
 | `releases/beta` | Beta | `project-brief`, `game-changelog` | - |
 | `releases/final-demo` | Final demo | `project-brief`, `game-changelog` | - |
-| `roadmap/alpha` | alpha | `project-brief` | - |
+| `roadmap/alpha` | alpha | `project-brief`, `owner-alpha-progress` | - |
 | `roadmap/beta` | beta | `project-brief` | - |
 | `roadmap/final-demo` | demo | `project-brief` | - |
 | `media/key-art-banner` | brand/riff-racers-itch-banner.png | `itch-page`, `owner-approval` | - |
@@ -194,7 +194,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog/riff-racers-under-the-hood` | Under the Hood: How I’m Building Riff Racers | `brimframe-devlog-feed` | - |
 | `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-feed` | - |
 
-136 published entries.
+135 published entries.
 
 ## Assets that ship (36)
 

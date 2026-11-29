@@ -430,19 +430,37 @@ describe('the real content', () => {
     }
   });
 
-  it('plans Alpha after sprint 4, Beta after sprint 8 and the final demo after sprint 14, none of them done', () => {
+  it('shows the Alpha as in progress and Beta and the final demo as planned, with no date and no sprint number', () => {
     const items = publicEntries(set, 'roadmap');
-    expect(items.map((i) => [i.data.phase, i.data.targetSprint])).toEqual([
-      ['alpha', 4],
-      ['beta', 8],
-      ['demo', 14],
+    expect(items.map((i) => [i.data.phase, i.data.progress])).toEqual([
+      ['alpha', 'in-progress'],
+      ['beta', 'planned'],
+      ['demo', 'planned'],
     ]);
     for (const item of items) {
-      // Only a release that can be obtained may be shown as released: nothing is, so nothing is done.
-      expect(item.data.progress, item.id).toBe('planned');
+      // The owner hopes to finish the Alpha soon, which is a hope and not a confirmed date: no date is recorded.
       expect(item.data.targetDate, item.id).toBeNull();
+      expect(item.data, item.id).not.toHaveProperty('targetSprint');
       expect(item.data.sources, item.id).toContain('project-brief');
     }
+    // "In progress" rests on the owner's statement; nothing is done, so nothing is shown as shipped.
+    expect(items[0]!.data.sources).toContain('owner-alpha-progress');
+    expect(items.some((i) => i.data.progress === 'done')).toBe(false);
+  });
+
+  it('has no sprint number in any public text: milestones are not tied to numbered sprints', () => {
+    const text = JSON.stringify(
+      [
+        ...publicEntries(set, 'copy'),
+        ...publicEntries(set, 'releases'),
+        ...publicEntries(set, 'roadmap'),
+        ...publicEntries(set, 'features'),
+        ...publicEntries(set, 'faqs'),
+        ...publicEntries(set, 'tracks'),
+        ...publicEntries(set, 'drivers'),
+      ].map((e) => e.data),
+    );
+    expect(text).not.toMatch(/sprint\s*#?\d|\d+(st|nd|rd|th)?\s+sprint/i);
   });
 
   it('publishes no release notes while no release can be obtained, and no plan as a release note', () => {

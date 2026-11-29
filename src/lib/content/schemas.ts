@@ -229,11 +229,6 @@ export const roadmapSchema = z.strictObject({
   release: idSchema,
   targetDate: isoDate.nullable().default(null),
   dateSource: idSchema.optional(),
-  /**
-   * The game development sprint after which the milestone is targeted, from the owner's plan (Alpha after sprint 4,
-   * Beta after sprint 8, final demo after sprint 14). A target, never a date and never a promise.
-   */
-  targetSprint: z.number().int().positive().nullable().default(null),
   sources,
 });
 

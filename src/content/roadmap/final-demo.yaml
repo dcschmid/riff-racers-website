@@ -2,6 +2,5 @@ publish: published
 order: 3
 phase: demo
 progress: planned
-targetSprint: 14
 release: final-demo
 sources: [project-brief]

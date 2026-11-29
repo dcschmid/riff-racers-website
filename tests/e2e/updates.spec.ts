@@ -14,28 +14,34 @@ function watchRequests(page: Page) {
 }
 
 test.describe('roadmap', () => {
-  test('shows Alpha, Beta and the final demo as planned and not released, with a sprint target and no date', async ({
+  test('shows the Alpha as in progress, Beta and the final demo as planned, none released, with no date and no sprint number', async ({
     page,
   }) => {
     await page.goto('/roadmap/');
     const steps = page.locator('main section[aria-labelledby^="feature-step"]');
     await expect(steps).toHaveCount(3);
     const expected = [
-      ['Alpha', 4],
-      ['Beta', 8],
-      ['Final demo', 14],
+      ['Alpha', 'In progress, not released'],
+      ['Beta', 'Planned, not released'],
+      ['Final demo', 'Planned, not released'],
     ] as const;
-    for (const [i, [title, sprint]] of expected.entries()) {
+    for (const [i, [title, state]] of expected.entries()) {
       const step = steps.nth(i);
       await expect(step.getByRole('heading', { level: 2, name: title })).toBeVisible();
-      await expect(step.getByText('Planned, not released')).toBeVisible();
-      await expect(step.getByText(`Target: after sprint ${sprint}.`)).toBeVisible();
+      await expect(step.getByText(state)).toBeVisible();
       await expect(step.getByText('Release date: not confirmed.')).toBeVisible();
     }
     await expect(page.getByText('No release dates confirmed')).toBeVisible();
     // Nothing is shown as shipped: no "Released" label and no link to release notes.
     await expect(page.getByText('Released', { exact: true })).toHaveCount(0);
     await expect(page.locator('main a[href^="/changelog/#"]')).toHaveCount(0);
+    // The hope of finishing soon is not a date, and the pages do not number sprints.
+    for (const path of ['/roadmap/', '/', '/game/', '/download/', '/changelog/']) {
+      await page.goto(path);
+      const text = await page.locator('main').innerText();
+      expect(text, path).not.toMatch(/sprint\s*\d|\d+(st|nd|rd|th)?\s+sprint/i);
+      expect(text, path).not.toMatch(/next week|this week|soon/i);
+    }
   });
 
   test('presents status as a word and a shape, with no fake percentage or progress bar', async ({
