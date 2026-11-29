@@ -2,5 +2,6 @@ publish: published
 order: 1
 phase: alpha
 progress: planned
+targetSprint: 4
 release: alpha
 sources: [project-brief]

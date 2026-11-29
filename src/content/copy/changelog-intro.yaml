@@ -1,0 +1,5 @@
+publish: published
+text:
+  Release notes appear here for every official release, with its version, its date and its known issues. They
+  describe the build, not the plan.
+sources: [project-brief]
