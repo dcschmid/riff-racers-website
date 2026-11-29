@@ -6,13 +6,13 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (31)
+## Sources (32)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
 | `alpha-scope` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No source says which features the Alpha will contain. Blocked until the owner confirms the Alpha scope; until then features are shown as part of the development build only. |
 | `browser-build-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | A browser version is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
-| `capture-record` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-11-ui-sprint/README.md | 2026-11-18 | 2026-11-29 | Screenshots from the running game (Defold 1.14.1, Linux, debug build, input from a virtual gamepad), captured on 2026-11-18. Nothing is generated or composited. |
+| `capture-record` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-11-ui-sprint/README.md | 2026-11-18 | 2026-11-29 | The devlog images of the UI sprint are screenshots from the running game (Defold 1.14.1, Linux, debug build, input from a virtual gamepad), captured on 2026-11-18; nothing is generated or composited. The Cathedral Circuit image used here is the exception that the README names: the poster still of the showcase footage (game build main@4de82a8, race driven by the game's AI). |
 | `devlog-captures-documented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit, 2026-10-thunderforge and 2026-10-frostfire-run (README.md in each) | 2026-10-16 | 2026-11-29 | Screenshots from the running game, selected from the owner's capture folders. Thunderforge and Frostfire Run are native 2560 by 1440 captures converted unchanged to 1920 by 1080 WebP; no source file was modified. Used in the published devlog posts. |
 | `devlog-captures-undocumented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-iron-chorus and 2026-10-razorline-riot; used in content/devlog/riff-racers-iron-chorus-reworked.mdx and riff-racers-razorline-riot.mdx | 2026-10-18 | 2026-11-29 | No capture note exists for these two folders. The images are used in the published devlog posts as in-game images, and the Iron Chorus one shows the race interface. The owner confirmed on 2026-11-29 that both are real captures from the game; the capture build is not recorded. |
 | `game-art-style` | verified | game-doc | riff-racers: docs/art-style.md | 2026-11-09 | 2026-11-29 | Global Riff Racers branding stays genre-neutral and Metal imagery belongs to its world. Rock, Punk, Country, Pop, Electronic, Hip-Hop, Funk, Soul and further genres can have their own worlds; none of them is confirmed. |
@@ -33,6 +33,7 @@ How to add or change content: [docs/content.md](content.md).
 | `itch-page` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-11-29 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers no download. The key-art banner on this site is the page's header image. |
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
 | `owner-a07-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Driver detail pages show the short biography only; the long biographies wait until the owner declares them canon. The twelve karts are listed with name and driver and no image until the owner supplies or approves renderings. |
+| `owner-a08-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Press downloads: the logo, the key art and the game screenshots, not the driver portraits. No video for now. The only press contact is the link to BrimFrame's imprint. |
 | `owner-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the logo, the itch.io banner and the Cathedral Circuit capture for public use on this website. |
 | `owner-capture-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said more captures may be used on the site, including captures of the tracks. Used: one capture per track from the BrimFrame devlog assets, unchanged. |
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
@@ -78,6 +79,11 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/lead` | Riff Racers is a fast arcade racing game built around speed, heavy mus | `itch-page` | - |
 | `copy/limit-change` | Anything described here can still change before a release. | `project-brief`, `itch-page` | - |
 | `copy/limit-gamepad` | Gamepad support has not been tested on real controllers yet. | `game-readme` | - |
+| `copy/media-intro` | Screenshots, key art and the logo of Riff Racers. Each image names whe | `owner-approval`, `project-brief` | - |
+| `copy/press-built-with` | Defold and Blender | `itch-page` | - |
+| `copy/press-contact` | For press enquiries, use the contact details in {{link:brimframe-impri | `owner-a08-decisions` | - |
+| `copy/press-genre` | Arcade racing game | `itch-page` | - |
+| `copy/press-usage` | Please credit BrimFrame. The screenshots are from development builds a | `owner-a08-decisions` | - |
 | `copy/roadmap-intro` | The milestones ahead are targets, not promises. | `project-brief` | - |
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
 | `copy/track-status` | This track is in the development version of the game. {{release:alpha} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme` | - |
@@ -169,7 +175,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
 | `faqs/steam` | Is it on Steam, or in the browser? | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 
-113 published entries.
+118 published entries.
 
 ## Assets that ship (36)
 

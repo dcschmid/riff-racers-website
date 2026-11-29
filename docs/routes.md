@@ -16,6 +16,8 @@ destination anywhere.
 | `/worlds/[world]/tracks/[track]/` | (from the world page) | one page per published track, generated from `src/content/tracks`: profile, captures, neighbouring tracks; today five pages                                        |
 | `/drivers/`                       | Drivers               | the twelve approved drivers: portrait, nickname, genre and short bio, all from `src/content/drivers`                                                               |
 | `/drivers/[driver]/`              | (from Drivers)        | one page per published driver, generated from `src/content/drivers`: portrait, nickname, genre, short biography, the fixed kart and the status; today twelve pages |
+| `/media/`                         | footer                | every approved screenshot, character render and branding image with caption, credit and build context; an optional viewer, plain links without JavaScript          |
+| `/press-kit/`                     | footer                | facts, a short description, the studio, one contact channel (the imprint link), and 23 original downloads with SHA-256 checksums                                   |
 | `/roadmap/`                       | Roadmap               | milestones from the brief: Alpha, Beta, final demo; targets, no dates                                                                                              |
 | `/faq/`                           | FAQ                   | six answers from the itch.io text and checked facts                                                                                                                |
 | `/download/`                      | action button         | status page: no downloadable build yet; links to the itch.io page                                                                                                  |
@@ -27,10 +29,9 @@ pages do not.
 
 ## Planned (no page, not linked)
 
-| Route         | Why it is not ready, and what unblocks it                                                                                      |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `/media/`     | Six captures are approved and already appear on the home and world pages. A media page needs more, or a reason to repeat them. |
-| `/changelog/` | Nothing has been released. Becomes ready with the first public build; news lives in the devlog.                                |
+| Route         | Why it is not ready, and what unblocks it                                                       |
+| ------------- | ----------------------------------------------------------------------------------------------- |
+| `/changelog/` | Nothing has been released. Becomes ready with the first public build; news lives in the devlog. |
 
 ## Legal
 
