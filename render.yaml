@@ -36,6 +36,9 @@ services:
       # without this variable have no banner and no analytics.
       - key: PUBLIC_FATHOM_SITE_ID
         value: IAROVUNW
+    # No pull request previews: a preview copy of the site would be public and unprotected.
+    previews:
+      generation: 'off'
     headers:
       - path: /*
         name: X-Content-Type-Options
@@ -49,6 +52,10 @@ services:
       - path: /*
         name: X-Frame-Options
         value: DENY
+      # HTTPS only, for this host only: no includeSubDomains (brimframe.de has other sites) and no preload.
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
       # No other site can hold a reference to this page's window (and the page can't reach theirs).
       - path: /*
         name: Cross-Origin-Opener-Policy

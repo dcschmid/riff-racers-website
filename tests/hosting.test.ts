@@ -15,6 +15,7 @@ interface Service {
   domains: string[];
   envVars: { key: string; value?: string; sync?: boolean }[];
   headers: { path: string; name: string; value: string }[];
+  previews?: { generation?: string };
 }
 const blueprint = parse(readFileSync(join(REPO_ROOT, 'render.yaml'), 'utf8')) as {
   services: Service[];
@@ -33,11 +34,17 @@ describe('render.yaml: the hosting contract', () => {
     expect(service.buildCommand).toContain('check:dist');
   });
 
+  it('creates no pull request previews, which would be public copies without protection', () => {
+    expect(service.previews?.generation).toBe('off');
+  });
+
   it('sets the security headers on every response', () => {
     expect(header('/*', 'X-Content-Type-Options')).toBe('nosniff');
     expect(header('/*', 'Referrer-Policy')).toBe('strict-origin-when-cross-origin');
     expect(header('/*', 'X-Frame-Options')).toBe('DENY');
     expect(header('/*', 'Cross-Origin-Opener-Policy')).toBe('same-origin');
+    // HTTPS only for this host: one year, and no includeSubDomains or preload (brimframe.de has other sites).
+    expect(header('/*', 'Strict-Transport-Security')).toBe('max-age=31536000');
     expect(header('/*', 'Permissions-Policy')).toMatch(
       /camera=\(\).*microphone=\(\).*geolocation=\(\)/,
     );
