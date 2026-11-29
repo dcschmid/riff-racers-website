@@ -66,8 +66,9 @@ const structuredData = [
   ...jsonLd,
   ...(crumbs.length > 1 && canonical ? [breadcrumbLd(crumbs, SITE.url)] : []),
 ];
-// Analytics exist only when a Fathom site ID is configured; the style guide never gets them.
-const analyticsSiteId = noindex ? null : getFathomSiteId();
+// Analytics exist only when a Fathom site ID is configured. The internal style guide never gets them; the 404 page is
+// noindex but still carries the banner, like every public page (the policy and the footer are built per build, not per page).
+const analyticsSiteId = pathname.startsWith('/styleguide/') ? null : getFathomSiteId();
 // The browser chrome colour must be a literal; derive it from the tokens so it cannot drift.
 const themeColor = resolveToken('--color-surface', parseCustomProps(tokensCss));
 ---

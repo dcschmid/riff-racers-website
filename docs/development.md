@@ -19,6 +19,7 @@ pnpm run format        # prettier --write
 pnpm run format:check # prettier --check
 pnpm run test          # vitest run
 pnpm run check:dist    # post-build gate: shell contract, broken links, scripts, fonts, style guide
+pnpm run check:prod    # builds the production variant (with the Fathom site ID, as Render does) and runs the gate on it
 pnpm run test:e2e      # browser lane (Firefox + axe + state checks); builds into dist-e2e
 pnpm run test:capture  # regenerate screenshots in docs/design/screenshots
 pnpm run verify        # check + lint + format:check + test + build + check:dist (what CI runs)
