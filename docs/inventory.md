@@ -1,0 +1,64 @@
+# Source and asset inventory
+
+State of A01 (2026-11-29). Status: **verified** (checked this session), **planned**, **blocked**,
+**unavailable** (could not be located or was not inspected).
+
+## Repository state
+
+| Item                               | Status                                             | Evidence                   |
+| ---------------------------------- | -------------------------------------------------- | -------------------------- |
+| Website repo at start              | verified: empty, not a git repository              | `ls -la` showed no entries |
+| Existing project/docs/user changes | verified: none to preserve                         | same                       |
+| Git                                | initialised in A01 (`main`), no remote, no commits | `git init -b main`         |
+
+## Nearby repositories
+
+Read-only access to the game repository and the Brimframe repository was granted on 2026-11-29. Neither
+was modified. The audit (what was read, what was copied, licence notes, stale claims) is in
+`docs/brand-audit.md`.
+
+## Branding and assets
+
+| Item                                | Status                                                                                                                                                                       |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Logo                                | verified in the game and Brimframe repos (owner-supplied). Copied to `src/assets/brand/`; **approved for public use on this site** by the owner (2026-11-29). Used unchanged |
+| Key-art banner                      | verified on the public itch.io page; copied; **approved for this site** (2026-11-29); provenance undocumented                                                                |
+| Colour palette                      | verified from the game's Core tokens and the itch.io theme (`docs/brand-audit.md`)                                                                                           |
+| Typography                          | Lato (game UI face, itch.io font), OFL-1.1, files and hashes in `src/assets/fonts/README.md`                                                                                 |
+| Game captures                       | the Cathedral Circuit capture is used (`src/assets/media/`) and approved. Others exist in Brimframe with provenance files                                                    |
+| Music/audio                         | not used; none copied                                                                                                                                                        |
+| Licence/provenance of copied assets | recorded per file in `docs/brand-audit.md`                                                                                                                                   |
+
+## External links
+
+| Link                                  | Status                                                            | Source |
+| ------------------------------------- | ----------------------------------------------------------------- | ------ |
+| https://brimframe.de/                 | verified (URL from the A01 brief)                                 | brief  |
+| https://brimframe.de/devlog/          | verified (URL from the A01 brief)                                 | brief  |
+| https://brimframe.itch.io/riff-racers | verified: supplied by the owner, fetched on 2026-11-29 (HTTP 200) | owner  |
+| Steam                                 | blocked until confirmed                                           | n/a    |
+| HTML5 build                           | blocked until confirmed                                           | n/a    |
+
+Reachability of the two brimframe.de URLs was **not** tested; the itch.io URL was (HTTP 200).
+
+## Deployment conventions
+
+None found in this repo. `https://riff-racers.brimframe.de/` is the intended origin. DNS, hosting
+and deploy are not touched (open decision).
+
+## Skills used (local skillset: `~/dev/github/skillset/skills`)
+
+| Skill                             | Used   | How                                                                                                                                                                                                                         |
+| --------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| astro                             | yes    | read SKILL.md, `workflows/new-project.md`, `references/versions.md`, `architecture.md`, `fundamentals.md`                                                                                                                   |
+| documentation-technical-writing   | yes    | read SKILL.md; evidence tiers and ADR structure applied by hand; its `docs_check.py` was **not run**                                                                                                                        |
+| ultimate-security-hardening       | yes    | read SKILL.md; semgrep and `npm audit` run directly; gitleaks/osv-scanner unavailable                                                                                                                                       |
+| ultimate-code-quality-refactoring | partly | read SKILL.md; ran `scripts/detect_project.py` only; no audit/refactor run (nothing to refactor)                                                                                                                            |
+| design-authenticity               | yes    | read SKILL.md, `workflows/create.md`, `references/design-directions.md`, `typography.md`, `color-and-composition.md`, `visual-quality-gates.md`; ran `scripts/slop_scan.mjs` (0 candidates) and did the manual E/F/I checks |
+| design-system-ui                  | partly | read SKILL.md and `references/design-tokens.md`; its `ds.mjs` CLI and DTCG builder were **not run** (ADR 0006: tokens are hand-written CSS)                                                                                 |
+| accessibility                     | partly | read SKILL.md; applied its Build workflow by hand. Its `tooling/a11y-audit` was **not** installed; the project's own Playwright + axe lane was used. No screen-reader test                                                  |
+| skill-orchestrator                | partly | read SKILL.md; ran `route` for this task (selected astro, then ultimate-security-hardening); `doctor`/`audit` not run                                                                                                       |
+| astro (A03)                       | yes    | re-read `references/accessibility.md` for landmarks, keyboard and menu rules                                                                                                                                                |
+| accessibility (A03)               | partly | read `references/aria-patterns.md` (disclosure) and the keyboard rules in `do-dont.md`; its `tooling/a11y-audit` was not installed, the project's Playwright and axe lane was used                                          |
+| design-authenticity (A03)         | partly | ran `scripts/slop_scan.mjs` (0 candidates); manual identity, removal and squint checks on the renders; the full workflow files were not re-read                                                                             |
+| design-system-ui (A03)            | no     | not re-read; the A02 reading still applies and no new tokens beyond `--header-h` were added                                                                                                                                 |
