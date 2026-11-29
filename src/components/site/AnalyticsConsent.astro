@@ -1,0 +1,252 @@
+---
+/**
+ * Analytics consent banner. Rendered only when a Fathom site ID is configured at build time
+ * (PUBLIC_FATHOM_SITE_ID); without one there is no banner and no script, so analytics are off.
+ *
+ * Behaviour (matches BrimFrame, owner decision 2026-11-29): hidden until a script decides to show
+ * it; "Reject" and "Accept" have equal prominence; Fathom loads only after "Accept"; the choice is
+ * kept in local storage for 180 days; the footer's "Cookie settings" reopens it; withdrawal
+ * reloads the page without analytics. With JavaScript disabled nothing is tracked and no controls appear.
+ * The banner sits in normal document flow under the header, so it never covers content or focus.
+ */
+import Button from '../ui/Button.astro';
+
+interface Props {
+  siteId: string;
+}
+
+const { siteId } = Astro.props;
+---
+
+<section
+  class="consent"
+  data-analytics-banner
+  data-site-id={siteId}
+  aria-labelledby="analytics-consent-title"
+  hidden
+>
+  <div class="consent__inner pad">
+    <div class="consent__copy">
+      <p class="consent__title" id="analytics-consent-title" tabindex="-1" data-analytics-title>
+        Your privacy choices
+      </p>
+      <p>
+        May we use Fathom Analytics to understand how this website is used? It processes your IP
+        address, browser, page and referrer information to produce statistics, and it loads only if
+        you accept.
+      </p>
+      <p>
+        Your choice is saved on this device for 180 days. You can change it at any time with "Cookie
+        settings" in the footer.{' '}
+        <a href="https://brimframe.de/datenschutz/#cookies-tracking">Read the privacy policy</a>.
+      </p>
+      <p class="consent__status" role="status" aria-live="polite" data-analytics-status></p>
+    </div>
+    <div class="consent__actions">
+      <Button variant="secondary" data-consent="rejected">
+        Reject analytics
+      </Button>
+      <Button variant="secondary" data-consent="accepted">
+        Accept analytics
+      </Button>
+      <button class="consent__keep" type="button" data-analytics-keep hidden>
+        Keep current choice
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  import {
+    CONSENT_KEY,
+    FATHOM_OPT_OUT_KEY,
+    FATHOM_SCRIPT_URL,
+    OWN_OPT_OUT_VALUE,
+    msUntilExpiry,
+    parseConsent,
+    serializeConsent,
+  } from '../../lib/analytics-consent';
+  import type { ConsentChoice } from '../../lib/analytics-consent';
+
+  const banner = document.querySelector<HTMLElement>('[data-analytics-banner]');
+  const settings = document.querySelector<HTMLButtonElement>('[data-analytics-settings]');
+  const title = banner?.querySelector<HTMLElement>('[data-analytics-title]');
+  const status = banner?.querySelector<HTMLElement>('[data-analytics-status]');
+  const keep = banner?.querySelector<HTMLButtonElement>('[data-analytics-keep]');
+
+  if (banner && settings && title && status && keep) {
+    const siteId = banner.dataset.siteId ?? '';
+    let consent = readConsent();
+    let scriptRequested = false;
+    let expiryTimer: ReturnType<typeof setTimeout>;
+    let openedFromSettings = false;
+
+    function readConsent() {
+      try {
+        const raw = localStorage.getItem(CONSENT_KEY);
+        const stored = parseConsent(raw);
+        if (raw && !stored) localStorage.removeItem(CONSENT_KEY);
+        return stored;
+      } catch {
+        return null; // unreadable storage fails closed
+      }
+    }
+
+    const setVisible = (visible: boolean) => {
+      banner.hidden = !visible;
+      settings.setAttribute('aria-expanded', String(visible));
+      keep.hidden = !consent;
+    };
+
+    const finish = () => {
+      setVisible(false);
+      (openedFromSettings ? settings : document.getElementById('main'))?.focus();
+      openedFromSettings = false;
+    };
+
+    const loadAnalytics = () => {
+      // Never in development, never without an explicit acceptance, never twice.
+      if (!import.meta.env.PROD || consent?.choice !== 'accepted' || scriptRequested) return;
+      try {
+        // Keep opt-outs the visitor set in Fathom itself; remove only the flag we set.
+        if (localStorage.getItem(FATHOM_OPT_OUT_KEY) === OWN_OPT_OUT_VALUE) {
+          localStorage.removeItem(FATHOM_OPT_OUT_KEY);
+        }
+      } catch {
+        return;
+      }
+      scriptRequested = true;
+      const script = document.createElement('script');
+      script.src = FATHOM_SCRIPT_URL;
+      script.dataset.site = siteId;
+      script.dataset.auto = 'false';
+      script.defer = true;
+      script.addEventListener('load', () => {
+        // A late response must not start tracking after a withdrawal or expiry.
+        if (consent?.choice === 'accepted' && readConsent()?.choice === 'accepted') {
+          (window as Window & { fathom?: { trackPageview: () => void } }).fathom?.trackPageview();
+        }
+      });
+      document.head.append(script);
+    };
+
+    const stopAnalytics = () => {
+      try {
+        // Fathom checks this flag before its departure beacon.
+        if (!localStorage.getItem(FATHOM_OPT_OUT_KEY)) {
+          localStorage.setItem(FATHOM_OPT_OUT_KEY, OWN_OPT_OUT_VALUE);
+        }
+      } catch {
+        // The reload below also removes the provider when storage is unavailable.
+      }
+      window.location.reload();
+    };
+
+    const syncConsent = () => {
+      clearTimeout(expiryTimer);
+      consent = readConsent();
+      if (scriptRequested && consent?.choice !== 'accepted') {
+        stopAnalytics();
+        return;
+      }
+      setVisible(!consent);
+      loadAnalytics();
+      if (consent) expiryTimer = setTimeout(syncConsent, msUntilExpiry(consent));
+    };
+
+    settings.hidden = false;
+    settings.addEventListener('click', () => {
+      openedFromSettings = true;
+      status.textContent = consent
+        ? `Analytics is currently ${consent.choice === 'accepted' ? 'on' : 'off'}.`
+        : '';
+      setVisible(true);
+      title.focus();
+      title.scrollIntoView({ block: 'start' });
+    });
+    keep.addEventListener('click', finish);
+
+    banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const choice = button.dataset.consent as ConsentChoice;
+        let saved = false;
+        try {
+          localStorage.setItem(CONSENT_KEY, serializeConsent(choice));
+          saved = true;
+        } catch {
+          if (choice === 'rejected' && scriptRequested) {
+            try {
+              localStorage.removeItem(CONSENT_KEY);
+            } catch {
+              // An unreadable store counts as no consent on the next load.
+            }
+          }
+          status.textContent = 'Your browser could not save your choice. Analytics remains off.';
+        }
+        if (!saved && choice === 'accepted') return;
+        if (scriptRequested && choice === 'rejected') {
+          stopAnalytics();
+          return;
+        }
+        consent = saved ? readConsent() : null;
+        if (saved) syncConsent();
+        finish();
+      });
+    });
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === CONSENT_KEY || event.key === null) syncConsent();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncConsent();
+    });
+    syncConsent();
+  }
+</script>
+
+<style>
+  .consent {
+    background: var(--color-raised);
+    border-bottom: var(--edge-width) solid var(--color-accent);
+  }
+  .consent__inner {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+  }
+  .consent__copy {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .consent__copy p {
+    margin: 0;
+    font-size: var(--step--1);
+  }
+  .consent__copy .consent__title {
+    font-size: var(--step-0);
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .consent__status {
+    color: var(--color-text-muted);
+  }
+  .consent__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+  .consent__keep {
+    min-height: var(--target-min);
+    padding: var(--space-2) var(--space-3);
+    background: none;
+    border: 0;
+    color: var(--color-text);
+    font: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-text);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+</style>
