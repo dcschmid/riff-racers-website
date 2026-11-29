@@ -5,6 +5,8 @@ import { PUBLIC_PAGES, VIEWPORTS } from './helpers';
 // The checks that axe cannot make: how the pages behave under reduced motion, text spacing and text zoom, whether
 // every control is large enough and every focused element shows a focus indicator. A pass here is evidence for the
 // manual review, not a certification (docs/quality-gates.md lists what remains manual).
+// These tests walk every public page, so they get more than the default 30 seconds on a busy machine.
+test.describe.configure({ timeout: 120_000 });
 const PAGES = PUBLIC_PAGES.map((p) => p.path);
 // The two tests that inject a stylesheet bypass the page's own Content Security Policy, which would (rightly) block it.
 

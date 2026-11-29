@@ -109,6 +109,8 @@ test.describe('changelog', () => {
   });
 });
 
+// These tests walk every public page, so they get more than the default 30 seconds on a busy machine.
+test.describe.configure({ timeout: 120_000 });
 const POSTS = PUBLIC_PAGES.filter((p) => p.routeId === 'devlog-post');
 const VIDEO_HOSTS = /youtube|ytimg|googlevideo|google\.com|doubleclick/i;
 

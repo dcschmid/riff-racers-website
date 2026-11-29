@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Browser lane (Firefox). Serves a production build that includes the internal style guide,
+// Browser lanes: Firefox (the default, `pnpm run test:e2e`) and the matrix `pnpm run test:e2e:matrix`, which adds Chromium
+// and WebKit. Serves a production build that includes the internal style guide,
 // built into dist-e2e so the real dist/ is never touched.
 const PORT = 4322;
 const ANALYTICS_PORT = 4323;
@@ -17,11 +18,23 @@ export default defineConfig({
   },
   projects: [
     { name: 'firefox', testIgnore: /analytics\.spec/, use: { ...devices['Desktop Firefox'] } },
+    { name: 'chromium', testIgnore: /analytics\.spec/, use: { ...devices['Desktop Chrome'] } },
+    { name: 'webkit', testIgnore: /analytics\.spec/, use: { ...devices['Desktop Safari'] } },
     {
       // A second build with a fake Fathom site ID, to test the consent flow (all Fathom requests are stubbed).
       name: 'analytics',
       testMatch: /analytics\.spec/,
       use: { ...devices['Desktop Firefox'], baseURL: `http://127.0.0.1:${ANALYTICS_PORT}` },
+    },
+    {
+      name: 'analytics-chromium',
+      testMatch: /analytics\.spec/,
+      use: { ...devices['Desktop Chrome'], baseURL: `http://127.0.0.1:${ANALYTICS_PORT}` },
+    },
+    {
+      name: 'analytics-webkit',
+      testMatch: /analytics\.spec/,
+      use: { ...devices['Desktop Safari'], baseURL: `http://127.0.0.1:${ANALYTICS_PORT}` },
     },
   ],
   webServer: {

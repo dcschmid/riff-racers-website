@@ -6,6 +6,8 @@ import { PUBLIC_PAGES, VIEWPORTS, expectRobotsMeta } from './helpers';
 // Third-party requests and the Content Security Policy, on every public page. The site is first-party only: no
 // tracker, no font or script host, no embed before a click. The policy is what makes that enforceable in the
 // browser, so a violation here is a defect, not a warning.
+// These tests walk every public page, so they get more than the default 30 seconds on a busy machine.
+test.describe.configure({ timeout: 120_000 });
 const PAGES = PUBLIC_PAGES.map((p) => p.path);
 
 /** Record every Content Security Policy violation the page reports. */
