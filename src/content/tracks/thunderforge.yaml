@@ -4,5 +4,39 @@ world: metal-world-1
 name: Thunderforge
 genre: Industrial
 gameId: machine_reign
+summary:
+  'Storm over a mountain forge: the lightning climb, a broken bridge, the furnace hall, the Hammer jump and
+  a crew tunnel.'
+setting: A thunderstorm over a mountain forge at night.
+difficulty: 4
+sections:
+  - name: Start / Finish
+  - name: Lightning Climb
+  - name: Broken Bridge
+  - name: Cliff Run
+  - name: The Forge
+  - name: Forge Drop
+  - name: The Hammer
+  - name: Maintenance Tunnel
+  - name: Thunder Run
+jumps:
+  - name: The Hammer
+    note: A gantry with twin ramps.
+shortcuts:
+  - name: Furnace Cut
+    note: A corridor through the forge hall.
+  - name: Maintenance Tunnel
+    note: A corridor through the neck of a hairpin.
+  - name: Broken Bridge
+    note: A jump over the gorge.
+pitLane:
+  name: Pit lane
+  note: Beside the start straight.
 media: track-thunderforge
-sources: [game-tracks-registry, game-metal-world-doc]
+gallery:
+  [
+    track-thunderforge-lightning-climb,
+    track-thunderforge-broken-bridge,
+    track-thunderforge-furnace-cut,
+  ]
+sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]

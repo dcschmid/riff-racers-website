@@ -1,0 +1,18 @@
+publish: published
+order: 22
+kind: image
+file: media/tracks/iron-chorus-amp-canyon.webp
+alt: >-
+  Amp Canyon on Iron Chorus: tall speaker stacks line the road as a red and a yellow kart race, with the race interface
+  showing seventh place.
+caption: Amp Canyon, Iron Chorus.
+credit: BrimFrame
+provenance: >-
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-iron-chorus-reworked (October
+  2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-amp-canyon.webp.
+license: owner-supplied
+approval:
+  by: owner
+  'on': '2026-11-29'
+  scope: website
+sources: [devlog-captures-undocumented, owner-capture-approval]

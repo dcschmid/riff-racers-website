@@ -1,0 +1,18 @@
+publish: published
+order: 24
+kind: image
+file: media/tracks/iron-chorus-service-lane.webp
+alt:
+  'The Festival Service Lane on Iron Chorus: a wide orange pit lane beside a row of stands, with a Ferris wheel
+  in the distance.'
+caption: Festival Service Lane, Iron Chorus.
+credit: BrimFrame
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-iron-chorus-reworked
+  (October 2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-iron-chorus/riff-racers-devlog-iron-chorus-pitlane.webp.
+license: owner-supplied
+approval:
+  by: owner
+  'on': '2026-11-29'
+  scope: website
+sources: [devlog-captures-undocumented, owner-capture-approval]

@@ -4,5 +4,35 @@ world: metal-world-1
 name: Razorline Riot
 genre: Thrash
 gameId: razorline_riot
+summary: Drift the Knife Alley, cross the Razor Bridge, survive the press pit and cut over the Catwalk.
+setting: A riot arena at crimson-and-black dusk, under a RIFF RACERS gantry.
+difficulty: 4
+sections:
+  - name: Riot Arena
+  - name: Knife Alley
+  - name: Razor Bridge
+  - name: Core Pit
+  - name: Catwalk Cut
+  - name: Driftwall Ring
+  - name: Riot Finale
+hazards:
+  - name: Hanging presses
+    note: Three rows in the roofed Core Pit.
+jumps:
+  - name: Riot Kicker
+    note: Twin ramps in the Riot Arena.
+  - name: Catwalk Cut gap
+    note: A jump over a machinery pit.
+shortcuts:
+  - name: Catwalk Cut
+    note: A narrow raised deck across the infield.
+pitLane:
+  name: Underground Riot Service Area
 media: track-razorline-riot
-sources: [game-tracks-registry, game-metal-world-doc]
+gallery:
+  [
+    track-razorline-riot-knife-alley,
+    track-razorline-riot-razor-bridge,
+    track-razorline-riot-catwalk-jump,
+  ]
+sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]

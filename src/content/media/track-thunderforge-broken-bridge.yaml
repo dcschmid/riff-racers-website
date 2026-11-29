@@ -1,0 +1,16 @@
+publish: published
+order: 32
+kind: image
+file: media/tracks/thunderforge-broken-bridge.webp
+alt: 'The Broken Bridge on Thunderforge: a red kart on a ramp heading for the gap, in the rain.'
+caption: Broken Bridge, Thunderforge.
+credit: BrimFrame
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-thunderforge (October
+  2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-thunderforge/thunderforge-broken-bridge.webp.
+license: owner-supplied
+approval:
+  by: owner
+  'on': '2026-11-29'
+  scope: website
+sources: [devlog-captures-documented, owner-capture-approval]

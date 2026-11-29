@@ -1,0 +1,16 @@
+publish: published
+order: 35
+kind: image
+file: media/tracks/frostfire-run-hellfire-leap.webp
+alt: 'The Hellfire Leap on Frostfire Run: a red kart in the air over a gap lit in lava orange, with snow falling.'
+caption: Hellfire Leap, Frostfire Run.
+credit: BrimFrame
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-frostfire-run (October
+  2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-frostfire-run/frostfire-run-hellfire-leap.webp.
+license: owner-supplied
+approval:
+  by: owner
+  'on': '2026-11-29'
+  scope: website
+sources: [devlog-captures-documented, owner-capture-approval]

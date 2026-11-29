@@ -1,0 +1,11 @@
+kind: game-doc
+title: 'Track docs: sections, shortcuts, jumps and pit lanes'
+location: docs/worlds/iron-chorus.md, razorline-riot.md, cathedral-of-ash.md, machine-reign.md and frostfire-run.md
+repo: riff-racers
+checkedOn: '2026-11-29'
+sourceDate: '2026-10-16'
+status: verified
+summary: >-
+  The named sections, hazards, jumps, shortcuts and pit lane of each Metal World 1 track, as the game's own track
+  docs state them. Lengths, heights and lap times differ between these docs and the world doc, and the Iron Chorus
+  doc still describes the earlier art direction, so no figures are used.

@@ -1,0 +1,16 @@
+publish: published
+order: 27
+kind: image
+file: media/tracks/razorline-riot-catwalk-jump.webp
+alt: "The jump on Razorline Riot's Catwalk Cut: a kart in the air over a machinery pit that glows with fire."
+caption: Catwalk Cut gap, Razorline Riot.
+credit: BrimFrame
+provenance:
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-razorline-riot (October
+  2026). Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-risk-jump.webp.
+license: owner-supplied
+approval:
+  by: owner
+  'on': '2026-11-29'
+  scope: website
+sources: [devlog-captures-undocumented, owner-capture-approval]

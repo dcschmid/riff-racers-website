@@ -1,0 +1,17 @@
+publish: published
+order: 30
+kind: image
+file: media/tracks/cathedral-circuit-broken-gallery.webp
+alt: >-
+  The broken gallery on Cathedral Circuit: a kart on a raised deck beside a moonlit stone arcade, under a full moon.
+caption: Broken Gallery, Cathedral Circuit.
+credit: BrimFrame
+provenance: >-
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-into-the-cathedral (October 2026).
+  Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit/cathedral-circuit-gallery-gap.webp.
+license: owner-supplied
+approval:
+  by: owner
+  'on': '2026-11-29'
+  scope: website
+sources: [devlog-captures-documented, owner-capture-approval]

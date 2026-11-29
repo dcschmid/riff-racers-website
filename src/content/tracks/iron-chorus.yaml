@@ -4,5 +4,33 @@ world: metal-world-1
 name: Iron Chorus
 genre: Metal
 gameId: iron_chorus
+summary: Carve the Amp Canyon, climb the giant guitar, dodge the presses and jump to the Main Stage.
+setting: A heavy-metal festival circuit in bright daylight, laid out as a ring around the Main Stage.
+difficulty: 2
+sections:
+  - name: Festival Arena
+  - name: Amp Canyon
+  - name: Guitar Bridge
+  - name: Steelworks
+  - name: Backstage
+  - name: Speaker Jump
+  - name: Main Stage Finale
+hazards:
+  - name: Forge presses
+    note: In the Steelworks.
+  - name: Stage pyro
+    note: Flame bursts on the arena sweep.
+jumps:
+  - name: Speaker Jump
+    note: A wide safe ramp and a narrow ramp that rewards a perfect landing.
+shortcuts:
+  - name: Backstage Cut
+    note: The faster shortcut, through a crate slalom.
+  - name: Amp Cut
+    note: A smaller risk-and-reward line through a corridor.
+pitLane:
+  name: Festival Service Lane
 media: track-iron-chorus
-sources: [game-tracks-registry, game-metal-world-doc]
+gallery:
+  [track-iron-chorus-amp-canyon, track-iron-chorus-backstage-cut, track-iron-chorus-service-lane]
+sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]

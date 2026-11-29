@@ -4,5 +4,38 @@ world: metal-world-1
 name: Cathedral Circuit
 genre: Doom
 gameId: cathedral_of_ash
+summary:
+  'Race the moonlit ruins of a gothic cathedral: the grand apse, a cloister cut, a broken gallery and two
+  leaps.'
+setting: A moonlit gothic cathedral in ruins, at night.
+difficulty: 3
+sections:
+  - name: Nave
+  - name: North Transept
+  - name: Grand Apse
+  - name: South Transept
+  - name: Cloister
+  - name: Ruined Gallery
+  - name: Bell Tower
+  - name: Final Nave
+jumps:
+  - name: Ruin Gap
+    note: Across the gallery plateau.
+  - name: Bell Tower Jump
+    note: Over a broken bridge.
+shortcuts:
+  - name: Cloister Cut
+    note: Through the middle of the courtyard ring.
+  - name: Broken Gallery
+    note: A raised deck over a collapsed bay.
+pitLane:
+  name: Pit lane
+  note: A service lane before the start.
 media: track-cathedral-circuit
-sources: [game-tracks-registry, game-metal-world-doc]
+gallery:
+  [
+    track-cathedral-circuit-grand-apse,
+    track-cathedral-circuit-cloister-cut,
+    track-cathedral-circuit-broken-gallery,
+  ]
+sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]

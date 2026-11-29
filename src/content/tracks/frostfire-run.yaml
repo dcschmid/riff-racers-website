@@ -4,5 +4,37 @@ world: metal-world-1
 name: Frostfire Run
 genre: Viking and folk metal
 gameId: frostfire_run
+summary:
+  "Ice meets fire: High Road or Low Road, the Dragon's Maw, the Hellfire Leap over the lava and the great
+  Valhalla descent."
+setting: A mountain road at dusk, with cold violet-blue snow against ember orange.
+difficulty: 5
+sections:
+  - name: Frostfire Gate
+  - name: Frozen Fang
+  - name: Split Rune Pass
+  - name: Dragon's Maw
+  - name: Inferno Rift
+  - name: Frostfire Collapse
+  - name: Valhalla Descent
+jumps:
+  - name: Valhalla kickers
+    note: Two small jumps on the summit plateau.
+shortcuts:
+  - name: High Road
+    note: A ledge over the Split Rune Pass.
+  - name: Hellfire Leap
+    note: A jump over the lava.
+  - name: Glacier Cut
+    note: A corridor through the crevasse.
+pitLane:
+  name: Pit lane
+  note: On the final straight.
 media: track-frostfire-run
-sources: [game-tracks-registry, game-metal-world-doc]
+gallery:
+  [
+    track-frostfire-run-dragons-maw,
+    track-frostfire-run-hellfire-leap,
+    track-frostfire-run-glacier-cut,
+  ]
+sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]

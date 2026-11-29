@@ -1,0 +1,18 @@
+publish: published
+order: 26
+kind: image
+file: media/tracks/razorline-riot-razor-bridge.webp
+alt: >-
+  The Razor Bridge on Razorline Riot: a raised steel bridge with a tower stands against a purple dusk sky, with
+  a kart on the road ahead.
+caption: Razor Bridge, Razorline Riot.
+credit: BrimFrame
+provenance: >-
+  Screenshot from the running game, used in the BrimFrame devlog post riff-racers-razorline-riot (October 2026).
+  Copied unchanged from apps/brimframe/src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-razor-bridge.webp.
+license: owner-supplied
+approval:
+  by: owner
+  'on': '2026-11-29'
+  scope: website
+sources: [devlog-captures-undocumented, owner-capture-approval]
