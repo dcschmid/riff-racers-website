@@ -19,18 +19,18 @@ Order is explicit (`order: 1, 2, 3`), never alphabetical. The structure is local
 
 ## Collections
 
-| Collection         | One entry is                                                              | Published count                                                                         |
-| ------------------ | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `sources`          | a place a fact comes from, with status `verified`, `planned` or `blocked` | register, never public                                                                  |
-| `copy`             | a sentence reused in several places (`{{copy:id}}`)                       | 10                                                                                      |
-| `worlds`           | a music world; its page `/worlds/<id>/` is generated                      | 1                                                                                       |
-| `tracks`           | a track inside a world                                                    | 5 (full profiles, 3 captures each)                                                      |
-| `drivers`, `karts` | a driver or kart                                                          | drivers **12** (name, nickname, genre, short bio, portrait), karts **0** (not approved) |
-| `features`         | a gameplay feature, with stage and availability kept apart                | **7** (development build only, none in a public build)                                  |
-| `releases`         | a release record: state, version, date, platforms, evidence               | 3 (all upcoming)                                                                        |
-| `roadmap`          | a public roadmap step tied to a release                                   | 3                                                                                       |
-| `media`            | an image that ships, with provenance and the owner's approval             | 21 (banner, logo, social card, 6 captures, 12 driver portraits)                         |
-| `faqs`             | a question and answer                                                     | 6                                                                                       |
+| Collection         | One entry is                                                              | Published count                                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `sources`          | a place a fact comes from, with status `verified`, `planned` or `blocked` | register, never public                                                                                                           |
+| `copy`             | a sentence reused in several places (`{{copy:id}}`)                       | 10                                                                                                                               |
+| `worlds`           | a music world; its page `/worlds/<id>/` is generated                      | 1                                                                                                                                |
+| `tracks`           | a track inside a world                                                    | 5 (full profiles, 3 captures each)                                                                                               |
+| `drivers`, `karts` | a driver or kart                                                          | drivers **12** (name, nickname, genre, short bio, portrait, one page each), karts **12** (name and driver, no text and no image) |
+| `features`         | a gameplay feature, with stage and availability kept apart                | **7** (development build only, none in a public build)                                                                           |
+| `releases`         | a release record: state, version, date, platforms, evidence               | 3 (all upcoming)                                                                                                                 |
+| `roadmap`          | a public roadmap step tied to a release                                   | 3                                                                                                                                |
+| `media`            | an image that ships, with provenance and the owner's approval             | 36 (banner, logo, social card, 21 track captures, 12 driver portraits)                                                           |
+| `faqs`             | a question and answer                                                     | 6                                                                                                                                |
 
 Templates for each collection are in [content-templates/](content-templates/README.md).
 
@@ -113,7 +113,20 @@ the status of the matching blocked source, and rewrite the texts the validator l
 
 **Edit a driver.** A driver is a Markdown file, `src/content/drivers/<id>.md`: the fields are in the front matter between the `---` lines, and the text below it is the biography shown on the page. Write plain paragraphs (a blank line starts a new paragraph, a single line break is joined to the line before). **No Markdown syntax**: bold, links, headings, lists and code would appear as raw characters, so the build refuses them (rule `markdown-syntax`). Put the text in the body **or** in a `summary:` field, never both. Today the body is the short bio on the driver card; when long biographies are approved, the card text moves to a `summary` field and the body holds the long text.
 
-**Add a driver detail.** Name, nickname, genre, short bio and portrait are published. Anything else (a long biography, a quote, a kart) needs its own approval and a verified source; add a field only together with its schema entry, the template and a test. A new driver needs the owner's approval, a `drivers` entry, a `media` entry for the portrait and a source.
+**Add a driver** (the directory takes any number; nothing in a component changes).
+
+1. Add the portrait as `src/assets/media/drivers/<id>.png`, 384 by 512 pixels like the others, and a `media/driver-<id>.yaml` entry: `alt` that names the driver, `provenance`, `license`, the owner `approval`, `sources`, and **`shows: { driver: <id> }`**.
+2. Add `src/content/drivers/<id>.md` (front matter and the short biography as the body, see "Edit a driver") with `media: driver-<id>`, the next free `order` and a verified source.
+3. Add `src/content/karts/<kart-id>.yaml` with `driver: <id>` (the game fixes one kart per driver).
+4. Run `pnpm run content:register`, then `pnpm run content:check`. The page `/drivers/<id>/`, the directory card, the start page strip and the manifest follow.
+
+**Update a portrait or new driver art.** Replace the file in `src/assets/media/drivers/` (same size, same composition), update the `provenance` text and the approval date, run `pnpm run content:register`. A test fails if two images are identical or a portrait is not 384 by 512. If a driver is redesigned in the game, render the new portrait from the new model; do not reuse the old one.
+
+**Add or extend a biography.** The short biography is the body of the driver's `.md` file. A long biography, relationships, quotes or goals need the owner to declare them canon first; then add the text to the body or a new field together with its schema entry, the template and a test, and cite a verified source.
+
+**Add a kart image.** Add the file under `src/assets/media/karts/`, a `media` entry with `shows: { kart: <kart-id> }`, and `media:` on the kart entry. The rule `media-subject` refuses an image that shows another kart or a driver. Until then the driver page says that no kart image exists.
+
+**Animations.** None is published. A clip would be a new media kind with its own approval; add it as a schema change, not as an image.
 
 ## Statements that still live in components
 
@@ -139,22 +152,21 @@ a copy entry; none states a date, a platform or an availability by itself.
 
 ## Commands
 
-| Command                     | Does                                                                    |
-| --------------------------- | ----------------------------------------------------------------------- |
-| `pnpm run content:check`    | validates the content and the register (fast, no build)                 |
-| `pnpm run content:register` | regenerates [source-register.md](source-register.md)                    |
-| `pnpm run content:stale`    | release gate: lists verified sources last checked more than 30 days ago |
-| `pnpm run build`            | validates again and fails on any problem; drafts never reach `dist/`    |
-
-Astro prints "collection does not exist or is empty" for `karts` until it has entries. That is
-expected.
+| Command                     | Does                                                                                            |
+| --------------------------- | ----------------------------------------------------------------------------------------------- |
+| `pnpm run content:check`    | validates the content and the register (fast, no build)                                         |
+| `pnpm run content:register` | regenerates [source-register.md](source-register.md) and [asset-manifest.md](asset-manifest.md) |
+| `pnpm run content:stale`    | release gate: lists verified sources last checked more than 30 days ago                         |
+| `pnpm run build`            | validates again and fails on any problem; drafts never reach `dist/`                            |
 
 ## Current gaps
 
 These are deliberate, not oversights. Nothing below is invented to fill them.
 
 - **Drivers:** the twelve are approved (owner, 2026-11-29). Published: name, nickname, music genre, short bio (the owner's German website bios, translated to English) and the portrait from the game repository. **Not published:** the long biographies, relationships, quotes, goals, weaknesses and colours, which the owner's draft calls proposals that are not canon yet. The English wording is a translation; the owner read it and accepted it for now (2026-11-29). Driver art is still a work in progress.
-- **Karts:** not approved for the public site; no entries.
+- **Karts:** the twelve karts are listed with the name from the game's registry and their fixed driver (owner decision 2026-11-29). **No kart text and no kart image is published:** the game repository has only concept references without a licence statement, so the absence is recorded in `docs/asset-manifest.md` and on every driver page. The owner decided to supply or approve renderings later.
+- **Long driver biographies** (relationships, quotes, goals, weaknesses) stay unpublished until the owner declares them canon.
+- **Driver art versus later redesigns:** the game docs record no later redesign; the portraits are renders of the current models (same date as the models in the game repository). A redesign would need new portraits: see "Update a portrait".
 - **Features:** seven are published, each traced to a game source (README, gameplay, difficulty and co-op docs, checked 2026-11-29) and shown as part of the **development build only**. The scope of the Alpha is **not confirmed** (blocked source `alpha-scope`), so no page says what the Alpha contains. Wording was taken from those docs; the owner approved it for now (2026-11-29). The game's gameplay doc is partly older than the code (it still mentions a five-driver grid), so only mechanics were used. Controls are not published yet.
 - **Releases:** all three are `upcoming` with no version, date or platform. The game reports version 0.1.0 on the `dev` channel and no
   published release.

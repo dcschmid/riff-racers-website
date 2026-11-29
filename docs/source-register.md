@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (29)
+## Sources (31)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,11 +26,13 @@ How to add or change content: [docs/content.md](content.md).
 | `game-racers-registry` | verified | game-config | riff-racers: game/content/racers.json | 2026-11-29 | 2026-11-29 | The single definition of the twelve drivers: permanent game id, display name and roster slot (Mika Blaze to Imani Reed). It also holds the kart definitions, which are not covered by the owner's approval yet. |
 | `game-readme` | verified | game-doc | riff-racers: README.md | 2026-11-12 | 2026-11-29 | Lists what the game contains today: Metal World 1 with five tracks, interchangeable drivers and karts, difficulty tiers, and two-player local co-op. Gives the keyboard and gamepad controls and states that real controller hardware still needs testing. |
 | `game-roster` | verified | game-doc | riff-racers: docs/roster.md | 2026-11-11 | 2026-11-29 | The game fixes a roster of exactly twelve drivers (decided 2026-10-17). The owner approved the names for this site on 2026-11-29; driver art, biographies and karts are not approved, and roster art maturity still differs between drivers. |
+| `game-roster-doc` | verified | game-doc | riff-racers: docs/roster.md | 2026-11-11 | 2026-11-29 | Twelve drivers, each with one fixed kart (nobody can be put on another kart). All kart handling factors are identical, so the karts drive alike. Lists the art state of each driver and kart pair; the roster is stylistically mixed on purpose. |
 | `game-tracks-registry` | verified | game-config | riff-racers: game/content/tracks.json | 2026-10-12 | 2026-11-29 | The five Metal World 1 tracks with their game ids and display names (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run), in registry order. |
 | `game-version-file` | verified | game-config | riff-racers: game/core/version.lua | 2026-11-06 | 2026-11-29 | GAME_VERSION is 0.1.0 and BUILD_CHANNEL is dev. This is a development build, not a release. |
 | `game-world-track-docs` | verified | game-doc | riff-racers: docs/worlds/iron-chorus.md, razorline-riot.md, cathedral-of-ash.md, machine-reign.md and frostfire-run.md | 2026-10-16 | 2026-11-29 | The named sections, hazards, jumps, shortcuts and pit lane of each Metal World 1 track, as the game's own track docs state them. Lengths, heights and lap times differ between these docs and the world doc, and the Iron Chorus doc still describes the earlier art direction, so no figures are used. |
 | `itch-page` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-11-29 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers no download. The key-art banner on this site is the page's header image. |
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
+| `owner-a07-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Driver detail pages show the short biography only; the long biographies wait until the owner declares them canon. The twelve karts are listed with name and driver and no image until the owner supplies or approves renderings. |
 | `owner-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the logo, the itch.io banner and the Cathedral Circuit capture for public use on this website. |
 | `owner-capture-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said more captures may be used on the site, including captures of the tracks. Used: one capture per track from the BrimFrame devlog assets, unchanged. |
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
@@ -53,6 +55,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 
 | Entry | Text or name | Sources | Relies on unconfirmed |
 | --- | --- | --- | --- |
+| `copy/alpha-driver-note` | Whether this driver is part of the Alpha is not confirmed. | `project-brief` | `alpha-scope` |
 | `copy/alpha-scope-note` | Which of these features the Alpha will contain is not confirmed. | `project-brief` | `alpha-scope` |
 | `copy/alpha-track-note` | Whether this track is part of the Alpha is not confirmed. | `project-brief` | `alpha-scope` |
 | `copy/audience` | If you like arcade racers that reward a clean line, this is for you. I | `game-coop-doc`, `itch-page` | - |
@@ -60,6 +63,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/circuits` | Every circuit is designed to feel different, not just visually but in  | `itch-page` | - |
 | `copy/distribution-note` | itch.io comes first. Steam and a browser version are not confirmed. | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
+| `copy/driver-status` | This driver is in the development version of the game. {{release:alpha | `game-racers-registry`, `game-roster-doc` | - |
 | `copy/drivers-art-note` | The driver art is still a work in progress. | `owner-roster-approval` | - |
 | `copy/drivers-intro` | The field has exactly twelve drivers. Each one comes with a music styl | `game-roster`, `owner-driver-profiles` | - |
 | `copy/features-intro` | These features are built in the development version of the game. {{rel | `game-readme`, `game-gameplay-doc`, `game-difficulty-doc`, `game-coop-doc` | - |
@@ -68,6 +72,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/hero-lead` | Races that are easy to understand and hard to master, on tracks that e | `itch-page` | - |
 | `copy/in-development` | Currently in development. | `itch-page`, `game-version-file` | - |
 | `copy/itch-first` | itch.io is the first distribution target. | `project-brief`, `game-distribution-doc` | - |
+| `copy/kart-handling` | In the current development build every kart handles the same. The kart | `game-roster-doc` | - |
+| `copy/kart-image-note` | No approved image of this kart exists yet. | `owner-a07-decisions` | - |
+| `copy/kart-pairing` | Each driver has one fixed kart. Nobody can drive another driver's kart | `game-roster-doc`, `game-racers-registry` | - |
 | `copy/lead` | Riff Racers is a fast arcade racing game built around speed, heavy mus | `itch-page` | - |
 | `copy/limit-change` | Anything described here can still change before a release. | `project-brief`, `itch-page` | - |
 | `copy/limit-gamepad` | Gamepad support has not been tested on real controllers yet. | `game-readme` | - |
@@ -94,6 +101,18 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `drivers/sage-chen` | Sage Chen | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
 | `drivers/valen-koa` | Valen Koa | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
 | `drivers/imani-reed` | Imani Reed | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
+| `karts/hard-rock-kart` | Hard Rock Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/pulse-kart` | Pulse Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/backroad-kart` | Backroad Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/indie-pop-kart` | Indie Pop Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/dance-fusion-kart` | Dance Fusion Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/drum-bass-kart` | Drum & Bass Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/punk-rock-kart` | Punk Rock Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/italo-disco-kart` | Italo Disco Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/latin-pop-kart` | Latin Pop Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/lofi-kart` | Lo-fi Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/percussion-kart` | Percussion Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `karts/neo-soul-kart` | Neo Soul Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
 | `features/drift-boost` | Drift boost | `game-gameplay-doc`, `game-readme` | - |
 | `features/boost-pads-ramps` | Boost pads, ramps and shortcuts | `game-gameplay-doc`, `game-readme` | - |
 | `features/groove-amplify` | Groove and Amplify | `game-gameplay-doc`, `game-readme` | - |
@@ -150,7 +169,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
 | `faqs/steam` | Is it on Steam, or in the browser? | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 
-96 published entries.
+113 published entries.
 
 ## Assets that ship (36)
 
