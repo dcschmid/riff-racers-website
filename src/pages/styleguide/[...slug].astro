@@ -6,7 +6,6 @@
  * Every token value and contrast ratio below is computed from the shipped CSS.
  */
 import { Image } from 'astro:assets';
-import logo from '../../assets/brand/riff-racers-logo.png';
 import tokensCss from '../../styles/tokens.css?raw';
 import worldsCss from '../../styles/worlds.css?raw';
 import fixtureCss from '../../styles/worlds.fixture.css?raw';
@@ -18,6 +17,7 @@ import StatusLabel from '../../components/ui/StatusLabel.astro';
 import WaveRule from '../../components/ui/WaveRule.astro';
 import MediaFrame from '../../components/ui/MediaFrame.astro';
 import FeatureBlock from '../../components/ui/FeatureBlock.astro';
+import { getMedia } from '../../lib/content';
 import { evaluateContrast, parseCustomProps, parseWorlds, resolveToken } from '../../lib/tokens';
 
 export function getStaticPaths() {
@@ -25,6 +25,7 @@ export function getStaticPaths() {
   return enabled ? [{ params: { slug: undefined } }] : [];
 }
 
+const logo = await getMedia('logo');
 const props = parseCustomProps(tokensCss);
 const worlds = new Map([...parseWorlds(worldsCss), ...parseWorlds(fixtureCss)]);
 const primitives = [...props].filter(([k]) => k.startsWith('--p-'));
@@ -83,10 +84,10 @@ const worldList = [
       </p>
       <div class="logo-demo">
         <Image
-          src={logo}
+          src={logo.image}
           widths={[480, 900]}
           sizes="(min-width: 40rem) 28rem, 90vw"
-          alt="Riff Racers logo: chrome, orange and pink lettering with cyan outline and a small equaliser."
+          alt={logo.entry.data.alt}
         />
       </div>
       <p class="note">

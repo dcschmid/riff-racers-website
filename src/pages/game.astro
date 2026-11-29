@@ -1,39 +1,35 @@
 ---
-/** Copy adapted from the owner's own itch.io page (brimframe.itch.io/riff-racers, 2026-11-29). */
 import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
 import Heading from '../components/ui/Heading.astro';
+import RichText from '../components/ui/RichText.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import WaveRule from '../components/ui/WaveRule.astro';
 import { getRoute } from '../config/routes';
 import { getLinksByGroup } from '../config/site';
+import { getCopy } from '../lib/content';
 
 const route = getRoute('game');
 const [itch] = getLinksByGroup('follow');
-const studio = getLinksByGroup('studio')[0];
+const [lead, circuits, goal, studio] = await Promise.all([
+  getCopy('lead'),
+  getCopy('circuits'),
+  getCopy('goal'),
+  getCopy('studio'),
+]);
 ---
 
-<Base title={route.title} description={route.description}>
+<Base title={route.title ?? route.label} description={route.description ?? lead}>
   <div class="content">
     <Heading level={1} size="display">
       The game
     </Heading>
-    <p class="lead">
-      Riff Racers is a fast arcade racing game built around speed, heavy music and tracks with their
-      own personality.
-    </p>
+    <p class="lead">{lead}</p>
     <WaveRule />
+    <p>{circuits}</p>
+    <p>{goal}</p>
     <p>
-      Every circuit is designed to feel different, not just visually but in the way it drives. Some
-      tracks are wide and fast, others tight, technical or deliberately chaotic.
-    </p>
-    <p>
-      The goal is simple: races that are easy to understand, hard to master, and fun enough to make
-      you want one more lap.
-    </p>
-    <p>
-      Riff Racers is a solo project under {studio && <a href={studio.url}>{studio.label}</a>}, made
-      with Defold and Blender.
+      <RichText text={studio} />
     </p>
     <p>
       <StatusLabel status="planned">In development</StatusLabel>

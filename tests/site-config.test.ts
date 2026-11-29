@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { EXTERNAL_LINKS, RELEASE, SITE, getPublicLinks } from '../src/config/site';
+import { EXTERNAL_LINKS, SITE, getPublicLinks } from '../src/config/site';
 import type { ExternalLink } from '../src/config/site';
 
 describe('site settings', () => {
@@ -15,17 +15,6 @@ describe('site settings', () => {
 
   it('is not indexable before the public release gate', () => {
     expect(SITE.indexable).toBe(false);
-  });
-
-  it('has no invented release dates', () => {
-    for (const milestone of RELEASE.milestones) {
-      expect(milestone.date).toBeNull();
-    }
-  });
-
-  it('orders milestones by game sprint', () => {
-    const sprints = RELEASE.milestones.map((m) => m.afterGameSprint);
-    expect(sprints).toEqual([...sprints].sort((a, b) => a - b));
   });
 });
 

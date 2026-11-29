@@ -1,19 +1,16 @@
 /**
- * Typed site settings: the single source of truth for site identity,
- * release status and external links.
+ * Typed site settings: the single source of truth for site identity and external links.
+ * Release data (state, version, dates, platforms) is content, not configuration: see
+ * src/content/releases and docs/content.md.
  *
  * Rules (see docs/architecture.md):
  *  - Public copy is English only.
  *  - Nothing here may be invented. A link is public only when `status` is
  *    'verified' AND it has a URL. Everything else stays out of rendered output.
- *  - Milestones are targets, not promised dates.
  */
 
 /** Where a fact or link stands. Mirrors the A01 verified / planned / blocked vocabulary. */
 export type FactStatus = 'verified' | 'planned' | 'blocked';
-
-/** Public release phase of the *website*, driven by game milestones. */
-export type ReleasePhase = 'pre-alpha' | 'alpha' | 'beta' | 'demo';
 
 /** Where an external link is placed: follow the game, the studio, or legal notices. */
 export type LinkGroup = 'follow' | 'studio' | 'legal';
@@ -28,14 +25,6 @@ export interface ExternalLink {
   readonly note: string;
 }
 
-export interface ReleaseMilestone {
-  readonly phase: Exclude<ReleasePhase, 'pre-alpha'>;
-  /** Game sprint after which the build is a target. A target, not a date. */
-  readonly afterGameSprint: number;
-  /** Concrete public date. null until the owner confirms one. */
-  readonly date: string | null;
-}
-
 export const SITE = {
   name: 'Riff Racers',
   /** Production origin. Must equal `site` in astro.config.mjs. */
@@ -45,25 +34,6 @@ export const SITE = {
   /** Pre-release pages must not be indexed. Flip only at the public release gate. */
   indexable: false,
 } as const;
-
-export const RELEASE = {
-  current: 'pre-alpha',
-  /**
-   * Whether a downloadable or playable Alpha build is confirmed. Drives the status-aware
-   * primary action (see src/lib/navigation.ts). The itch.io page currently offers "Follow"
-   * and a devlog, no download (checked 2026-11-29). Flip only when a build is really there.
-   */
-  alphaAvailable: false,
-  milestones: [
-    { phase: 'alpha', afterGameSprint: 4, date: null },
-    { phase: 'beta', afterGameSprint: 8, date: null },
-    { phase: 'demo', afterGameSprint: 14, date: null },
-  ],
-} as const satisfies {
-  current: ReleasePhase;
-  alphaAvailable: boolean;
-  milestones: readonly ReleaseMilestone[];
-};
 
 export const EXTERNAL_LINKS = [
   {

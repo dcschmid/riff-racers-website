@@ -5,6 +5,7 @@
  * appear before they are confirmed. Footer links are not marked as the current page, so a
  * page never shows two "active" items.
  */
+import { getCopy } from '../../lib/content';
 import { getFooterGroups } from '../../lib/navigation';
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 
 const { analytics = false } = Astro.props;
 const groups = getFooterGroups();
+const note = await getCopy('footer-note');
 ---
 
 <footer class="site-footer">
@@ -35,7 +37,7 @@ const groups = getFooterGroups();
     ))}
   </nav>
   <p class="site-footer__note pad">
-    Riff Racers is a solo project under BrimFrame.
+    {note}
     {analytics && (
       <button
         class="site-footer__settings"

@@ -1,11 +1,13 @@
+import { readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { getPrimaryNav } from '../../src/lib/navigation';
-import { ROUTES, readyRoutes } from '../../src/config/routes';
+import { ROUTES } from '../../src/config/routes';
 import { SITE } from '../../src/config/site';
-import { VIEWPORTS, css } from './helpers';
+import { PUBLIC_PAGES, VIEWPORTS, css } from './helpers';
 
-const READY = readyRoutes();
+const READY = PUBLIC_PAGES;
 const DESKTOP = { width: 1280, height: 800 };
 
 /** Which element has focus, described so failures are readable. */
@@ -328,7 +330,10 @@ test.describe('structure', () => {
   test('the Download page reports the real status', async ({ page }) => {
     await page.goto('/download/');
     await expect(page.getByText('Alpha: not available yet')).toBeVisible();
-    await expect(page.getByText('There is no downloadable build yet.')).toBeVisible();
+    // The sentence is generated from the Alpha release record, not written by hand.
+    await expect(
+      page.getByText('The Alpha is not available yet. No release date is confirmed.'),
+    ).toBeVisible();
     await expect(
       page.locator('main').getByRole('link', { name: 'Riff Racers on itch.io' }),
     ).toHaveAttribute('href', 'https://brimframe.itch.io/riff-racers');
@@ -349,5 +354,23 @@ test.describe('analytics are off without a configured site ID', () => {
       await expect(page.getByRole('button', { name: 'Cookie settings' })).toHaveCount(0);
     }
     expect(requested).toEqual([]);
+  });
+});
+
+test.describe('the build contains only public content', () => {
+  const walk = (dir: string): string[] =>
+    readdirSync(dir).flatMap((name) => {
+      const full = join(dir, name);
+      return statSync(full).isDirectory() ? walk(full) : [full];
+    });
+
+  test('exactly the public pages exist: no draft or stray routes', () => {
+    const root = join(process.cwd(), 'dist-e2e');
+    const built = walk(root)
+      .filter((f) => f.endsWith('.html'))
+      .map((f) => f.slice(root.length).replace(/index\.html$/, ''))
+      .sort();
+    const expected = [...PUBLIC_PAGES.map((p) => p.path), '/styleguide/', '/404.html'].sort();
+    expect(built).toEqual(expected);
   });
 });

@@ -5,7 +5,6 @@
  * are derived (src/lib/meta.ts, src/lib/navigation.ts).
  */
 import { Font, getImage } from 'astro:assets';
-import socialCard from '../assets/brand/riff-racers-social-card.jpg';
 import '../styles/global.css';
 import tokensCss from '../styles/tokens.css?raw';
 import AnalyticsConsent from '../components/site/AnalyticsConsent.astro';
@@ -16,6 +15,7 @@ import { SITE } from '../config/site';
 import { buildMeta } from '../lib/meta';
 import { parseCustomProps, resolveToken } from '../lib/tokens';
 import { getFathomSiteId } from '../lib/analytics-consent';
+import { getMedia } from '../lib/content';
 import { getBreadcrumbs, normalizePath } from '../lib/navigation';
 
 interface Props {
@@ -25,16 +25,19 @@ interface Props {
   canonical?: boolean;
   /** Force noindex regardless of SITE.indexable (internal pages such as the style guide). */
   noindex?: boolean;
+  /** Name of the current page when it comes from content (a world's name), for the breadcrumb. */
+  crumbLabel?: string;
 }
 
-const { title, description, canonical = true, noindex = false } = Astro.props;
+const { title, description, canonical = true, noindex = false, crumbLabel } = Astro.props;
 const pathname = normalizePath(Astro.url.pathname);
 
-// Social image: the owner's key-art banner centred on a 1200x630 card, nothing cropped.
-// JPEG on purpose: several link-preview crawlers do not accept WebP for og:image.
-const social = await getImage({ src: socialCard, format: 'jpeg' });
-const imageAlt =
-  'Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd.';
+// Social image: the owner's key-art banner centred on a 1200x630 card, nothing cropped. The file, its alt text
+// and its provenance are the `social-card` media entry. JPEG on purpose: several link-preview crawlers do not
+// accept WebP for og:image.
+const { entry: socialEntry, image: socialSource } = await getMedia('social-card');
+const social = await getImage({ src: socialSource, format: 'jpeg' });
+const imageAlt = socialEntry.data.alt;
 const meta = buildMeta({
   title,
   description,
@@ -44,7 +47,7 @@ const meta = buildMeta({
   imageUrl: new URL(social.src, SITE.url).href,
   imageAlt,
 });
-const crumbs = getBreadcrumbs(pathname);
+const crumbs = getBreadcrumbs(pathname, crumbLabel);
 // Analytics exist only when a Fathom site ID is configured; the style guide never gets them.
 const analyticsSiteId = noindex ? null : getFathomSiteId();
 // The browser chrome colour must be a literal; derive it from the tokens so it cannot drift.

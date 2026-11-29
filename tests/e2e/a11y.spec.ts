@@ -1,11 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { readyRoutes } from '../../src/config/routes';
-import { VIEWPORTS, WIDTHS } from './helpers';
+import { PUBLIC_PAGES, VIEWPORTS, WIDTHS } from './helpers';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 // Every ready route comes from the registry, plus the internal style guide and the 404 page.
-const PAGES = [...readyRoutes().map((r) => r.path), '/styleguide/', '/404.html'];
+const PAGES = [...PUBLIC_PAGES.map((p) => p.path), '/styleguide/', '/404.html'];
 
 for (const path of PAGES) {
   for (const [name, viewport] of Object.entries(VIEWPORTS)) {

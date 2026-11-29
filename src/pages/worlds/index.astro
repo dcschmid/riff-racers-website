@@ -3,31 +3,35 @@ import Base from '../../layouts/Base.astro';
 import FeatureBlock from '../../components/ui/FeatureBlock.astro';
 import Heading from '../../components/ui/Heading.astro';
 import StatusLabel from '../../components/ui/StatusLabel.astro';
-import { getRoute } from '../../config/routes';
+import { contentPath, getRoute } from '../../config/routes';
+import { getCopy, getWorlds } from '../../lib/content';
 
 const route = getRoute('worlds');
-const metal = getRoute('world-metal-1');
+const worldRoute = getRoute('world');
+const [intro, more, worlds] = await Promise.all([
+  getCopy('worlds-intro'),
+  getCopy('worlds-more'),
+  getWorlds(),
+]);
 ---
 
-<Base title={route.title} description={route.description}>
+<Base title={route.title ?? route.label} description={route.description ?? intro}>
   <div class="content">
     <Heading level={1} size="display">
       Music worlds
     </Heading>
-    <p class="lead">
-      Riff Racers is built around music worlds. Each world has its own genre flavour and its own
-      tracks.
-    </p>
+    <p class="lead">{intro}</p>
   </div>
   <div class="pad">
-    <FeatureBlock label="World 1" heading={metal.label}>
-      <p>
-        Metal World 1 is the first world: five tracks, from Iron Chorus to Frostfire Run.{' '}
-        <a href={metal.path}>See the world</a>.
-      </p>
-    </FeatureBlock>
+    {worlds.map((world) => (
+      <FeatureBlock label={`World ${world.data.order}`} heading={world.data.name}>
+        <p>
+          {world.data.summary} <a href={contentPath(worldRoute, world.id)}>See the world</a>.
+        </p>
+      </FeatureBlock>
+    ))}
     <FeatureBlock label="More" heading="Other worlds">
-      <p>Other genres are possible. No other world is confirmed yet.</p>
+      <p>{more}</p>
       <p>
         <StatusLabel status="blocked">No other world confirmed</StatusLabel>
       </p>

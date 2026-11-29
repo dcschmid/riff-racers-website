@@ -3,9 +3,9 @@
  * the shell shows is testable without a browser. Only `ready` routes and verified links can
  * ever be returned.
  */
-import { ROUTES, getRoute, readyRoutes } from '../config/routes';
+import { ROUTES, getRoute, matchRoute, readyRoutes } from '../config/routes';
 import type { SiteRoute } from '../config/routes';
-import { EXTERNAL_LINKS, RELEASE, getLinksByGroup } from '../config/site';
+import { EXTERNAL_LINKS, getLinksByGroup } from '../config/site';
 import type { ExternalLink } from '../config/site';
 
 export type ActiveState = 'page' | 'section' | false;
@@ -41,7 +41,7 @@ export function getPrimaryNav(routes: readonly SiteRoute[] = ROUTES): readonly S
  * The status-aware call to action. Always points at the Download page, which is the one place
  * that explains the real state; only the wording changes when a build exists.
  */
-export function getPrimaryAction(alphaAvailable: boolean = RELEASE.alphaAvailable): NavAction {
+export function getPrimaryAction(alphaAvailable: boolean): NavAction {
   const download = getRoute('download');
   return alphaAvailable
     ? { label: 'Play Alpha', href: download.path, state: 'available' }
@@ -61,7 +61,7 @@ export function normalizePath(pathname: string): string {
 export function getActiveState(route: SiteRoute, pathname: string): ActiveState {
   const path = normalizePath(pathname);
   if (route.path === path) return 'page';
-  let current = ROUTES.find((r) => r.path === path);
+  let current = matchRoute(path);
   while (current?.parent) {
     if (current.parent === route.id) return 'section';
     current = ROUTES.find((r) => r.id === current!.parent);
@@ -69,9 +69,12 @@ export function getActiveState(route: SiteRoute, pathname: string): ActiveState 
   return false;
 }
 
-/** Breadcrumb trail for detail pages (routes with a parent); empty for top-level pages. */
-export function getBreadcrumbs(pathname: string): readonly Crumb[] {
-  const route = ROUTES.find((r) => r.path === normalizePath(pathname));
+/**
+ * Breadcrumb trail for detail pages (routes with a parent); empty for top-level pages. `currentLabel` names
+ * the current page when it comes from content (a world's name); static routes use their own label.
+ */
+export function getBreadcrumbs(pathname: string, currentLabel?: string): readonly Crumb[] {
+  const route = matchRoute(normalizePath(pathname));
   if (!route || route.status !== 'ready' || !route.parent) return [];
   const trail: SiteRoute[] = [];
   for (let r: SiteRoute | undefined = route; r; r = r.parent ? getRoute(r.parent) : undefined) {
@@ -81,7 +84,9 @@ export function getBreadcrumbs(pathname: string): readonly Crumb[] {
   return [
     { label: home.label, href: home.path },
     ...trail.map((r, i) =>
-      i === trail.length - 1 ? { label: r.label } : { label: r.label, href: r.path },
+      i === trail.length - 1
+        ? { label: currentLabel ?? r.label }
+        : { label: r.label, href: r.path },
     ),
   ];
 }

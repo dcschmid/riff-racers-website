@@ -1,69 +1,30 @@
 ---
-/** Every answer comes from the owner's itch.io text, the project brief, or a checked fact. */
+/** Questions and answers are content (src/content/faqs); answers use tokens for links and state. */
 import Base from '../layouts/Base.astro';
 import Heading from '../components/ui/Heading.astro';
+import RichText from '../components/ui/RichText.astro';
 import { getRoute } from '../config/routes';
-import { getLinksByGroup } from '../config/site';
+import { getFaqs } from '../lib/content';
 
 const route = getRoute('faq');
-const itch = getLinksByGroup('follow').find((l) => l.id === 'itch-io');
-const devlog = getLinksByGroup('follow').find((l) => l.id === 'brimframe-devlog');
-const studio = getLinksByGroup('studio')[0];
+const faqs = await getFaqs();
 ---
 
-<Base title={route.title} description={route.description}>
+<Base title={route.title ?? route.label} description={route.description ?? ''}>
   <div class="content">
     <Heading level={1} size="display">
       Questions
     </Heading>
-    <section class="qa" aria-labelledby="q-what">
-      <Heading level={2} size="md" id="q-what">
-        What is Riff Racers?
-      </Heading>
-      <p>
-        A fast arcade racing game built around speed, heavy music and tracks with their own
-        personality.
-      </p>
-    </section>
-    <section class="qa" aria-labelledby="q-who">
-      <Heading level={2} size="md" id="q-who">
-        Who makes it?
-      </Heading>
-      <p>
-        It is a solo project under {studio ? <a href={studio.url}>{studio.label}</a> : 'BrimFrame'}.
-      </p>
-    </section>
-    <section class="qa" aria-labelledby="q-tech">
-      <Heading level={2} size="md" id="q-tech">
-        What is it made with?
-      </Heading>
-      <p>Defold and Blender.</p>
-    </section>
-    <section class="qa" aria-labelledby="q-play">
-      <Heading level={2} size="md" id="q-play">
-        Can I play it?
-      </Heading>
-      <p>
-        Not yet. There is no downloadable build, and no release date is confirmed. See the{' '}
-        <a href="/download/">download page</a> for the current status.
-      </p>
-    </section>
-    <section class="qa" aria-labelledby="q-follow">
-      <Heading level={2} size="md" id="q-follow">
-        How do I follow it?
-      </Heading>
-      <p>
-        On {itch ? <a href={itch.url}>itch.io</a> : 'itch.io'}, and in the{' '}
-        {devlog ? <a href={devlog.url}>devlog</a> : 'devlog'}, where new tracks and technical notes
-        appear.
-      </p>
-    </section>
-    <section class="qa" aria-labelledby="q-steam">
-      <Heading level={2} size="md" id="q-steam">
-        Is it on Steam, or in the browser?
-      </Heading>
-      <p>Not confirmed. itch.io comes first. This page will change when that does.</p>
-    </section>
+    {faqs.map((faq) => (
+      <section class="qa" aria-labelledby={`q-${faq.id}`}>
+        <Heading level={2} size="md" id={`q-${faq.id}`}>
+          {faq.data.question}
+        </Heading>
+        <p>
+          <RichText text={faq.data.answer} />
+        </p>
+      </section>
+    ))}
   </div>
 </Base>
 

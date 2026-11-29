@@ -3,39 +3,53 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
+import RichText from '../components/ui/RichText.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import { getRoute } from '../config/routes';
-import { RELEASE, getLinksByGroup } from '../config/site';
+import { getLinksByGroup } from '../config/site';
+import { getCopy, getRelease } from '../lib/content';
+import { describeRelease } from '../lib/content/release-text';
 
 const route = getRoute('download');
+const alpha = await getRelease('alpha');
+const available = alpha.data.state === 'available';
 const [itch] = getLinksByGroup('follow');
-const alpha = RELEASE.alphaAvailable;
+const [itchFirst, follow] = await Promise.all([getCopy('itch-first'), getCopy('download-follow')]);
+
+// Platform status comes from the release record: a platform without a record is "not confirmed".
+const platforms = [
+  { name: 'Steam', match: (p: { distribution: string }) => p.distribution === 'steam' },
+  { name: 'In the browser', match: (p: { platform: string }) => p.platform === 'web' },
+].map(({ name, match }) => {
+  const record = alpha.data.platforms.find(match);
+  const status = record
+    ? record.availability === 'available'
+      ? 'verified'
+      : 'planned'
+    : 'blocked';
+  return { name, status } as const;
+});
 ---
 
-<Base title={route.title} description={route.description}>
+<Base title={route.title ?? route.label} description={route.description ?? ''}>
   <div class="content">
     <Heading level={1} size="display">
       Download and play
     </Heading>
-    {alpha ? (
-      <p class="lead">The Riff Racers Alpha is available.</p>
-    ) : (
-      <p class="lead">There is no downloadable build yet.</p>
-    )}
+    <p class="lead">{describeRelease(alpha.data)}</p>
     <p>
-      <StatusLabel status={alpha ? 'verified' : 'planned'}>
-        {alpha ? 'Alpha: available' : 'Alpha: not available yet'}
+      <StatusLabel status={available ? 'verified' : 'planned'}>
+        {available ? 'Alpha: available' : 'Alpha: not available yet'}
       </StatusLabel>
     </p>
-    {!alpha && (
+    {!available && (
       <p>
-        The Alpha is a target milestone. No release date is confirmed. The best way to hear about it
-        is to follow the game on itch.io and read the devlog.
+        <RichText text={follow} />
       </p>
     )}
     {itch && (
       <p>
-        <Button href={itch.url}>{alpha ? 'Get it on itch.io' : itch.label}</Button>
+        <Button href={itch.url}>{available ? 'Get it on itch.io' : itch.label}</Button>
       </p>
     )}
   </div>
@@ -44,18 +58,15 @@ const alpha = RELEASE.alphaAvailable;
       <ul class="platforms">
         <li>
           <strong>itch.io</strong>
-          <span>The first distribution target. The page exists; it offers no download yet.</span>
+          <span>{itchFirst}</span>
         </li>
-        <li>
-          <strong>Steam</strong>
-          <StatusLabel status="blocked" />
-        </li>
-        <li>
-          <strong>In the browser</strong>
-          <StatusLabel status="blocked" />
-        </li>
+        {platforms.map((platform) => (
+          <li>
+            <strong>{platform.name}</strong>
+            <StatusLabel status={platform.status} />
+          </li>
+        ))}
       </ul>
-      <p class="note">Steam and a browser version are not confirmed, so they are not linked.</p>
     </FeatureBlock>
   </div>
 </Base>
@@ -74,9 +85,5 @@ const alpha = RELEASE.alphaAvailable;
     align-items: center;
     gap: var(--space-2) var(--space-4);
     max-width: none;
-  }
-  .note {
-    color: var(--color-text-muted);
-    font-size: var(--step--1);
   }
 </style>

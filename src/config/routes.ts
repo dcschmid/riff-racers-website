@@ -14,19 +14,24 @@ export type RouteStatus = 'ready' | 'planned' | 'blocked';
 
 export interface SiteRoute {
   readonly id: string;
-  /** Absolute path with a trailing slash, matching `trailingSlash: 'always'`. */
+  /**
+   * Absolute path with a trailing slash, matching `trailingSlash: 'always'`. A `[param]` segment marks a
+   * route whose pages come from content (one per published entry), see `content`.
+   */
   readonly path: string;
-  /** Short label for navigation and breadcrumbs. */
+  /** Short label for navigation and breadcrumbs (content routes use the entry's name instead). */
   readonly label: string;
-  /** Document title without the site name (the layout appends it). */
-  readonly title: string;
-  /** Meta description, 50 to 160 characters. */
-  readonly description: string;
+  /** Document title without the site name (the layout appends it). Absent on content routes. */
+  readonly title?: string;
+  /** Meta description, 50 to 160 characters. Absent on content routes. */
+  readonly description?: string;
   readonly status: RouteStatus;
   /** Where it appears: the main navigation, or not at all (reached from a parent page). */
   readonly nav: 'primary' | null;
   /** Parent route id, for breadcrumbs. */
   readonly parent?: string;
+  /** Set on routes generated from a content collection; title and description come from the entry. */
+  readonly content?: 'worlds';
   /** Why it is not ready, and what unblocks it. Required unless ready. */
   readonly reason?: string;
 }
@@ -63,25 +68,23 @@ export const ROUTES: readonly SiteRoute[] = [
     nav: 'primary',
   },
   {
-    id: 'world-metal-1',
-    path: '/worlds/metal-world-1/',
-    label: 'Metal World 1',
-    title: 'Metal World 1',
-    description:
-      'Metal World 1 is the first Riff Racers world: five tracks, from Iron Chorus to Frostfire Run, each with its own genre flavour.',
+    id: 'world',
+    path: '/worlds/[world]/',
+    label: 'World',
     status: 'ready',
     nav: null,
     parent: 'worlds',
+    content: 'worlds',
   },
   {
     id: 'tracks',
-    path: '/worlds/metal-world-1/tracks/',
+    path: '/worlds/[world]/tracks/',
     label: 'Tracks',
     title: 'Tracks',
     description: 'Individual track pages.',
     status: 'planned',
     nav: null,
-    parent: 'world-metal-1',
+    parent: 'world',
     reason:
       'Per-track pages need approved captures and track facts per track. The five track names are listed on the world page.',
   },
@@ -90,11 +93,9 @@ export const ROUTES: readonly SiteRoute[] = [
     path: '/drivers/',
     label: 'Drivers',
     title: 'Drivers',
-    description: 'The Riff Racers drivers.',
-    status: 'planned',
-    nav: null,
-    reason:
-      'Roster size and art maturity differ between documents and builds, and no driver art is approved for this site. Needs an owner-approved roster and images.',
+    description: 'Meet the twelve Riff Racers drivers and the music style each one comes with.',
+    status: 'ready',
+    nav: 'primary',
   },
   {
     id: 'media',
@@ -161,3 +162,32 @@ export function getRouteByPath(path: string): SiteRoute | undefined {
 }
 
 export const readyRoutes = (): readonly SiteRoute[] => ROUTES.filter((r) => r.status === 'ready');
+
+export const isContentRoute = (route: SiteRoute): boolean => route.content !== undefined;
+
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Does `path` fit a pattern such as `/worlds/[world]/`? Compares segment by segment; no dynamic regex. */
+function matchesPattern(pattern: string, path: string): boolean {
+  const want = pattern.split('/');
+  const got = path.split('/');
+  return (
+    want.length === got.length &&
+    want.every((segment, i) =>
+      /^\[[a-z-]+\]$/.test(segment) ? SLUG.test(got[i] ?? '') : segment === got[i],
+    )
+  );
+}
+
+/** The registry route for a pathname: an exact match first, then a content route pattern. */
+export function matchRoute(path: string): SiteRoute | undefined {
+  return (
+    ROUTES.find((r) => r.path === path) ??
+    ROUTES.find((r) => r.path.includes('[') && matchesPattern(r.path, path))
+  );
+}
+
+/** Concrete path of a content route for one entry id. */
+export function contentPath(route: SiteRoute, id: string): string {
+  return route.path.replace(/\[[a-z-]+\]/, id);
+}

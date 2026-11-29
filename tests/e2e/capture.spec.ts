@@ -10,6 +10,7 @@ const SHELL_PAGES = [
   ['home', '/'],
   ['world', '/worlds/metal-world-1/'],
   ['download', '/download/'],
+  ['drivers', '/drivers/'],
 ] as const;
 
 for (const width of WIDTHS) {
@@ -18,6 +19,11 @@ for (const width of WIDTHS) {
       const context = await browser.newContext({ viewport: { width, height: 900 } });
       const page = await context.newPage();
       await page.goto(path);
+      // Lazy images below the fold must be loaded before a full-page capture.
+      await page.evaluate(async () => {
+        for (const img of document.images) img.loading = 'eager';
+        await Promise.all([...document.images].map((img) => img.decode().catch(() => undefined)));
+      });
       await page.screenshot({
         path: `${OUT}/shell-${name}-${width}.jpg`,
         type: 'jpeg',

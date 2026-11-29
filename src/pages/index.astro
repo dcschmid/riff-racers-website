@@ -1,42 +1,48 @@
 ---
 import { Image } from 'astro:assets';
-import banner from '../assets/brand/riff-racers-itch-banner.png';
-import capture from '../assets/media/cathedral-circuit-race-hud.webp';
 import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
 import MediaFrame from '../components/ui/MediaFrame.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import WaveRule from '../components/ui/WaveRule.astro';
+import { getRoute } from '../config/routes';
 import { SITE, getLinksByGroup } from '../config/site';
+import { getCopy, getMedia, getRoadmap } from '../lib/content';
 
+const route = getRoute('home');
 const links = [...getLinksByGroup('follow'), ...getLinksByGroup('studio')];
+const [lead, inDevelopment, banner, capture, roadmap] = await Promise.all([
+  getCopy('lead'),
+  getCopy('in-development'),
+  getMedia('key-art-banner'),
+  getMedia('cathedral-circuit-race-hud'),
+  getRoadmap(),
+]);
+// Dates are only "not confirmed" while no roadmap step has a confirmed target date.
+const datesConfirmed = roadmap.some((item) => item.data.targetDate !== null);
 ---
 
-<Base
-  title={`${SITE.name} | A fast arcade racing game (in development)`}
-  description="Riff Racers is a fast arcade racing game built around speed, heavy music and tracks with their own personality. Currently in development."
->
+<Base title={route.title ?? SITE.name} description={route.description ?? lead}>
   <h1 class="visually-hidden">{SITE.name}</h1>
   <Image
     class="banner"
-    src={banner}
+    src={banner.image}
     widths={[640, 1080, 1600, 2172]}
     sizes="(min-width: 64rem) 64rem, 100vw"
     loading="eager"
     fetchpriority="high"
-    alt="Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd and stacks of speakers."
+    alt={banner.entry.data.alt}
   />
   <div class="split pad">
     <div class="split__main">
-      <p class="lead">
-        Riff Racers is a fast arcade racing game built around speed, heavy music and tracks with
-        their own personality.
-      </p>
+      <p class="lead">{lead}</p>
       <WaveRule />
-      <p>Currently in development.</p>
-      <p>
-        <StatusLabel status="planned">Release dates: not confirmed</StatusLabel>
-      </p>
+      <p>{inDevelopment}</p>
+      {!datesConfirmed && (
+        <p>
+          <StatusLabel status="planned">Release dates: not confirmed</StatusLabel>
+        </p>
+      )}
       {links.length > 0 && (
         <ul class="links">
           {links.map((link, i) => (
@@ -50,15 +56,12 @@ const links = [...getLinksByGroup('follow'), ...getLinksByGroup('studio')];
       )}
     </div>
     <div class="split__media">
-      <MediaFrame
-        caption="Cathedral Circuit, from a development build (captured 18 November 2026)."
-        credit="BrimFrame"
-      >
+      <MediaFrame caption={capture.entry.data.caption} credit={capture.entry.data.credit}>
         <Image
-          src={capture}
+          src={capture.image}
           widths={[480, 800, 1080]}
           sizes="(min-width: 64rem) 20rem, 100vw"
-          alt="Night race on Cathedral Circuit: a red kart on a curving road beside tall glowing stained-glass windows, a second kart at the lower right, and the race interface showing first place."
+          alt={capture.entry.data.alt}
         />
       </MediaFrame>
     </div>

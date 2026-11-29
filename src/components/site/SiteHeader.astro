@@ -12,6 +12,7 @@ import { Image } from 'astro:assets';
 import logo from '../../assets/brand/riff-racers-logo.png';
 import { getRoute } from '../../config/routes';
 import { SITE } from '../../config/site';
+import { isAlphaAvailable } from '../../lib/content';
 import {
   getActiveState,
   getMenuExtras,
@@ -26,7 +27,7 @@ interface Props {
 
 const { pathname } = Astro.props;
 const nav = getPrimaryNav();
-const action = getPrimaryAction();
+const action = getPrimaryAction(await isAlphaAvailable());
 const extras = getMenuExtras();
 const homeActive = getActiveState(getRoute('home'), pathname) === 'page';
 const downloadActive = getActiveState(getRoute('download'), pathname) === 'page';

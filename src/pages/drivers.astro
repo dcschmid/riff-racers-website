@@ -1,0 +1,119 @@
+---
+/** The driver field. Names, nicknames, genres and short bios come from content; see docs/content.md. */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Heading from '../components/ui/Heading.astro';
+import StatusLabel from '../components/ui/StatusLabel.astro';
+import { getRoute } from '../config/routes';
+import { getCopy, getDrivers, getMedia } from '../lib/content';
+
+const route = getRoute('drivers');
+const [intro, artNote, drivers] = await Promise.all([
+  getCopy('drivers-intro'),
+  getCopy('drivers-art-note'),
+  getDrivers(),
+]);
+const portraits = await Promise.all(
+  drivers.map((d) => (d.data.media ? getMedia(d.data.media) : undefined)),
+);
+---
+
+<Base title={route.title ?? route.label} description={route.description ?? intro}>
+  <div class="content">
+    <Heading level={1} size="display">
+      Drivers
+    </Heading>
+    <p class="lead">{intro}</p>
+    <p>
+      <StatusLabel status="planned">Work in progress</StatusLabel>
+    </p>
+    <p class="note">{artNote}</p>
+  </div>
+  <div class="pad">
+    <ol class="field">
+      {drivers.map((driver, i) => (
+        <li class="driver">
+          {portraits[i] && (
+            <Image
+              class="driver__portrait"
+              src={portraits[i].image}
+              width={384}
+              height={512}
+              sizes="(min-width: 40rem) 20rem, 7rem"
+              alt={portraits[i].entry.data.alt}
+            />
+          )}
+          <div class="driver__text">
+            <Heading level={2} size="md">
+              {driver.data.name}
+            </Heading>
+            {driver.data.epithet && <p class="label">{driver.data.epithet}</p>}
+            {driver.data.genre && <p class="driver__genre">{driver.data.genre}</p>}
+            {driver.data.summary?.split('\n\n').map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="credit label">Credit: BrimFrame</p>
+  </div>
+</Base>
+
+<style>
+  .note {
+    color: var(--color-text-muted);
+  }
+  .field {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Small screens: one row per driver, a small portrait beside the text. */
+  .driver {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+    border-top: var(--edge-width) solid var(--color-border-strong);
+    padding-top: var(--space-4);
+  }
+  .driver__portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: var(--color-surface);
+  }
+  .driver__text {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .driver__text :global(h2) {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .driver__text p {
+    margin: 0;
+  }
+  .driver__genre {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+  .credit {
+    margin-top: var(--space-6);
+  }
+  @media (min-width: 40rem) {
+    .field {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-5);
+    }
+    .driver {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+  }
+</style>

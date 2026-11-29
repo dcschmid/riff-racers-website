@@ -1,41 +1,57 @@
 ---
-/** Milestone targets from the project brief; no dates and no sprint numbers are published. */
+/** Steps come from the roadmap entries; title and summary from the linked release records. */
 import Base from '../layouts/Base.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import { getRoute } from '../config/routes';
-import { RELEASE } from '../config/site';
+import { getCopy, getReleases, getRoadmap } from '../lib/content';
+import { formatDate } from '../lib/content/release-text';
 
 const route = getRoute('roadmap');
-const labels = { alpha: 'Alpha', beta: 'Beta', demo: 'Final demo' } as const;
-const blurbs = {
-  alpha: 'The first build people can try. Distribution starts on itch.io.',
-  beta: 'A wider, more complete build.',
-  demo: 'The public demo that closes the first phase.',
+const [items, releases, intro] = await Promise.all([
+  getRoadmap(),
+  getReleases(),
+  getCopy('roadmap-intro'),
+]);
+const releaseById = new Map(releases.map((r) => [r.id, r]));
+const datesConfirmed = items.some((item) => item.data.targetDate !== null);
+
+const PROGRESS = {
+  planned: { status: 'planned', label: 'Planned, no date' },
+  'in-progress': { status: 'planned', label: 'In progress' },
+  done: { status: 'verified', label: 'Done' },
+  dropped: { status: 'blocked', label: 'Dropped' },
 } as const;
 ---
 
-<Base title={route.title} description={route.description}>
+<Base title={route.title ?? route.label} description={route.description ?? ''}>
   <div class="content">
     <Heading level={1} size="display">
       Roadmap
     </Heading>
-    <p class="lead">Three milestones lie ahead. They are targets, not promises.</p>
-    <p>
-      <StatusLabel status="planned">No release dates confirmed</StatusLabel>
-    </p>
+    <p class="lead">{intro}</p>
+    {!datesConfirmed && (
+      <p>
+        <StatusLabel status="planned">No release dates confirmed</StatusLabel>
+      </p>
+    )}
   </div>
   <div class="pad">
-    {RELEASE.milestones.map((m, i) => (
-      <FeatureBlock label={`Step ${i + 1}`} heading={labels[m.phase]}>
-        <p>{blurbs[m.phase]}</p>
-        <p>
-          <StatusLabel status="planned">
-            {m.date ? `Target: ${m.date}` : 'Planned, no date'}
-          </StatusLabel>
-        </p>
-      </FeatureBlock>
-    ))}
+    {items.map((item) => {
+      const release = releaseById.get(item.data.release)!;
+      const progress = PROGRESS[item.data.progress];
+      const label = item.data.targetDate
+        ? `Target: ${formatDate(item.data.targetDate)}`
+        : progress.label;
+      return (
+        <FeatureBlock label={`Step ${item.data.order}`} heading={release.data.title}>
+          <p>{release.data.summary}</p>
+          <p>
+            <StatusLabel status={progress.status}>{label}</StatusLabel>
+          </p>
+        </FeatureBlock>
+      );
+    })}
   </div>
 </Base>

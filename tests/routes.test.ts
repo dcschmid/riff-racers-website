@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ROUTES, getRoute } from '../src/config/routes';
+import { ROUTES, getRoute, isContentRoute, matchRoute } from '../src/config/routes';
 import type { SiteRoute } from '../src/config/routes';
 import { EXTERNAL_LINKS } from '../src/config/site';
 import {
@@ -29,7 +29,7 @@ describe('route registry', () => {
   it('has unique ids and paths, absolute with a trailing slash', () => {
     expect(new Set(ROUTES.map((r) => r.id)).size).toBe(ROUTES.length);
     expect(new Set(ROUTES.map((r) => r.path)).size).toBe(ROUTES.length);
-    for (const r of ROUTES) expect(r.path).toMatch(/^\/([a-z0-9-]+\/)*$/);
+    for (const r of ROUTES) expect(r.path).toMatch(/^\/(([a-z0-9-]+|\[[a-z-]+\])\/)*$/);
   });
 
   it('gives every ready route a page file and no other route one', () => {
@@ -54,11 +54,18 @@ describe('route registry', () => {
     }
   });
 
-  it('has titles and 50 to 160 character descriptions on ready routes', () => {
-    for (const r of ROUTES.filter((x) => x.status === 'ready')) {
-      expect(r.title.length).toBeGreaterThan(2);
-      expect(r.description.length, r.id).toBeGreaterThanOrEqual(50);
-      expect(r.description.length, r.id).toBeLessThanOrEqual(160);
+  it('has titles and 50 to 160 character descriptions on ready static routes', () => {
+    for (const r of ROUTES.filter((x) => x.status === 'ready' && !isContentRoute(x))) {
+      expect(r.title?.length ?? 0, r.id).toBeGreaterThan(2);
+      expect(r.description?.length ?? 0, r.id).toBeGreaterThanOrEqual(50);
+      expect(r.description?.length ?? 0, r.id).toBeLessThanOrEqual(160);
+    }
+  });
+
+  it('takes title and description of content routes from their entries, not the registry', () => {
+    for (const r of ROUTES.filter(isContentRoute)) {
+      expect(r.title, r.id).toBeUndefined();
+      expect(r.description, r.id).toBeUndefined();
     }
   });
 
@@ -116,11 +123,14 @@ describe('navigation', () => {
   it('builds breadcrumbs for detail pages only', () => {
     expect(getBreadcrumbs('/game/')).toEqual([]);
     expect(getBreadcrumbs('/')).toEqual([]);
-    expect(getBreadcrumbs('/worlds/metal-world-1/')).toEqual([
+    expect(getBreadcrumbs('/worlds/metal-world-1/', 'Metal World 1')).toEqual([
       { label: 'Home', href: '/' },
       { label: 'Worlds', href: '/worlds/' },
       { label: 'Metal World 1' },
     ]);
+    expect(getBreadcrumbs('/worlds/another-world/', 'Another World').at(-1)).toEqual({
+      label: 'Another World',
+    });
   });
 
   it('has no breadcrumbs for routes that are not ready', () => {
@@ -140,8 +150,11 @@ describe('status-aware primary action', () => {
     expect(after.state).toBe('available');
   });
 
-  it('is not claiming an Alpha while none is confirmed', () => {
-    expect(getPrimaryAction().state).toBe('not-available');
+  it('matches content route patterns for any entry id', () => {
+    expect(matchRoute('/worlds/metal-world-1/')?.id).toBe('world');
+    expect(matchRoute('/worlds/some-future-world/')?.id).toBe('world');
+    expect(matchRoute('/worlds/')?.id).toBe('worlds');
+    expect(matchRoute('/nothing/here/')).toBeUndefined();
   });
 });
 
