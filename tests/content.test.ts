@@ -81,6 +81,7 @@ describe('the real content', () => {
   it('keeps the unverified claims in the register as blocked, never published', () => {
     const blocked = set.sources.filter((s) => s.data.status === 'blocked').map((s) => s.id);
     expect(blocked.sort()).toEqual([
+      'alpha-scope',
       'browser-build-availability',
       'release-dates',
       'steam-availability',
@@ -126,9 +127,57 @@ describe('the real content', () => {
     }
   });
 
-  it('has no karts or features yet: none is approved for the public site', () => {
+  it('gives every published track a capture with provenance, the owner approval and a recorded source', () => {
+    for (const t of publicEntries(set, 'tracks')) {
+      const m = set.media.find((x) => x.id === t.data.media);
+      expect(m, t.id).toBeDefined();
+      expect(m!.data.approval?.by, t.id).toBe('owner');
+      expect(m!.data.provenance, t.id).toMatch(/BrimFrame devlog post/);
+      expect(
+        m!.data.sources.some((id) => id.startsWith('devlog-captures-')),
+        t.id,
+      ).toBe(true);
+      expect(m!.data.sources, t.id).toContain('owner-capture-approval');
+      expect(m!.data.alt, t.id).toContain(t.data.name.split(' ')[0]);
+    }
+  });
+
+  it('has no karts yet: none is approved for the public site', () => {
     expect(set.karts).toEqual([]);
-    expect(set.features).toEqual([]);
+  });
+
+  it('lists only features of the development build, none of them in a public build', () => {
+    const features = publicEntries(set, 'features');
+    expect(features.map((f) => f.id)).toEqual([
+      'drift-boost',
+      'boost-pads-ramps',
+      'groove-amplify',
+      'difficulty-tiers',
+      'full-field',
+      'local-coop',
+      'keyboard-gamepad',
+    ]);
+    for (const f of features) {
+      expect(f.data.availability, f.id).toBe('not-in-public-build');
+      expect(f.data.release, f.id).toBeUndefined();
+      expect(f.data.stage, f.id).not.toBe('planned');
+      // Every feature is traced to a game source, never only to the brief or the owner's wording.
+      expect(
+        f.data.sources.some((id) => id.startsWith('game-')),
+        f.id,
+      ).toBe(true);
+    }
+  });
+
+  it('never says online play exists, and states that co-op is local', () => {
+    const text = JSON.stringify([...publicEntries(set, 'features'), ...publicEntries(set, 'copy')]);
+    expect(text).not.toMatch(
+      /online (play|race|multiplayer) (is|are) (available|supported|included)/i,
+    );
+    expect(text).not.toMatch(/rhythm (game|gameplay)/i);
+    expect(publicEntries(set, 'features').find((f) => f.id === 'local-coop')?.data.summary).toMatch(
+      /local only/,
+    );
   });
 
   it('shows no available build while the game itself says nothing has been released', () => {

@@ -69,7 +69,20 @@ export function loadContent(): Promise<ContentSet> {
 
 export const getWorlds = async () => publicEntries(await loadContent(), 'worlds');
 
+/** The published tracks of a world, each with its capture when it has one. */
+export async function getTracksWithMedia(worldId: string) {
+  const tracks = await getTracks(worldId);
+  return Promise.all(
+    tracks.map(async (track) => ({
+      track,
+      media: track.data.media ? await getMedia(track.data.media) : undefined,
+    })),
+  );
+}
+
 export const getDrivers = async () => publicEntries(await loadContent(), 'drivers');
+
+export const getFeatures = async () => publicEntries(await loadContent(), 'features');
 
 export async function getWorld(id: string): Promise<Entry<'worlds'>> {
   const world = (await getWorlds()).find((w) => w.id === id);

@@ -6,4 +6,6 @@ name: '<Track name as in the game>'
 genre: '<genre label>'
 # The id the game uses (snake_case), for traceability.
 gameId: '<game_track_id>'
+# Optional: id of published media (a capture of this track).
+media: '<media-id>'
 sources: ['<source-id>']

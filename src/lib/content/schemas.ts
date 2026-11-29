@@ -113,6 +113,8 @@ export const trackSchema = z.strictObject({
     .string()
     .regex(/^[a-z0-9]+(?:_[a-z0-9]+)*$/)
     .optional(),
+  /** Id of a published capture of this track. */
+  media: idSchema.optional(),
   sources,
 });
 
