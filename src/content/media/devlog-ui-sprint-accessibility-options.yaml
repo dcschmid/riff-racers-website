@@ -4,7 +4,7 @@ kind: image
 category: devlog
 file: devlog/2026-11-ui-sprint/riff-racers-ui-accessibility-options.webp
 alt: >-
-  The Settings screen on the Accessibility page, listing HUD Scale at 100 per cent, Strong UI Focus, Reduced Stage
+  The Settings screen on the Accessibility page, listing HUD Scale at 100 percent, Strong UI Focus, Reduced Stage
   Flashes, Reduced Bright Effects, Reduced Fog and Reduced Motion all off, and HUD Detail set to Full.
 caption: The seven Accessibility options, all at their defaults.
 credit: BrimFrame
