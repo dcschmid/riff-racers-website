@@ -25,7 +25,7 @@ import {
 
 const pagesDir = new URL('../src/pages/', import.meta.url).pathname;
 
-/** `/worlds/metal-world-1/` -> src/pages/worlds/metal-world-1.astro or .../index.astro */
+/** `/worlds/metal-world/` -> src/pages/worlds/metal-world.astro or .../index.astro */
 function pageFileFor(route: SiteRoute): string | null {
   const trimmed = route.path.replace(/^\/|\/$/g, '');
   const candidates = trimmed
@@ -125,8 +125,8 @@ describe('navigation', () => {
 
   it('distinguishes the current page from its section', () => {
     expect(getActiveState(getRoute('worlds'), '/worlds/')).toBe('page');
-    expect(getActiveState(getRoute('worlds'), '/worlds/metal-world-1/')).toBe('section');
-    expect(getActiveState(getRoute('game'), '/worlds/metal-world-1/')).toBe(false);
+    expect(getActiveState(getRoute('worlds'), '/worlds/metal-world/')).toBe('section');
+    expect(getActiveState(getRoute('game'), '/worlds/metal-world/')).toBe(false);
   });
 
   it('normalises paths', () => {
@@ -138,10 +138,10 @@ describe('navigation', () => {
   it('builds breadcrumbs for detail pages only', () => {
     expect(getBreadcrumbs('/game/')).toEqual([]);
     expect(getBreadcrumbs('/')).toEqual([]);
-    expect(getBreadcrumbs('/worlds/metal-world-1/', 'Metal World 1')).toEqual([
+    expect(getBreadcrumbs('/worlds/metal-world/', 'Metal World')).toEqual([
       { label: 'Home', href: '/' },
       { label: 'Worlds', href: '/worlds/' },
-      { label: 'Metal World 1' },
+      { label: 'Metal World' },
     ]);
     expect(getBreadcrumbs('/worlds/another-world/', 'Another World').at(-1)).toEqual({
       label: 'Another World',
@@ -153,22 +153,22 @@ describe('navigation', () => {
   });
 
   it('builds the breadcrumbs of a track page from the real world, never from a placeholder', () => {
-    const trail = getBreadcrumbs('/worlds/metal-world-1/tracks/iron-chorus/', 'Iron Chorus', {
-      world: 'Metal World 1',
+    const trail = getBreadcrumbs('/worlds/metal-world/tracks/iron-chorus/', 'Iron Chorus', {
+      world: 'Metal World',
     });
     expect(trail).toEqual([
       { label: 'Home', href: '/' },
       { label: 'Worlds', href: '/worlds/' },
-      { label: 'Metal World 1', href: '/worlds/metal-world-1/' },
+      { label: 'Metal World', href: '/worlds/metal-world/' },
       { label: 'Iron Chorus' },
     ]);
     for (const crumb of trail) expect(crumb.href ?? '').not.toContain('[');
   });
 
   it('refuses a breadcrumb for a content page above the current one when its name is missing', () => {
-    expect(() =>
-      getBreadcrumbs('/worlds/metal-world-1/tracks/iron-chorus/', 'Iron Chorus'),
-    ).toThrow(/label for the content route "world"/);
+    expect(() => getBreadcrumbs('/worlds/metal-world/tracks/iron-chorus/', 'Iron Chorus')).toThrow(
+      /label for the content route "world"/,
+    );
   });
 });
 
@@ -185,7 +185,7 @@ describe('status-aware primary action', () => {
   });
 
   it('matches content route patterns for any entry id', () => {
-    expect(matchRoute('/worlds/metal-world-1/')?.id).toBe('world');
+    expect(matchRoute('/worlds/metal-world/')?.id).toBe('world');
     expect(matchRoute('/worlds/some-future-world/')?.id).toBe('world');
     expect(matchRoute('/worlds/')?.id).toBe('worlds');
     expect(matchRoute('/nothing/here/')).toBeUndefined();
@@ -206,8 +206,8 @@ describe('status-aware primary action', () => {
 
   it('matches and fills a route with two parameters', () => {
     const track = getRoute('track');
-    expect(matchRoute('/worlds/metal-world-1/tracks/iron-chorus/')?.id).toBe('track');
-    expect(matchRoute('/worlds/metal-world-1/tracks/')).toBeUndefined();
+    expect(matchRoute('/worlds/metal-world/tracks/iron-chorus/')?.id).toBe('track');
+    expect(matchRoute('/worlds/metal-world/tracks/')).toBeUndefined();
     expect(paramNames(track.path)).toEqual(['world', 'track']);
     expect(routeParams(track, '/worlds/a-world/tracks/a-track/')).toEqual({
       world: 'a-world',

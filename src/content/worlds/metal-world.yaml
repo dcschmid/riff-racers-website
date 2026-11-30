@@ -1,13 +1,13 @@
 publish: published
 order: 1
-name: Metal World 1
+name: Metal World
 genre: Metal
 summary: The first Riff Racers world. Five tracks, each leaning into a different corner of heavy music.
 description:
-  'Metal World 1 is the first Riff Racers world: five tracks, from Iron Chorus to Frostfire Run, each
+  'Metal World is the first Riff Racers world: five tracks, from Iron Chorus to Frostfire Run, each
   with its own genre flavour.'
 visualDirection:
-  "Metal World 1 follows the game's stylized low-poly look: faceted, readable shapes, bold colour
+  "Metal World follows the game's stylized low-poly look: faceted, readable shapes, bold colour
   blocking and strong silhouettes. Its five tracks run from bright daylight through dusk to night."
 accent: metal
 media: [cathedral-circuit-race-hud]

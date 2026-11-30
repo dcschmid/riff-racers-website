@@ -52,7 +52,7 @@ test.describe('desktop navigation', () => {
   }
 
   test('a world page marks its section, not the page, in the navigation', async ({ page }) => {
-    await page.goto('/worlds/metal-world-1/');
+    await page.goto('/worlds/metal-world/');
     const worlds = page.locator('header').getByRole('link', { name: 'Worlds', exact: true });
     await expect(worlds).toHaveAttribute('aria-current', 'true');
     await expect(page.locator('header [aria-current="page"]')).toHaveCount(0);
@@ -284,11 +284,11 @@ test.describe('structure', () => {
   }
 
   test('breadcrumbs exist on detail pages only', async ({ page }) => {
-    await page.goto('/worlds/metal-world-1/');
+    await page.goto('/worlds/metal-world/');
     const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
     await expect(crumbs.getByRole('listitem')).toHaveCount(3);
     await expect(crumbs.getByRole('link')).toHaveCount(2);
-    await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Metal World 1');
+    await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Metal World');
     await page.goto('/game/');
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveCount(0);
   });

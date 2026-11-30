@@ -40,6 +40,45 @@ services:
     # No pull request previews: a preview copy of the site would be public and unprotected.
     previews:
       generation: 'off'
+    # The world was called Metal World 1 until 2026-11-30. Each old address leads to the new one, with and without
+    # the trailing slash, so links and search results that already exist keep working.
+    routes:
+      - type: redirect
+        source: /worlds/metal-world-1
+        destination: /worlds/metal-world/
+      - type: redirect
+        source: /worlds/metal-world-1/
+        destination: /worlds/metal-world/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/cathedral-circuit
+        destination: /worlds/metal-world/tracks/cathedral-circuit/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/cathedral-circuit/
+        destination: /worlds/metal-world/tracks/cathedral-circuit/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/frostfire-run
+        destination: /worlds/metal-world/tracks/frostfire-run/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/frostfire-run/
+        destination: /worlds/metal-world/tracks/frostfire-run/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/iron-chorus
+        destination: /worlds/metal-world/tracks/iron-chorus/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/iron-chorus/
+        destination: /worlds/metal-world/tracks/iron-chorus/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/razorline-riot
+        destination: /worlds/metal-world/tracks/razorline-riot/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/razorline-riot/
+        destination: /worlds/metal-world/tracks/razorline-riot/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/thunderforge
+        destination: /worlds/metal-world/tracks/thunderforge/
+      - type: redirect
+        source: /worlds/metal-world-1/tracks/thunderforge/
+        destination: /worlds/metal-world/tracks/thunderforge/
     headers:
       - path: /*
         name: X-Content-Type-Options

@@ -16,6 +16,7 @@ interface Service {
   envVars: { key: string; value?: string; sync?: boolean }[];
   headers: { path: string; name: string; value: string }[];
   previews?: { generation?: string };
+  routes?: { type: string; source: string; destination: string }[];
 }
 const blueprint = parse(readFileSync(join(REPO_ROOT, 'render.yaml'), 'utf8')) as {
   services: Service[];
@@ -36,6 +37,25 @@ describe('render.yaml: the hosting contract', () => {
 
   it('deploys on every commit: there is no CI, and Render deploys nothing after checks when no check exists', () => {
     expect((service as Service & { autoDeployTrigger?: string }).autoDeployTrigger).toBe('commit');
+  });
+
+  it('redirects the old Metal World 1 addresses to the renamed world, with and without the trailing slash', () => {
+    const redirects = (service.routes ?? []).filter((r) => r.type === 'redirect');
+    const pages = [
+      '',
+      '/tracks/cathedral-circuit',
+      '/tracks/frostfire-run',
+      '/tracks/iron-chorus',
+      '/tracks/razorline-riot',
+      '/tracks/thunderforge',
+    ];
+    for (const page of pages) {
+      for (const slash of ['', '/']) {
+        const rule = redirects.find((r) => r.source === `/worlds/metal-world-1${page}${slash}`);
+        expect(rule?.destination, `${page}${slash}`).toBe(`/worlds/metal-world${page}/`);
+      }
+    }
+    expect(redirects).toHaveLength(pages.length * 2);
   });
 
   it('creates no pull request previews, which would be public copies without protection', () => {

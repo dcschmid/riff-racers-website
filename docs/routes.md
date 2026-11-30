@@ -11,8 +11,8 @@ destination anywhere.
 | --------------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `/`                               | logo                  | key art, status line, status-aware action, concept, build features, the world and its tracks, the twelve drivers, status and ways on                                           |
 | `/game/`                          | Game                  | the concept, the build features with their stage, audience, limits of the Alpha, links to FAQ, download and roadmap                                                            |
-| `/worlds/`                        | Worlds                | brief and game docs: worlds are genres, Metal World 1 first                                                                                                                    |
-| `/worlds/[world]/`                | (from Worlds)         | one page per published world, generated from `src/content/worlds`; today `/worlds/metal-world-1/`                                                                              |
+| `/worlds/`                        | Worlds                | brief and game docs: worlds are genres, Metal World first                                                                                                                      |
+| `/worlds/[world]/`                | (from Worlds)         | one page per published world, generated from `src/content/worlds`; today `/worlds/metal-world/`                                                                                |
 | `/worlds/[world]/tracks/[track]/` | (from the world page) | one page per published track, generated from `src/content/tracks`: profile, captures, neighbouring tracks; today five pages                                                    |
 | `/drivers/`                       | Drivers               | the twelve approved drivers: portrait, nickname, genre and short bio, all from `src/content/drivers`                                                                           |
 | `/drivers/[driver]/`              | (from Drivers)        | one page per published driver, generated from `src/content/drivers`: portrait, nickname, genre, short biography, the fixed kart and the status; today twelve pages             |
@@ -29,7 +29,7 @@ destination anywhere.
 | `/404.html`                       | n/a                   | custom not-found page listing the ready pages                                                                                                                                  |
 | `/styleguide/`                    | none, internal        | dev or `PUBLIC_STYLEGUIDE=true` only, `noindex`, absent from production                                                                                                        |
 
-Detail pages (`/worlds/metal-world-1/`) show breadcrumbs: Home / Worlds / Metal World 1. Top-level
+Detail pages (`/worlds/metal-world/`) show breadcrumbs: Home / Worlds / Metal World. Top-level
 pages do not.
 
 ## Planned (no page, not linked)

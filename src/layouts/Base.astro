@@ -29,7 +29,7 @@ interface Props {
   noindex?: boolean;
   /** Name of the current page when it comes from content (a world's name), for the breadcrumb. */
   crumbLabel?: string;
-  /** Names of the content pages above this one, by route id (`{ world: 'Metal World 1' }`), for the breadcrumb. */
+  /** Names of the content pages above this one, by route id (`{ world: 'Metal World' }`), for the breadcrumb. */
   crumbLabels?: Record<string, string>;
   /** Structured data for the page (src/lib/structured-data.ts); the breadcrumb list is added from the trail. */
   jsonLd?: readonly JsonLd[];

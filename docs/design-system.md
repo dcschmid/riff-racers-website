@@ -123,7 +123,7 @@ on `<html>` or `<body>`. Tests fail if a world sets anything outside this contra
 property, or lacks contrast. Adding a world therefore needs no change to the core;
 `worlds.fixture.css` (style guide only) proves this with a non-planned test world.
 
-**Metal World 1** uses the game's own Metal accent `#FF380B`. Its secondary `#FF7A14`, background
+**Metal World** uses the game's own Metal accent `#FF380B`. Its secondary `#FF7A14`, background
 `#1B1D37` and any textures are not used until needed or approved. Coral and ember are close in hue
 (358 versus 11 degrees), so a world block is told apart mainly by its structure (4px accent edge, coloured
 rail label), not by colour alone (ADR 0007).

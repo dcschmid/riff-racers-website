@@ -9,10 +9,10 @@ const OUT = 'docs/design/screenshots';
 const SHELL_PAGES = [
   ['home', '/'],
   ['game', '/game/'],
-  ['world', '/worlds/metal-world-1/'],
+  ['world', '/worlds/metal-world/'],
   ['download', '/download/'],
   ['drivers', '/drivers/'],
-  ['track', '/worlds/metal-world-1/tracks/thunderforge/'],
+  ['track', '/worlds/metal-world/tracks/thunderforge/'],
   ['driver', '/drivers/rhythm-kaur/'],
   ['media', '/media/'],
   ['press', '/press-kit/'],

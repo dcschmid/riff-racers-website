@@ -101,7 +101,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/updates-roadmap` | The roadmap shows what is planned. Milestones are targets, not promise | `project-brief` | - |
 | `copy/worlds-intro` | Riff Racers is built around music worlds. Each world has its own genre | `project-brief`, `game-art-style` | - |
 | `copy/worlds-more` | Other genres are possible. No other world is confirmed yet. | `game-art-style` | - |
-| `worlds/metal-world-1` | Metal World 1 | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs` | - |
+| `worlds/metal-world` | Metal World | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs` | - |
 | `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
 | `tracks/razorline-riot` | Razorline Riot | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
 | `tracks/cathedral-circuit` | Cathedral Circuit | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |

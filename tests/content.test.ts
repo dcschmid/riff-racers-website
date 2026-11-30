@@ -155,8 +155,8 @@ describe('the real content', () => {
     ['frostfire-run', 'Frostfire Run', 'frostfire_run', 5],
   ] as const;
 
-  it('publishes the five Metal World 1 tracks with the game names, order, ids and difficulty', () => {
-    const tracks = publicEntries(set, 'tracks').filter((t) => t.data.world === 'metal-world-1');
+  it('publishes the five Metal World tracks with the game names, order, ids and difficulty', () => {
+    const tracks = publicEntries(set, 'tracks').filter((t) => t.data.world === 'metal-world');
     expect(tracks.map((t) => [t.id, t.data.name, t.data.gameId, t.data.difficulty])).toEqual(
       GAME_TRACKS.map((t) => [...t]),
     );
@@ -384,7 +384,7 @@ describe('the real content', () => {
     for (const r of set.roadmap) expect(r.data.targetDate, r.id).toBeNull();
   });
 
-  it('publishes the five Metal World 1 tracks in game order', () => {
+  it('publishes the five Metal World tracks in game order', () => {
     const names = publicEntries(set, 'tracks').map((t) => t.data.name);
     expect(names).toEqual([
       'Iron Chorus',
@@ -566,12 +566,12 @@ describe('the real content', () => {
         '/press-kit/',
         '/roadmap/',
         '/worlds/',
-        '/worlds/metal-world-1/',
-        '/worlds/metal-world-1/tracks/cathedral-circuit/',
-        '/worlds/metal-world-1/tracks/frostfire-run/',
-        '/worlds/metal-world-1/tracks/iron-chorus/',
-        '/worlds/metal-world-1/tracks/razorline-riot/',
-        '/worlds/metal-world-1/tracks/thunderforge/',
+        '/worlds/metal-world/',
+        '/worlds/metal-world/tracks/cathedral-circuit/',
+        '/worlds/metal-world/tracks/frostfire-run/',
+        '/worlds/metal-world/tracks/iron-chorus/',
+        '/worlds/metal-world/tracks/razorline-riot/',
+        '/worlds/metal-world/tracks/thunderforge/',
       ].sort(),
     );
   });

@@ -63,7 +63,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Worlds',
     title: 'Music worlds',
     description:
-      'Riff Racers is built around music worlds. Metal World 1 is the first one, with five tracks that each have their own genre flavour.',
+      'Riff Racers is built around music worlds. Metal World is the first one, with five tracks that each have their own genre flavour.',
     status: 'ready',
     nav: 'primary',
   },

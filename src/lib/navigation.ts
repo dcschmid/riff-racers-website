@@ -85,7 +85,7 @@ export function getActiveState(route: SiteRoute, pathname: string): ActiveState 
 /**
  * Breadcrumb trail for detail pages (routes with a parent); empty for top-level pages. `currentLabel` names
  * the current page when it comes from content (a track's name). `labels` names the content pages above it by
- * route id (`{ world: 'Metal World 1' }`); their links are filled from the current path, so a parent that
+ * route id (`{ world: 'Metal World' }`); their links are filled from the current path, so a parent that
  * comes from content always links to a real page.
  */
 export function getBreadcrumbs(

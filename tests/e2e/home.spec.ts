@@ -52,7 +52,7 @@ test.describe('start page, first screen', () => {
     await expect(primary).toHaveAttribute('href', '/download/');
     await expect(page.locator('[data-cta="secondary"]')).toHaveAttribute(
       'href',
-      '/worlds/metal-world-1/',
+      '/worlds/metal-world/',
     );
     await context.close();
   });
@@ -132,7 +132,7 @@ test.describe('start page, ways in', () => {
     await page.goto('/');
     const main = page.locator('main');
     for (const href of [
-      '/worlds/metal-world-1/',
+      '/worlds/metal-world/',
       '/drivers/',
       '/roadmap/',
       '/download/',
@@ -179,7 +179,7 @@ test.describe('start page, ways in', () => {
     await page.keyboard.press('Tab');
     await expect(page.locator('[data-cta="secondary"]')).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/worlds\/metal-world-1\/$/);
+    await expect(page).toHaveURL(/\/worlds\/metal-world\/$/);
   });
 });
 
@@ -211,7 +211,7 @@ test.describe('track captures', () => {
   test('the world page shows a described capture for every track and the credit', async ({
     page,
   }) => {
-    await page.goto('/worlds/metal-world-1/');
+    await page.goto('/worlds/metal-world/');
     const figures = page.locator('main .tracks--large .track');
     await expect(figures).toHaveCount(5);
     for (const name of TRACKS) {
@@ -233,7 +233,7 @@ test.describe('world page layout', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1024, height: 800 });
-    await page.goto('/worlds/metal-world-1/');
+    await page.goto('/worlds/metal-world/');
     const hero = await page.locator('.hero img').first().boundingBox();
     const firstTrack = await page.locator('.tracks--large .track').first().boundingBox();
     expect(hero!.y, 'the race capture comes before the tracks').toBeLessThan(firstTrack!.y);
@@ -247,7 +247,7 @@ test.describe('world page layout', () => {
 
   test('stacks to one column on a phone without horizontal scroll', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto('/worlds/metal-world-1/');
+    await page.goto('/worlds/metal-world/');
     const widths = await page
       .locator('.tracks--large .track')
       .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
@@ -312,17 +312,17 @@ test.describe('music worlds and track pages', () => {
     await page.goto('/worlds/');
     for (const { id, name } of TRACK_PAGES)
       await expect(
-        page.locator(`main a[href="/worlds/metal-world-1/tracks/${id}/"]`),
+        page.locator(`main a[href="/worlds/metal-world/tracks/${id}/"]`),
         name,
       ).toHaveText(name);
     await expect(page.getByText('No other world is confirmed yet.')).toBeVisible();
   });
 
   test('the world page links every track and states the visual direction', async ({ page }) => {
-    await page.goto('/worlds/metal-world-1/');
+    await page.goto('/worlds/metal-world/');
     for (const { id, name } of TRACK_PAGES)
       await expect(
-        page.locator(`main a[href="/worlds/metal-world-1/tracks/${id}/"]`).first(),
+        page.locator(`main a[href="/worlds/metal-world/tracks/${id}/"]`).first(),
         name,
       ).toHaveText(name);
     await expect(page.getByRole('heading', { name: 'Visual direction' })).toBeVisible();
@@ -331,11 +331,11 @@ test.describe('music worlds and track pages', () => {
 
   for (const track of TRACK_PAGES) {
     test(`${track.name}: breadcrumbs, profile, honest status and captures`, async ({ page }) => {
-      await page.goto(`/worlds/metal-world-1/tracks/${track.id}/`);
+      await page.goto(`/worlds/metal-world/tracks/${track.id}/`);
       const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
-      await expect(crumbs.getByRole('link', { name: 'Metal World 1' })).toHaveAttribute(
+      await expect(crumbs.getByRole('link', { name: 'Metal World' })).toHaveAttribute(
         'href',
-        '/worlds/metal-world-1/',
+        '/worlds/metal-world/',
       );
       await expect(crumbs.locator('[aria-current="page"]')).toHaveText(track.name);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(track.name);
@@ -363,23 +363,23 @@ test.describe('music worlds and track pages', () => {
   }
 
   test('tracks link to their neighbours and back to the world, in game order', async ({ page }) => {
-    await page.goto('/worlds/metal-world-1/tracks/iron-chorus/');
+    await page.goto('/worlds/metal-world/tracks/iron-chorus/');
     await expect(page.getByText('Previous track:')).toHaveCount(0);
     await page.getByRole('link', { name: 'Razorline Riot' }).click();
     await expect(page).toHaveURL(/\/tracks\/razorline-riot\/$/);
     await expect(page.getByText('Previous track:')).toContainText('Iron Chorus');
     await expect(page.getByText('Next track:')).toContainText('Cathedral Circuit');
-    await page.goto('/worlds/metal-world-1/tracks/frostfire-run/');
+    await page.goto('/worlds/metal-world/tracks/frostfire-run/');
     await expect(page.getByText('Next track:')).toHaveCount(0);
-    await page.getByRole('link', { name: 'All 5 tracks of Metal World 1' }).click();
-    await expect(page).toHaveURL(/\/worlds\/metal-world-1\/$/);
+    await page.getByRole('link', { name: 'All 5 tracks of Metal World' }).click();
+    await expect(page).toHaveURL(/\/worlds\/metal-world\/$/);
   });
 
   test('has unique titles and descriptions and one h1 on every track page', async ({ page }) => {
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     for (const { id } of TRACK_PAGES) {
-      await page.goto(`/worlds/metal-world-1/tracks/${id}/`);
+      await page.goto(`/worlds/metal-world/tracks/${id}/`);
       const title = await page.title();
       const description =
         (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
@@ -392,7 +392,7 @@ test.describe('music worlds and track pages', () => {
       expect(await page.locator('h1').count()).toBe(1);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        `https://riff-racers.brimframe.de/worlds/metal-world-1/tracks/${id}/`,
+        `https://riff-racers.brimframe.de/worlds/metal-world/tracks/${id}/`,
       );
     }
   });
@@ -402,7 +402,7 @@ test.describe('music worlds and track pages', () => {
   }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     for (const { id } of TRACK_PAGES) {
-      await page.goto(`/worlds/metal-world-1/tracks/${id}/`);
+      await page.goto(`/worlds/metal-world/tracks/${id}/`);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
         id,
