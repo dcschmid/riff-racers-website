@@ -93,6 +93,19 @@ describe('render.yaml: the hosting contract', () => {
   });
 });
 
+describe('build cache', () => {
+  it('clears the cached content store before every build, so a new schema field cannot fail a cached Render build', () => {
+    const { scripts } = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')) as {
+      scripts: Record<string, string>;
+    };
+    expect(scripts['build']).toMatch(/^node scripts\/clear-content-store\.mjs && astro build/);
+    expect(scripts['check:prod']).toMatch(/^node scripts\/clear-content-store\.mjs && /);
+    expect(readFileSync(join(REPO_ROOT, 'scripts/clear-content-store.mjs'), 'utf8')).toContain(
+      'data-store.json',
+    );
+  });
+});
+
 describe('Content Security Policy (astro.config.mjs)', () => {
   const csp = (astroConfig as { security?: { csp?: { directives?: string[] } } }).security?.csp;
   const directives = csp?.directives ?? [];

@@ -32,8 +32,10 @@ available to the agent, so settings that are not visible from outside are marked
    `pnpm run security:scan`.
 4. **Push to `main`.** This is the authorization step: it needs the owner's explicit go for each release. There is no CI
    between the push and the deployment: Render builds at once, and the dist gate inside its build is the only automatic check.
-   If the dist gate fails in Render's build, the previous version stays live
-   (this happened once on 2026-11-29 and the live site was untouched).
+   If the build or the dist gate fails in Render's build, the previous version stays live
+   (this happened on 2026-11-29 and 2026-11-30 and the live site was untouched). The second failure was a stale content
+   cache: Render keeps `node_modules`, and with it Astro's content store, so a new schema field was missing on unchanged
+   entries. `pnpm run build` now deletes the store first (`scripts/clear-content-store.mjs`).
 5. **Verify the live site.** `pnpm run smoke https://riff-racers.brimframe.de --production` (see below). A deploy
    is finished when it prints `0 problem(s)`; the edge cache can show the old HTML for up to five minutes, so
    repeat after a few minutes rather than trusting one run.
