@@ -2,5 +2,12 @@ publish: published
 order: 3
 phase: demo
 progress: planned
+focus:
+  - Riff Rewind
+  - Driver & Kart Visual Fidelity Overhaul
+  - Driver & Kart Animation Overhaul
+  - Intro Cinematic & Main Menu Overhaul
+  - Local Co-op & Split-Screen Overhaul
+  - Final Optimization & Production Readiness
 release: final-demo
-sources: [project-brief]
+sources: [project-brief, owner-roadmap-plan]

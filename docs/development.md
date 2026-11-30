@@ -28,7 +28,7 @@ pnpm run content:register # regenerate docs/source-register.md
 pnpm run content:stale    # release gate: verified sources checked more than 30 days ago
 pnpm run devlog:check     # release gate: the studio's feed against the posts kept here (network)
 pnpm run links:check      # release gate: every outside link of the build answers 200 (network)
-CHROME_PATH=<chromium> pnpm run perf:lighthouse -- <url> --runs 3 <paths>   # lab run, see docs/quality-gates.md
+CHROME_PATH=<chromium> pnpm run perf:lighthouse <url> --runs 3 <paths>   # lab run, see docs/quality-gates.md
 ```
 
 ## Pinned dependencies (verified from the npm registry on 2026-11-29)

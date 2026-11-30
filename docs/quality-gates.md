@@ -14,7 +14,7 @@ and the legal items stay open until the owner or a qualified reviewer closes the
 | Secrets and known vulnerabilities       | `pnpm run security:scan` (gitleaks, osv-scanner, trivy)                                          | trivy downloads its database |
 | External links of the built site        | `pnpm run links:check [dir]`                                                                     | yes                          |
 | The studio feed against the posts       | `pnpm run devlog:check`                                                                          | yes                          |
-| Lighthouse (lab)                        | `CHROME_PATH=<chromium> pnpm run perf:lighthouse -- <url> --runs 3 --preset mobile <paths...>`   | local server only            |
+| Lighthouse (lab)                        | `CHROME_PATH=<chromium> pnpm run perf:lighthouse <url> --runs 3 --preset mobile <paths...>`      | local server only            |
 | Accessibility audit with axe + keyboard | the `accessibility` skill: `a11y audit --config <routes.json> --level aa`, `a11y keyboard --url` | local server only            |
 
 `links:check`, `devlog:check` and the Lighthouse run are release-gate commands: the build never depends on the

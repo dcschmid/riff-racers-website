@@ -227,6 +227,8 @@ export const roadmapSchema = z.strictObject({
   phase: z.enum(['alpha', 'beta', 'demo']),
   progress: z.enum(['planned', 'in-progress', 'done', 'dropped']),
   release: idSchema,
+  /** The planned focus areas of this milestone, as the owner names them. Targets, not promises; no sprint numbers. */
+  focus: z.array(z.string().trim().min(3).max(80)).max(10).default([]),
   targetDate: isoDate.nullable().default(null),
   dateSource: idSchema.optional(),
   sources,

@@ -52,6 +52,16 @@ const PROGRESS = {
       return (
         <FeatureBlock label={`Step ${item.data.order}`} heading={release.data.title}>
           <p>{release.data.summary}</p>
+          {item.data.focus.length > 0 && (
+            <>
+              <p class="focus-label">Planned focus</p>
+              <ul class="focus">
+                {item.data.focus.map((name) => (
+                  <li>{name}</li>
+                ))}
+              </ul>
+            </>
+          )}
           <p>
             <StatusLabel status={progress.status}>{progress.label}</StatusLabel>
           </p>
@@ -76,6 +86,16 @@ const PROGRESS = {
 </Base>
 
 <style>
+  .focus-label {
+    margin-block-end: var(--space-1);
+    font-weight: 700;
+  }
+  .focus {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding-inline-start: 1.25em;
+  }
   .facts {
     display: grid;
     gap: var(--space-1);

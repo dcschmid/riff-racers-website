@@ -449,6 +449,17 @@ describe('the real content', () => {
     expect(items.some((i) => i.data.progress === 'done')).toBe(false);
   });
 
+  it('lists the planned focus of Beta (four areas) and the final demo (six), and none for the Alpha', () => {
+    const focus = Object.fromEntries(
+      publicEntries(set, 'roadmap').map((i) => [i.data.phase, i.data.focus]),
+    );
+    expect(focus['alpha']).toEqual([]);
+    expect(focus['beta']).toHaveLength(4);
+    expect(focus['demo']).toHaveLength(6);
+    expect(focus['beta']![0]).toBe('Ultimate Racing Experience');
+    expect(focus['demo']![0]).toBe('Riff Rewind');
+  });
+
   it('has no sprint number in any public text: milestones are not tied to numbered sprints', () => {
     const text = JSON.stringify(
       [

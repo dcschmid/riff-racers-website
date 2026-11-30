@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (37)
+## Sources (38)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,6 +43,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
 | `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
+| `owner-roadmap-plan` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner listed on 2026-11-30 the planned focus areas of Beta (four) and of the final demo (six). The owner's list came with sprint numbers; they are not published (decision 46). The list is a plan: no dates, and no promise that every item ships in that milestone. |
 | `owner-roster-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the twelve drivers for the public site and noted that the art is not final yet. Only the names are published: no biography, no image and no kart is covered by this approval. |
 | `project-brief` | verified | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Alpha, Beta and a final demo are target milestones, not promised dates. itch.io comes first; Steam and a browser version only after they are actually confirmed. The brand is genre-neutral and Metal World 1 is the first world. |
 | `release-dates` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No date for the Alpha, the Beta or the final demo is confirmed. Do not state or imply one. |
@@ -142,8 +143,8 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `releases/beta` | Beta | `project-brief`, `game-changelog` | - |
 | `releases/final-demo` | Final demo | `project-brief`, `game-changelog` | - |
 | `roadmap/alpha` | alpha | `project-brief`, `owner-alpha-progress` | - |
-| `roadmap/beta` | beta | `project-brief` | - |
-| `roadmap/final-demo` | demo | `project-brief` | - |
+| `roadmap/beta` | beta | `project-brief`, `owner-roadmap-plan` | - |
+| `roadmap/final-demo` | demo | `project-brief`, `owner-roadmap-plan` | - |
 | `media/key-art-banner` | brand/riff-racers-itch-banner.png | `itch-page`, `owner-approval` | - |
 | `media/logo` | brand/riff-racers-logo.png | `logo-record`, `owner-approval` | - |
 | `media/social-card` | brand/riff-racers-social-card.jpg | `itch-page`, `owner-approval` | - |

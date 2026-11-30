@@ -5,6 +5,9 @@ phase: alpha
 progress: planned
 # Title and summary come from this release record; nothing is written twice.
 release: '<release-id>'
+# Optional. The planned focus areas of the milestone, as the owner names them: plain names, no sprint numbers, no dates.
+focus:
+  - '<focus area>'
 # Optional. Any date needs a dateSource.
 targetDate: '<YYYY-MM-DD>'
 dateSource: '<source-id>'

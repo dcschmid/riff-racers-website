@@ -34,7 +34,7 @@ available to the agent, so settings that are not visible from outside are marked
    between the push and the deployment: Render builds at once, and the dist gate inside its build is the only automatic check.
    If the dist gate fails in Render's build, the previous version stays live
    (this happened once on 2026-11-29 and the live site was untouched).
-5. **Verify the live site.** `pnpm run smoke -- https://riff-racers.brimframe.de --production` (see below). A deploy
+5. **Verify the live site.** `pnpm run smoke https://riff-racers.brimframe.de --production` (see below). A deploy
    is finished when it prints `0 problem(s)`; the edge cache can show the old HTML for up to five minutes, so
    repeat after a few minutes rather than trusting one run.
 6. **Check by hand what a script must not do:** open a page, accept analytics once and read the browser console (no
@@ -47,7 +47,7 @@ available to the agent, so settings that are not visible from outside are marked
 | Build      | any machine       | types, lint, unit tests, build, the dist gate on both variants                                          | `pnpm run verify`                              |
 | Browsers   | local build       | the whole suite: routes, 404, menu, keyboard, media, press downloads, no-JS, axe, WCAG, policy, consent | `pnpm run test:e2e` / `test:e2e:matrix`        |
 | Network    | local             | outside links, studio feed, secrets and vulnerabilities                                                 | `links:check`, `devlog:check`, `security:scan` |
-| Live smoke | the deployed site | every sitemap page, 404, robots, headers against `render.yaml`, HTTPS redirect, old devlog redirects    | `pnpm run smoke -- <url> [--production]`       |
+| Live smoke | the deployed site | every sitemap page, 404, robots, headers against `render.yaml`, HTTPS redirect, old devlog redirects    | `pnpm run smoke <url> [--production]`          |
 | Manual     | the deployed site | accept analytics once; screen reader pass (not done); look at the home page                             | by hand                                        |
 
 The smoke test only reads. It gives no consent, submits nothing and changes nothing. Against a copy that is not the
