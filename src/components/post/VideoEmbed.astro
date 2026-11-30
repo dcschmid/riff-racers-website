@@ -7,7 +7,7 @@
  * The script creates one element with attributes; it never builds markup from strings and refuses any origin
  * other than youtube-nocookie.com (scripts/check-dist.mjs checks the same).
  */
-import { Image } from 'astro:assets';
+import Photo from '../ui/Photo.astro';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -27,7 +27,7 @@ const privacyId = `video-privacy-${id}`;
 
 <figure class="video" data-video-facade data-embed-url={embedUrl} data-title={title}>
   <div class="video__frame" data-video-frame>
-    <Image
+    <Photo
       src={poster}
       alt={posterAlt}
       widths={[480, 800, 1200]}

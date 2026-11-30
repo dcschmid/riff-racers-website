@@ -4,7 +4,8 @@
  * credit and the build it shows. Thumbnails are ordinary links to the image file; Lightbox upgrades them when
  * JavaScript is available. Everything comes from `media` records; nothing is written here.
  */
-import { Image, getImage } from 'astro:assets';
+import Photo from '../components/ui/Photo.astro';
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
@@ -90,9 +91,9 @@ const groups = [
                 data-alt={it.entry.data.alt}
                 data-caption={`${it.caption} ${it.entry.data.context ?? ''}`.trim()}
               >
-                <Image
+                <Photo
                   src={it.image}
-                  widths={[240, 360, 480]}
+                  widths={[240, 480]}
                   sizes="(min-width: 64rem) 15rem, (min-width: 30rem) 45vw, 100vw"
                   alt={it.entry.data.alt}
                 />

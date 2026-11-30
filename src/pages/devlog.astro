@@ -3,7 +3,7 @@
  * The devlog: every post about making Riff Racers, newest first, each with its lead image and a short teaser. The
  * posts are written here; the studio's feed is only compared with them before a release (scripts/devlog.mjs).
  */
-import { Image } from 'astro:assets';
+import Photo from '../components/ui/Photo.astro';
 import Base from '../layouts/Base.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
@@ -39,7 +39,7 @@ const items = await Promise.all(
               tabindex="-1"
               aria-hidden="true"
             >
-              <Image
+              <Photo
                 src={hero.image}
                 alt=""
                 widths={[240, 480]}

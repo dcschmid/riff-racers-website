@@ -1,6 +1,6 @@
 ---
 /** One page per published driver: portrait, nickname, genre, short biography, the fixed kart and the status. */
-import { Image } from 'astro:assets';
+import Photo from '../../components/ui/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import FeatureBlock from '../../components/ui/FeatureBlock.astro';
 import Heading from '../../components/ui/Heading.astro';
@@ -35,7 +35,7 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
 <Base title={driverTitle(data)} description={driverDescription(data)} crumbLabel={data.name}>
   <div class="pad profile">
     {portrait && (
-      <Image
+      <Photo
         class="profile__portrait"
         src={portrait.image}
         width={384}
@@ -87,7 +87,7 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
         <p>{handling}</p>
         {kartImage ? (
           <MediaFrame caption={kartImage.entry.data.caption} credit={kartImage.entry.data.credit}>
-            <Image
+            <Photo
               src={kartImage.image}
               widths={[480, 800]}
               sizes="(min-width: 64rem) 40rem, 100vw"

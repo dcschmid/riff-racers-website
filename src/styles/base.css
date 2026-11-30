@@ -28,6 +28,11 @@ body {
   display: none !important;
 }
 
+/* <picture> only wraps the <img>: it must not add a box of its own. */
+picture {
+  display: contents;
+}
+
 img,
 svg,
 video {

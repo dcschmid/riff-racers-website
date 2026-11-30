@@ -22,3 +22,4 @@ playwright-report/
 test-results/
 dist-e2e/
 dist-analytics/
+lighthouse-report/

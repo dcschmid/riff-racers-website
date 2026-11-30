@@ -3,7 +3,7 @@
  * The body of a devlog post: the blocks read by post-text.ts, rendered as elements. Figures use the approved
  * images (alt text from the media record, caption from the post); trailers use the click-to-load embed.
  */
-import { Image } from 'astro:assets';
+import Photo from '../ui/Photo.astro';
 import type { Block } from '../../lib/content/post-text';
 import type { ImageMetadata } from 'astro';
 import PostInline from './PostInline.astro';
@@ -61,7 +61,7 @@ const image = (id: string) => {
         const { entry, image: source } = image(block.media);
         return (
           <figure class="post-figure">
-            <Image
+            <Photo
               src={source}
               alt={entry.data.alt}
               widths={[480, 800, 1200]}

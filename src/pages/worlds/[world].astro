@@ -1,6 +1,6 @@
 ---
 /** One page per published world. Tracks and media come from content; see docs/content.md. */
-import { Image } from 'astro:assets';
+import Photo from '../../components/ui/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import FeatureBlock from '../../components/ui/FeatureBlock.astro';
 import Heading from '../../components/ui/Heading.astro';
@@ -50,7 +50,7 @@ const [tracks, media, capturesNote] = await Promise.all([
   <div class="pad hero">
     {media.map(({ entry, image }) => (
       <MediaFrame caption={entry.data.caption} credit={entry.data.credit}>
-        <Image
+        <Photo
           src={image}
           widths={[640, 1080, 1600]}
           sizes="(min-width: 64rem) 64rem, 100vw"

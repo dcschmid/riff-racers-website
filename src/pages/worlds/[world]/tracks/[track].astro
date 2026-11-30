@@ -1,6 +1,6 @@
 ---
 /** One page per published track: its profile, its captures and the way to the neighbouring tracks. */
-import { Image } from 'astro:assets';
+import Photo from '../../../../components/ui/Photo.astro';
 import Base from '../../../../layouts/Base.astro';
 import FeatureBlock from '../../../../components/ui/FeatureBlock.astro';
 import Heading from '../../../../components/ui/Heading.astro';
@@ -80,7 +80,7 @@ const groups = [
   {hero && (
     <div class="pad hero">
       <MediaFrame caption={hero.entry.data.caption} credit={hero.entry.data.credit}>
-        <Image
+        <Photo
           src={hero.image}
           widths={[640, 1080, 1600]}
           sizes="(min-width: 64rem) 64rem, 100vw"
@@ -135,7 +135,7 @@ const groups = [
           {gallery.map(({ entry, image }) => (
             <li>
               <MediaFrame caption={entry.data.caption} credit={entry.data.credit}>
-                <Image
+                <Photo
                   src={image}
                   widths={[480, 800]}
                   sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 50vw, 100vw"

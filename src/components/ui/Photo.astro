@@ -1,0 +1,12 @@
+---
+/**
+ * Photo: every content image goes through this component, so the formats are set in one place. AVIF first (smaller),
+ * WebP for browsers without AVIF, and WebP as the plain `<img>` fallback. All other props are Astro's `<Picture>` props; `formats` and `fallbackFormat` set here win.
+ */
+import { Picture } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+
+type Props = ComponentProps<typeof Picture>;
+---
+
+<Picture {...Astro.props} formats={['avif', 'webp']} fallbackFormat="webp" />

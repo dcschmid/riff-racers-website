@@ -1,6 +1,7 @@
 ---
 /** One page per published devlog post: headline, lead image, the text with its figures and trailer, the neighbours. */
-import { Image, getImage } from 'astro:assets';
+import Photo from '../../components/ui/Photo.astro';
+import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Heading from '../../components/ui/Heading.astro';
 import PostBody from '../../components/post/PostBody.astro';
@@ -59,7 +60,7 @@ const leadImage = await getImage({ src: hero.image, width: 1200, format: 'webp' 
       </p>
     </div>
     <div class="pad article">
-      <Image
+      <Photo
         class="hero"
         src={hero.image}
         alt={hero.entry.data.alt}

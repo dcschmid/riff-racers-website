@@ -60,6 +60,14 @@ network or on a browser.
 The limits are about 25 % above today's largest value, so a regression fails the build and normal content growth
 does not. Raising a limit is a deliberate change in the gate with a reason in the commit.
 
+### Image formats
+
+Content images go through `src/components/ui/Photo.astro`: AVIF first, WebP as the second `<source>` and as the plain
+`<img>` fallback (2026-11-30). Lab measurement of the same build, mobile: the world page went from 393 to 253 KiB
+transferred and a track page from 274 to 181 KiB. The first build encodes every image (about 3.5 minutes on the
+development machine); later builds reuse Astro's image cache. The media page's thumbnails use two widths (240, 480)
+so the extra `<source>` elements keep its HTML under the 80 KB budget.
+
 ### Lighthouse
 
 Method: Lighthouse 13.6.0 (pinned in `scripts/lighthouse.mjs`), Chromium 1255 from the Playwright cache, the

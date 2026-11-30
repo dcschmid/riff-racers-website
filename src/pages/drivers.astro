@@ -1,6 +1,6 @@
 ---
 /** The driver field. Names, nicknames, genres and short bios come from content; see docs/content.md. */
-import { Image } from 'astro:assets';
+import Photo from '../components/ui/Photo.astro';
 import Base from '../layouts/Base.astro';
 import Heading from '../components/ui/Heading.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
@@ -39,7 +39,7 @@ const portraits = await Promise.all(
       {drivers.map((driver, i) => (
         <li class="driver">
           {portraits[i] && (
-            <Image
+            <Photo
               class="driver__portrait"
               src={portraits[i].image}
               width={384}

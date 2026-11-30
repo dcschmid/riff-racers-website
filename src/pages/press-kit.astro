@@ -4,7 +4,7 @@
  * downloads with their checksums. Every fact comes from content; the files come from `media` records that carry
  * a press approval (src/lib/press.ts). Nothing here is invented: no address, no award, no quote.
  */
-import { Image } from 'astro:assets';
+import Photo from '../components/ui/Photo.astro';
 import Base from '../layouts/Base.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
@@ -166,7 +166,7 @@ const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
             {group.files.map((file) => (
               <li class="download">
                 {previews.get(file.id) && (
-                  <Image
+                  <Photo
                     class="download__preview"
                     src={previews.get(file.id)!}
                     widths={[160, 320]}

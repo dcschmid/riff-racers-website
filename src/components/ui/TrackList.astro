@@ -5,7 +5,7 @@
  * sit two to a row, each with its number, name and genre under a bar in the world's accent.
  * Images are lazy: they are never the first thing on a page. Facts and alt texts come from content.
  */
-import { Image } from 'astro:assets';
+import Photo from '../ui/Photo.astro';
 import type { ImageMetadata } from 'astro';
 import Heading from './Heading.astro';
 
@@ -33,7 +33,7 @@ const large = variant === 'large';
   {items.map((item, index) => (
     <li class="track">
       {item.image && (
-        <Image
+        <Photo
           class="track__image"
           src={item.image}
           widths={large ? [480, 800, 1080] : [256, 512]}
