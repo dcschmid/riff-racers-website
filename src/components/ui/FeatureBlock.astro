@@ -43,11 +43,67 @@ const hasMedia = Astro.slots.has('media');
 <style>
   .feature {
     container-type: inline-size;
-    padding-block: var(--space-5);
+    position: relative;
+    padding-block: var(--space-6);
     border-top: var(--border-width) solid var(--color-border);
   }
+  /* A bright start on the bar line that fades into the plain rule: the "start of a bar". */
+  .feature::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--border-width) * -1) auto auto 0;
+    width: min(12rem, 40%);
+    height: var(--border-width);
+    background: linear-gradient(
+      90deg,
+      var(--color-brand-pink),
+      var(--color-brand-cyan),
+      transparent
+    );
+  }
   .feature[data-world] {
-    border-top: var(--edge-width) solid var(--color-accent);
+    border-top: 0;
+  }
+  .feature[data-world]::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: var(--edge-width);
+    background: var(--kerb);
+  }
+  .feature[data-world]::before {
+    display: none;
+  }
+  .feature__rail::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.875em;
+    margin-right: var(--space-2);
+    background: var(--color-brand-pink);
+    transform: skewX(-20deg);
+  }
+  .feature[data-world] .feature__rail::before {
+    background: var(--color-accent);
+  }
+  /* Sections ease in as they scroll into view. CSS only, so it needs no script; browsers without
+     scroll-driven animations (and reduced motion, see base.css) simply show everything. */
+  @supports (animation-timeline: view()) {
+    .feature {
+      animation: feature-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+  @keyframes feature-in {
+    from {
+      opacity: 0.15;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
   .feature__grid {
     display: grid;

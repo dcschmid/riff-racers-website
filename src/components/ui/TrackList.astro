@@ -114,8 +114,21 @@ const large = variant === 'large';
     display: grid;
     gap: var(--space-3);
     align-content: start;
-    border-top: var(--edge-width) solid var(--world-accent, var(--color-border-strong));
-    padding-top: var(--space-3);
+    position: relative;
+    border-top: 0;
+    padding-top: calc(var(--edge-width) + var(--space-3));
+  }
+  /* The bar over each capture is a kerb edge in the world's accent. */
+  .tracks--large .track::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: var(--edge-width);
+    background: repeating-linear-gradient(
+      135deg,
+      var(--world-accent, var(--color-border-strong)) 0 0.875rem,
+      transparent 0.875rem 1.5rem
+    );
   }
   .tracks--large .track__text {
     gap: var(--space-1);

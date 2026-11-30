@@ -263,12 +263,13 @@ test.describe('devlog posts', () => {
   });
 
   test('keeps the quotes and the signature of the older posts', async ({ page }) => {
+    // The signature is a single line ("— Daniel"); the studio line under it was removed on purpose.
     await page.goto('/devlog/riff-racers-under-the-hood/');
     await expect(page.locator('main blockquote')).toHaveCount(2);
     await page.goto('/devlog/riff-racers-into-the-cathedral/');
-    await expect(
-      page.locator('main .post-body p', { hasText: '— Daniel' }).locator('br'),
-    ).toHaveCount(1);
+    const signature = page.locator('main .post-body p', { hasText: '— Daniel' });
+    await expect(signature).toHaveCount(1);
+    await expect(signature.locator('br')).toHaveCount(0);
   });
 });
 

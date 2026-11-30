@@ -326,7 +326,7 @@ test.describe('music worlds and track pages', () => {
         name,
       ).toHaveText(name);
     await expect(page.getByRole('heading', { name: 'Visual direction' })).toBeVisible();
-    await expect(page.getByText('stylized low-poly look')).toBeVisible();
+    await expect(page.getByText('stylised low-poly look')).toBeVisible();
   });
 
   for (const track of TRACK_PAGES) {

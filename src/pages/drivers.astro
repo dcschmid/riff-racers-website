@@ -93,7 +93,22 @@ const portraits = await Promise.all(
     height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    background: var(--color-surface);
+    background: var(--plate);
+    border-bottom: var(--edge-width) solid var(--plate-edge);
+  }
+  /* The portrait stands on a night plate with a glow in one of the three brand colours. */
+  .driver {
+    --plate-glow: var(--glow-pink);
+    --plate-edge: var(--color-brand-pink);
+    --plate: radial-gradient(80% 70% at 50% 35%, var(--plate-glow), transparent), var(--color-bg);
+  }
+  .driver:nth-child(3n + 2) {
+    --plate-glow: var(--glow-cyan);
+    --plate-edge: var(--color-brand-cyan);
+  }
+  .driver:nth-child(3n) {
+    --plate-glow: var(--glow-orange);
+    --plate-edge: var(--color-brand-orange);
   }
   .driver__text {
     display: grid;

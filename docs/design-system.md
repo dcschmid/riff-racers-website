@@ -128,6 +128,22 @@ property, or lacks contrast. Adding a world therefore needs no change to the cor
 (358 versus 11 degrees), so a world block is told apart mainly by its structure (4px accent edge, coloured
 rail label), not by colour alone (ADR 0007).
 
+## Atmosphere and motion (A-design pass, 2026-11-30)
+
+Decorative layer on top of the core, built only from semantic tokens (no new palette, no new assets).
+Defined in `src/styles/base.css`; none of it carries meaning or touches measured contrast pairs, because text
+still sits on `surface` and `raised`.
+
+| Element        | What it is                                                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Night track    | `body` background: pink, cyan and orange glows at the edges plus faint speed lines (`--glow-*`, `--speed-lines`). Fixed, behind the column.                                                      |
+| Column rim     | Soft pink/cyan glow where the column meets the page.                                                                                                                                             |
+| Trio line      | `--trio-line`: the brand trio as a 2px line under the header and as the start of each bar line (`FeatureBlock`).                                                                                 |
+| Speed mark     | `.speed-mark` and the `FeatureBlock` rail marker: three slanted bars, the logo's speed motif.                                                                                                    |
+| Kerb edge      | `--kerb`: slanted accent segments on world blocks and the track gallery bars. Resolves the world's own accent.                                                                                   |
+| Portrait plate | Driver portraits stand on a night plate with a glow and edge in pink, cyan or orange (cycling by position).                                                                                      |
+| Motion         | Hero waveform pulses; sections ease in via CSS scroll-driven animation (`animation-timeline: view()`, progressive); buttons get a light sweep on hover. All stop under `prefers-reduced-motion`. |
+
 ## Site shell (A03)
 
 | Part                     | Behaviour                                                                                                                                                                                          |

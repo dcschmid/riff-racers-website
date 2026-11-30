@@ -55,11 +55,31 @@ const {
     text-decoration: none;
     text-transform: uppercase;
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     transition:
       transform var(--motion-fast) var(--ease-out),
       box-shadow var(--motion-fast) var(--ease-out),
       background-color var(--motion-fast) var(--ease-out),
       color var(--motion-fast) var(--ease-out);
+  }
+  /* A slanted light sweep across the label on hover: speed, not decoration for its own sake. */
+  .button::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 -60%;
+    z-index: -1;
+    width: 40%;
+    background: color-mix(in srgb, var(--color-text) 30%, transparent);
+    transform: skewX(-20deg);
+    transition: inset-inline-start 420ms var(--ease-out);
+  }
+  .button:not(:disabled):hover::after {
+    inset-inline-start: 130%;
+  }
+  .button:disabled::after {
+    display: none;
   }
   .button--primary {
     background: var(--color-accent);

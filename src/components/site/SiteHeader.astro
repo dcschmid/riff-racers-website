@@ -121,8 +121,19 @@ const downloadActive = getActiveState(getRoute('download'), pathname) === 'page'
     gap: var(--space-4);
     min-height: var(--header-h);
     padding-inline: var(--layout-gutter);
-    background: var(--color-surface);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(0.75rem);
+    backdrop-filter: blur(0.75rem);
     border-bottom: var(--border-width) solid var(--color-border);
+  }
+  /* The brand trio as a thin race line under the header. */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 calc(var(--border-width) * -1) 0;
+    height: var(--border-width);
+    background: var(--trio-line);
+    pointer-events: none;
   }
   .site-header__home {
     display: flex;

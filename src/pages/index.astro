@@ -8,6 +8,7 @@ import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
 import MediaFrame from '../components/ui/MediaFrame.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
+import WaveRule from '../components/ui/WaveRule.astro';
 import TrackList from '../components/ui/TrackList.astro';
 import { contentPath, getRoute } from '../config/routes';
 import { SITE, getLinksByGroup } from '../config/site';
@@ -92,6 +93,7 @@ import { websiteLd } from '../lib/structured-data';
         </Button>
       </li>
     </ul>
+    <WaveRule animated />
   </section>
 
   <div class="pad sections">
@@ -204,6 +206,9 @@ import { websiteLd } from '../lib/structured-data';
     height: auto;
     aspect-ratio: 3 / 1;
     object-fit: cover;
+    /* The key art melts into the column instead of ending on a hard edge. */
+    -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent);
+    mask-image: linear-gradient(to bottom, black 72%, transparent);
   }
   .hero {
     display: grid;
@@ -244,11 +249,33 @@ import { websiteLd } from '../lib/structured-data';
     padding: 0;
     list-style: none;
   }
+  .features {
+    counter-reset: feature;
+  }
   .features li {
+    counter-increment: feature;
+    position: relative;
     display: grid;
     gap: var(--space-1);
-    padding-block: var(--space-3);
+    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
     border-bottom: var(--border-width) solid var(--color-border);
+    transition: background-color var(--motion-fast) var(--ease-out);
+  }
+  .features li:hover {
+    background: color-mix(in srgb, var(--color-raised) 55%, transparent);
+  }
+  /* A tabular index in the brand cyan, like a setlist position. Decorative. */
+  .features li::before {
+    content: counter(feature, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: var(--space-3);
+    color: var(--color-brand-cyan);
+    font-size: var(--step--1);
+    font-style: italic;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
   }
   .features span {
     color: var(--color-text-muted);
@@ -275,7 +302,24 @@ import { websiteLd } from '../lib/structured-data';
     aspect-ratio: 1;
     object-fit: cover;
     object-position: top;
-    background: var(--color-surface);
+    background: var(--plate);
+    border-bottom: var(--edge-width) solid var(--plate-edge);
+  }
+  /* Each portrait stands on a night plate with a glow in one of the three brand colours. */
+  .field li:nth-child(3n + 1) {
+    --plate-glow: var(--glow-pink);
+    --plate-edge: var(--color-brand-pink);
+  }
+  .field li:nth-child(3n + 2) {
+    --plate-glow: var(--glow-cyan);
+    --plate-edge: var(--color-brand-cyan);
+  }
+  .field li:nth-child(3n) {
+    --plate-glow: var(--glow-orange);
+    --plate-edge: var(--color-brand-orange);
+  }
+  .field li {
+    --plate: radial-gradient(80% 70% at 50% 35%, var(--plate-glow), transparent), var(--color-bg);
   }
   @media (min-width: 64rem) {
     .banner {
