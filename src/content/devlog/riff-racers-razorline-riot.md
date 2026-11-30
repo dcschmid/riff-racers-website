@@ -22,162 +22,90 @@ After finishing [Iron Chorus](/devlog/riff-racers-iron-chorus-reworked/), I knew
 
 Iron Chorus is loud, heavy and theatrical. It feels like racing straight through a metal festival and an industrial complex at the same time. For the next track in [Riff Racers](/game/), I wanted something different — faster, tighter and a little less forgiving.
 
-That became **Razorline Riot**.
-
-I wanted to turn the energy of thrash metal and punk into a track that keeps pushing you towards the next corner. It took several rebuilds to get there.
+That became **Razorline Riot**. I wanted to turn the energy of thrash metal and punk into a track that keeps pushing you towards the next corner. It took several rebuilds to get there.
 
 {{video:wDDfm4oY-no}}
 
 ## Starting over instead of patching the old track
 
-Razorline Riot already existed in the original demo, but fairly early on I decided not to keep rebuilding around the old layout.
+Razorline Riot already existed in the original demo, but fairly early on I decided not to keep building around the old layout. I did the same with Iron Chorus, and it was the right call there too.
 
-I did the same thing with Iron Chorus, and it turned out to be the right decision there too.
-
-So instead of asking how I could improve the old version, I started with a much more useful question:
+So instead of asking how to improve the old version, I asked a more useful question:
 
 **What should Razorline Riot actually feel like to drive?**
 
-The answer was very different from Iron Chorus.
+The answer was very different from Iron Chorus. I wanted shorter sight lines, harder direction changes, corners that reward a clean drift, tighter spaces and more moments where taking the fastest line also means taking a little more risk.
 
-I wanted shorter sight lines, harder direction changes, corners that reward a clean drift, tighter spaces and more moments where taking the fastest line also means taking a little more risk.
-
-The track gradually settled into a series of distinct areas: the Riot Arena around the start and finish, the tight Knife Alley section, the elevated Razor Bridge, the mechanical Core Pit, a risky shortcut, the faster outer ring and finally the run back into the arena.
-
-That structure became the backbone for everything that followed.
+The track settled into a series of distinct areas: the Riot Arena around the start and finish, the tight Knife Alley section, the elevated Razor Bridge, the mechanical Core Pit, a risky shortcut, the faster outer ring and finally the run back into the arena. That structure became the backbone for everything that followed.
 
 {{figure:track-razorline-riot-knife-alley|Knife Alley: short sight lines, tight corners and very little time to settle.}}
 
 ## Making the track feel fast without just adding straights
 
-One thing I really wanted to avoid was creating speed simply by making the track wider and filling it with long straights.
+I did not want to create speed by making the track wider and filling it with long straights. Razorline Riot keeps you busy. You’re setting up the next corner as you exit the previous one, deciding whether to keep momentum or brake for a cleaner line, and judging whether to take the risky route this lap.
 
-Razorline Riot keeps you busy. You’re setting up the next corner as you exit the previous one, deciding whether to keep momentum or brake for a cleaner line, and judging whether to take the risky route this lap.
-
-That was also why the lap time mattered.
-
-The final track sits roughly in the range I was aiming for, with a normal lap landing around the low one-minute-and-teens depending on how cleanly you drive.
-
-It feels substantial without becoming a long endurance lap.
-
-More importantly, most of that time is spent actually driving rather than waiting for the next interesting part.
+That is also why lap time mattered. The final track sits roughly in the range I was aiming for, with a normal lap landing in the low one-minute-and-teens depending on how cleanly you drive. It feels substantial without becoming a long endurance lap, and most of that time is spent driving rather than waiting for the next interesting part.
 
 {{figure:track-razorline-riot-razor-bridge|Razor Bridge takes the racing line above the industrial sections below.}}
 
-## The shortcut needed to be more than another road
+## A shortcut with a reason to exist
 
-The shortcut was one of the parts that took the most iteration.
-
-At first, it technically worked, but it still looked and felt like an alternate road that had been attached to the main track afterwards.
-
-I wanted you to see the route choice before reaching the turn.
+The shortcut took the most iteration. At first it worked, but it still looked and felt like an alternate road attached to the main track afterwards. I wanted you to see the route choice before reaching the turn.
 
 The final version opens naturally out of the main route. The barriers and road geometry separate, the line becomes narrower, and the shortcut gradually turns into something more dangerous.
 
-And then comes the jump.
-
-The jump was important because it finally gave the shortcut a proper **risk versus reward** identity. A clean approach can save time. Get the entry wrong, miss the landing or carry the wrong speed and the safer route suddenly looks like the smarter option.
-
-That’s much closer to what I originally wanted Razorline Riot to be.
+Then comes the jump, which finally gave the shortcut a proper **risk versus reward** identity. A clean approach can save time. Get the entry wrong, miss the landing or carry the wrong speed and the safer route suddenly looks like the smarter one. That is much closer to what I originally wanted from Razorline Riot.
 
 {{figure:track-razorline-riot-catwalk-jump|The shortcut’s jump. A clean approach saves time; the landing still needs to be right.}}
 
 ## Giving the track some teeth
 
-Another thing that was missing for quite a while was actual danger.
+For quite a while the danger was missing. The track looked aggressive, but most of that aggression was visual. During the later passes I added hazards that belong to the environment instead of random obstacles on the road.
 
-The track looked aggressive, but most of that aggression was visual.
+The Core Pit was the obvious place. Machinery, moving industrial elements and other trackside hazards now make that part of the lap feel different from the faster outdoor sections.
 
-So during the later passes I started adding hazards that belong to the environment rather than feeling like random obstacles placed on the road.
-
-The Core Pit was an obvious place for this. Machinery, moving industrial elements and other trackside hazards now make that part of the lap feel meaningfully different from the faster outdoor sections.
-
-I’ve tried to keep these hazards readable and predictable. I don’t want Razorline Riot to become an obstacle course where the player gets hit by something they couldn’t reasonably see.
-
-The goal is that you notice a danger, learn its rhythm and eventually start exploiting that knowledge to carry more speed through the section.
+I’ve kept them readable and predictable, because I don’t want a player getting hit by something they couldn’t reasonably see. You notice a danger, learn its rhythm and eventually use that knowledge to carry more speed through the section.
 
 {{figure:devlog-razorline-riot-core-pit-hazards|The Core Pit’s machinery gives this part of the lap its own rhythm.}}
 
-## The world needed to move too
+## Background that keeps moving
 
-One of the stranger things about building a racing environment is that a static background can look perfectly fine in a screenshot and still feel strangely dead while driving through it.
+A static background can look fine in a screenshot and still feel dead while you drive through it. Razorline Riot had that problem for a while: there were crowds, structures, lights and machinery everywhere, but too much of it just sat there.
 
-Razorline Riot had that problem for a while.
-
-There were crowds, structures, lights and machinery everywhere, but too much of it simply sat there.
-
-Later polish passes added more background activity: crowd movement, industrial machinery, lighting, effects and small bits of environmental animation.
-
-None of those things are supposed to steal attention from the track itself.
-
-They’re there to make it feel like the race is happening inside a place that continues to exist beyond the racing line.
-
-That made a much bigger difference than I expected.
+Later polish passes added crowd movement, industrial machinery, lighting, effects and small bits of environmental animation. None of it is meant to steal attention from the track. It is there so the race feels like it happens in a place that keeps existing beyond the racing line, and it made a bigger difference than I expected.
 
 {{figure:devlog-razorline-riot-outer-ring|The faster Outer Ring, with the driftwall marking the curve and pyro along the inside.}}
 
 ## And yes, it has a pit lane now
 
-This wasn’t originally part of the plan for the track, but while working on the start and finish area I realised it would be a good time to prepare for something I want to experiment with later: **pit stops**.
+This wasn’t part of the original plan, but while working on the start and finish area I realised it was a good time to prepare for something I want to try later: **pit stops**.
 
-So Razorline Riot now has its own pit lane running alongside the start area.
+Razorline Riot now has a pit lane running alongside the start area. There is no full pit-stop system yet. No tyre changes, repairs or strategy mechanics are active. For now the point was to build the infrastructure properly: pit entry, pit wall, service bays, pit exit and a layout that can support those systems later without forcing me to rebuild the arena again.
 
-There’s no full pit-stop system yet. No tyre changes, repairs or strategy mechanics are active at this point.
-
-For now, the important thing was to build the infrastructure properly: pit entry, pit wall, service bays, pit exit and a layout that can support those systems later without forcing me to rebuild the entire arena again.
-
-I also wanted it to look like it belonged to Razorline Riot rather than a clean Formula 1 garage dropped into a punk racing arena.
-
-So the service area is much more industrial and improvised, with scaffolding, equipment and the same visual language as the rest of the track.
-
-I’m looking forward to coming back to that later.
+I also wanted it to belong to Razorline Riot rather than look like a clean Formula 1 garage dropped into a punk racing arena. The service area is industrial and improvised, with scaffolding, equipment and the same visual language as the rest of the track. I’m looking forward to coming back to it.
 
 {{figure:devlog-razorline-riot-pitlane|The pit lane is in place. Actual pit-stop mechanics are still something to explore later.}}
 
 ## The unglamorous part: making everything actually solid
 
-The final rounds were less exciting to look at, but probably some of the most important work on the track.
+The final rounds were less exciting to look at. I went through the objects around the racing line and checked whether something that looked solid really was. Some props looked like you should crash into them but could be driven through. Transitions around ramps, shortcuts and the pit lane worked but didn’t yet look like part of the original road geometry.
 
-I went through objects around the racing line and checked whether something that looked solid was actually solid.
-
-There were props that looked like you should crash into them but could simply be driven through. There were also transitions around ramps, shortcuts and the pit lane that technically worked but didn’t yet look like they belonged to the original road geometry.
-
-Those kinds of things are easy to miss when you spend most of your time driving the ideal racing line.
-
-To find those problems, I deliberately drove into barriers, props, the sides of ramps and the wrong side of shortcut entries. Testing those awkward approaches caught things I had missed on clean laps.
-
-Using Defold’s physics debugging alongside the actual running game also made it much easier to check whether the visible world and the collision world actually agreed with each other.
+Those are easy to miss when you spend most of your time on the ideal racing line. To find them I deliberately drove into barriers, props, the sides of ramps and the wrong side of shortcut entries. Those awkward approaches caught things I had missed on clean laps. Defold’s physics debugging, used alongside the running game, made it much easier to see whether the visible world and the collision world agreed.
 
 ## A better workflow than “change it and hope”
 
-Riff Racers is now running on **Defold 1.14.0**, and during this track I also started using the Defold MCP much more heavily alongside the Blender workflow.
+Riff Racers now runs on **Defold 1.14.0**, and during this track I started using the Defold MCP much more alongside the Blender workflow. Instead of editing files and discovering problems much later, I can inspect the project, change something, build it, launch the game, check the real behaviour and go around again.
 
-That changed the iteration loop quite a bit.
-
-Instead of mostly editing files and then discovering problems much later, I can inspect the project, change something, build it, launch the game, check the real behaviour and go back around again.
-
-For visual work, the same rule still applies as before: something isn’t finished just because it looks good in Blender or because the collection is technically correct.
-
-It has to work from the actual racing camera.
-
-That sounds obvious, but it has probably been one of the most useful lessons from rebuilding these tracks.
+For visual work the same rule holds as before: something isn’t finished because it looks good in Blender or because the collection is technically correct. It has to work from the actual racing camera. That has been one of the most useful lessons from rebuilding these tracks.
 
 ## Razorline Riot finally feels like Razorline Riot
 
-The thing I’m happiest about is that the second track no longer feels like another version of Iron Chorus.
+I’m happiest that the second track no longer feels like another version of Iron Chorus. Iron Chorus is big, theatrical and heavy. Razorline Riot pushes you from corner to corner, gives you less time to settle and rewards a cleaner, more aggressive rhythm. The bridge, the machinery, the risky shortcut, the jump, the pit lane and the crowd all help visually, but the real difference is in how the lap flows.
 
-Iron Chorus is big, theatrical and heavy. Razorline Riot pushes you from corner to corner, gives you less time to settle and rewards a cleaner, more aggressive rhythm.
-
-The bridge, the machinery, the risky shortcut, the jump, the pit lane and the crowd all help visually, but the real difference is in the way the lap flows.
-
-That was the goal from the beginning.
-
-It just took quite a few rebuilds, polish passes, collision fixes and questionable jumps into scenery to get there.
-
-And I think it was worth it.
+It took quite a few rebuilds, polish passes, collision fixes and questionable jumps into scenery to get there. I think it was worth it.
 
 {{figure:devlog-razorline-riot-finale|Back into the Riot Arena for the final part of the lap.}}
 
-**Razorline Riot is finished.**
+**Razorline Riot is finished.** Time to move on to the next track.
 
-Which means it’s time to move on to the next track.
+— Daniel

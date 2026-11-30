@@ -2,7 +2,7 @@
 publish: published
 date: '2026-10-21'
 title: Riff Racers – When the Weather Changes the Race
-author: BrimFrame
+author: Daniel Schmid
 description:
   'From sunny races to wet roads and snow-covered corners: a look at how dynamic weather is changing
   the feel of Riff Racers.'
@@ -18,8 +18,6 @@ sources: [brimframe-devlog-assets, owner-devlog-migration]
 I expected weather to be a small addition to Riff Racers. It has taken considerably more work than I planned.
 
 The idea sounded simple enough. Some races would be sunny, others cloudy, and occasionally there would be rain or snow. A little variety to make racing on the same tracks feel different from one run to the next.
-
-Working on it has given me more ways to vary a race than I first expected.
 
 ## A weather system that didn't want to rain
 
@@ -67,7 +65,7 @@ Snowfall alone doesn't really sell the feeling of driving through a snowy enviro
 
 Now there's snow being kicked up behind the tyres, visible trails across the surface, and more movement around the vehicles when they slide through a corner.
 
-{{figure:devlog-dynamic-weather-snow-tracks|Tire tracks across the snow on High Road.}}
+{{figure:devlog-dynamic-weather-snow-tracks|Tyre tracks across the snow on High Road.}}
 
 It's a small thing when you're looking at an individual effect, but once several karts are racing together, it changes the atmosphere quite a lot.
 
@@ -113,10 +111,8 @@ There's no game music in the video this time. I'm still working on replacing and
 
 The weather system is in a much better place now, although there are still details I want to polish. The intensity of the effects, the handling in different conditions, and the way the AI reacts all need a bit more testing.
 
-But seeing the karts race through a snowy corner with particles flying behind them, or watching the road gradually change during a rain shower, makes all that work feel worthwhile.
-
 {{figure:devlog-dynamic-weather-clear-skies|Back at the main stage, under clear skies this time.}}
 
 There is more work ahead, but the changing conditions already make familiar laps feel different.
 
-— BrimFrame
+— Daniel

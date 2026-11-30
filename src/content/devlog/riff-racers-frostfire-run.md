@@ -133,3 +133,5 @@ That is a large milestone for the track side of the project. There is still plen
 Frostfire took more rebuilding than I expected. It was frustrating to have a track that could be driven from start to finish and still see so much that needed changing. But going back through it was worthwhile. The alternate routes belong to the road now, the jump has a setting that explains it, and the lap feels more connected.
 
 It is satisfying to leave Frostfire in a place where it feels like the final track of this lineup. I can now give more attention to the systems that will carry the racing across all five.
+
+— Daniel

@@ -34,7 +34,7 @@ Every kart handles identically now: the kart you pick is a look and a sound, and
 
 Overtaking was harder. Karts of equal pace only pass when something gives them a speed difference, and about 92 percent of pass attempts in my test races never ended in a pass. So a driver stuck behind the same kart now gets more impatient over time, followers shade toward the inside of the next bend so a pass can start from open road, and fights restart sooner, so they last longer than one corner.
 
-{{figure:devlog-grid-fights-back-cathedral-pack|A tight pack on Cathedral Circuit. The camera follows Jax Monroe, with Luca Moretti and Mika Blaze within about four meters.}}
+{{figure:devlog-grid-fights-back-cathedral-pack|A tight pack on Cathedral Circuit. The camera follows Jax Monroe, with Luca Moretti and Mika Blaze within about four metres.}}
 
 Defending needed restraint. A bold driver on the inside of a bend can now hold its line and close the door on a kart alongside, but only in corners, only at speed, at most six times per race and never near a jump or a shortcut. I wanted defenders who cover the inside, not ones who weave across the track.
 

@@ -20,9 +20,7 @@ sources: [brimframe-devlog-assets, owner-devlog-migration]
 
 Thunderforge is done, after a few more final passes than I expected. That is becoming a familiar experience with Riff Racers.
 
-There is a point when building a track where all the important pieces are technically there. You can drive a full lap, the shortcuts work, the scenery is in place, and nothing obviously falls apart.
-
-And then you actually drive it a few more times and start noticing all the small things.
+There is a point when building a track where all the important pieces are technically there. You can drive a full lap, the shortcuts work, the scenery is in place, and nothing obviously falls apart. Then you drive it a few more times and start noticing the small things.
 
 On Thunderforge, I found barriers you could drive through, shortcuts that began too abruptly, ramps that looked out of place and a pit lane that did not yet look useful. Those problems needed another pass through the track.
 
@@ -32,162 +30,74 @@ On Thunderforge, I found barriers you could drive through, shortcuts that began 
 
 Thunderforge began as a race through a huge industrial mountain forge during a thunderstorm. I pictured dark mountains, wet roads, steel structures, orange furnace light, cold lightning, deep drops and huge machinery.
 
-The important part was making sure it did not just become a dark track with a few glowing orange objects scattered around.
+The risk was ending up with a dark track and a few glowing orange objects scattered around. I wanted something that felt like a working industrial complex that happened to have a race track running through it. That meant asking why each thing was where it was. A maintenance tunnel should look like a maintenance tunnel. A shortcut should feel like an old service road or transport route. A jump should look like it came from damaged or repurposed infrastructure rather than a ramp sitting in the middle of the road.
 
-I wanted the place to feel like an actual working industrial complex that happened to have a race track running through it.
-
-That meant thinking a bit more about why things were where they were.
-
-A maintenance tunnel should actually look like a maintenance tunnel.
-
-A shortcut should feel like an old service road or transport route.
-
-A jump should look like it came from damaged or repurposed industrial infrastructure rather than a random ramp sitting in the middle of the road.
-
-Those little decisions made a much bigger difference than I expected.
+Those small decisions made a bigger difference than I expected.
 
 {{figure:track-thunderforge-lightning-climb|Lightning Climb takes the racing line into the mountains above the forge.}}
 
-## The track needed to flow better
+## Shortcuts and jumps that belong to the road
 
-One of the things I spent quite a bit of time on was the way alternate routes connect to the main track.
+I spent a good while on how the alternate routes connect to the main track. Earlier versions had shortcuts and jumps that started too abruptly. They worked mechanically, but you could tell at a glance that they had been added later, so I rebuilt those transitions.
 
-Earlier versions had a few places where shortcuts or jumps started too abruptly.
+The road now splits before each shortcut, giving you time to choose a line. Each alternate route has an entrance and a proper merge back into the main road.
 
-They worked mechanically, but visually you could immediately tell that they had been added later.
-
-So I went back and rebuilt those transitions.
-
-The road now splits before each shortcut, giving the player time to choose a line. Each alternate route has an entrance and a proper merge back into the main road.
-
-The same happened with the major jumps.
-
-The Broken Bridge and The Hammer are still big arcade racing moments, but they now feel more like parts of Thunderforge rather than special objects placed there just because the track needed a jump.
+The major jumps got the same treatment. The Broken Bridge and The Hammer are still big arcade moments, but they now read as parts of Thunderforge rather than objects placed there because the track needed a jump.
 
 {{figure:track-thunderforge-broken-bridge|The Broken Bridge turns damaged infrastructure into a jump across the drop.}}
 
 {{figure:devlog-thunderforge-the-hammer|The Hammer is the other big jump, built into the industrial track layout.}}
 
-## Making the environment react
+## An environment that moves
 
-Thunderforge also became a good place to push the environment a little further.
+Thunderforge was a good place to push the environment further. There are machines working in the background, steam, sparks, moving industrial elements and more activity around the pit and trackside areas.
 
-The forge now has much more movement around the player.
-
-There are machines working in the background, steam, sparks, moving industrial elements and more activity around the pit and trackside areas.
-
-Animating everything would be distracting and expensive for little gain. I chose a few larger pieces of motion that you can notice while racing.
-
-The goal was simply to make the world feel like it carries on beyond the racing line.
-
-That is something I want more of throughout Riff Racers.
-
-The track should not feel like a road floating inside a decorated level.
-
-It should feel like part of a place.
+Animating everything would be distracting and expensive for little gain, so I chose a few larger pieces of motion you can notice while racing. The aim is a world that carries on beyond the racing line, and I want more of that throughout Riff Racers.
 
 {{figure:devlog-thunderforge-forge-interior|Inside the forge complex, the machinery and track share the same space.}}
 
-## Hazards, but not random punishment
+## Hazards you can read
 
-Thunderforge also gave me an excuse to experiment a bit more with hazards.
+Steam vents and industrial machinery fit the setting, and Thunderforge gave me an excuse to experiment with hazards. I am trying to stay away from traps that punish you at random. If something can interfere with the race, you should be able to read it: a warning light, an animation, a sound cue, a repeated timing pattern.
 
-Things like steam vents and industrial machinery fit the setting naturally.
-
-But I am trying to stay away from traps that just punish you randomly.
-
-If something can interfere with the race, I want the player to be able to read it.
-
-A warning light, an animation, a sound cue, a repeated timing pattern — something that lets you understand what is about to happen.
-
-A hazard might catch you the first time, but its warning should help you avoid it on the next lap.
-
-That feels much fairer, especially in a racing game where losing half a second can already matter.
+A hazard might catch you the first time, but its warning should help you avoid it on the next lap. That is fairer, especially in a racing game where losing half a second already matters.
 
 {{figure:track-thunderforge-furnace-cut|Furnace Cut branches off through the machinery beside the main route.}}
 
 ## The boring stuff that matters
 
-Much of the final Thunderforge pass went into collision work.
+Much of the final pass went into collision. Objects close to the track looked completely solid but had no proper collision, so the kart simply passed through them. That breaks the illusion immediately.
 
-There were objects close to the track that looked completely solid but did not actually have proper collision.
-
-That immediately breaks the illusion when you hit them and the kart simply passes through.
-
-So I went over the track again and checked barriers, machinery, pillars, tunnel walls, trackside objects and the pit area.
-
-If something looks like you should hit it, you should hit it.
-
-That sounds obvious, but it is exactly the kind of thing that is easy to miss while concentrating on the bigger picture.
-
-I also checked for floating props, clipping, awkward road seams, overlapping geometry and flickering surfaces.
-
-None of those things make a good screenshot on their own, but fixing them is what makes the final result stop feeling unfinished.
+I went over the barriers, machinery, pillars, tunnel walls, trackside objects and the pit area again. If something looks like you should hit it, you should hit it. I also checked for floating props, clipping, awkward road seams, overlapping geometry and flickering surfaces. None of that makes a good screenshot, but fixing it is what stops the track from feeling unfinished.
 
 {{figure:devlog-thunderforge-maintenance-tunnel|The Maintenance Tunnel is one of the tighter routes through Thunderforge.}}
 
 ## The pit lane
 
-The pit lane also got another pass.
+The pit lane got another pass too. Pit stops are something I want to build on properly later, so for now each track needs a believable foundation for them. On Thunderforge that meant improving the entry and exit, making the lane branch naturally away from the main straight and giving the service area a bit more life.
 
-Pit stops are something I want to build on properly later, so right now the important part is making sure each track already has a believable foundation for them.
-
-For Thunderforge that meant improving the entry and exit, making the lane feel like it naturally branches away from the main straight and giving the service area a bit more life.
-
-I want it to look useful even before all of the final pit-stop gameplay exists.
-
-That way, when that system arrives later, I am not trying to force it into spaces that were never designed for it.
+I want it to look useful even before the final pit-stop gameplay exists. When that system arrives, I would rather not be forcing it into spaces that were never designed for it.
 
 {{figure:devlog-thunderforge-start-finish|The start and finish straight, with the service area alongside it.}}
 
 ## Building with the actual game running
 
-One thing that has changed quite a bit in my workflow recently is how closely I can work against the running Defold project.
+My workflow has changed recently. Riff Racers is now on **Defold 1.14.0**, and I have added a Defold MCP setup to the project, so I can work against the running game: build something, run it, inspect it, find the problem, fix it, run it again.
 
-Riff Racers is now on **Defold 1.14.0**, and I have also added a Defold MCP setup to the project.
-
-That means a lot more of the work can follow a proper loop:
-
-build something, run it, inspect it, find the problem, fix it, run it again.
-
-For a track like Thunderforge that matters a lot.
-
-A collider can look perfectly sensible in a file and still feel wrong when the kart hits it at speed.
-
-A ramp can look fine from above and still have an awkward landing.
-
-A shortcut can seem perfectly logical until you actually approach it at racing speed.
-
-The running game always gets the final vote.
+For a track like Thunderforge that matters. A collider can look sensible in a file and still feel wrong when the kart hits it at speed. A ramp can look fine from above and still have an awkward landing. A shortcut can seem logical until you approach it at racing speed. The running game gets the final vote.
 
 ## Thunderforge's identity
 
-Every Riff Racers track needs one or two things that immediately tell you where you are.
+Every Riff Racers track needs one or two things that immediately tell you where you are. For Thunderforge those are the forge itself, the Broken Bridge jump and the storm over the mountains. The contrast between cold blue lightning and warm furnace glow gave the track a strong identity.
 
-For Thunderforge, the main landmarks are the forge itself, the Broken Bridge jump and the storm over the mountains.
-
-That contrast between cold blue lightning and the warm furnace glow ended up giving the track a very strong identity.
-
-And it is probably one of the reasons I kept polishing it longer than planned.
-
-Once the atmosphere started working, all the little rough edges became much easier to notice.
-
-So I kept going.
+It is probably also why I kept polishing it longer than planned. Once the atmosphere started working, the rough edges became much easier to see.
 
 {{figure:devlog-thunderforge-thunder-run|Thunder Run brings the storm back into view on the way through the complex.}}
 
 ## Four tracks down
 
-Thunderforge is now the fourth track to reach this stage.
+Thunderforge is now the fourth track to reach this stage. There is plenty left to do across Riff Racers, but this is the point where I stop seeing a collection of systems and start seeing a place, and that is a satisfying milestone.
 
-There is still plenty left to do across Riff Racers, but getting another track to the point where I can stop looking at it as a collection of systems and start seeing it as an actual place is a really satisfying milestone.
+Next I will do what I have looked forward to after every finished track: drive it far too many times and see what breaks. That part somehow never gets old. And yes, jumping a kart across a broken industrial bridge during a thunderstorm is every bit as fun as I hoped it would be.
 
-The next step is the same one I have been looking forward to after every finished track:
-
-driving it far too many times and seeing what breaks.
-
-That part somehow never gets old.
-
-For now though, Thunderforge is ready.
-
-And yes, jumping a kart across a broken industrial bridge during a thunderstorm is every bit as fun as I hoped it would be.
+— Daniel

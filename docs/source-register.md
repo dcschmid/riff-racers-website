@@ -70,7 +70,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/captures-note` | The captures are from earlier development builds. The look of the game | `devlog-captures-documented`, `devlog-captures-undocumented`, `game-art-style` | - |
 | `copy/changelog-intro` | Release notes appear here for every official release, with its version | `project-brief` | - |
 | `copy/changelog-until` | Until a release exists, the roadmap shows what is planned and the devl | `project-brief` | - |
-| `copy/circuits` | Every circuit is designed to feel different, not just visually but in  | `itch-page` | - |
+| `copy/circuits` | Each circuit drives differently: some tracks are wide and fast, others | `itch-page` | - |
 | `copy/devlog-intro` | How Riff Racers is made, told in posts from development, newest first. | `owner-devlog-migration`, `project-brief` | - |
 | `copy/devlog-post-note` | This post shows the game on the day it was written. Plans in it may ha | `owner-devlog-migration`, `project-brief` | - |
 | `copy/distribution-note` | itch.io comes first. Steam and a browser version are not confirmed. | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
@@ -80,14 +80,14 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/drivers-intro` | The field has exactly twelve drivers. Each one comes with a music styl | `game-roster`, `owner-driver-profiles` | - |
 | `copy/features-intro` | These features are built in the development version of the game. {{rel | `game-readme`, `game-gameplay-doc`, `game-difficulty-doc`, `game-coop-doc` | - |
 | `copy/footer-note` | A solo project under BrimFrame. | `itch-page` | - |
-| `copy/goal` | The goal is simple: races that are easy to understand, hard to master, | `itch-page` | - |
+| `copy/goal` | The aim is races that are easy to understand, hard to master and good  | `itch-page` | - |
 | `copy/hero-lead` | Races that are easy to understand and hard to master, on tracks that e | `itch-page` | - |
 | `copy/in-development` | Currently in development. | `itch-page`, `game-version-file` | - |
 | `copy/itch-first` | itch.io is the first distribution target. | `project-brief`, `game-distribution-doc` | - |
 | `copy/kart-handling` | In the current development build every kart handles the same. The kart | `game-roster-doc` | - |
 | `copy/kart-image-note` | No approved image of this kart exists yet. | `owner-a07-decisions` | - |
 | `copy/kart-pairing` | Each driver has one fixed kart. Nobody can drive another driver's kart | `game-roster-doc`, `game-racers-registry` | - |
-| `copy/lead` | Riff Racers is a fast arcade racing game built around speed, heavy mus | `itch-page` | - |
+| `copy/lead` | Riff Racers is a fast arcade racing game built around speed and heavy  | `itch-page` | - |
 | `copy/limit-change` | Anything described here can still change before a release. | `project-brief`, `itch-page` | - |
 | `copy/media-intro` | Screenshots, key art and the logo of Riff Racers. Each image names whe | `owner-approval`, `project-brief` | - |
 | `copy/press-built-with` | Defold and Blender | `itch-page` | - |

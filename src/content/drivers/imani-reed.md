@@ -9,4 +9,4 @@ media: driver-imani-reed
 sources: [game-racers-registry, game-roster, owner-roster-approval, owner-driver-profiles]
 ---
 
-Imani drives with feel, overview and an unshakeable groove, and attacks when others are already celebrating.
+Imani reads the whole race, drives on feel, never loses the groove, and attacks when others are already celebrating.

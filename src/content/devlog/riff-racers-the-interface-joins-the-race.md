@@ -58,7 +58,7 @@ There is a price. When the forecast asks for a weather decision and nobody confi
 
 ## The race still matters most
 
-In the HUD, the time column moves aside from 10:00 so its digits stop covering their own labels, and the mini-map moved to the right and shrank, so it sits on the racing line far less often. In my line audit, five AI-driven runs of 130 seconds at 1280×800, the line ran under the old mini-map in 7.6 per cent of the frames and runs under the new one in 2.0. The pair below is the same seeded race at the same moment. It shows where things sit, not that they read better.
+In the HUD, the time column moves aside from 10:00 so its digits stop covering their own labels, and the mini-map moved to the right and shrank, so it sits on the racing line far less often. In my line audit, five AI-driven runs of 130 seconds at 1280×800, the line ran under the old mini-map in 7.6 percent of the frames and runs under the new one in 2.0. The pair below is the same seeded race at the same moment. It shows where things sit, not that they read better.
 
 {{figure:devlog-ui-sprint-race-hud-before|Before: build cabe390 from 13 November, six seconds after green, Iron Chorus, race driven by the game’s AI.}}
 

@@ -10,126 +10,69 @@ hero: devlog-under-the-hood-image
 sources: [brimframe-devlog-assets, owner-devlog-migration]
 ---
 
-Here is how I use Defold, Blender and AI coding tools to build **Riff Racers**.
+Riff Racers is built with **Defold**, **Blender** and AI coding tools, and the part that is unusual is how they are connected. This post covers that setup.
 
-Riff Racers is developed in **Defold**, currently using **Defold 1.14.0**, while **Blender** plays an important role on the asset and 3D side of the project.
-
-I chose Defold because it is lightweight, fast, and gets out of the way surprisingly well. For a game like this, where I want quick iteration without dragging around a huge engine and editor stack, that matters a lot.
-
-The project itself is mostly built around Defold’s normal workflow: Lua scripts, collections, game objects, collision objects, atlases, particle effects and all the other pieces that gradually turn a pile of assets and code into an actual racing game.
-
-Blender sits alongside that workflow for creating, adjusting and polishing the visual side of the game.
-
-But the way I connect all of these tools has become a little more unusual.
+The game runs on **Defold 1.14.0**. I chose Defold because it is lightweight and fast, and it stays out of the way. I want quick iteration without dragging a huge engine and editor stack around. The project is built on Defold’s normal workflow: Lua scripts, collections, game objects, collision objects, atlases and particle effects. **Blender** sits alongside it for creating, adjusting and polishing the visual side.
 
 ## Giving the coding tools access to the actual project
 
-For Riff Racers I set up a **Defold MCP server**, based on `Fulviuus/defold-mcp`, which I use together with tools such as **Claude Code and OpenAI Codex**.
+For Riff Racers I set up a **Defold MCP server**, based on `Fulviuus/defold-mcp`, which I use with tools such as **Claude Code and OpenAI Codex**. I also use **Blender through MCP**, which applies the same idea to the asset side.
 
-I also use **Blender through MCP**, which brings the same basic idea to the asset side of development.
-
-Through MCP, the coding tools can inspect and work with the game project and the Blender scene directly.
-
-On the Defold side, that means being able to inspect the game, work with project files, build it, run it and use Defold-specific information.
-
-On the Blender side, it means being able to work much closer to the actual 3D scene instead of treating Blender files as a black box.
+Through MCP, the coding tools can work with the game project and the Blender scene directly. On the Defold side they can inspect the game, work with project files, build it, run it and use Defold-specific information. On the Blender side they work with the actual 3D scene instead of treating Blender files as a black box.
 
 That changes what I can ask them to do. Instead of saying:
 
 > Here are some Lua files and some assets. Try to guess how everything fits together.
 
-the workflow becomes much closer to:
+I can say:
 
 > Here is the actual game and here is the actual scene. Look at what is there, understand it, change it, test it and see what happened.
 
-Being able to check the result in the running project makes the tools more useful to me.
+Being able to check the result in the running project is what makes the tools useful to me.
 
 ## Blender is part of the track-building process
 
-I return to Blender throughout development to revise assets as I test them in the game.
+I go back to Blender throughout development to revise assets as I test them in the game. If something on a track looks wrong, needs a cleaner shape or a better transition, I can adjust it in Blender and bring the result back into the game.
 
-If something on a track looks wrong, needs a cleaner shape, a better transition or simply does not fit the environment anymore, I can go back to Blender, adjust it and bring the result back into the game.
-
-This is especially useful while polishing the circuits.
-
-A shortcut might technically work but visually connect badly to the main road.
-
-A ramp might have the correct gameplay function while its geometry makes the transition look unnatural.
-
-A trackside object might look fine from one angle but terrible once you actually race past it at speed.
-
-Those are the kinds of things where being able to move between **Defold and Blender** quickly becomes really valuable.
-
-And having MCP available on both sides makes that workflow even more interesting.
+That matters most while polishing circuits. A shortcut might work but connect badly to the main road. A ramp might do its job while its geometry makes the transition look unnatural. A trackside object might look fine from one angle and wrong once you race past it at speed. With MCP on both sides, moving between **Defold and Blender** is quick enough that I actually do it.
 
 ## Where I use AI
 
-I’m a solo developer, so I use AI quite heavily during development. But I don’t really think of it as pressing a button and asking it to “make a game”.
+I’m a solo developer, so I use AI quite heavily during development. I don’t think of it as pressing a button and asking it to “make a game”. Most of the work is an iterative conversation between what I want the game to feel like and what is happening on screen.
 
-Most of the work is still an iterative conversation between what I want the game to feel like and what is actually happening on screen.
-
-For example, when working on a track I might notice that a shortcut feels artificial, a ramp begins too abruptly, an obstacle has no collision, the AI drivers are too predictable, or that the scenery simply feels dead.
-
-Then the next pass becomes very specific:
-
-make the shortcut flow naturally out of the road, fix the collision, adjust the geometry if necessary, give the background more movement, improve the racing line, test the AI again, drive several laps and see whether the result actually feels better.
+When I’m working on a track, I might notice that a shortcut feels artificial, a ramp begins too abruptly, an obstacle has no collision, the AI drivers are too predictable or the scenery feels dead. The next pass is then very specific: make the shortcut flow out of the road, fix the collision, adjust the geometry if necessary, give the background more movement, improve the racing line, test the AI again, drive several laps and see whether it feels better.
 
 Sometimes a change works immediately. Often I need to try again. Repeating that cycle takes up much of my time on Riff Racers.
 
 ## Building each track’s setting
 
-One thing I have been putting much more effort into recently is making every circuit feel like an actual location instead of a road placed on top of a background.
-
-That means looking at things such as:
+Recently I have put much more effort into making every circuit feel like a location instead of a road placed on a background. That means looking at:
 
 - how jumps and shortcuts connect to the main racing line
-- where hazards make sense instead of simply becoming annoying
+- where hazards make sense instead of simply being annoying
 - physical collision for barriers and trackside objects
-- pit lanes that feel like part of the circuit
+- pit lanes that belong to the circuit
 - animated elements and activity outside the track
-- spectators that actually read as spectators
-- surface transitions that look natural
-- geometry that feels like it belongs to the environment
+- spectators that read as spectators
+- surface transitions, and geometry that fits the environment
 - visual landmarks that make different parts of a circuit recognisable
 
-The goal is that you should eventually be able to look at a screenshot and immediately know which Riff Racers track you are looking at.
-
-And, more importantly, each one should drive differently as well.
+The goal is that you can look at a screenshot and know which Riff Racers track it shows. More importantly, each track should drive differently too.
 
 ## Testing is where most of the truth comes out
 
-One thing this project keeps reminding me of is that something can look completely reasonable in code — or perfectly fine in Blender — and still feel terrible once you drive through it.
+Something can look reasonable in code, or perfectly fine in Blender, and still feel terrible once you drive through it. So I try to run the game and test every change instead of treating a successful build or a nice-looking model as proof that something is finished.
 
-So the workflow has become increasingly focused on actually running the game and testing changes instead of treating a successful build or a nice-looking model as proof that something is finished.
+A ramp can work and still feel wrong. A shortcut can function perfectly and still look glued onto the track. A piece of geometry can look great in Blender and out of place once the camera moves past it during a race. An AI driver can follow every rule and still be boring to race against.
 
-A ramp can technically work but still feel wrong.
+That is why Riff Racers has so many small polish passes. Build. Run. Drive. Notice something weird. Change it. Sometimes jump back into Blender. Run it again. It is not glamorous, but it may be the most important part of the project.
 
-A shortcut can function perfectly and still look like somebody glued it onto the track five minutes ago.
+## One developer and a set of tools
 
-A piece of geometry can look great in Blender and still feel completely out of place once the camera moves past it during a race.
+In practice, Riff Racers is made by one developer with an unusual set of helpers. **Defold** is the foundation. **Blender** handles a large part of the 3D and asset work. **Claude Code and OpenAI Codex** help me work through code, systems, tooling and increasingly large polish passes. The **MCP integrations for Defold and Blender** let those tools work with the actual project instead of disconnected files.
 
-An AI driver can follow all the rules and still be boring to race against.
+I sit in the middle of it all, deciding what the game should be, rejecting what doesn’t work, keeping what does, and occasionally wondering why anyone thought another obstacle directly on the racing line was a good idea.
 
-That is why there are a lot of small polish passes in Riff Racers.
+The workflow is experimental, and I enjoy working this way. As Riff Racers gets closer to the next playable version, I’ll probably share more of this side of development, including some of the things that worked, some that did not, and how the tracks have changed along the way.
 
-Build. Run. Drive. Notice something weird. Change it. Sometimes jump back into Blender. Run it again.
-
-Not particularly glamorous, but probably one of the most important parts of the whole project.
-
-## A slightly strange little development team
-
-So in practice, Riff Racers is being made by one developer with a somewhat unusual collection of helpers.
-
-**Defold** is the foundation of the game.
-
-**Blender** handles an important part of the 3D and asset workflow.
-
-**Claude Code and OpenAI Codex** help me work through code, systems, tooling and increasingly large polish passes.
-
-And the **MCP integrations for Defold and Blender** allow those tools to work much closer to the actual project instead of only seeing disconnected files.
-
-Then I sit in the middle of all of it, deciding what the game should be, rejecting the things that don’t work, keeping the things that do, and occasionally wondering why someone decided that putting another obstacle directly in the racing line was a good idea.
-
-The workflow is experimental, and I enjoy working this way.
-
-And as Riff Racers gets closer to the next playable version, I’ll probably share more of this side of development as well — including some of the things that worked, some that absolutely did not, and how the tracks have changed along the way.
+— Daniel
