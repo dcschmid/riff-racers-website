@@ -23,13 +23,12 @@ const [lead, circuits, goal, studio, featuresIntro, scopeNote, audience] = await
   getCopy('alpha-scope-note'),
   getCopy('audience'),
 ]);
-const [features, worlds, releaseSentence, distributionNote, gamepad, artNote, change, worldsIntro] =
+const [features, worlds, releaseSentence, distributionNote, artNote, change, worldsIntro] =
   await Promise.all([
     getFeatures(),
     getWorlds(),
     expandText('{{release:alpha}}'),
     getCopy('distribution-note'),
-    getCopy('limit-gamepad'),
     getCopy('drivers-art-note'),
     getCopy('limit-change'),
     getCopy('worlds-intro'),
@@ -101,7 +100,6 @@ const stageLabel = { 'in-development': 'In development', planned: 'Planned' } as
       <ul class="plain">
         <li>{releaseSentence}</li>
         <li>{distributionNote}</li>
-        <li>{gamepad}</li>
         <li>{artNote}</li>
         <li>{change}</li>
       </ul>

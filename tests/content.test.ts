@@ -449,6 +449,21 @@ describe('the real content', () => {
     expect(items.some((i) => i.data.progress === 'done')).toBe(false);
   });
 
+  it('does not say that gamepad support is untested: the owner confirmed it on 2026-11-30', () => {
+    const text = JSON.stringify(
+      [
+        ...publicEntries(set, 'copy'),
+        ...publicEntries(set, 'features'),
+        ...publicEntries(set, 'faqs'),
+      ].map((e) => e.data),
+    );
+    expect(text).not.toMatch(
+      /not been tested on real controllers|controller hardware still needs/i,
+    );
+    const feature = publicEntries(set, 'features').find((f) => f.id === 'keyboard-gamepad');
+    expect(feature?.data.sources).toContain('owner-controller-confirmation');
+  });
+
   it('lists the planned focus of Beta (four areas) and the final demo (six), and none for the Alpha', () => {
     const focus = Object.fromEntries(
       publicEntries(set, 'roadmap').map((i) => [i.data.phase, i.data.focus]),

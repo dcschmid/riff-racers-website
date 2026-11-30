@@ -275,9 +275,9 @@ test.describe('game overview', () => {
     }
     await expect(main.getByRole('heading', { name: 'Limits of the Alpha' })).toBeVisible();
     await expect(main.getByText(STATUS).first()).toBeVisible();
-    await expect(
-      main.getByText('has not been tested on real controllers yet').first(),
-    ).toBeVisible();
+    // Gamepad support is confirmed (owner, 2026-11-30): it is a feature, not a limit.
+    await expect(main.getByText('has been confirmed to work')).toBeVisible();
+    await expect(main.getByText('not been tested on real controllers')).toHaveCount(0);
     await expect(
       main.getByText('Which of these features the Alpha will contain is not confirmed.'),
     ).toBeVisible();

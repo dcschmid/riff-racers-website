@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (38)
+## Sources (39)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,6 +39,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-alpha-progress` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said on 2026-11-29 that the Alpha is in progress. The owner hopes to finish it within about a week; that is a hope and not a confirmed date, so no date is published. |
 | `owner-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the logo, the itch.io banner and the Cathedral Circuit capture for public use on this website. |
 | `owner-capture-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said more captures may be used on the site, including captures of the tracks. Used: one capture per track from the BrimFrame devlog assets, unchanged. |
+| `owner-controller-confirmation` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner said on 2026-11-30 that gamepad (controller) support is in the game and confirmed. The game's README (2026-11-12) still says real controller hardware needs testing; the owner's statement is newer. Which controllers were used was not stated, so the site names none. |
 | `owner-devlog-migration` | verified | owner-statement | Owner messages, 2026-11-29 | n/a | 2026-11-29 | The owner decided to keep the eleven Riff Racers devlog posts in this repository, to take the click-to-load video embed from BrimFrame, and asked for the migration. This covers the posts, their images and the trailer links. |
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
 | `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
@@ -88,7 +89,6 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/kart-pairing` | Each driver has one fixed kart. Nobody can drive another driver's kart | `game-roster-doc`, `game-racers-registry` | - |
 | `copy/lead` | Riff Racers is a fast arcade racing game built around speed, heavy mus | `itch-page` | - |
 | `copy/limit-change` | Anything described here can still change before a release. | `project-brief`, `itch-page` | - |
-| `copy/limit-gamepad` | Gamepad support has not been tested on real controllers yet. | `game-readme` | - |
 | `copy/media-intro` | Screenshots, key art and the logo of Riff Racers. Each image names whe | `owner-approval`, `project-brief` | - |
 | `copy/press-built-with` | Defold and Blender | `itch-page` | - |
 | `copy/press-contact` | For press enquiries, use the contact details in {{link:brimframe-impri | `owner-a08-decisions` | - |
@@ -138,7 +138,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `features/difficulty-tiers` | Five difficulty tiers | `game-difficulty-doc` | - |
 | `features/full-field` | A full field | `game-difficulty-doc`, `game-racers-registry` | - |
 | `features/local-coop` | Two-player local co-op | `game-coop-doc`, `game-readme` | - |
-| `features/keyboard-gamepad` | Keyboard and gamepad | `game-readme`, `game-gameplay-doc` | - |
+| `features/keyboard-gamepad` | Keyboard and gamepad | `game-readme`, `game-gameplay-doc`, `owner-controller-confirmation` | - |
 | `releases/alpha` | Alpha | `project-brief`, `game-changelog`, `game-distribution-doc` | - |
 | `releases/beta` | Beta | `project-brief`, `game-changelog` | - |
 | `releases/final-demo` | Final demo | `project-brief`, `game-changelog` | - |
@@ -268,7 +268,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog/riff-racers-under-the-hood` | Under the Hood: How I’m Building Riff Racers | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 
-205 published entries.
+204 published entries.
 
 ## Assets that ship (105)
 
