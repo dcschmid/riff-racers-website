@@ -21,7 +21,7 @@ Every image the site ships has a `media` record with its source, licence and the
 | Valen Koa | `driver-valen-koa` | Percussion Kart | **not available** |
 | Imani Reed | `driver-imani-reed` | Neo Soul Kart | **not available** |
 
-## Images (105)
+## Images (110)
 
 | Id | Category | File | Shows | Pixels | Size | Licence | Approved | Press | Context | Sources | Used by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -130,6 +130,11 @@ Every image the site ships has a `media` record with its source, licence and the
 | `devlog-ui-sprint-riff-rewind-offer` | devlog | `devlog/2026-11-ui-sprint/riff-racers-ui-riff-rewind-offer.webp` | - | 1920 x 1080 | 180 KB | owner-supplied | owner, 2026-11-29, website | no | Game build 0.1.0-dev-b045062-2aa6a7458793, captured 2026-11-18. Race driven by the game’s AI. | `brimframe-devlog-assets`, `owner-devlog-migration` | page code |
 | `devlog-ui-sprint-handheld-track-select-1280x800` | devlog | `devlog/2026-11-ui-sprint/riff-racers-ui-handheld-track-select-1280x800.webp` | - | 1280 x 800 | 109 KB | owner-supplied | owner, 2026-11-29, website | no | Game build 0.1.0-dev-b045062-2aa6a7458793, captured 2026-11-18. 1280×800 (16:10), shown uncropped. | `brimframe-devlog-assets`, `owner-devlog-migration` | page code |
 | `devlog-ui-sprint-accessibility-options` | devlog | `devlog/2026-11-ui-sprint/riff-racers-ui-accessibility-options.webp` | - | 1920 x 1080 | 119 KB | owner-supplied | owner, 2026-11-29, website | no | Game build 0.1.0-dev-b045062-2aa6a7458793, captured 2026-11-18. | `brimframe-devlog-assets`, `owner-devlog-migration` | page code |
+| `devlog-first-alpha-iron-chorus-start-grid` | devlog | `devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-iron-chorus-start-grid.jpg` | - | 1920 x 1080 | 454 KB | owner-supplied | owner, 2026-12-01, website | no | Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded. | `owner-alpha-release`, `itch-alpha-download` | page code |
+| `devlog-first-alpha-track-select` | devlog | `devlog/2026-12-first-public-alpha/riff-racers-alpha-ui-track-select.jpg` | - | 1920 x 1080 | 256 KB | owner-supplied | owner, 2026-12-01, website | no | Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded. | `owner-alpha-release`, `itch-alpha-download` | page code |
+| `devlog-first-alpha-razorline-riot-jump` | devlog | `devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-razorline-riot-jump.jpg` | - | 1920 x 1080 | 306 KB | owner-supplied | owner, 2026-12-01, website | no | Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded. | `owner-alpha-release`, `itch-alpha-download` | page code |
+| `devlog-first-alpha-thunderforge-rain` | devlog | `devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-thunderforge-rain.jpg` | - | 1920 x 1080 | 267 KB | owner-supplied | owner, 2026-12-01, website | no | Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded. | `owner-alpha-release`, `itch-alpha-download` | page code |
+| `devlog-first-alpha-trailer-poster` | devlog | `devlog/2026-12-first-public-alpha/riff-racers-alpha-trailer-poster.jpg` | - | 1920 x 1080 | 242 KB | owner-supplied | owner, 2026-12-01, website | no | Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded. | `owner-alpha-release`, `itch-alpha-download` | page code |
 
 ## Press kit downloads (23)
 

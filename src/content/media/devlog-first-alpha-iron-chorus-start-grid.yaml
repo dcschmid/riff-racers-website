@@ -1,0 +1,16 @@
+publish: published
+order: 106
+kind: image
+category: devlog
+file: devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-iron-chorus-start-grid.jpg
+alt: >-
+  A kart racing game scene: twelve karts leave the starting grid on Iron Chorus in front of a stage with a Riff Racers sign.
+caption: 'Iron Chorus: the field leaves the grid under the Riff Racers stage.'
+credit: BrimFrame
+provenance: >-
+  Real capture of the Alpha, supplied by the owner in the Alpha announcement package for the devlog post
+  riff-racers-first-public-alpha (December 2026). Copied unchanged.
+context: 'Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-12-01', scope: website }
+sources: [owner-alpha-release, itch-alpha-download]

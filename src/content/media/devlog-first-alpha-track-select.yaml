@@ -1,0 +1,16 @@
+publish: published
+order: 107
+kind: image
+category: devlog
+file: devlog/2026-12-first-public-alpha/riff-racers-alpha-ui-track-select.jpg
+alt: >-
+  The track select screen with Iron Chorus selected and four locked tracks.
+caption: 'Track select: Iron Chorus is unlocked, the other four tracks are locked in a fresh profile.'
+credit: BrimFrame
+provenance: >-
+  Real capture of the Alpha, supplied by the owner in the Alpha announcement package for the devlog post
+  riff-racers-first-public-alpha (December 2026). Copied unchanged.
+context: 'Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-12-01', scope: website }
+sources: [owner-alpha-release, itch-alpha-download]

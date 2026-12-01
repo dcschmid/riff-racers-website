@@ -1,0 +1,16 @@
+publish: published
+order: 108
+kind: image
+category: devlog
+file: devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-razorline-riot-jump.jpg
+alt: >-
+  A kart approaches an orange ramp and gap on Razorline Riot.
+caption: 'Razorline Riot: a ramp over a gap.'
+credit: BrimFrame
+provenance: >-
+  Real capture of the Alpha, supplied by the owner in the Alpha announcement package for the devlog post
+  riff-racers-first-public-alpha (December 2026). Copied unchanged.
+context: 'Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-12-01', scope: website }
+sources: [owner-alpha-release, itch-alpha-download]

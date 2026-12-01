@@ -115,13 +115,13 @@ const POSTS = PUBLIC_PAGES.filter((p) => p.routeId === 'devlog-post');
 const VIDEO_HOSTS = /youtube|ytimg|googlevideo|google\.com|doubleclick/i;
 
 test.describe('devlog list', () => {
-  test('lists the eleven posts newest first, each with its image, a teaser and a page of its own here', async ({
+  test('lists the twelve posts newest first, each with its image, a teaser and a page of its own here', async ({
     page,
   }) => {
     const external = watchRequests(page);
     await page.goto('/devlog/');
     const rows = page.locator('main .posts li');
-    await expect(rows).toHaveCount(11);
+    await expect(rows).toHaveCount(12);
     const dates = await rows
       .locator('time')
       .evaluateAll((els) => els.map((el) => el.getAttribute('datetime') ?? ''));
@@ -129,7 +129,7 @@ test.describe('devlog list', () => {
     const hrefs = await rows
       .locator('a.title')
       .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-    expect(new Set(hrefs).size).toBe(11);
+    expect(new Set(hrefs).size).toBe(12);
     for (const href of hrefs) expect(href).toMatch(/^\/devlog\/riff-racers-[a-z0-9-]+\/$/);
     for (const row of await rows.all()) {
       await expect(row.locator('p')).not.toBeEmpty();
@@ -149,10 +149,10 @@ test.describe('devlog list', () => {
 });
 
 test.describe('devlog posts', () => {
-  test('there is one page for each of the eleven posts, with its own title and description', async ({
+  test('there is one page for each of the twelve posts, with its own title and description', async ({
     page,
   }) => {
-    expect(POSTS).toHaveLength(11);
+    expect(POSTS).toHaveLength(12);
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     for (const { path } of POSTS) {
@@ -181,8 +181,8 @@ test.describe('devlog posts', () => {
         '/devlog/',
       );
     }
-    expect(titles.size).toBe(11);
-    expect(descriptions.size).toBe(11);
+    expect(titles.size).toBe(12);
+    expect(descriptions.size).toBe(12);
   });
 
   test('every image has a description and a size, and loads', async ({ page }) => {
@@ -244,7 +244,7 @@ test.describe('devlog posts', () => {
     expect(links).toEqual([order[4], order[6]]);
     await page.goto(order[0] as string);
     await expect(nav.getByText('Newer post')).toHaveCount(0);
-    await page.goto(order[10] as string);
+    await page.goto(order[11] as string);
     await expect(nav.getByText('Older post')).toHaveCount(0);
   });
 

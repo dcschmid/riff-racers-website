@@ -1,0 +1,10 @@
+kind: owner-statement
+title: Owner statement that the first public Alpha is released
+location: Owner message with the Alpha announcement package, 2026-12-01
+checkedOn: 2026-12-01
+status: verified
+summary: >-
+  The owner said on 2026-12-01 that the Alpha demo (version 0.1.0-alpha.1) is released and supplied the announcement
+  package: the devlog text, 39 captures with captions and alt text, the cover and the trailer. This covers the
+  first-public-Alpha post, its images, the trailer, its wording about testing, known problems and feedback, and the
+  release of the Alpha for Windows and Linux on itch.io.

@@ -1,0 +1,16 @@
+publish: published
+order: 110
+kind: image
+category: devlog
+file: devlog/2026-12-first-public-alpha/riff-racers-alpha-trailer-poster.jpg
+alt: >-
+  A red kart in first place on a night-time bridge road at Cathedral Circuit, with flaming lanterns and a Gothic skyline.
+caption: 'Cathedral Circuit, lap one: the poster of the Alpha trailer.'
+credit: BrimFrame
+provenance: >-
+  Real capture of the Alpha, supplied by the owner (trailer/poster.jpg) for the devlog post
+  riff-racers-first-public-alpha (December 2026). Copied unchanged; only the encoder comment was removed. Shown before the trailer plays.
+context: 'Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-12-01', scope: website }
+sources: [owner-alpha-release, itch-alpha-download]

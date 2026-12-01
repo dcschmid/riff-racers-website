@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (39)
+## Sources (41)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -32,11 +32,13 @@ How to add or change content: [docs/content.md](content.md).
 | `game-tracks-registry` | verified | game-config | riff-racers: game/content/tracks.json | 2026-10-12 | 2026-11-29 | The five Metal World 1 tracks with their game ids and display names (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run), in registry order. |
 | `game-version-file` | verified | game-config | riff-racers: game/core/version.lua | 2026-11-06 | 2026-11-29 | GAME_VERSION is 0.1.0 and BUILD_CHANNEL is dev. This is a development build, not a release. |
 | `game-world-track-docs` | verified | game-doc | riff-racers: docs/worlds/iron-chorus.md, razorline-riot.md, cathedral-of-ash.md, machine-reign.md and frostfire-run.md | 2026-10-16 | 2026-11-29 | The named sections, hazards, jumps, shortcuts and pit lane of each Metal World 1 track, as the game's own track docs state them. Lengths, heights and lap times differ between these docs and the world doc, and the Iron Chorus doc still describes the earlier art direction, so no figures are used. |
+| `itch-alpha-download` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-12-01 | The page lists "downloadable game for Windows and Linux", with riff-racers-windows.zip (143 MB) and riff-racers-linux.zip (149 MB), both version 0.1.0-alpha.1. Its AI disclosure reads "AI Assisted: Code, Graphics, Sounds, Text" (updated by the owner on 2026-12-01). |
 | `itch-page` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-11-29 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers no download. The key-art banner on this site is the page's header image. |
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
 | `owner-a07-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Driver detail pages show the short biography only; the long biographies wait until the owner declares them canon. The twelve karts are listed with name and driver and no image until the owner supplies or approves renderings. |
 | `owner-a08-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Press downloads: the logo, the key art and the game screenshots, not the driver portraits. No video for now. The only press contact is the link to BrimFrame's imprint. |
 | `owner-alpha-progress` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said on 2026-11-29 that the Alpha is in progress. The owner hopes to finish it within about a week; that is a hope and not a confirmed date, so no date is published. |
+| `owner-alpha-release` | verified | owner-statement | Owner message with the Alpha announcement package, 2026-12-01 | n/a | 2026-12-01 | The owner said on 2026-12-01 that the Alpha demo (version 0.1.0-alpha.1) is released and supplied the announcement package: the devlog text, 39 captures with captions and alt text, the cover and the trailer. This covers the first-public-Alpha post, its images, the trailer, its wording about testing, known problems and feedback, and the release of the Alpha for Windows and Linux on itch.io. |
 | `owner-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the logo, the itch.io banner and the Cathedral Circuit capture for public use on this website. |
 | `owner-capture-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said more captures may be used on the site, including captures of the tracks. Used: one capture per track from the BrimFrame devlog assets, unchanged. |
 | `owner-controller-confirmation` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner said on 2026-11-30 that gamepad (controller) support is in the game and confirmed. The game's README (2026-11-12) still says real controller hardware needs testing; the owner's statement is newer. Which controllers were used was not stated, so the site names none. |
@@ -250,6 +252,11 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/devlog-ui-sprint-riff-rewind-offer` | devlog/2026-11-ui-sprint/riff-racers-ui-riff-rewind-offer.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `media/devlog-ui-sprint-handheld-track-select-1280x800` | devlog/2026-11-ui-sprint/riff-racers-ui-handheld-track-select-1280x800.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `media/devlog-ui-sprint-accessibility-options` | devlog/2026-11-ui-sprint/riff-racers-ui-accessibility-options.webp | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `media/devlog-first-alpha-iron-chorus-start-grid` | devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-iron-chorus-start-grid.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
+| `media/devlog-first-alpha-track-select` | devlog/2026-12-first-public-alpha/riff-racers-alpha-ui-track-select.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
+| `media/devlog-first-alpha-razorline-riot-jump` | devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-razorline-riot-jump.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
+| `media/devlog-first-alpha-thunderforge-rain` | devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-thunderforge-rain.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
+| `media/devlog-first-alpha-trailer-poster` | devlog/2026-12-first-public-alpha/riff-racers-alpha-trailer-poster.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
 | `faqs/what` | What is Riff Racers? | `itch-page` | - |
 | `faqs/who` | Who makes it? | `itch-page` | - |
 | `faqs/tech` | What is it made with? | `itch-page` | - |
@@ -257,6 +264,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
 | `faqs/steam` | Is it on Steam, or in the browser? | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 | `devlog/riff-racers-beyond-the-finish-line-championship-career` | Beyond the Finish Line – Building Championships and a Racing Career in Riff Racers | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-first-public-alpha` | The first public Alpha of Riff Racers | `owner-alpha-release`, `itch-alpha-download` | - |
 | `devlog/riff-racers-frostfire-run` | Riff Racers – Building Frostfire Run | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-into-the-cathedral` | Riff Racers Devlog: Into the Cathedral | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-iron-chorus-reworked` | Iron Chorus: From Demo Track to Real Circuit | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
@@ -268,9 +276,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog/riff-racers-under-the-hood` | Under the Hood: How I’m Building Riff Racers | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 
-204 published entries.
+210 published entries.
 
-## Assets that ship (105)
+## Assets that ship (110)
 
 | Media | File | Licence | Approval | Derived from | Sources |
 | --- | --- | --- | --- | --- | --- |
@@ -299,6 +307,11 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog-dynamic-weather-trailer-poster` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-trailer-poster.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-dynamic-weather-wet-drift` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-wet-drift.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-dynamic-weather-wet-road` | `src/assets/devlog/2026-10-dynamic-weather/dynamic-weather-wet-road.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-first-alpha-iron-chorus-start-grid` | `src/assets/devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-iron-chorus-start-grid.jpg` | owner-supplied | owner, 2026-12-01, website | - | `owner-alpha-release`, `itch-alpha-download` |
+| `devlog-first-alpha-razorline-riot-jump` | `src/assets/devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-razorline-riot-jump.jpg` | owner-supplied | owner, 2026-12-01, website | - | `owner-alpha-release`, `itch-alpha-download` |
+| `devlog-first-alpha-thunderforge-rain` | `src/assets/devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-thunderforge-rain.jpg` | owner-supplied | owner, 2026-12-01, website | - | `owner-alpha-release`, `itch-alpha-download` |
+| `devlog-first-alpha-track-select` | `src/assets/devlog/2026-12-first-public-alpha/riff-racers-alpha-ui-track-select.jpg` | owner-supplied | owner, 2026-12-01, website | - | `owner-alpha-release`, `itch-alpha-download` |
+| `devlog-first-alpha-trailer-poster` | `src/assets/devlog/2026-12-first-public-alpha/riff-racers-alpha-trailer-poster.jpg` | owner-supplied | owner, 2026-12-01, website | - | `owner-alpha-release`, `itch-alpha-download` |
 | `devlog-first-demo-driver-kart-wip` | `src/assets/devlog/2026-10-first-demo/riff-racers-devlog-driver-kart-wip.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-first-demo-gameplay-wip` | `src/assets/devlog/2026-10-first-demo/riff-racers-devlog-gameplay-wip.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-first-demo-track-wip` | `src/assets/devlog/2026-10-first-demo/riff-racers-devlog-track-wip.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |

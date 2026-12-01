@@ -499,20 +499,34 @@ describe('the real content', () => {
     expect(publicEntries(set, 'changelog')).toEqual([]);
   });
 
-  it('keeps the eleven devlog posts here, each with its text, lead image, sources and no outside address', () => {
-    const posts = publicEntries(set, 'devlog');
+  it('keeps the eleven moved devlog posts here, each with its text, lead image, sources and no outside address', () => {
+    const posts = publicEntries(set, 'devlog').filter((p) =>
+      p.data.sources.includes('owner-devlog-migration'),
+    );
     expect(posts).toHaveLength(11);
     expect(new Set(posts.map((p) => p.data.title)).size).toBe(11);
     for (const post of posts) {
       // The file name is the address and the slug the post had on the studio's site.
       expect(post.id, post.id).toMatch(/^riff-racers-[a-z0-9-]+$/);
       expect(post.data.body?.length ?? 0, post.id).toBeGreaterThan(1500);
-      expect(post.data.sources, post.id).toContain('owner-devlog-migration');
       expect(post.data.description.length, post.id).toBeGreaterThanOrEqual(50);
       expect(post.data.description.length, post.id).toBeLessThanOrEqual(160);
       expect(post.data.body, post.id).not.toMatch(/https?:\/\//);
       expect(Object.keys(post.data), post.id).not.toContain('url');
     }
+  });
+
+  it('adds the first public Alpha post with its own sources, trailer and verified links', () => {
+    const post = publicEntries(set, 'devlog').find(
+      (p) => p.id === 'riff-racers-first-public-alpha',
+    );
+    expect(post).toBeDefined();
+    expect(publicEntries(set, 'devlog')).toHaveLength(12);
+    expect(post?.data.sources).toEqual(['owner-alpha-release', 'itch-alpha-download']);
+    expect(post?.data.body?.length ?? 0).toBeGreaterThan(1500);
+    expect(post?.data.videos).toHaveLength(1);
+    // Links in the text are Markdown links; no address appears as bare text.
+    expect(post?.data.body).not.toMatch(/(?<!\]\()https?:\/\//);
   });
 
   it('shows every figure and poster of the posts as an approved image with alt text', () => {
@@ -540,10 +554,10 @@ describe('the real content', () => {
       }
   });
 
-  it('lists the six trailers once each, with a poster and the video title as published', () => {
+  it('lists the nine trailers once each, with a poster and the video title as published', () => {
     const videos = publicEntries(set, 'devlog').flatMap((p) => p.data.videos);
-    expect(videos).toHaveLength(8);
-    expect(new Set(videos.map((v) => v.id)).size).toBe(8);
+    expect(videos).toHaveLength(9);
+    expect(new Set(videos.map((v) => v.id)).size).toBe(9);
     for (const v of videos) expect(v.id).toMatch(/^[A-Za-z0-9_-]{11}$/);
   });
 
@@ -559,6 +573,7 @@ describe('the real content', () => {
         '/devlog/',
         ...[
           'riff-racers-beyond-the-finish-line-championship-career',
+          'riff-racers-first-public-alpha',
           'riff-racers-frostfire-run',
           'riff-racers-into-the-cathedral',
           'riff-racers-iron-chorus-reworked',

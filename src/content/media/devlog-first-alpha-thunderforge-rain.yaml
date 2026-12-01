@@ -1,0 +1,16 @@
+publish: published
+order: 109
+kind: image
+category: devlog
+file: devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-thunderforge-rain.jpg
+alt: >-
+  Karts race through rain on Thunderforge towards a yellow hazard marking.
+caption: 'Thunderforge in the rain: a hazard on the road.'
+credit: BrimFrame
+provenance: >-
+  Real capture of the Alpha, supplied by the owner in the Alpha announcement package for the devlog post
+  riff-racers-first-public-alpha (December 2026). Copied unchanged.
+context: 'Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded.'
+license: owner-supplied
+approval: { by: owner, 'on': '2026-12-01', scope: website }
+sources: [owner-alpha-release, itch-alpha-download]
