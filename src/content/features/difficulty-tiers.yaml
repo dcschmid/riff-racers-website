@@ -5,5 +5,6 @@ summary:
   Warm-Up, Opening Act, Headliner, Encore and Legendary Set set the length of a race, from three to eleven
   laps.
 stage: built
-availability: not-in-public-build
-sources: [game-difficulty-doc]
+availability: in-public-build
+release: alpha
+sources: [game-difficulty-doc, alpha-scope]

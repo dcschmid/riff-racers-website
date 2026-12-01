@@ -6,11 +6,11 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (41)
+## Sources (42)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
-| `alpha-scope` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No source says which features the Alpha will contain. Blocked until the owner confirms the Alpha scope; until then features are shown as part of the development build only. |
+| `alpha-scope` | verified | owner-statement | Owner message with the Alpha announcement package, 2026-12-01 | n/a | 2026-12-01 | The owner's announcement text for the Alpha (0.1.0-alpha.1) lists what it contains: the five tracks of the first metal world, the twelve drivers with their karts, single races, the World Championship and My Racing Career, five difficulty levels, pit stops, rain and snow, drift boosts, the Groove meter, Riff Rewind and local two-player co-op. |
 | `brimframe-devlog-assets` | verified | asset-record | brimframe: apps/brimframe/src/content/devlog/riff-racers-*.mdx and apps/brimframe/src/assets/devlog/ | 2026-11-18 | 2026-11-29 | The eleven published Riff Racers posts of the studio's devlog (11 October to 18 November 2026) with the images and trailer posters they use. Posts and images were copied unchanged except for the translation of the MDX components; the capture notes (README.md) in the image folders record how the captures were made, where they exist. |
 | `brimframe-devlog-feed` | verified | public-page | brimframe: https://brimframe.de/devlog/ and https://brimframe.de/rss.xml | n/a | 2026-11-29 | The studio's own devlog (HTTP 200) and its RSS feed (HTTP 200, eleven posts, all tagged riff-racers). Used as a release-gate comparison: a post that appears there but not here is reported by `pnpm run devlog:check`. |
 | `browser-build-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | A browser version is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
@@ -32,8 +32,9 @@ How to add or change content: [docs/content.md](content.md).
 | `game-tracks-registry` | verified | game-config | riff-racers: game/content/tracks.json | 2026-10-12 | 2026-11-29 | The five Metal World 1 tracks with their game ids and display names (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run), in registry order. |
 | `game-version-file` | verified | game-config | riff-racers: game/core/version.lua | 2026-11-06 | 2026-11-29 | GAME_VERSION is 0.1.0 and BUILD_CHANNEL is dev. This is a development build, not a release. |
 | `game-world-track-docs` | verified | game-doc | riff-racers: docs/worlds/iron-chorus.md, razorline-riot.md, cathedral-of-ash.md, machine-reign.md and frostfire-run.md | 2026-10-16 | 2026-11-29 | The named sections, hazards, jumps, shortcuts and pit lane of each Metal World 1 track, as the game's own track docs state them. Lengths, heights and lap times differ between these docs and the world doc, and the Iron Chorus doc still describes the earlier art direction, so no figures are used. |
+| `github-alpha-release` | verified | public-page | https://github.com/dcschmid/riff-racers/releases/tag/v0.1.0-alpha.1 | n/a | 2026-12-01 | The public release page "Riff Racers 0.1.0-alpha.1 - Public Alpha Demo", published on 2026-11-30 (20:58 UTC) and marked as a pre-release. It has the release notes (contents, what is new in this build, tested hardware, known issues, feedback, how AI was used) and the Windows and Linux 64-bit builds with their SHA-256 checksums. |
 | `itch-alpha-download` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-12-01 | The page lists "downloadable game for Windows and Linux", with riff-racers-windows.zip (143 MB) and riff-racers-linux.zip (149 MB), both version 0.1.0-alpha.1. Its AI disclosure reads "AI Assisted: Code, Graphics, Sounds, Text" (updated by the owner on 2026-12-01). |
-| `itch-page` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-11-29 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers no download. The key-art banner on this site is the page's header image. |
+| `itch-page` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-12-01 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It now offers the Alpha download (see itch-alpha-download). The key-art banner on this site is the page's header image. |
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
 | `owner-a07-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Driver detail pages show the short biography only; the long biographies wait until the owner declares them canon. The twelve karts are listed with name and driver and no image until the owner supplies or approves renderings. |
 | `owner-a08-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Press downloads: the logo, the key art and the game screenshots, not the driver portraits. No video for now. The only press contact is the link to BrimFrame's imprint. |
@@ -52,11 +53,10 @@ How to add or change content: [docs/content.md](content.md).
 | `release-dates` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No date for the Alpha, the Beta or the final demo is confirmed. Do not state or imply one. |
 | `steam-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Steam is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
 
-## Claims that must not be made (4)
+## Claims that must not be made (3)
 
 Blocked and planned sources. No published entry may cite them as evidence; only a `blockedBy` list may name a blocked source, to say a thing is still unconfirmed.
 
-- `alpha-scope` (blocked): No source says which features the Alpha will contain. Blocked until the owner confirms the Alpha scope; until then features are shown as part of the development build only.
 - `browser-build-availability` (blocked): A browser version is not confirmed. Do not state it as a platform or link it until the owner confirms it.
 - `release-dates` (blocked): No date for the Alpha, the Beta or the final demo is confirmed. Do not state or imply one.
 - `steam-availability` (blocked): Steam is not confirmed. Do not state it as a platform or link it until the owner confirms it.
@@ -65,9 +65,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 
 | Entry | Text or name | Sources | Relies on unconfirmed |
 | --- | --- | --- | --- |
-| `copy/alpha-driver-note` | Whether this driver is part of the Alpha is not confirmed. | `project-brief` | `alpha-scope` |
-| `copy/alpha-scope-note` | Which of these features the Alpha will contain is not confirmed. | `project-brief` | `alpha-scope` |
-| `copy/alpha-track-note` | Whether this track is part of the Alpha is not confirmed. | `project-brief` | `alpha-scope` |
+| `copy/alpha-driver-note` | The field of twelve in the Alpha uses all twelve drivers. | `alpha-scope`, `owner-alpha-release` | - |
+| `copy/alpha-scope-note` | All of these features are in the Alpha. | `alpha-scope`, `owner-alpha-release` | - |
+| `copy/alpha-track-note` | The World Championship in the Alpha runs across all five tracks. | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/audience` | If you like arcade racers that reward a clean line, this is for you. I | `game-coop-doc`, `itch-page` | - |
 | `copy/captures-note` | The captures are from earlier development builds. The look of the game | `devlog-captures-documented`, `devlog-captures-undocumented`, `game-art-style` | - |
 | `copy/changelog-intro` | Release notes appear here for every official release, with its version | `project-brief` | - |
@@ -77,10 +77,10 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/devlog-post-note` | This post shows the game on the day it was written. Plans in it may ha | `owner-devlog-migration`, `project-brief` | - |
 | `copy/distribution-note` | itch.io comes first. Steam and a browser version are not confirmed. | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
-| `copy/driver-status` | This driver is in the development version of the game. {{release:alpha | `game-racers-registry`, `game-roster-doc` | - |
+| `copy/driver-status` | This driver is in the Alpha. {{release:alpha}} | `game-racers-registry`, `game-roster-doc`, `alpha-scope` | - |
 | `copy/drivers-art-note` | The driver art is still a work in progress. | `owner-roster-approval` | - |
 | `copy/drivers-intro` | The field has exactly twelve drivers. Each one comes with a music styl | `game-roster`, `owner-driver-profiles` | - |
-| `copy/features-intro` | These features are built in the development version of the game. {{rel | `game-readme`, `game-gameplay-doc`, `game-difficulty-doc`, `game-coop-doc` | - |
+| `copy/features-intro` | These features are built in the game. {{release:alpha}} | `game-readme`, `game-gameplay-doc`, `game-difficulty-doc`, `game-coop-doc`, `alpha-scope` | - |
 | `copy/footer-note` | A solo project under BrimFrame. | `itch-page` | - |
 | `copy/goal` | The aim is races that are easy to understand, hard to master and good  | `itch-page` | - |
 | `copy/hero-lead` | Races that are easy to understand and hard to master, on tracks that e | `itch-page` | - |
@@ -98,7 +98,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/press-usage` | Please credit BrimFrame. The screenshots are from development builds a | `owner-a08-decisions` | - |
 | `copy/roadmap-intro` | The milestones ahead are targets, not promises. | `project-brief` | - |
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
-| `copy/track-status` | This track is in the development version of the game. {{release:alpha} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme` | - |
+| `copy/track-status` | This track is in the Alpha. {{release:alpha}} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme`, `alpha-scope` | - |
 | `copy/updates-changelog` | The changelog lists what an official release contains. | `project-brief` | - |
 | `copy/updates-devlog` | The devlog tells how the game is made, one post at a time. | `owner-devlog-migration` | - |
 | `copy/updates-roadmap` | The roadmap shows what is planned. Milestones are targets, not promise | `project-brief` | - |
@@ -134,17 +134,17 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `karts/lofi-kart` | Lo-fi Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
 | `karts/percussion-kart` | Percussion Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
 | `karts/neo-soul-kart` | Neo Soul Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `features/drift-boost` | Drift boost | `game-gameplay-doc`, `game-readme` | - |
-| `features/boost-pads-ramps` | Boost pads, ramps and shortcuts | `game-gameplay-doc`, `game-readme` | - |
-| `features/groove-amplify` | Groove and Amplify | `game-gameplay-doc`, `game-readme` | - |
-| `features/difficulty-tiers` | Five difficulty tiers | `game-difficulty-doc` | - |
-| `features/full-field` | A full field | `game-difficulty-doc`, `game-racers-registry` | - |
-| `features/local-coop` | Two-player local co-op | `game-coop-doc`, `game-readme` | - |
-| `features/keyboard-gamepad` | Keyboard and gamepad | `game-readme`, `game-gameplay-doc`, `owner-controller-confirmation` | - |
-| `releases/alpha` | Alpha | `project-brief`, `game-changelog`, `game-distribution-doc` | - |
+| `features/drift-boost` | Drift boost | `game-gameplay-doc`, `game-readme`, `alpha-scope` | - |
+| `features/boost-pads-ramps` | Boost pads, ramps and shortcuts | `game-gameplay-doc`, `game-readme`, `alpha-scope` | - |
+| `features/groove-amplify` | Groove and Amplify | `game-gameplay-doc`, `game-readme`, `alpha-scope` | - |
+| `features/difficulty-tiers` | Five difficulty tiers | `game-difficulty-doc`, `alpha-scope` | - |
+| `features/full-field` | A full field | `game-difficulty-doc`, `game-racers-registry`, `alpha-scope` | - |
+| `features/local-coop` | Two-player local co-op | `game-coop-doc`, `game-readme`, `alpha-scope` | - |
+| `features/keyboard-gamepad` | Keyboard and gamepad | `game-readme`, `game-gameplay-doc`, `owner-controller-confirmation`, `alpha-scope` | - |
+| `releases/alpha` | Alpha | `project-brief`, `game-changelog`, `game-distribution-doc`, `owner-alpha-release`, `itch-alpha-download`, `github-alpha-release` | - |
 | `releases/beta` | Beta | `project-brief`, `game-changelog` | - |
 | `releases/final-demo` | Final demo | `project-brief`, `game-changelog` | - |
-| `roadmap/alpha` | alpha | `project-brief`, `owner-alpha-progress` | - |
+| `roadmap/alpha` | alpha | `project-brief`, `owner-alpha-progress`, `owner-alpha-release`, `itch-alpha-download`, `github-alpha-release` | - |
 | `roadmap/beta` | beta | `project-brief`, `owner-roadmap-plan` | - |
 | `roadmap/final-demo` | demo | `project-brief`, `owner-roadmap-plan` | - |
 | `media/key-art-banner` | brand/riff-racers-itch-banner.png | `itch-page`, `owner-approval` | - |
@@ -275,8 +275,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog/riff-racers-thunderforge` | Thunderforge – When a Track Starts to Feel Like a Place | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-under-the-hood` | Under the Hood: How I’m Building Riff Racers | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `changelog/v0-1-0-alpha-1` | v0-1-0-alpha-1 | `github-alpha-release`, `owner-alpha-release`, `itch-alpha-download` | - |
 
-210 published entries.
+211 published entries.
 
 ## Assets that ship (110)
 
@@ -397,7 +398,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 
 | Release | Phase | State | Version | Date | Platforms | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| `alpha` | alpha | upcoming | - | none | none | - |
+| `alpha` | alpha | available | 0.1.0-alpha.1 | 2026-11-30 | windows/itch-io (available), linux/itch-io (available) | `itch-alpha-download`, `github-alpha-release` |
 | `beta` | beta | upcoming | - | none | none | - |
 | `final-demo` | demo | upcoming | - | none | none | - |
 

@@ -5,5 +5,6 @@ summary:
   Hold drift while steering to charge it, then release to turn the charge into a timed boost. A quick tap
   grants nothing.
 stage: built
-availability: not-in-public-build
-sources: [game-gameplay-doc, game-readme]
+availability: in-public-build
+release: alpha
+sources: [game-gameplay-doc, game-readme, alpha-scope]

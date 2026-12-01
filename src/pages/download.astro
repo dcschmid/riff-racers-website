@@ -18,6 +18,8 @@ const [itchFirst, follow] = await Promise.all([getCopy('itch-first'), getCopy('d
 
 // Platform status comes from the release record: a platform without a record is "not confirmed".
 const platforms = [
+  { name: 'Windows', match: (p: { platform: string }) => p.platform === 'windows' },
+  { name: 'Linux', match: (p: { platform: string }) => p.platform === 'linux' },
   { name: 'Steam', match: (p: { distribution: string }) => p.distribution === 'steam' },
   { name: 'In the browser', match: (p: { platform: string }) => p.platform === 'web' },
 ].map(({ name, match }) => {

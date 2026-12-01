@@ -42,7 +42,7 @@ export const EXTERNAL_LINKS = [
     group: 'follow',
     url: 'https://brimframe.itch.io/riff-racers',
     status: 'verified',
-    note: 'URL supplied by the project owner; page fetched on 2026-11-29 (HTTP 200).',
+    note: 'URL supplied by the project owner; page fetched on 2026-11-29 (HTTP 200) and again on 2026-12-01, when it offered the Alpha download.',
   },
   {
     id: 'brimframe-studio',

@@ -183,7 +183,7 @@ test.describe('press kit', () => {
     await page.goto('/press-kit/');
     const main = page.locator('main');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Press kit');
-    await expect(main.getByText('The Alpha is not available yet.').first()).toBeVisible();
+    await expect(main.getByText('The Alpha is available on itch.io.').first()).toBeVisible();
     await expect(main.getByText('Steam and a browser version are not confirmed.')).toBeVisible();
     await expect(main.getByText('Arcade racing game', { exact: true })).toBeVisible();
     // The only contact is a link to the studio's imprint: no address, no form, no phone.

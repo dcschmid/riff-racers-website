@@ -83,7 +83,6 @@ describe('the real content', () => {
   it('keeps the unverified claims in the register as blocked, never published', () => {
     const blocked = set.sources.filter((s) => s.data.status === 'blocked').map((s) => s.id);
     expect(blocked.sort()).toEqual([
-      'alpha-scope',
       'browser-build-availability',
       'release-dates',
       'steam-availability',
@@ -343,7 +342,7 @@ describe('the real content', () => {
     expect(pages('draft')).not.toContain('/drivers/thirteenth/');
   });
 
-  it('lists only features of the development build, none of them in a public build', () => {
+  it('lists the seven built features, each in the Alpha, the one public release', () => {
     const features = publicEntries(set, 'features');
     expect(features.map((f) => f.id)).toEqual([
       'drift-boost',
@@ -355,9 +354,10 @@ describe('the real content', () => {
       'keyboard-gamepad',
     ]);
     for (const f of features) {
-      expect(f.data.availability, f.id).toBe('not-in-public-build');
-      expect(f.data.release, f.id).toBeUndefined();
-      expect(f.data.stage, f.id).not.toBe('planned');
+      expect(f.data.availability, f.id).toBe('in-public-build');
+      expect(f.data.release, f.id).toBe('alpha');
+      expect(f.data.stage, f.id).toBe('built');
+      expect(f.data.sources, f.id).toContain('alpha-scope');
       // Every feature is traced to a game source, never only to the brief or the owner's wording.
       expect(
         f.data.sources.some((id) => id.startsWith('game-')),
@@ -377,10 +377,23 @@ describe('the real content', () => {
     );
   });
 
-  it('shows no available build while the game itself says nothing has been released', () => {
-    expect(isPhaseAvailable(set, 'alpha')).toBe(false);
-    expect(set.releases.every((r) => r.data.state === 'upcoming')).toBe(true);
-    for (const r of set.releases) expect(r.data.releaseDate, r.id).toBeNull();
+  it('shows only the Alpha as available, with its version, date and itch.io links; Beta and the final demo are upcoming', () => {
+    expect(isPhaseAvailable(set, 'alpha')).toBe(true);
+    expect(isPhaseAvailable(set, 'beta')).toBe(false);
+    expect(isPhaseAvailable(set, 'demo')).toBe(false);
+    const alpha = set.releases.find((r) => r.id === 'alpha')!;
+    expect(alpha.data.state).toBe('available');
+    expect(alpha.data.version).toBe('0.1.0-alpha.1');
+    expect(alpha.data.releaseDate).toBe('2026-11-30');
+    expect(alpha.data.dateSource).toBe('github-alpha-release');
+    expect(
+      alpha.data.platforms.map((p) => `${p.platform}/${p.distribution}/${p.availability}`),
+    ).toEqual(['windows/itch-io/available', 'linux/itch-io/available']);
+    for (const r of set.releases.filter((r) => r.id !== 'alpha')) {
+      expect(r.data.state, r.id).toBe('upcoming');
+      expect(r.data.releaseDate, r.id).toBeNull();
+    }
+    // No future date is promised for any step.
     for (const r of set.roadmap) expect(r.data.targetDate, r.id).toBeNull();
   });
 
@@ -431,22 +444,24 @@ describe('the real content', () => {
     }
   });
 
-  it('shows the Alpha as in progress and Beta and the final demo as planned, with no date and no sprint number', () => {
+  it('shows the Alpha as done and Beta and the final demo as planned, with no date and no sprint number', () => {
     const items = publicEntries(set, 'roadmap');
     expect(items.map((i) => [i.data.phase, i.data.progress])).toEqual([
-      ['alpha', 'in-progress'],
+      ['alpha', 'done'],
       ['beta', 'planned'],
       ['demo', 'planned'],
     ]);
     for (const item of items) {
-      // The owner hopes to finish the Alpha soon, which is a hope and not a confirmed date: no date is recorded.
+      // No future date is confirmed for any step: a hope is not a date.
       expect(item.data.targetDate, item.id).toBeNull();
       expect(item.data, item.id).not.toHaveProperty('targetSprint');
       expect(item.data.sources, item.id).toContain('project-brief');
     }
-    // "In progress" rests on the owner's statement; nothing is done, so nothing is shown as shipped.
-    expect(items[0]!.data.sources).toContain('owner-alpha-progress');
-    expect(items.some((i) => i.data.progress === 'done')).toBe(false);
+    // "Done" rests on the owner's statement of the release and the download on itch.io; only the Alpha is done.
+    expect(items[0]!.data.sources).toContain('owner-alpha-release');
+    expect(items.filter((i) => i.data.progress === 'done').map((i) => i.data.phase)).toEqual([
+      'alpha',
+    ]);
   });
 
   it('does not say that gamepad support is untested: the owner confirmed it on 2026-11-30', () => {
@@ -490,13 +505,12 @@ describe('the real content', () => {
     expect(text).not.toMatch(/sprint\s*#?\d|\d+(st|nd|rd|th)?\s+sprint/i);
   });
 
-  it('publishes no release notes while no release can be obtained, and no plan as a release note', () => {
-    expect(
-      isPhaseAvailable(set, 'alpha') ||
-        isPhaseAvailable(set, 'beta') ||
-        isPhaseAvailable(set, 'demo'),
-    ).toBe(false);
-    expect(publicEntries(set, 'changelog')).toEqual([]);
+  it('publishes release notes only for the Alpha, the one release that can be obtained', () => {
+    const notes = publicEntries(set, 'changelog');
+    expect(notes.map((n) => [n.id, n.data.release, n.data.version, n.data.date])).toEqual([
+      ['v0-1-0-alpha-1', 'alpha', '0.1.0-alpha.1', '2026-11-30'],
+    ]);
+    expect(notes[0]!.data.knownIssues.length).toBeGreaterThan(0);
   });
 
   it('keeps the eleven moved devlog posts here, each with its text, lead image, sources and no outside address', () => {

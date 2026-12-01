@@ -1,6 +1,27 @@
-state: upcoming
+state: available
 order: 1
 phase: alpha
 title: Alpha
-summary: The first milestone. Distribution starts on itch.io, once a build exists.
-sources: [project-brief, game-changelog, game-distribution-doc]
+summary: The first public Alpha, a free early build for Windows and Linux on itch.io.
+version: 0.1.0-alpha.1
+releaseDate: '2026-11-30'
+dateSource: github-alpha-release
+platforms:
+  - platform: windows
+    distribution: itch-io
+    availability: available
+    link: itch-io
+  - platform: linux
+    distribution: itch-io
+    availability: available
+    link: itch-io
+evidence: [itch-alpha-download, github-alpha-release]
+sources:
+  [
+    project-brief,
+    game-changelog,
+    game-distribution-doc,
+    owner-alpha-release,
+    itch-alpha-download,
+    github-alpha-release,
+  ]

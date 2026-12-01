@@ -1,8 +1,9 @@
-kind: project-brief
-title: Feature scope of the Alpha
-location: Work package brief (owner), 2026-11-29
-checkedOn: '2026-11-29'
-status: blocked
+kind: owner-statement
+title: Contents of the first public Alpha
+location: Owner message with the Alpha announcement package, 2026-12-01
+checkedOn: '2026-12-01'
+status: verified
 summary: >-
-  No source says which features the Alpha will contain. Blocked until the owner confirms the Alpha scope; until
-  then features are shown as part of the development build only.
+  The owner's announcement text for the Alpha (0.1.0-alpha.1) lists what it contains: the five tracks of the first
+  metal world, the twelve drivers with their karts, single races, the World Championship and My Racing Career, five
+  difficulty levels, pit stops, rain and snow, drift boosts, the Groove meter, Riff Rewind and local two-player co-op.

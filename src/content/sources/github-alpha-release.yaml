@@ -1,0 +1,9 @@
+kind: public-page
+title: GitHub release v0.1.0-alpha.1 of Riff Racers
+location: https://github.com/dcschmid/riff-racers/releases/tag/v0.1.0-alpha.1
+checkedOn: 2026-12-01
+status: verified
+summary: >-
+  The public release page "Riff Racers 0.1.0-alpha.1 - Public Alpha Demo", published on 2026-11-30 (20:58 UTC) and
+  marked as a pre-release. It has the release notes (contents, what is new in this build, tested hardware, known
+  issues, feedback, how AI was used) and the Windows and Linux 64-bit builds with their SHA-256 checksums.

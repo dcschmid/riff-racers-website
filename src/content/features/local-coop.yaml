@@ -5,5 +5,6 @@ summary:
   'Two players race in the same race on the same machine. Co-op is local only: online multiplayer is not
   part of the game.'
 stage: built
-availability: not-in-public-build
-sources: [game-coop-doc, game-readme]
+availability: in-public-build
+release: alpha
+sources: [game-coop-doc, game-readme, alpha-scope]

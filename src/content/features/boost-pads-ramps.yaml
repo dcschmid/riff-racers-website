@@ -5,5 +5,6 @@ summary:
   Boost pads speed you up and ramps launch your kart. Optional shortcut corridors on Iron Chorus pay off
   only if you drive them cleanly.
 stage: built
-availability: not-in-public-build
-sources: [game-gameplay-doc, game-readme]
+availability: in-public-build
+release: alpha
+sources: [game-gameplay-doc, game-readme, alpha-scope]

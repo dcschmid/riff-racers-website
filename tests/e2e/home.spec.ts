@@ -10,7 +10,7 @@ const SCREENS = [
   { name: 'desktop 1440x900', width: 1440, height: 900 },
 ] as const;
 
-const STATUS = 'The Alpha is not available yet. No release date is confirmed.';
+const STATUS = 'The Alpha is available on itch.io.';
 
 /** The element is inside the first screen: it starts and ends above the fold. */
 async function expectInFirstScreen(page: Page, selector: string, height: number) {
@@ -59,16 +59,19 @@ test.describe('start page, first screen', () => {
 });
 
 test.describe('start page, status-aware action', () => {
-  test('presents the prelaunch state and never a live download', async ({ page }) => {
+  test('presents the available Alpha with a link to the download page, never to a file', async ({
+    page,
+  }) => {
     await page.goto('/');
     const primary = page.locator('[data-cta="primary"]');
-    await expect(primary).toHaveText(/Alpha status/i);
-    await expect(primary).toHaveAttribute('data-cta-state', 'not-available');
+    await expect(primary).toHaveText(/Play Alpha/i);
+    await expect(primary).toHaveAttribute('data-cta-state', 'available');
+    await expect(primary).toHaveAttribute('href', '/download/');
     for (const path of ['/', '/game/']) {
       await page.goto(path);
       const body = (await page.locator('main').innerText()).toLowerCase();
-      expect(body, path).not.toMatch(/play alpha|download now|play now|available now|get it now/);
-      // No link promises a file or a playable build: no archive or installer target, no "Play" action.
+      expect(body, path).not.toMatch(/download now|play now|available now|get it now/);
+      // The site never links to a file: the download is on itch.io.
       const hrefs = await page
         .locator('a[href]')
         .evaluateAll((els) =>
@@ -78,7 +81,6 @@ test.describe('start page, status-aware action', () => {
         hrefs.filter((href) => /\.(zip|exe|dmg|appimage|deb|rpm|tar\.gz)(\?|$)/i.test(href)),
         path,
       ).toEqual([]);
-      await expect(page.getByRole('link', { name: /^play\b/i })).toHaveCount(0);
     }
   });
 });
@@ -278,9 +280,7 @@ test.describe('game overview', () => {
     // Gamepad support is confirmed (owner, 2026-11-30): it is a feature, not a limit.
     await expect(main.getByText('has been confirmed to work')).toBeVisible();
     await expect(main.getByText('not been tested on real controllers')).toHaveCount(0);
-    await expect(
-      main.getByText('Which of these features the Alpha will contain is not confirmed.'),
-    ).toBeVisible();
+    await expect(main.getByText('All of these features are in the Alpha.')).toBeVisible();
     for (const href of ['/faq/', '/download/', '/roadmap/']) {
       await expect(main.locator(`a[href="${href}"]`).first(), href).toBeAttached();
     }
@@ -341,10 +341,11 @@ test.describe('music worlds and track pages', () => {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(track.name);
       await expect(page.getByText(`Difficulty ${track.difficulty} of 5`)).toBeVisible();
       await expect(page.getByText(track.group, { exact: true }).first()).toBeVisible();
-      // The status is honest: development build only, Alpha not available, Alpha membership unconfirmed.
-      await expect(page.getByText('The Alpha is not available yet.')).toBeVisible();
+      // The status is honest: the track is in the Alpha, which is available on itch.io.
+      await expect(page.getByText('This track is in the Alpha.')).toBeVisible();
+      await expect(page.getByText('The Alpha is available on itch.io.')).toBeVisible();
       await expect(
-        page.getByText('Whether this track is part of the Alpha is not confirmed.'),
+        page.getByText('The World Championship in the Alpha runs across all five tracks.'),
       ).toBeVisible();
       // One lead capture (eager) and three described captures (lazy), each with credit.
       const images = page.locator('main img');
@@ -465,10 +466,11 @@ test.describe('driver directory and driver pages', () => {
       // No kart image exists yet, and the page says so instead of showing a stand-in.
       await expect(page.getByText('Kart image not available')).toBeVisible();
       await expect(page.locator('main img')).toHaveCount(1);
-      // Status: development build only, Alpha not available, Alpha membership not confirmed.
-      await expect(page.getByText('The Alpha is not available yet.')).toBeVisible();
+      // Status: the driver is in the Alpha, which is available on itch.io.
+      await expect(page.getByText('This driver is in the Alpha.')).toBeVisible();
+      await expect(page.getByText('The Alpha is available on itch.io.')).toBeVisible();
       await expect(
-        page.getByText('Whether this driver is part of the Alpha is not confirmed.'),
+        page.getByText('The field of twelve in the Alpha uses all twelve drivers.'),
       ).toBeVisible();
       await expect(page.getByText('The driver art is still a work in progress.')).toBeVisible();
     });

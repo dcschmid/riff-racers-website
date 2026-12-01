@@ -1,4 +1,3 @@
 publish: published
-text: Whether this track is part of the Alpha is not confirmed.
-sources: [project-brief]
-blockedBy: [alpha-scope]
+text: The World Championship in the Alpha runs across all five tracks.
+sources: [alpha-scope, owner-alpha-release]

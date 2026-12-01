@@ -22,7 +22,7 @@ const [items, releases, changelog, intro] = await Promise.all([
 const releaseById = new Map(releases.map((r) => [r.id, r]));
 const datesConfirmed = items.some((item) => item.data.targetDate !== null);
 
-// The state is a word and a shape, never only a colour. "Planned" and "in progress" both say "not released".
+// The state is a word and a shape, never only a colour. "Planned" and "in progress" both say "not released"; only a step whose release is available says "Released".
 const PROGRESS = {
   planned: { status: 'planned', label: 'Planned, not released' },
   'in-progress': { status: 'planned', label: 'In progress, not released' },
@@ -39,7 +39,7 @@ const PROGRESS = {
     <p class="lead">{intro}</p>
     {!datesConfirmed && (
       <p>
-        <StatusLabel status="planned">No release dates confirmed</StatusLabel>
+        <StatusLabel status="planned">No dates confirmed for the next steps</StatusLabel>
       </p>
     )}
   </div>
@@ -69,7 +69,9 @@ const PROGRESS = {
             <li>
               {item.data.targetDate
                 ? `Target date: ${formatDate(item.data.targetDate)}.`
-                : 'Release date: not confirmed.'}
+                : release.data.state === 'available' && release.data.releaseDate
+                  ? `Released on ${formatDate(release.data.releaseDate)}.`
+                  : 'Release date: not confirmed.'}
             </li>
             {notes && (
               <li>

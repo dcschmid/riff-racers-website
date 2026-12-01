@@ -16,27 +16,28 @@ function watchRequests(page: Page) {
 }
 
 test.describe('roadmap', () => {
-  test('shows the Alpha as in progress, Beta and the final demo as planned, none released, with no date and no sprint number', async ({
+  test('shows the Alpha as released, Beta and the final demo as planned, with no future date and no sprint number', async ({
     page,
   }) => {
     await page.goto('/roadmap/');
     const steps = page.locator('main section[aria-labelledby^="feature-step"]');
     await expect(steps).toHaveCount(3);
     const expected = [
-      ['Alpha', 'In progress, not released'],
-      ['Beta', 'Planned, not released'],
-      ['Final demo', 'Planned, not released'],
+      ['Alpha', 'Released', 'Released on 30 November 2026.'],
+      ['Beta', 'Planned, not released', 'Release date: not confirmed.'],
+      ['Final demo', 'Planned, not released', 'Release date: not confirmed.'],
     ] as const;
-    for (const [i, [title, state]] of expected.entries()) {
+    for (const [i, [title, state, date]] of expected.entries()) {
       const step = steps.nth(i);
       await expect(step.getByRole('heading', { level: 2, name: title })).toBeVisible();
-      await expect(step.getByText(state)).toBeVisible();
-      await expect(step.getByText('Release date: not confirmed.')).toBeVisible();
+      await expect(step.getByText(state, { exact: true })).toBeVisible();
+      await expect(step.getByText(date)).toBeVisible();
     }
-    await expect(page.getByText('No release dates confirmed')).toBeVisible();
-    // Nothing is shown as shipped: no "Released" label and no link to release notes.
-    await expect(page.getByText('Released', { exact: true })).toHaveCount(0);
-    await expect(page.locator('main a[href^="/changelog/#"]')).toHaveCount(0);
+    await expect(page.getByText('No dates confirmed for the next steps')).toBeVisible();
+    // Only the Alpha is shown as shipped, and its release notes are linked.
+    await expect(page.getByText('Released', { exact: true })).toHaveCount(1);
+    await expect(page.locator('main a[href^="/changelog/#"]')).toHaveCount(1);
+    await expect(page.locator('main a[href="/changelog/#v0-1-0-alpha-1"]')).toBeVisible();
     // The hope of finishing soon is not a date, and the pages do not number sprints.
     for (const path of ['/roadmap/', '/', '/game/', '/download/', '/changelog/']) {
       await page.goto(path);
@@ -82,28 +83,25 @@ test.describe('roadmap', () => {
 });
 
 test.describe('changelog', () => {
-  test('has no release notes while no release can be obtained, and says where to look instead', async ({
+  test('has the release notes of the Alpha, with its known issues, and no sprint plan', async ({
     page,
   }) => {
     await page.goto('/changelog/');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Changelog');
+    await expect(page.getByRole('heading', { level: 2, name: 'No release notes yet' })).toHaveCount(
+      0,
+    );
+    const entry = page.locator('section[aria-labelledby="v0-1-0-alpha-1"]');
+    await expect(entry).toBeVisible();
     await expect(
-      page.getByRole('heading', { level: 2, name: 'No release notes yet' }),
+      page.getByRole('heading', { level: 2, name: 'Version 0.1.0-alpha.1' }),
     ).toBeVisible();
-    await expect(page.getByText('No release yet')).toBeVisible();
-    await expect(
-      page.getByText('The Alpha is not available yet. No release date is confirmed.'),
-    ).toBeVisible();
-    // No invented entry: no version heading, no article, no list of notes.
-    await expect(page.getByRole('heading', { name: /^Version / })).toHaveCount(0);
-    await expect(page.locator('main article, main h3')).toHaveCount(0);
+    await expect(page.getByText('30 November 2026')).toBeVisible();
+    for (const title of ['Added', 'Changed', 'Fixed', 'Known issues'])
+      await expect(entry.getByRole('heading', { level: 3, name: title })).toBeVisible();
+    // Exactly one version is listed: the Alpha. Beta and the final demo have no notes.
+    await expect(page.getByRole('heading', { name: /^Version / })).toHaveCount(1);
     const main = page.locator('main');
-    await expect(
-      main.getByText(
-        'the roadmap shows what is planned and the devlog tells how the game is made',
-        { exact: false },
-      ),
-    ).toBeVisible();
     // No sprint plan dressed up as release notes.
     expect((await main.innerText()).toLowerCase()).not.toMatch(/sprint|package \d|work package/);
   });

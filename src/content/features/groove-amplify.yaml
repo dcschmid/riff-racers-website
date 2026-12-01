@@ -5,5 +5,6 @@ summary:
   Drifts, ramp landings and clean shortcuts fill the Groove meter. Spend it on Amplify for a short extra
   boost.
 stage: built
-availability: not-in-public-build
-sources: [game-gameplay-doc, game-readme]
+availability: in-public-build
+release: alpha
+sources: [game-gameplay-doc, game-readme, alpha-scope]

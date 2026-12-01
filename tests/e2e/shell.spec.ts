@@ -29,7 +29,7 @@ test.describe('desktop navigation', () => {
     const nav = page.getByRole('navigation', { name: 'Main' });
     for (const r of getPrimaryNav())
       await expect(nav.getByRole('link', { name: r.label, exact: true })).toBeVisible();
-    await expect(nav.getByRole('link', { name: 'Alpha status' })).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Play Alpha' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
   });
 
@@ -70,7 +70,7 @@ test.describe('desktop navigation', () => {
     expect(seen.slice(2, 2 + getPrimaryNav().length).map((s) => s.split(':')[1])).toEqual(
       getPrimaryNav().map((r) => r.label),
     );
-    expect(seen[2 + getPrimaryNav().length]).toContain('Alpha status');
+    expect(seen[2 + getPrimaryNav().length]).toContain('Play Alpha');
   });
 
   test('every nav link shows a visible 3px focus ring', async ({ page }) => {
@@ -140,7 +140,7 @@ test.describe('mobile menu', () => {
         page.locator('#site-menu').getByRole('link', { name: r.label, exact: true }),
       ).toBeVisible();
     await expect(
-      page.locator('#site-menu').getByRole('link', { name: 'Alpha status' }),
+      page.locator('#site-menu').getByRole('link', { name: 'Play Alpha' }),
     ).toBeVisible();
   });
 
@@ -330,13 +330,11 @@ test.describe('structure', () => {
 
   test('the Download page reports the real status', async ({ page }) => {
     await page.goto('/download/');
-    await expect(page.getByText('Alpha: not available yet')).toBeVisible();
+    await expect(page.getByText('Alpha: available')).toBeVisible();
     // The sentence is generated from the Alpha release record, not written by hand.
+    await expect(page.getByText('The Alpha is available on itch.io.')).toBeVisible();
     await expect(
-      page.getByText('The Alpha is not available yet. No release date is confirmed.'),
-    ).toBeVisible();
-    await expect(
-      page.locator('main').getByRole('link', { name: 'Riff Racers on itch.io' }),
+      page.locator('main').getByRole('link', { name: 'Get it on itch.io' }),
     ).toHaveAttribute('href', 'https://brimframe.itch.io/riff-racers');
   });
 });

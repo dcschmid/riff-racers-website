@@ -129,7 +129,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Download',
     title: 'Download and play',
     description:
-      'Where to follow and, once it exists, get the Riff Racers Alpha. There is no downloadable build yet; itch.io is the first distribution target.',
+      'Get the free Riff Racers Alpha for Windows and Linux on itch.io, and see what is confirmed for Steam and the browser.',
     status: 'ready',
     nav: null,
   },
@@ -139,7 +139,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Roadmap',
     title: 'Roadmap',
     description:
-      'The Riff Racers milestones: Alpha, Beta and a final demo. These are targets, not promises, and no release dates are confirmed.',
+      'The Riff Racers milestones: Alpha, Beta and a final demo. These are targets, not promises, and no dates are confirmed for the next steps.',
     status: 'ready',
     nav: 'primary',
   },

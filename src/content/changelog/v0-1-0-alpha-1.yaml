@@ -1,0 +1,30 @@
+publish: published
+release: alpha
+version: 0.1.0-alpha.1
+date: '2026-11-30'
+summary: The first public Alpha for Windows and Linux. It is free, early and unfinished, so expect rough edges.
+added:
+  - 'Five tracks in the first metal world: Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge and Frostfire Run, each with its own look, hazards, shortcuts and music.'
+  - Twelve drivers, each with their own kart, in a full field of twelve, with five AI difficulty levels and rivalries that remember who bumped whom.
+  - Single races, a World Championship and My Racing Career with fans, unlocks and trophies.
+  - Pit stops and tyre strategy, with rain and snow that change grip.
+  - 'Drift boost, ramps and shortcuts: the Groove meter fills from drifts, ramp landings and clean shortcuts, and you spend it on Amplify.'
+  - 'Riff Rewind: replay and keep the best moments of a race.'
+  - Local two-player co-op, tested so far only with virtual controllers.
+  - 'Accessibility options: reduced motion, reduced flashes, brightness and audio settings.'
+  - An update notice in the main menu. The game asks itch.io once at start whether a newer version exists. Nothing is downloaded, and it can be switched off in Settings under Gameplay.
+  - A protected-profile notice for a save the game must not overwrite. Settings offers RESTORE BACKUP and NEW PROFILE, which keeps your old files.
+changed:
+  - The five ambience loops were replaced with CC0-based audio.
+fixed:
+  - An AI respawn loop in the Thunderforge pit lane. Two AI karts could stop at the pit wall and never finish a seven-lap race.
+knownIssues:
+  - Stutter while other heavy programs run, because the game uses mostly one processor core. Performance was measured on one computer only.
+  - The game is English only.
+  - The REDUCED BRIGHT EFFECTS option does not dim the particle effects on the tracks. Flash limiting works.
+  - Saved Riff Rewind highlights do not carry over to the next Alpha.
+  - The music of Cathedral Circuit starts quieter than it ends. Music and sound have not been listened through carefully yet.
+  - On Frostfire Run, one or two AI drivers can miss the Hellfire Leap in the last lap and be put back on track.
+  - Tested on Linux (Fedora, AMD Radeon 890M) and Windows 11 (AMD Radeon 780M) with one 8BitDo Ultimate 2C. Xbox and PlayStation controllers, handheld PCs and other hardware are untested.
+  - The Windows build is not code-signed, so Windows may show a warning.
+sources: [github-alpha-release, owner-alpha-release, itch-alpha-download]
