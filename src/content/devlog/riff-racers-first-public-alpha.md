@@ -57,8 +57,6 @@ The full list is on the [itch.io page](https://brimframe.itch.io/riff-racers). T
 
 The easiest way is a comment on the [itch.io page](https://brimframe.itch.io/riff-racers). Please include the version (bottom right of the title screen, and at the top of Settings and Credits), your system, what you did and what happened.
 
-The download contains a file called `FEEDBACK.txt` with a short template and five optional questions: how the kart feels, which track you liked most and least, whether the AI drivers feel fair, how the music and sound are, and how the game ran on your computer.
-
 The game collects no data and has no telemetry. Its only network request is an optional update check at start (it asks itch.io whether a newer version exists, sends no account or ID, and can be switched off in Settings → Gameplay → UPDATE CHECK), so anything I learn comes from what you write.
 
 ## How AI was used
