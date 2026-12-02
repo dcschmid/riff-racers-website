@@ -1,0 +1,14 @@
+publish: published
+order: 114
+kind: image
+category: track-map
+file: media/tracks/razorline-riot-map.webp
+alt: 'Razorline Riot from above at an angle: a large loop of track lit in red and orange, lined with grandstands and neon signs, on a dark maroon ground with two dark pads inside the loop.'
+caption: Razorline Riot, seen from above.
+credit: BrimFrame
+provenance:
+  Isometric overview of the track, supplied by the owner on 2026-12-02; how it was produced is not recorded.
+  Converted from the supplied PNG to WebP at 1920 px wide, after cropping an empty bar off the bottom edge.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-12-02', scope: website }
+sources: [owner-track-maps]

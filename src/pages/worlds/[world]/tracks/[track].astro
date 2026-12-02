@@ -21,12 +21,13 @@ const { world, track, previous, next, count } = await getTrackContext(
   trackId as string,
 );
 const data = track.data;
-const [status, scopeNote, capturesNote, changeNote, hero, gallery] = await Promise.all([
+const [status, scopeNote, capturesNote, changeNote, hero, trackMap, gallery] = await Promise.all([
   getCopy('track-status'),
   getCopy('alpha-track-note'),
   getCopy('captures-note'),
   getCopy('limit-change'),
   data.media ? getMedia(data.media) : undefined,
+  data.map ? getMedia(data.map) : undefined,
   Promise.all(data.gallery.map((id) => getMedia(id))),
 ]);
 const trackRoute = getRoute('track');
@@ -93,6 +94,23 @@ const groups = [
   )}
 
   <div class="pad sections">
+    {trackMap && (
+      <FeatureBlock label="Track map" heading="The whole lap" world={world.data.accent}>
+        <MediaFrame
+          ratio="auto"
+          caption={trackMap.entry.data.caption}
+          credit={trackMap.entry.data.credit}
+        >
+          <Photo
+            src={trackMap.image}
+            widths={[800, 1280, 1920]}
+            sizes="(min-width: 64rem) 56rem, 100vw"
+            alt={trackMap.entry.data.alt}
+          />
+        </MediaFrame>
+      </FeatureBlock>
+    )}
+
     {data.sections.length > 0 && (
       <FeatureBlock label="The lap" heading="Sections, in lap order" world={world.data.accent}>
         <ol class="lap">

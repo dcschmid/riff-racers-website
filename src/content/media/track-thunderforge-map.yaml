@@ -1,0 +1,14 @@
+publish: published
+order: 115
+kind: image
+category: track-map
+file: media/tracks/thunderforge-map.webp
+alt: 'Thunderforge from above at an angle: the track winds in loops and hairpins through a foggy blue industrial site of chimneys with flames, cooling towers and glowing furnace discs.'
+caption: Thunderforge, seen from above.
+credit: BrimFrame
+provenance:
+  Isometric overview of the track, supplied by the owner on 2026-12-02; how it was produced is not recorded.
+  Converted from the supplied PNG to WebP at 1920 px wide, after cropping an empty bar off the bottom edge.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-12-02', scope: website }
+sources: [owner-track-maps]

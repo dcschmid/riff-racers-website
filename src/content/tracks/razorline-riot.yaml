@@ -29,6 +29,7 @@ shortcuts:
 pitLane:
   name: Underground Riot Service Area
 media: track-razorline-riot
+map: track-razorline-riot-map
 gallery:
   [
     track-razorline-riot-knife-alley,

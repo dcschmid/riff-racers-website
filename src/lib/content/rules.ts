@@ -290,6 +290,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
         sources?: readonly string[];
         blockedBy?: readonly string[];
         media?: string | readonly string[];
+        map?: string;
         gallery?: readonly string[];
         world?: string;
         driver?: string;
@@ -302,6 +303,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       for (const s of d.blockedBy ?? []) requireRef(where, 'blockedBy', 'sources', s);
       for (const m of [
         ...(typeof d.media === 'string' ? [d.media] : (d.media ?? [])),
+        ...(d.map ? [d.map] : []),
         ...(d.gallery ?? []),
       ])
         requireRef(where, 'media', 'media', m);
@@ -326,6 +328,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     const d = e.data as {
       sources?: readonly string[];
       media?: string | readonly string[];
+      map?: string;
       gallery?: readonly string[];
       world?: string;
       driver?: string;
@@ -348,6 +351,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     };
     for (const m of [
       ...(typeof d.media === 'string' ? [d.media] : (d.media ?? [])),
+      ...(d.map ? [d.map] : []),
       ...(d.gallery ?? []),
     ])
       dependsOn('media', m);
@@ -419,6 +423,23 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     if (world && t.data.publish === 'published' && world.data.publish !== 'published') {
       add('depends-on-unpublished', `tracks/${t.id}`, `world ${t.data.world} is not published`);
     }
+  }
+  // A track map is the overview of one track: it is used as `map` of exactly that track, and `map` takes nothing else.
+  const mapUsedBy = new Map<string, string>();
+  for (const t of set.tracks) {
+    const id = t.data.map;
+    const entry = id ? set.media.find((m) => m.id === id) : undefined;
+    if (!id || !entry) continue;
+    const where = `tracks/${t.id}`;
+    if (entry.data.category !== 'track-map')
+      add('track-map', where, `map "${id}" is a ${entry.data.category}, not a track-map`);
+    const clash = mapUsedBy.get(id);
+    if (clash) add('media-reused', where, `media "${id}" is also the map of ${clash}`);
+    mapUsedBy.set(id, where);
+  }
+  for (const m of set.media.filter((x) => x.data.category === 'track-map')) {
+    if (!set.tracks.some((t) => t.data.map === m.id))
+      add('track-map', `media/${m.id}`, 'a track-map image must be the map of a track');
   }
 
   // --- releases ----------------------------------------------------------------------------------

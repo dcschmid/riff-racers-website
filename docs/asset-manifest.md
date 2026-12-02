@@ -21,7 +21,7 @@ Every image the site ships has a `media` record with its source, licence and the
 | Valen Koa | `driver-valen-koa` | Percussion Kart | **not available** |
 | Imani Reed | `driver-imani-reed` | Neo Soul Kart | **not available** |
 
-## Images (110)
+## Images (115)
 
 | Id | Category | File | Shows | Pixels | Size | Licence | Approved | Press | Context | Sources | Used by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -135,6 +135,11 @@ Every image the site ships has a `media` record with its source, licence and the
 | `devlog-first-alpha-razorline-riot-jump` | devlog | `devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-razorline-riot-jump.jpg` | - | 1920 x 1080 | 306 KB | owner-supplied | owner, 2026-12-01, website | no | Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded. | `owner-alpha-release`, `itch-alpha-download` | page code |
 | `devlog-first-alpha-thunderforge-rain` | devlog | `devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-thunderforge-rain.jpg` | - | 1920 x 1080 | 267 KB | owner-supplied | owner, 2026-12-01, website | no | Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded. | `owner-alpha-release`, `itch-alpha-download` | page code |
 | `devlog-first-alpha-trailer-poster` | devlog | `devlog/2026-12-first-public-alpha/riff-racers-alpha-trailer-poster.jpg` | - | 1920 x 1080 | 242 KB | owner-supplied | owner, 2026-12-01, website | no | Game version 0.1.0-alpha.1, the first public Alpha. The build id is not recorded. | `owner-alpha-release`, `itch-alpha-download` | page code |
+| `track-cathedral-circuit-map` | track-map | `media/tracks/cathedral-circuit-map.webp` | - | 1920 x 1080 | 243 KB | owner-supplied | owner, 2026-12-02, website | no | not stated | `owner-track-maps` | page code |
+| `track-frostfire-run-map` | track-map | `media/tracks/frostfire-run-map.webp` | - | 1920 x 1080 | 221 KB | owner-supplied | owner, 2026-12-02, website | no | not stated | `owner-track-maps` | page code |
+| `track-iron-chorus-map` | track-map | `media/tracks/iron-chorus-map.webp` | - | 1920 x 1080 | 288 KB | owner-supplied | owner, 2026-12-02, website | no | not stated | `owner-track-maps` | page code |
+| `track-razorline-riot-map` | track-map | `media/tracks/razorline-riot-map.webp` | - | 1920 x 1399 | 253 KB | owner-supplied | owner, 2026-12-02, website | no | not stated | `owner-track-maps` | page code |
+| `track-thunderforge-map` | track-map | `media/tracks/thunderforge-map.webp` | - | 1920 x 1224 | 110 KB | owner-supplied | owner, 2026-12-02, website | no | not stated | `owner-track-maps` | page code |
 
 ## Press kit downloads (23)
 

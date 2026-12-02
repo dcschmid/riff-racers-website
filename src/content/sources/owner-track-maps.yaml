@@ -1,0 +1,11 @@
+kind: owner-statement
+title: Owner-supplied isometric track maps
+location: Owner message and image files, 2026-12-02
+checkedOn: '2026-12-02'
+status: verified
+summary: >-
+  The owner supplied an isometric overview image for each of the five Alpha tracks and asked for them on the
+  track pages. How the images were produced is not recorded. Used: the forward view of each track, cropped
+  (the empty bars at the bottom of Thunderforge and Razorline Riot removed), scaled to 1920 px wide and
+  converted to WebP. The reverse views and the bird's-eye views are not used.
+license: Owner-supplied images; copyright remains with its owners.

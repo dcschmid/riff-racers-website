@@ -1,0 +1,14 @@
+publish: published
+order: 112
+kind: image
+category: track-map
+file: media/tracks/frostfire-run-map.webp
+alt: 'Frostfire Run from above at an angle: a long loop of track through pale snow and ice peaks, with cracks of glowing lava and orange rocks at the lower right.'
+caption: Frostfire Run, seen from above.
+credit: BrimFrame
+provenance:
+  Isometric overview of the track, supplied by the owner on 2026-12-02; how it was produced is not recorded.
+  Converted from the supplied PNG to WebP at 1920 px wide.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-12-02', scope: website }
+sources: [owner-track-maps]

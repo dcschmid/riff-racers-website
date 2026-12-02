@@ -32,6 +32,7 @@ pitLane:
   name: Pit lane
   note: A service lane before the start.
 media: track-cathedral-circuit
+map: track-cathedral-circuit-map
 gallery:
   [
     track-cathedral-circuit-grand-apse,

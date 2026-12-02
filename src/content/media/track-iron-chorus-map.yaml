@@ -1,0 +1,14 @@
+publish: published
+order: 113
+kind: image
+category: track-map
+file: media/tracks/iron-chorus-map.webp
+alt: 'Iron Chorus from above at an angle: the track runs around a large black stage building in a red-orange canyon, past grandstands, light towers and a Ferris wheel.'
+caption: Iron Chorus, seen from above.
+credit: BrimFrame
+provenance:
+  Isometric overview of the track, supplied by the owner on 2026-12-02; how it was produced is not recorded.
+  Converted from the supplied PNG to WebP at 1920 px wide.
+license: owner-supplied
+approval: { by: owner, 'on': '2026-12-02', scope: website }
+sources: [owner-track-maps]

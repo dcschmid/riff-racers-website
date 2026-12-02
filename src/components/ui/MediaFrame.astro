@@ -6,7 +6,8 @@
  * `credit` records provenance next to the media.
  */
 interface Props {
-  ratio?: '16/9' | '4/3' | '1/1';
+  /** `auto` shows the image whole in its own proportions (a map must never be cropped); the others crop to fit. */
+  ratio?: '16/9' | '4/3' | '1/1' | 'auto';
   caption?: string;
   credit?: string;
   placeholder?: boolean;
@@ -58,6 +59,10 @@ const { ratio = '16/9', caption, credit, placeholder = false } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .frame__media[data-ratio='auto'] :global(img) {
+    height: auto;
+    object-fit: contain;
   }
   .frame__placeholder {
     padding: var(--space-4);

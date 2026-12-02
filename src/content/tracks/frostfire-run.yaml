@@ -31,6 +31,7 @@ pitLane:
   name: Pit lane
   note: On the final straight.
 media: track-frostfire-run
+map: track-frostfire-run-map
 gallery:
   [
     track-frostfire-run-dragons-maw,

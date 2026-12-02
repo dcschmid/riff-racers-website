@@ -205,6 +205,54 @@ describe('the real content', () => {
     }
   });
 
+  it('gives every track its own overview map: a track-map image with the owner approval, a recorded source and alt text that names the track', () => {
+    const used = new Set<string>();
+    for (const t of publicEntries(set, 'tracks')) {
+      const m = set.media.find((x) => x.id === t.data.map);
+      expect(m, t.id).toBeDefined();
+      expect(m!.data.category, t.id).toBe('track-map');
+      expect(m!.data.approval?.by, t.id).toBe('owner');
+      expect(m!.data.sources, t.id).toContain('owner-track-maps');
+      expect(m!.data.press, t.id).toBeUndefined();
+      expect(m!.data.alt, t.id).toContain(t.data.name.split(' ')[0]);
+      expect(m!.data.alt.length, t.id).toBeGreaterThan(40);
+      expect(used.has(m!.id), `${t.id} reuses ${m!.id}`).toBe(false);
+      used.add(m!.id);
+    }
+  });
+
+  it('refuses a map that is not a track-map, one map for two tracks, and a track-map that no track uses', () => {
+    const MAP = (extra = {}) => ({
+      ...baseRaw().media.shot,
+      order: 2,
+      file: 'media/shot.webp',
+      category: 'track-map',
+      alt: 'Track One from above at an angle: a long loop of track through a dark industrial site.',
+      ...extra,
+    });
+    const tracks = (one: object, two: object = {}) => ({
+      'track-one': { ...baseRaw().tracks['track-one'], ...one },
+      'track-two': { ...baseRaw().tracks['track-two'], ...two },
+    });
+    // The valid case.
+    expect(check({ media: { 'map-one': MAP() }, tracks: tracks({ map: 'map-one' }) })).toEqual([]);
+    // A screenshot used as a map.
+    expect(codes(check({ tracks: tracks({ map: 'shot' }) }))).toContain('track-map');
+    // One map for two tracks.
+    expect(
+      codes(
+        check({
+          media: { 'map-one': MAP() },
+          tracks: tracks({ map: 'map-one' }, { map: 'map-one' }),
+        }),
+      ),
+    ).toContain('media-reused');
+    // A track-map that belongs to no track.
+    expect(codes(check({ media: { 'map-one': MAP() } }))).toContain('track-map');
+    // A map that does not exist.
+    expect(codes(check({ tracks: tracks({ map: 'nope' }) }))).toContain('ref-missing');
+  });
+
   it('does not describe layout changes as shipped: no redesign, rebuild or sprint wording in public track text', () => {
     const text = JSON.stringify(publicEntries(set, 'tracks').map((t) => t.data));
     expect(text).not.toMatch(/redesign|rebuil|sprint|v2|polish/i);

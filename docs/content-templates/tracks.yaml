@@ -29,6 +29,8 @@ pitLane:
   note: '<short note>'
 # Optional: id of published media (a capture of this track).
 media: '<media-id>'
+# Optional: id of a published `track-map` image (the whole lap from above), shown only on this track's page.
+map: '<track-map-media-id>'
 # Optional: ids of published captures that each show one part of the track.
 gallery: []
 sources: ['<source-id>']

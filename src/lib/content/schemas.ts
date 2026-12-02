@@ -134,6 +134,8 @@ export const trackSchema = z.strictObject({
   pitLane: trackPart.optional(),
   /** Id of a published capture of this track (the lead image). */
   media: idSchema.optional(),
+  /** Id of a published `track-map` image: the whole lap seen from above. Shown on the track page only. */
+  map: idSchema.optional(),
   /** More captures, each showing one part of the track (ids of published media). */
   gallery: z.array(idSchema).default([]),
   sources,
@@ -243,8 +245,17 @@ export const mediaSchema = z.strictObject({
    * What kind of image this is: it decides where it is shown (gallery, press kit) and what it may be used for.
    * `social-card` is the derived link-preview card; it is not a promotional asset and is never offered for download.
    * `devlog` is an image that belongs to a devlog post: shown there, not in the gallery, never offered for download.
+   * `track-map` is an isometric overview of one track: shown on that track's page only, not in the gallery, never offered for download.
    */
-  category: z.enum(['screenshot', 'character', 'logo', 'key-art', 'social-card', 'devlog']),
+  category: z.enum([
+    'screenshot',
+    'character',
+    'logo',
+    'key-art',
+    'social-card',
+    'devlog',
+    'track-map',
+  ]),
   /**
    * Path inside src/assets. No `..`, no leading slash and no backslash, so a record can never point at a file
    * outside the asset folder (the press kit serves files from this path).

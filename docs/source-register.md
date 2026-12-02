@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (42)
+## Sources (43)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
 | `owner-roadmap-plan` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner listed on 2026-11-30 the planned focus areas of Beta (four) and of the final demo (six). The owner's list came with sprint numbers; they are not published (decision 46). The list is a plan: no dates, and no promise that every item ships in that milestone. |
 | `owner-roster-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the twelve drivers for the public site and noted that the art is not final yet. Only the names are published: no biography, no image and no kart is covered by this approval. |
+| `owner-track-maps` | verified | owner-statement | Owner message and image files, 2026-12-02 | n/a | 2026-12-02 | The owner supplied an isometric overview image for each of the five Alpha tracks and asked for them on the track pages. How the images were produced is not recorded. Used: the forward view of each track, cropped (the empty bars at the bottom of Thunderforge and Razorline Riot removed), scaled to 1920 px wide and converted to WebP. The reverse views and the bird's-eye views are not used. |
 | `project-brief` | verified | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Alpha, Beta and a final demo are target milestones, not promised dates. itch.io comes first; Steam and a browser version only after they are actually confirmed. The brand is genre-neutral and Metal World 1 is the first world. |
 | `release-dates` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No date for the Alpha, the Beta or the final demo is confirmed. Do not state or imply one. |
 | `steam-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Steam is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
@@ -257,6 +258,11 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/devlog-first-alpha-razorline-riot-jump` | devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-razorline-riot-jump.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
 | `media/devlog-first-alpha-thunderforge-rain` | devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-thunderforge-rain.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
 | `media/devlog-first-alpha-trailer-poster` | devlog/2026-12-first-public-alpha/riff-racers-alpha-trailer-poster.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
+| `media/track-cathedral-circuit-map` | media/tracks/cathedral-circuit-map.webp | `owner-track-maps` | - |
+| `media/track-frostfire-run-map` | media/tracks/frostfire-run-map.webp | `owner-track-maps` | - |
+| `media/track-iron-chorus-map` | media/tracks/iron-chorus-map.webp | `owner-track-maps` | - |
+| `media/track-razorline-riot-map` | media/tracks/razorline-riot-map.webp | `owner-track-maps` | - |
+| `media/track-thunderforge-map` | media/tracks/thunderforge-map.webp | `owner-track-maps` | - |
 | `faqs/what` | What is Riff Racers? | `itch-page` | - |
 | `faqs/who` | Who makes it? | `itch-page` | - |
 | `faqs/tech` | What is it made with? | `itch-page` | - |
@@ -277,9 +283,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `changelog/v0-1-0-alpha-1` | v0-1-0-alpha-1 | `github-alpha-release`, `owner-alpha-release`, `itch-alpha-download` | - |
 
-211 published entries.
+216 published entries.
 
-## Assets that ship (110)
+## Assets that ship (115)
 
 | Media | File | Licence | Approval | Derived from | Sources |
 | --- | --- | --- | --- | --- | --- |
@@ -376,22 +382,27 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `track-cathedral-circuit-broken-gallery` | `src/assets/media/tracks/cathedral-circuit-broken-gallery.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-cathedral-circuit-cloister-cut` | `src/assets/media/tracks/cathedral-circuit-cloister-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-cathedral-circuit-grand-apse` | `src/assets/media/tracks/cathedral-circuit-grand-apse.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-cathedral-circuit-map` | `src/assets/media/tracks/cathedral-circuit-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
 | `track-cathedral-circuit` | `src/assets/media/tracks/cathedral-circuit.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-frostfire-run-dragons-maw` | `src/assets/media/tracks/frostfire-run-dragons-maw.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-frostfire-run-glacier-cut` | `src/assets/media/tracks/frostfire-run-glacier-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-frostfire-run-hellfire-leap` | `src/assets/media/tracks/frostfire-run-hellfire-leap.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-frostfire-run-map` | `src/assets/media/tracks/frostfire-run-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
 | `track-frostfire-run` | `src/assets/media/tracks/frostfire-run.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-iron-chorus-amp-canyon` | `src/assets/media/tracks/iron-chorus-amp-canyon.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-iron-chorus-backstage-cut` | `src/assets/media/tracks/iron-chorus-backstage-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-iron-chorus-map` | `src/assets/media/tracks/iron-chorus-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
 | `track-iron-chorus-service-lane` | `src/assets/media/tracks/iron-chorus-service-lane.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-iron-chorus` | `src/assets/media/tracks/iron-chorus.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-razorline-riot-catwalk-jump` | `src/assets/media/tracks/razorline-riot-catwalk-jump.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-razorline-riot-knife-alley` | `src/assets/media/tracks/razorline-riot-knife-alley.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-razorline-riot-map` | `src/assets/media/tracks/razorline-riot-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
 | `track-razorline-riot-razor-bridge` | `src/assets/media/tracks/razorline-riot-razor-bridge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-razorline-riot` | `src/assets/media/tracks/razorline-riot.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-thunderforge-broken-bridge` | `src/assets/media/tracks/thunderforge-broken-bridge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-thunderforge-furnace-cut` | `src/assets/media/tracks/thunderforge-furnace-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-thunderforge-lightning-climb` | `src/assets/media/tracks/thunderforge-lightning-climb.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-thunderforge-map` | `src/assets/media/tracks/thunderforge-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
 | `track-thunderforge` | `src/assets/media/tracks/thunderforge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 
 ## Release state (3)

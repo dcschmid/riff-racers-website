@@ -33,6 +33,7 @@ pitLane:
   name: Pit lane
   note: Beside the start straight.
 media: track-thunderforge
+map: track-thunderforge-map
 gallery:
   [
     track-thunderforge-lightning-climb,

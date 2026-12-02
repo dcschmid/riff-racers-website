@@ -31,6 +31,7 @@ shortcuts:
 pitLane:
   name: Festival Service Lane
 media: track-iron-chorus
+map: track-iron-chorus-map
 gallery:
   [track-iron-chorus-amp-canyon, track-iron-chorus-backstage-cut, track-iron-chorus-service-lane]
 sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]
