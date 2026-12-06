@@ -14,6 +14,8 @@ import { describeRelease } from './release-text';
 import { expandRichText } from './rich-text';
 import { isPhaseAvailable, listPublicPages, publicEntries } from './public';
 import { parsePostText } from './post-text';
+import { buildRoadmap } from './roadmap';
+import { compareVersions } from './semver';
 import { formatIssues, validateContent } from './rules';
 import { COLLECTIONS, SCHEMAS } from './schemas';
 import type { CollectionName, ContentSet, Entry } from './schemas';
@@ -177,7 +179,7 @@ export async function getPostContext(postId: string) {
 export const getChangelog = async () =>
   [...publicEntries(await loadContent(), 'changelog')].sort(
     (a, b) =>
-      b.data.date.localeCompare(a.data.date) || b.data.version.localeCompare(a.data.version),
+      b.data.date.localeCompare(a.data.date) || compareVersions(b.data.version, a.data.version),
   );
 
 export const getDrivers = async () => publicEntries(await loadContent(), 'drivers');
@@ -196,7 +198,9 @@ export async function getTracks(worldId: string): Promise<Entry<'tracks'>[]> {
 
 export const getFaqs = async () => publicEntries(await loadContent(), 'faqs');
 export const getReleases = async () => publicEntries(await loadContent(), 'releases');
-export const getRoadmap = async () => publicEntries(await loadContent(), 'roadmap');
+
+/** The roadmap as pages show it: phases, sprints, the latest release, the current sprint and the planned scope. */
+export const getRoadmapView = async () => buildRoadmap(await loadContent());
 
 /** The release record behind a phase (alpha, beta, demo). */
 export async function getRelease(phase: 'alpha' | 'beta' | 'demo'): Promise<Entry<'releases'>> {

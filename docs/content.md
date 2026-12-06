@@ -27,8 +27,10 @@ Order is explicit (`order: 1, 2, 3`), never alphabetical. The structure is local
 | `tracks`           | a track inside a world                                                    | 5 (full profiles, 3 captures each)                                                                                               |
 | `drivers`, `karts` | a driver or kart                                                          | drivers **12** (name, nickname, genre, short bio, portrait, one page each), karts **12** (name and driver, no text and no image) |
 | `features`         | a gameplay feature, with stage and availability kept apart                | **7** (built, all in the Alpha)                                                                                                  |
-| `releases`         | a release record: state, version, date, platforms, evidence               | 3 (Alpha available, Beta and final demo upcoming)                                                                                |
-| `roadmap`          | a public roadmap step tied to a release                                   | 3                                                                                                                                |
+| `releases`         | a release that exists: state, actual version, date, platforms, evidence   | 1 (the Alpha, available)                                                                                                         |
+| `phases`           | a development phase of the roadmap                                        | 5                                                                                                                                |
+| `roadmap`          | a sprint and its planned release (target version, status)                 | 32 (the Alpha for sprints 1–4, then one per sprint up to 35); see [roadmap.md](roadmap.md)                                       |
+| `scope`            | the planned scope of the game (one entry)                                 | 1                                                                                                                                |
 | `media`            | an image that ships, with provenance and the owner's approval             | 36 (banner, logo, social card, 21 screenshots, 12 driver portraits; 23 of them are press downloads)                              |
 | `faqs`             | a question and answer                                                     | 6                                                                                                                                |
 
@@ -64,23 +66,24 @@ button ("Alpha status" becomes "Play Alpha") and the Download page.
 The schemas (`src/lib/content/schemas.ts`) reject unknown fields, bad dates and impossible states. The rules
 (`src/lib/content/rules.ts`) run on **every build** and in `pnpm run test`; any problem stops the build with a list.
 
-| Code                                                                                     | Meaning                                                                                        |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `id-format`, `id-duplicate`, `fixture-in-content`                                        | file name not kebab-case, duplicate id, a fixture inside `src/content`                         |
-| `order-duplicate`, `name-duplicate`                                                      | two entries share an order (per world for tracks) or a display name                            |
-| `ref-missing`                                                                            | a reference points at nothing (source, world, release, media, link)                            |
-| `source-required`, `source-not-verified`                                                 | published without a source, or citing a planned or blocked one                                 |
-| `depends-on-unpublished`                                                                 | a published entry relies on a draft (world, media, release)                                    |
-| `media-approval`, `media-file-missing`, `media-derived`                                  | image without approval, without its file, or derived from itself                               |
-| `date-needs-source`, `date-in-copy`                                                      | a date without a source, or a date written into copy                                           |
-| `release-field`, `release-evidence`, `release-claim`                                     | missing version, date, evidence or platform, or a claim the state does not allow               |
-| `platform-link`, `platform-duplicate`, `release-phase-duplicate`                         | unverified link, duplicate platform, two live releases for one phase                           |
-| `roadmap-phase`, `roadmap-done`, `roadmap-phase-duplicate`                               | roadmap step contradicts its release                                                           |
-| `feature-claim`                                                                          | a feature presented as available without a release that contains it                            |
-| `token-malformed`, `token-link`, `token-route`, `token-copy`, `token-release`, `raw-url` | bad token, unverified link, planned route, raw URL                                             |
-| `availability-claim`, `state-claim`                                                      | "play now" without an available release, or a hand-written "not yet"                           |
-| `unconfirmed-needs-source`, `blockedby-not-blocked`                                      | a Steam, browser or date statement not bound to a blocked source, or bound to one that changed |
-| `placeholder-text`, `duplicate-copy`                                                     | lorem, TBD or TODO, or the same sentence written twice                                         |
+| Code                                                                                                                                                | Meaning                                                                                        |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `id-format`, `id-duplicate`, `fixture-in-content`                                                                                                   | file name not kebab-case, duplicate id, a fixture inside `src/content`                         |
+| `order-duplicate`, `name-duplicate`                                                                                                                 | two entries share an order (per world for tracks) or a display name                            |
+| `ref-missing`                                                                                                                                       | a reference points at nothing (source, world, release, media, link)                            |
+| `source-required`, `source-not-verified`                                                                                                            | published without a source, or citing a planned or blocked one                                 |
+| `depends-on-unpublished`                                                                                                                            | a published entry relies on a draft (world, media, release)                                    |
+| `media-approval`, `media-file-missing`, `media-derived`                                                                                             | image without approval, without its file, or derived from itself                               |
+| `date-needs-source`, `date-in-copy`                                                                                                                 | a date without a source, or a date written into copy                                           |
+| `release-field`, `release-evidence`, `release-claim`                                                                                                | missing version, date, evidence or platform, or a claim the state does not allow               |
+| `platform-link`, `platform-duplicate`, `release-phase-duplicate`                                                                                    | unverified link, duplicate platform, two live releases for one phase                           |
+| `roadmap-sprint`, `roadmap-version-order`, `roadmap-phase-order`, `roadmap-milestone`, `roadmap-dlc`, `roadmap-world`, `phase-order`, `phase-empty` | sprint numbers, target versions, phases, milestones or DLC numbers out of order or missing     |
+| `roadmap-released`, `release-roadmap`, `release-version-duplicate`, `scope-single`                                                                  | a sprint status contradicts its release record, a version is reused, a second scope entry      |
+| `feature-claim`                                                                                                                                     | a feature presented as available without a release that contains it                            |
+| `token-malformed`, `token-link`, `token-route`, `token-copy`, `token-release`, `raw-url`                                                            | bad token, unverified link, planned route, raw URL                                             |
+| `availability-claim`, `state-claim`                                                                                                                 | "play now" without an available release, or a hand-written "not yet"                           |
+| `unconfirmed-needs-source`, `blockedby-not-blocked`                                                                                                 | a Steam, browser or date statement not bound to a blocked source, or bound to one that changed |
+| `placeholder-text`, `duplicate-copy`                                                                                                                | lorem, TBD or TODO, or the same sentence written twice                                         |
 
 "Not confirmed" statements are bound to **blocked** sources through `blockedBy`. When the owner confirms Steam, change the
 status of `steam-availability` in the register: every text that still says Steam is unconfirmed then fails validation
@@ -106,9 +109,9 @@ until it is rewritten.
 
 **Add or change a feature.** Copy `content-templates/features.yaml` to `src/content/features/<id>.yaml`. Give it a `stage` (`planned`, `in-development`, `built`), keep `availability: not-in-public-build` until a public release contains it, and cite at least one verified game source (`sources`). Do not write numbers or key bindings that may still change, and never describe the Alpha's contents (the scope is blocked). Pages show features by `order`; the home page and `/game/` read the same entries.
 
-**Update the roadmap.** The steps are `roadmap/<phase>.yaml`; title and summary come from the release record. Change `progress` (`planned`, `in-progress`, `done`, `dropped`) only with a source that shows it: `in-progress` needs one (a game doc or the owner's statement; the Alpha is in progress by the owner's statement of 2026-11-29), and `done` is refused unless the release is `available` or `archived`. `targetDate` stays empty until a date is confirmed with a `dateSource`: a hope to finish soon is not a date. Never write a percentage and never a sprint number: the page shows a word and a shape, and a test fails on a sprint number in any public text.
+**Update the roadmap.** See [roadmap.md](roadmap.md): one file per sprint (`roadmap/sprint-NN.yaml`), a `status` from the nine-value vocabulary, a `targetVersion`, and the release record that makes a sprint `released`. `targetDate` stays empty until a date is confirmed with a `dateSource`. Never write a percentage. Sprint numbers are public since 2026-12-06 (owner; decision 64 replaces 46).
 
-**Publish release notes** (only when a build can be obtained). First record the release (next recipe). Then copy `content-templates/changelog.yaml` to `src/content/changelog/<id>.yaml` (the file name is the anchor, for example `v0-1-0`) with the same `release`, `version` and `date`, notes about the player-visible build, and the known issues. The validator refuses notes for a release that is only announced, a version or date that differs from the release record, empty notes, and any mention of sprints, work packages, UI/UX plans or the roadmap: those stay in the game repository's engineering notes and are never release notes. Set the roadmap step to `done` in the same change.
+**Publish release notes** (only when a build can be obtained). First record the release (next recipe). Then copy `content-templates/changelog.yaml` to `src/content/changelog/<id>.yaml` (the file name is the anchor, for example `v0-1-0`) with the same `release`, `version` and `date`, notes about the player-visible build, and the known issues. The validator refuses notes for a release that is only announced, a version or date that differs from the release record, empty notes, and any mention of sprints, work packages, UI/UX plans or the roadmap: those stay in the game repository's engineering notes and are never release notes. Set the sprint's `status: released` and name it in the release record (`roadmap:`) in the same change.
 
 **Write or change a devlog post.** A post is a Markdown file, `src/content/devlog/<id>.md`; the file name is its address, `/devlog/<id>/` (the eleven moved posts keep the slug they had on the studio's site, so the old address maps one to one). Copy `content-templates/devlog.md`; start as `publish: draft`. The front matter holds the title, the day, a meta `description` (50 to 160 characters, no date), an optional `teaser` for the list, an optional `kicker`, `tags`, the lead image `hero` and the `videos`. The text below it is a **small strict subset of Markdown** (`src/lib/content/post-text.ts`): `## ` headings (level 2 only), paragraphs, `- ` lists, `> ` quotes, `**bold**`, `_italic_`, `` `code` ``, links to a page of this site (`[text](/game/)`, `[text](/devlog/<other-id>/)`) or to a verified external link, a `\` at the end of a line for a line break, and two blocks on a line of their own: `{{figure:<media-id>|Caption}}` (the caption is optional) and `{{video:<youtube-id>}}`. Everything else (raw HTML, images by path, numbered lists, other heading levels, other links) fails the build with a message that says where (rule `post-syntax`, `post-link`).
 
@@ -122,12 +125,13 @@ Every image of a post is a `media` entry first: category `devlog` (shown in its 
    a store page) and a verified link to it in `src/config/site.ts`.
 2. In `releases/alpha.yaml` set `state: available`, `version`, `buildId`, `releaseDate` with `dateSource`, the
    `platforms` (each with its verified `link`) and `evidence`.
-3. Set the roadmap step to `progress: done`.
+3. Set the sprint's `status: released` (see [roadmap.md](roadmap.md)).
 4. Run `pnpm run content:check`. Nothing else changes by hand: the header action, the Download page and the FAQ answer follow
    the record. Texts that said Steam or dates were unconfirmed will fail if their sources changed; rewrite them.
 
-**Confirm Steam or a browser build.** Add the platform to the release (`planned` or `available`, with a verified link), change
-the status of the matching blocked source, and rewrite the texts the validator lists.
+**Platforms and stores.** itch.io is the only planned store (owner, 2026-12-06); public text names no other store and no browser
+build, and a unit test fails if it does. Planned native platforms (Linux x64, Windows x64, macOS) live in `scope/planned.yaml`;
+a platform becomes "available" only on a release record with a verified link.
 
 **Edit a driver.** A driver is a Markdown file, `src/content/drivers/<id>.md`: the fields are in the front matter between the `---` lines, and the text below it is the biography shown on the page. Write plain paragraphs (a blank line starts a new paragraph, a single line break is joined to the line before). **No Markdown syntax**: bold, links, headings, lists and code would appear as raw characters, so the build refuses them (rule `markdown-syntax`). Put the text in the body **or** in a `summary:` field, never both. Today the body is the short bio on the driver card; when long biographies are approved, the card text moves to a `summary` field and the body holds the long text.
 
@@ -151,12 +155,13 @@ the status of the matching blocked source, and rewrite the texts the validator l
 Facts come from content. A few short **interface labels** are written in the page code, and each is derived from data or tied to
 a copy entry; none states a date, a platform or an availability by itself.
 
-| Label                                                                                            | Where               | Derived from                                                  |
-| ------------------------------------------------------------------------------------------------ | ------------------- | ------------------------------------------------------------- |
-| "Next release dates: not confirmed", "No dates confirmed for the next steps", "Planned, no date" | home, roadmap       | shown only while no roadmap step has a `targetDate`           |
-| "Alpha status" / "Play Alpha"; "Alpha: not available yet" / "Alpha: available"                   | header, download    | the Alpha release `state`                                     |
-| Platform rows "Not confirmed", "Planned", "Confirmed"                                            | download            | the platform records of the Alpha release                     |
-| "In development", "Work in progress", "No other world confirmed"                                 | game, world, worlds | the copy entries `in-development` and `worlds-more` (sourced) |
+| Label                                                                                   | Where               | Derived from                                                  |
+| --------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------- |
+| "Next release date: not announced", "Release date: Not announced"                       | home, roadmap       | shown only while the current sprint has no confirmed date     |
+| Status labels ("Planned", "In Development", ...), "Current focus", "Milestone", "DLC I" | home, roadmap       | the sprint's `status`, `milestone`, `dlc` (`STATUS_META`)     |
+| "Alpha status" / "Play Alpha"; "Alpha: not available yet" / "Alpha: available"          | header, download    | the Alpha release `state`                                     |
+| Platform rows "Available in the Alpha", "Planned for future releases"                   | download            | the Alpha release record and `scope/planned.yaml`             |
+| "In development", "Work in progress", "No other world confirmed"                        | game, world, worlds | the copy entries `in-development` and `worlds-more` (sourced) |
 
 ## Editorial guide
 
@@ -187,9 +192,9 @@ These are deliberate, not oversights. Nothing below is invented to fill them.
 - **Long driver biographies** (relationships, quotes, goals, weaknesses) stay unpublished until the owner declares them canon.
 - **Driver art versus later redesigns:** the game docs record no later redesign; the portraits are renders of the current models (same date as the models in the game repository). A redesign would need new portraits: see "Update a portrait".
 - **Features:** seven are published, each traced to a game source (README, gameplay, difficulty and co-op docs, checked 2026-11-29) and, since 2026-12-01, to the owner's statement of the Alpha's contents (`alpha-scope`, verified). All seven are `built` and `in-public-build` of the release `alpha`. Wording was taken from the game docs; the owner approved it for now (2026-11-29). The game's gameplay doc is partly older than the code (it still mentions a five-driver grid), so only mechanics were used. Controls are not published yet.
-- **Releases:** the Alpha is `available`: version 0.1.0-alpha.1 for Windows and Linux on itch.io, released 2026-11-30, the day of its public GitHub release (`github-alpha-release`, published 20:58 UTC). The download page on itch.io is further evidence (`itch-alpha-download`); the owner announced it on 2026-12-01 (`owner-alpha-release`). No build id is recorded. Beta and the final demo are `upcoming` with no version, date or platform.
-- **Dates and platforms:** no date for Beta or the final demo and no further platform (Steam, browser) is confirmed. Blocked sources `release-dates`,
-  `steam-availability`, `browser-build-availability`.
+- **Releases:** the Alpha is `available`: version 0.1.0-alpha.1 for Windows and Linux on itch.io, released 2026-11-30, the day of its public GitHub release (`github-alpha-release`, published 20:58 UTC). The download page on itch.io is further evidence (`itch-alpha-download`); the owner announced it on 2026-12-01 (`owner-alpha-release`). No build id is recorded. The release names its sprint (`roadmap: sprints-01-04`). The planned releases (Beta, final demo and the rest) live in the roadmap as target versions, not as release records (since 2026-12-06).
+- **Dates and platforms:** no date for any upcoming release is announced (blocked source `release-dates`). itch.io is the only
+  planned store; native Linux, Windows and macOS builds are planned for future releases (`owner-roadmap-2026-12`).
 - **Track facts:** only names and genres are published. Lengths and tempos exist in the game docs but change between builds.
 - **Release notes:** the changelog holds one entry, `v0-1-0-alpha-1`, taken from the notes of the GitHub release (contents, what is new in the build, known problems, tested hardware) and the owner's announcement text. The game's own `CHANGELOG.md` holds engineering notes ("UI/UX sprint 2, package 19"), which are not release notes and were not converted.
 - **Devlog:** the eleven Riff Racers posts of the studio's devlog (11 October to 18 November 2026) live here with their images and eight trailers (owner decision 47, 2026-11-29). Text and images are copied unchanged; the MDX components became the post syntax above. The author line of the studio site is not carried over; the signature inside one post's text is. A twelfth post, `riff-racers-first-public-alpha` (1 December 2026), was written for this site from the owner's announcement package, with its own trailer (nine in all).

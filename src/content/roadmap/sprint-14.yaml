@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-final-demo
+sprint: 14
+title: 'Dynamic Day & Night Racing System'
+summary: 'Racing at different times of day, from daylight to night.'
+status: planned
+targetVersion: 0.11.0-beta.1
+features:
+  - 'Dynamic day and night racing'
+sources: [owner-roadmap-2026-12]

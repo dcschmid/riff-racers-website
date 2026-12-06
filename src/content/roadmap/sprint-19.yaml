@@ -1,0 +1,9 @@
+publish: published
+phase: road-to-final-demo
+sprint: 19
+title: 'Ultimate Demo Release & Production Hardening'
+summary: 'Stability, performance and polish for a complete, dependable demo of the game.'
+status: planned
+targetVersion: 0.16.0
+milestone: true
+sources: [owner-roadmap-2026-12]

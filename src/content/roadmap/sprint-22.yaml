@@ -1,0 +1,9 @@
+publish: published
+phase: road-to-full-release
+sprint: 22
+title: 'Ultimate World 02: Electro & Groove'
+summary: 'Electro & Groove, the second music world, planned with five new tracks and its own music.'
+status: planned
+targetVersion: 0.19.0-preview.1
+musicWorld: 2
+sources: [owner-roadmap-2026-12]

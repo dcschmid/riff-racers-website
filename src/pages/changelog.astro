@@ -10,16 +10,24 @@ import Heading from '../components/ui/Heading.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import UpdateKinds from '../components/ui/UpdateKinds.astro';
 import { getRoute } from '../config/routes';
-import { expandText, getChangelog, getCopy } from '../lib/content';
+import { expandText, getChangelog, getCopy, getRoadmapView } from '../lib/content';
 import { formatDate } from '../lib/content/release-text';
 
 const route = getRoute('changelog');
-const [entries, intro, until, releaseSentence] = await Promise.all([
+const [entries, intro, until, releaseSentence, roadmap] = await Promise.all([
   getChangelog(),
   getCopy('changelog-intro'),
   getCopy('changelog-until'),
   expandText('{{release:alpha}}'),
+  getRoadmapView(),
 ]);
+// The roadmap item each release shipped, for the link back to the plan it came from.
+const itemOf = new Map(
+  entries.map((entry) => [
+    entry.id,
+    roadmap.items.find((item) => item.releases.some((r) => r.id === entry.data.release)),
+  ]),
+);
 const LISTS = [
   { key: 'added', title: 'Added' },
   { key: 'changed', title: 'Changed' },
@@ -65,6 +73,14 @@ const LISTS = [
         ))}
         {entry.data.knownIssues.length === 0 && (
           <p>No known issues are recorded for this release.</p>
+        )}
+        {itemOf.get(entry.id) && (
+          <p>
+            On the roadmap:{' '}
+            <a href={`${getRoute('roadmap').path}#${itemOf.get(entry.id)!.id}`}>
+              {itemOf.get(entry.id)!.label}, {itemOf.get(entry.id)!.entry.data.title}
+            </a>
+          </p>
         )}
       </FeatureBlock>
     ))}

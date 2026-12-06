@@ -10,6 +10,7 @@ import { MARKDOWN_COLLECTIONS, MARKDOWN_SYNTAX } from './markdown';
 import { hasStrayBraces, parseRichText } from './rich-text';
 import { parsePostText, postLinks, postPlainText } from './post-text';
 import { idSchema } from './schemas';
+import { compareVersions } from './semver';
 import type { CollectionName, ContentSet, Entry, EntryData } from './schemas';
 
 export interface ContentContext {
@@ -133,6 +134,16 @@ function textFields<K extends CollectionName>(collection: K, data: EntryData<K>)
       return pick('title', 'summary');
     case 'releases':
       return pick('title', 'summary');
+    case 'phases':
+      return pick('title', 'summary', 'milestone');
+    case 'roadmap':
+      return [
+        ...pick('title', 'summary', 'note'),
+        ...((d.features as string[] | undefined) ?? []).map((text, i) => ({
+          field: `features[${i}]`,
+          text,
+        })),
+      ];
     case 'media':
       return [
         ...pick('alt', 'credit'),
@@ -219,7 +230,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     'karts',
     'features',
     'releases',
-    'roadmap',
+    'phases',
     'media',
     'faqs',
   ] as const) {
@@ -357,7 +368,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       dependsOn('media', m);
     dependsOn('worlds', d.world);
     dependsOn('drivers', d.driver);
-    if (c === 'roadmap' || c === 'features') dependsOn('releases', d.release);
+    if (c === 'features') dependsOn('releases', d.release);
   }
 
   // --- media -------------------------------------------------------------------------------------
@@ -495,32 +506,163 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     }
   }
 
-  // --- roadmap -----------------------------------------------------------------------------------
-  const roadmapPhases = new Map<string, string>();
-  for (const item of set.roadmap) {
-    const where = `roadmap/${item.id}`;
-    const release = releases.get(item.data.release);
-    if (release && release.data.phase !== item.data.phase)
-      add(
-        'roadmap-phase',
-        where,
-        `phase ${item.data.phase} does not match release ${item.data.release} (${release.data.phase})`,
-      );
-    if (
-      item.data.progress === 'done' &&
-      release &&
-      release.data.state !== 'available' &&
-      release.data.state !== 'archived'
-    ) {
-      add('roadmap-done', where, 'an item is only done when its release is available or archived');
+  // --- releases and the roadmap: one plan, one record of what shipped ---------------------------
+  const roadmap = byId('roadmap');
+  const releaseVersions = new Map<string, string>();
+  for (const r of set.releases) {
+    const where = `releases/${r.id}`;
+    requireRef(where, 'roadmap', 'roadmap', r.data.roadmap);
+    if (r.data.kind !== 'sprint' && !r.data.roadmap)
+      add('release-roadmap', where, `a ${r.data.kind} release must name the roadmap item it fixes`);
+    const item = r.data.roadmap ? roadmap.get(r.data.roadmap) : undefined;
+    if (item && (r.data.state === 'available' || r.data.state === 'archived')) {
+      if (item.data.status !== 'released')
+        add(
+          'release-roadmap',
+          where,
+          `the build shipped, so roadmap/${item.id} must be "released" (it is "${item.data.status}")`,
+        );
     }
-    if (item.data.targetDate !== null && !item.data.dateSource)
-      add('date-needs-source', where, 'a target date needs a dateSource');
-    const clash = roadmapPhases.get(item.data.phase);
-    if (clash)
-      add('roadmap-phase-duplicate', where, `phase ${item.data.phase} is already used by ${clash}`);
-    roadmapPhases.set(item.data.phase, item.id);
+    if (r.data.version) {
+      const clash = releaseVersions.get(r.data.version);
+      if (clash)
+        add('release-version-duplicate', where, `version ${r.data.version} is also ${clash}`);
+      releaseVersions.set(r.data.version, r.id);
+    }
   }
+
+  const phases = byId('phases');
+  const publicPhases = set.phases
+    .filter((p) => isPublic('phases', p.data))
+    .sort((a, b) => a.data.order - b.data.order);
+  publicPhases.forEach((p, i) => {
+    if (p.data.order !== i + 1)
+      add(
+        'phase-order',
+        `phases/${p.id}`,
+        `phases are numbered 1, 2, 3 without gaps; expected ${i + 1}`,
+      );
+  });
+
+  const items = [...set.roadmap].sort((a, b) => a.data.sprint - b.data.sprint);
+  const lastOf = (item: Entry<'roadmap'>) => item.data.lastSprint ?? item.data.sprint;
+  const sprintOwner = new Map<number, string>();
+  const worldOwner = new Map<number, string>();
+  for (const item of items) {
+    const where = `roadmap/${item.id}`;
+    const d = item.data;
+    const phase = phases.get(d.phase);
+    if (!phase) add('ref-missing', where, `phase "${d.phase}" does not exist in phases`);
+    else if (isPublic('roadmap', d) && !isPublic('phases', phase.data))
+      add('depends-on-unpublished', where, `phases/${d.phase} is not public`);
+    if (d.lastSprint !== undefined && d.lastSprint <= d.sprint)
+      add('roadmap-sprint', where, 'lastSprint must be after sprint');
+    for (let n = d.sprint; n <= lastOf(item); n++) {
+      const clash = sprintOwner.get(n);
+      if (clash) add('roadmap-sprint', where, `sprint ${n} is also planned in ${clash}`);
+      sprintOwner.set(n, item.id);
+    }
+    if (d.musicWorld !== undefined) {
+      const clash = worldOwner.get(d.musicWorld);
+      if (clash)
+        add('roadmap-world', where, `music world ${d.musicWorld} is also added by ${clash}`);
+      worldOwner.set(d.musicWorld, item.id);
+    }
+    if (d.dlc !== undefined && d.musicWorld === undefined)
+      add('roadmap-dlc', where, 'a DLC item names the music world it adds');
+    if (d.targetDate !== null && !d.dateSource)
+      add('date-needs-source', where, 'a target date needs a dateSource');
+    const built = set.releases.filter(
+      (r) =>
+        r.data.roadmap === item.id && (r.data.state === 'available' || r.data.state === 'archived'),
+    );
+    if (d.status === 'released' && built.length === 0)
+      add(
+        'roadmap-released',
+        where,
+        'a released item needs an available or archived release record that names it (releases/<id>.yaml, roadmap: ' +
+          item.id +
+          ')',
+      );
+    if (d.status === 'released' && d.targetDate !== null)
+      add(
+        'roadmap-released',
+        where,
+        'a released item takes its date from the release record; remove targetDate',
+      );
+    for (const post of d.devlog) {
+      const entry = set.devlog.find((p) => p.id === post);
+      if (!entry) add('ref-missing', where, `devlog "${post}" does not exist in devlog`);
+      else if (isPublic('roadmap', d) && !isPublic('devlog', entry.data))
+        add('depends-on-unpublished', where, `devlog/${post} is not public`);
+    }
+    // A plan never offers a build: whatever the rest of the site may say once a release exists.
+    if (d.status !== 'released')
+      for (const { field, text } of textFields('roadmap', d))
+        for (const re of AVAILABILITY_CLAIMS)
+          if (re.test(text))
+            add(
+              'availability-claim',
+              where,
+              `${field} offers a build ("${re.exec(text)![0]}") for a plan`,
+            );
+  }
+
+  const published = items.filter((i) => isPublic('roadmap', i.data));
+  let expectedSprint = 1;
+  let previous: Entry<'roadmap'> | undefined;
+  for (const item of published) {
+    const where = `roadmap/${item.id}`;
+    if (item.data.sprint !== expectedSprint)
+      add(
+        'roadmap-sprint',
+        where,
+        `sprints are numbered without gaps: expected sprint ${expectedSprint}, found ${item.data.sprint}`,
+      );
+    expectedSprint = lastOf(item) + 1;
+    if (previous) {
+      if (compareVersions(item.data.targetVersion, previous.data.targetVersion) <= 0)
+        add(
+          'roadmap-version-order',
+          where,
+          `target version ${item.data.targetVersion} must come after ${previous.data.targetVersion} (roadmap/${previous.id})`,
+        );
+      const before = phases.get(previous.data.phase)?.data.order ?? 0;
+      const now = phases.get(item.data.phase)?.data.order ?? 0;
+      if (now < before)
+        add(
+          'roadmap-phase-order',
+          where,
+          `phase ${item.data.phase} comes before phase ${previous.data.phase}`,
+        );
+    }
+    previous = item;
+  }
+  const dlcs = [...new Set(published.flatMap((i) => (i.data.dlc ? [i.data.dlc] : [])))].sort(
+    (a, b) => a - b,
+  );
+  dlcs.forEach((n, i) => {
+    if (n !== i + 1)
+      add('roadmap-dlc', 'roadmap', `DLC numbers run 1, 2, 3 without gaps; found ${n}`);
+  });
+  for (const p of publicPhases) {
+    const own = published.filter((i) => i.data.phase === p.id);
+    if (own.length === 0)
+      add(
+        'phase-empty',
+        `phases/${p.id}`,
+        'a published phase needs at least one published roadmap item',
+      );
+    const milestones = own.filter((i) => i.data.milestone);
+    if (own.length > 0 && milestones.length !== 1)
+      add(
+        'roadmap-milestone',
+        `phases/${p.id}`,
+        `exactly one item of the phase reaches its milestone; found ${milestones.length}`,
+      );
+  }
+  if (set.scope.length > 1)
+    add('scope-single', 'scope', 'the planned scope is one entry; merge the files');
 
   // --- the devlog: posts written here, with their images, videos and links ----------------------
   const mediaById = byId('media');

@@ -51,6 +51,25 @@ test('axe with the mobile menu open', async ({ browser }) => {
   await context.close();
 });
 
+// The roadmap hides most sprints in closed phases, which axe skips; scan it with every phase open, on every viewport.
+for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+  test(`axe with every roadmap phase open (${name})`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport });
+    const page = await context.newPage();
+    await page.goto('/roadmap/');
+    await page.getByRole('button', { name: 'Expand all phases' }).click();
+    const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+    // One h1, phases as h3 under "Phases and sprints", sprints as h4: no skipped level.
+    const levels = await page
+      .locator('main :is(h1, h2, h3, h4, h5, h6)')
+      .evaluateAll((els) => els.map((el) => Number(el.tagName[1])));
+    for (const [i, level] of levels.entries())
+      if (i > 0) expect(level - levels[i - 1]!, `heading ${i}`).toBeLessThanOrEqual(1);
+    await context.close();
+  });
+}
+
 test('page language, title and landmarks', async ({ page }) => {
   await page.goto('/styleguide/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');

@@ -1,0 +1,123 @@
+---
+/**
+ * ReleaseStatus: the development status of a roadmap item or phase. One vocabulary for every page
+ * (STATUS_META in lib/content/roadmap.ts). The label is always written out; the marker repeats it as a shape
+ * and a colour, so colour is never the only signal. `prefix` adds a visually hidden "Status:" for contexts
+ * where the chip stands alone.
+ *
+ * The shapes are drawn once, in the stylesheet (a mask per icon, filled with the status colour), not as inline SVG:
+ * the roadmap repeats this chip about forty times and the page has an HTML budget (scripts/check-dist.mjs).
+ */
+import { STATUS_META } from '../../lib/content/roadmap';
+import type { RoadmapStatus } from '../../lib/content/roadmap';
+
+interface Props {
+  status: RoadmapStatus;
+  prefix?: boolean;
+}
+
+const { status, prefix = false } = Astro.props;
+const { label, icon } = STATUS_META[status];
+---
+
+<span class="release-status" data-status={status}>
+  <span class="release-status__marker" data-icon={icon} aria-hidden="true"></span>
+  <span class="label release-status__text">
+    {prefix && <span class="visually-hidden">Status: </span>}
+    {label}
+  </span>
+</span>
+
+<!-- Global, not scoped: every selector starts with the block class `.release-status`, so nothing leaks. It keeps
+     Astro's scope attribute off every element, which the roadmap page repeats dozens of times (HTML budget). -->
+<style is:global>
+  .release-status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-control);
+    background: var(--color-raised);
+    /* A long label must wrap inside the chip, never widen the page. */
+    max-width: 100%;
+    --status-color: var(--color-roadmap-planned);
+  }
+  .release-status__marker {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--status-color);
+    mask: var(--status-icon) center / contain no-repeat;
+    /* In forced colours the marker keeps its shape, drawn in the text colour. */
+    forced-color-adjust: none;
+  }
+  @media (forced-colors: active) {
+    .release-status__marker {
+      background: CanvasText;
+    }
+  }
+  .release-status__text {
+    color: var(--color-text);
+  }
+  .release-status__marker[data-icon='diamond'] {
+    --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1 11 6 6 11 1 6Z' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  }
+  .release-status__marker[data-icon='arrow'] {
+    --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6h8M6 2l4 4-4 4' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  }
+  .release-status__marker[data-icon='half'] {
+    --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='4.5' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M6 1.5a4.5 4.5 0 0 0 0 9Z'/%3E%3C/svg%3E");
+  }
+  .release-status__marker[data-icon='triangle'] {
+    --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1.5 11 10.5H1Z' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  }
+  .release-status__marker[data-icon='flag'] {
+    --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 11.5V1h8.5L8.5 4l2 3H4v4.5Z'/%3E%3C/svg%3E");
+  }
+  .release-status__marker[data-icon='check'] {
+    --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 6.5 4.5 9.5 10.5 2.5' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E");
+  }
+  .release-status__marker[data-icon='pause'] {
+    --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 1.5h3v9H2ZM7 1.5h3v9H7Z'/%3E%3C/svg%3E");
+  }
+  .release-status__marker[data-icon='clock'] {
+    --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='6' cy='6' r='4.5' stroke-width='2'/%3E%3Cpath d='M6 3.5V6l2 1.5' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .release-status__marker[data-icon='cross'] {
+    --status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E");
+  }
+  .release-status[data-status='todo'] {
+    --status-color: var(--color-roadmap-todo);
+  }
+  .release-status[data-status='in-development'] {
+    --status-color: var(--color-roadmap-in-development);
+  }
+  .release-status[data-status='testing'] {
+    --status-color: var(--color-roadmap-testing);
+  }
+  .release-status[data-status='release-ready'] {
+    --status-color: var(--color-roadmap-release-ready);
+  }
+  .release-status[data-status='released'] {
+    --status-color: var(--color-roadmap-released);
+  }
+  .release-status[data-status='on-hold'] {
+    --status-color: var(--color-roadmap-on-hold);
+  }
+  .release-status[data-status='postponed'] {
+    --status-color: var(--color-roadmap-postponed);
+  }
+  .release-status[data-status='cancelled'] {
+    --status-color: var(--color-roadmap-cancelled);
+  }
+  /* The active statuses also colour the chip's border, so the current work stands out among the planned items. */
+  .release-status:is(
+    [data-status='todo'],
+    [data-status='in-development'],
+    [data-status='testing'],
+    [data-status='release-ready']
+  ) {
+    border-color: var(--status-color);
+  }
+</style>

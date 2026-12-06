@@ -1,0 +1,11 @@
+publish: published
+phase: road-to-final-demo
+sprint: 15
+title: 'Ultimate Race Day Atmosphere & Live Event Experience'
+summary: 'Races that feel like live events, with introductions before the start, spectators around the track and the buzz of a race day.'
+status: planned
+targetVersion: 0.12.0-beta.1
+features:
+  - 'Race introductions'
+  - 'Dynamic spectators and race atmosphere'
+sources: [owner-roadmap-2026-12]

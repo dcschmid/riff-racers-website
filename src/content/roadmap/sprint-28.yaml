@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-full-release
+sprint: 28
+title: 'Ultimate Career Mode'
+summary: 'A deeper career mode with long-term progression for your driver.'
+status: planned
+targetVersion: 0.25.0-preview.1
+features:
+  - 'Career progression'
+sources: [owner-roadmap-2026-12]

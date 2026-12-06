@@ -49,6 +49,15 @@ const VIDEO_SCRIPT = (body) =>
   !/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|fetch\(|XMLHttpRequest/.test(
     body,
   );
+// The roadmap controls: "Expand all" / "Collapse all" and opening the phase a link points into. Small, loads nothing,
+// and never builds markup from strings or evaluates code; without it every phase still opens on its own.
+const ROADMAP_SCRIPT = (body) =>
+  body.includes('data-roadmap-controls') &&
+  body.length < 1500 &&
+  !/https?:\/\//.test(body) &&
+  !/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|fetch\(|XMLHttpRequest/.test(
+    body,
+  );
 const ANALYTICS_SCRIPT = (body) =>
   body.includes('cdn.usefathom.com/script.js') && body.includes('brimframe.analytics-consent');
 const analyticsBuild = files.some(
@@ -158,7 +167,8 @@ for (const [page, html] of htmlOf) {
       MENU_SCRIPT(body) ||
       (hasBanner && ANALYTICS_SCRIPT(body)) ||
       (html.includes('data-lightbox-dialog') && LIGHTBOX_SCRIPT(body)) ||
-      (html.includes('data-video-facade') && VIDEO_SCRIPT(body))
+      (html.includes('data-video-facade') && VIDEO_SCRIPT(body)) ||
+      (html.includes('data-roadmap-controls') && ROADMAP_SCRIPT(body))
     )) {
       fail(`${name}: unexpected inline script (${body.length} bytes)`);
     }

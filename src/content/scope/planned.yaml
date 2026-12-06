@@ -1,0 +1,12 @@
+publish: published
+tracksPerWorld: 5
+layouts: [Original, Reverse, Alternative, Mirror]
+drivers: 12
+platforms:
+  - platform: linux
+    name: Linux x64
+  - platform: windows
+    name: Windows x64
+  - platform: macos
+    name: macOS
+sources: [owner-roadmap-2026-12]

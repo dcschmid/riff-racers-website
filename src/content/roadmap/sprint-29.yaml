@@ -1,0 +1,11 @@
+publish: published
+phase: road-to-full-release
+sprint: 29
+title: 'Ultimate Championship System'
+summary: 'Expanded championships, including racing series you put together yourself.'
+status: planned
+targetVersion: 0.26.0-preview.1
+features:
+  - 'Championships'
+  - 'Custom racing series'
+sources: [owner-roadmap-2026-12]

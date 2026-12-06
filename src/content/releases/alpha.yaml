@@ -1,6 +1,7 @@
 state: available
 order: 1
 phase: alpha
+roadmap: sprints-01-04
 title: Alpha
 summary: The first public Alpha, a free early build for Windows and Linux on itch.io.
 version: 0.1.0-alpha.1

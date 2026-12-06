@@ -1,0 +1,12 @@
+publish: published
+phase: beyond-the-base-game
+sprint: 31
+title: 'Ultimate World 06: Street Beats & DLC Foundation'
+summary: 'Street Beats, the sixth music world and the first planned DLC expansion, together with the foundation that later expansions build on.'
+status: planned
+targetVersion: 1.1.0
+musicWorld: 6
+dlc: 1
+features:
+  - 'Modular DLC expansion support'
+sources: [owner-roadmap-2026-12]

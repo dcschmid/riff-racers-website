@@ -1,0 +1,21 @@
+publish: published
+phase: alpha
+sprint: 1
+lastSprint: 4
+title: Public Alpha
+summary: >-
+  The first publicly playable version of Riff Racers: Metal World with five tracks, twelve drivers with their own
+  karts, championships, a racing career, pit stops and weather that changes the grip.
+status: released
+targetVersion: 0.1.0-alpha.1
+milestone: true
+musicWorld: 1
+devlog: [riff-racers-first-public-alpha]
+sources:
+  [
+    project-brief,
+    owner-roadmap-2026-12,
+    owner-alpha-release,
+    itch-alpha-download,
+    github-alpha-release,
+  ]

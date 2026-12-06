@@ -3,6 +3,8 @@ import type { Page } from '@playwright/test';
 import { SITE } from '../../src/config/site';
 import { PUBLIC_PAGES } from './helpers';
 
+const SITE_ITCH = 'https://brimframe.itch.io/riff-racers';
+
 // A10: the roadmap, the changelog and the devlog list, kept apart; plus the sitemap.
 
 function watchRequests(page: Page) {
@@ -15,51 +17,284 @@ function watchRequests(page: Page) {
   return external;
 }
 
+const PHASES = [
+  ['alpha', 'Phase 01', 'Alpha', 'Sprints 01–04', 'Public Alpha', '0.1.0-alpha.1', 'Released'],
+  [
+    'road-to-beta',
+    'Phase 02',
+    'Road to Beta',
+    'Sprints 05–08',
+    'Public Beta',
+    '0.5.0-beta.1',
+    'In Development',
+  ],
+  [
+    'road-to-final-demo',
+    'Phase 03',
+    'Road to Final Demo',
+    'Sprints 09–19',
+    'Final Demo',
+    '0.16.0',
+    'Planned',
+  ],
+  [
+    'road-to-full-release',
+    'Phase 04',
+    'Road to Full Release',
+    'Sprints 20–30',
+    'Full Game 1.0',
+    '1.0.0',
+    'Planned',
+  ],
+  [
+    'beyond-the-base-game',
+    'Phase 05',
+    'Beyond the Base Game',
+    'Sprints 31–35',
+    'Ten Music Worlds',
+    '1.5.0',
+    'Planned',
+  ],
+] as const;
+
 test.describe('roadmap', () => {
-  test('shows the Alpha as released, Beta and the final demo as planned, with no future date and no sprint number', async ({
+  test('separates the latest release from the sprint in development, with no invented date', async ({
     page,
   }) => {
     await page.goto('/roadmap/');
-    const steps = page.locator('main section[aria-labelledby^="feature-step"]');
-    await expect(steps).toHaveCount(3);
-    const expected = [
-      ['Alpha', 'Released', 'Released on 30 November 2026.'],
-      ['Beta', 'Planned, not released', 'Release date: not confirmed.'],
-      ['Final demo', 'Planned, not released', 'Release date: not confirmed.'],
-    ] as const;
-    for (const [i, [title, state, date]] of expected.entries()) {
-      const step = steps.nth(i);
-      await expect(step.getByRole('heading', { level: 2, name: title })).toBeVisible();
-      await expect(step.getByText(state, { exact: true })).toBeVisible();
-      await expect(step.getByText(date)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Roadmap');
+    await expect(page.getByText('From the first lap to a whole racing universe.')).toBeVisible();
+    await expect(
+      page.getByText(
+        'All upcoming releases, features and target versions are subject to change. Future release dates have not been announced.',
+      ),
+    ).toBeVisible();
+
+    const latest = page.locator('section[aria-labelledby="overview-latest"]');
+    await expect(latest.getByRole('heading', { level: 3 })).toHaveText('Public Alpha');
+    await expect(latest.getByText('0.1.0-alpha.1', { exact: true })).toBeVisible();
+    await expect(latest.getByText('30 November 2026')).toBeVisible();
+    await expect(latest.getByText('Windows and Linux')).toBeVisible();
+    await expect(latest.getByRole('link', { name: 'Download on itch.io' })).toHaveAttribute(
+      'href',
+      SITE_ITCH,
+    );
+    await expect(
+      latest.getByRole('link', { name: 'Release notes for version 0.1.0-alpha.1' }),
+    ).toHaveAttribute('href', '/changelog/#v0-1-0-alpha-1');
+
+    const next = page.locator('section[aria-labelledby="overview-next"]');
+    await expect(next.getByText('Next release · Sprint 05')).toBeVisible();
+    await expect(next.getByRole('heading', { level: 3 })).toHaveText('Ultimate Racing Experience');
+    await expect(next.getByText('0.2.0-alpha.1', { exact: true })).toBeVisible();
+    await expect(next.getByText('In Development', { exact: true })).toBeVisible();
+    await expect(next.getByText('Not announced', { exact: true })).toBeVisible();
+    // The next release offers no download and no date.
+    await expect(next.locator('a[href^="http"]')).toHaveCount(0);
+    const text = await page.locator('main').innerText();
+    // The only date on the page is the Alpha's real release date.
+    expect(text.replaceAll('30 November 2026', '')).not.toMatch(/\b(19|20)\d{2}\b/);
+    expect(text).not.toMatch(/next week|this week|\bsoon\b|coming soon/i);
+  });
+
+  test('shows the planned scope as a plan: 35 sprints, 10 worlds, 50 tracks, 200 layouts, 12 drivers, 5 DLC', async ({
+    page,
+  }) => {
+    await page.goto('/roadmap/');
+    const scope = page.locator('section[aria-labelledby="long-term-plan"]');
+    await expect(scope.getByText('Planned scope')).toBeVisible();
+    await expect(
+      scope.getByText('They are plans, not content in the current build.'),
+    ).toBeVisible();
+    const figures = await scope
+      .locator('.scope__figures > div')
+      .evaluateAll((els) =>
+        els.map((el) => [
+          el.querySelector('dt')!.textContent!.trim(),
+          el.querySelector('dd')!.textContent!.trim(),
+        ]),
+      );
+    expect(figures).toEqual([
+      ['development sprints', '35'],
+      ['music worlds', '10'],
+      ['original racing tracks', '50'],
+      ['track layouts', '200'],
+      ['unique drivers and karts', '12'],
+      ['DLC expansions', '5'],
+    ]);
+    const table = scope.getByRole('table', { name: /Base game and DLC expansions/ });
+    for (const [label, base, dlc, total] of [
+      ['Music worlds', '5', '5', '10'],
+      ['Original racing tracks', '25', '25', '50'],
+      ['Track layouts', '100', '100', '200'],
+    ])
+      await expect(
+        table.getByRole('row', { name: `${label} ${base} ${dlc} ${total}` }),
+      ).toBeVisible();
+    await expect(scope.getByText('Original, Reverse, Alternative and Mirror')).toBeVisible();
+  });
+
+  test('lists five phases and all 35 sprints in the HTML, with only Phase 02 open', async ({
+    page,
+  }) => {
+    await page.goto('/roadmap/');
+    const phases = page.locator('section.phase');
+    await expect(phases).toHaveCount(5);
+    for (const [i, [id, number, title, sprints, milestone, version, status]] of PHASES.entries()) {
+      const phase = phases.nth(i);
+      await expect(phase).toHaveAttribute('id', id);
+      await expect(phase.getByRole('heading', { level: 3 })).toHaveText(title);
+      await expect(phase.locator('.phase__number')).toContainText(number);
+      await expect(phase.locator('.phase__number')).toContainText(sprints);
+      const facts = phase.locator('.phase__facts');
+      await expect(facts).toContainText(milestone);
+      await expect(facts).toContainText(version);
+      await expect(facts.getByText(status, { exact: true })).toBeVisible();
+      // Only the phase of the current sprint is open on arrival.
+      expect(await phase.locator('details').evaluate((d: HTMLDetailsElement) => d.open)).toBe(
+        id === 'road-to-beta',
+      );
     }
-    await expect(page.getByText('No dates confirmed for the next steps')).toBeVisible();
-    // Only the Alpha is shown as shipped, and its release notes are linked.
-    await expect(page.getByText('Released', { exact: true })).toHaveCount(1);
-    await expect(page.locator('main a[href^="/changelog/#"]')).toHaveCount(1);
-    await expect(page.locator('main a[href="/changelog/#v0-1-0-alpha-1"]')).toBeVisible();
-    // The hope of finishing soon is not a date, and the pages do not number sprints.
-    for (const path of ['/roadmap/', '/', '/game/', '/download/', '/changelog/']) {
-      await page.goto(path);
-      const text = await page.locator('main').innerText();
-      expect(text, path).not.toMatch(/sprint\s*\d|\d+(st|nd|rd|th)?\s+sprint/i);
-      expect(text, path).not.toMatch(/next week|this week|soon/i);
-    }
+    // Every sprint is in the page, open or not: 1 Alpha entry for sprints 1-4 and one entry each for 5-35.
+    const sprints = page.locator('article.sprint');
+    await expect(sprints).toHaveCount(32);
+    const ids = await sprints.evaluateAll((els) => els.map((el) => el.id));
+    expect(ids).toEqual([
+      'sprints-01-04',
+      ...Array.from({ length: 31 }, (_, i) => `sprint-${String(i + 5).padStart(2, '0')}`),
+    ]);
+    const statuses = await sprints.evaluateAll((els) =>
+      els.map((el) => el.getAttribute('data-status')),
+    );
+    expect(statuses.filter((s) => s === 'released')).toHaveLength(1);
+    expect(statuses.filter((s) => s === 'in-development')).toHaveLength(1);
+    expect(statuses.filter((s) => s === 'planned')).toHaveLength(30);
+    expect(statuses.filter((s) => s === 'todo')).toHaveLength(0);
+    // Sprint 05 is the current focus, said in words, and the Alpha links its notes, its post and its download.
+    const sprint5 = page.locator('#sprint-05');
+    await expect(sprint5).toHaveAttribute('data-current', '');
+    await expect(sprint5.getByText('Current focus')).toBeVisible();
+    await expect(sprint5.getByText('Target version 0.2.0-alpha.1')).toBeVisible();
+    await expect(page.locator('article[data-current]')).toHaveCount(1);
+    const alpha = page.locator('#sprints-01-04');
+    await expect(alpha.locator('a[href="/changelog/#v0-1-0-alpha-1"]')).toHaveCount(1);
+    await expect(alpha.locator('a[href="/devlog/riff-racers-first-public-alpha/"]')).toHaveCount(1);
+    await expect(alpha.locator(`a[href="${SITE_ITCH}"]`)).toHaveCount(1);
+    await expect(alpha.locator('a[href="/worlds/metal-world/"]')).toHaveCount(1);
+    // Downloads and release notes exist only where a release exists.
+    await expect(page.locator('article.sprint:not(#sprints-01-04) a[href^="http"]')).toHaveCount(0);
+    await expect(
+      page.locator('article.sprint:not(#sprints-01-04) a[href^="/changelog/"]'),
+    ).toHaveCount(0);
+    // The milestones and the DLC expansions are named.
+    await expect(page.locator('#sprint-08')).toContainText('Milestone: Public Beta');
+    await expect(page.locator('#sprint-19')).toContainText('Milestone: Final Demo');
+    await expect(page.locator('#sprint-30')).toContainText('Milestone: Full Game 1.0');
+    await expect(page.locator('#sprint-30')).toContainText('proposed full-release target');
+    for (const [n, dlc] of [
+      [31, 'I'],
+      [32, 'II'],
+      [33, 'III'],
+      [34, 'IV'],
+      [35, 'V'],
+    ] as const)
+      await expect(page.locator(`#sprint-${n} .sprint__tag`, { hasText: /^DLC / })).toHaveText(
+        `DLC ${dlc}`,
+      );
+  });
+
+  test('opens and closes phases by keyboard, all at once, and when a link points into one', async ({
+    page,
+  }) => {
+    await page.goto('/roadmap/');
+    const open = () =>
+      page
+        .locator('details[data-roadmap-phase]')
+        .evaluateAll((els) => els.map((d) => (d as HTMLDetailsElement).open));
+    const expand = page.getByRole('button', { name: 'Expand all phases' });
+    const collapse = page.getByRole('button', { name: 'Collapse all phases' });
+    await expect(expand).toBeVisible();
+    await expand.click();
+    expect(await open()).toEqual([true, true, true, true, true]);
+    await expect(page.getByRole('status')).toHaveText('All phases expanded.');
+    await collapse.click();
+    expect(await open()).toEqual([false, false, false, false, false]);
+    // A single phase, by keyboard: the summary is a native disclosure button.
+    const toggle = page.locator('#road-to-final-demo summary');
+    // The words that are shown say what the control will do (the hidden word is display: none, so not in the name).
+    await expect
+      .poll(async () => (await toggle.innerText()).replace(/\s+/g, ' '))
+      .toMatch(/^Show 11 sprint releases of Phase 03$/);
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    expect((await open())[2]).toBe(true);
+    await expect
+      .poll(async () => (await toggle.innerText()).replace(/\s+/g, ' '))
+      .toMatch(/^Hide 11 sprint releases of Phase 03$/);
+    await page.keyboard.press('Space');
+    expect((await open())[2]).toBe(false);
+    // A shared link to a sprint in a closed phase opens that phase.
+    await page.goto('/roadmap/#sprint-27');
+    expect((await open())[3]).toBe(true);
+    await expect(page.locator('#sprint-27')).toBeInViewport();
+  });
+
+  test('works without JavaScript: no dead controls, Phase 02 open, every sprint in the HTML', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('/roadmap/');
+    await expect(page.getByRole('button', { name: /all phases/ })).toHaveCount(0);
+    await expect(page.locator('#road-to-beta details')).toHaveAttribute('open', '');
+    await expect(page.locator('#sprint-05')).toBeVisible();
+    await expect(page.locator('article.sprint')).toHaveCount(32);
+    await context.close();
   });
 
   test('presents status as a word and a shape, with no fake percentage or progress bar', async ({
     page,
   }) => {
     await page.goto('/roadmap/');
-    const labels = page.locator('main .status');
-    await expect(labels).toHaveCount(4); // the dates note and three steps
-    for (const text of await labels.allInnerTexts()) expect(text.trim().length).toBeGreaterThan(5);
+    const labels = page.locator('main .release-status');
+    // 2 in the overview, 5 phases, 32 sprints.
+    await expect(labels).toHaveCount(39);
+    // Read from the HTML, so the labels inside closed phases count too.
+    for (const text of await labels.allTextContents())
+      expect(text.trim().length).toBeGreaterThan(5);
     // Every label carries a shape marker next to its words, so colour is never the only signal.
-    expect(await page.locator('main .status svg[aria-hidden="true"]').count()).toBe(4);
+    const markers = page.locator(
+      'main .release-status .release-status__marker[aria-hidden="true"]',
+    );
+    await expect(markers).toHaveCount(39);
+    // Each status has its own shape, drawn as a mask: the marker is visible and not an empty box.
+    for (const marker of (await markers.all()).slice(0, 8)) {
+      const style = await marker.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return { mask: cs.maskImage, w: el.getBoundingClientRect().width };
+      });
+      expect(style.mask).toMatch(/^url\(/);
+      expect(style.w).toBeGreaterThan(8);
+    }
     await expect(
       page.locator('main progress, main meter, main [role="progressbar"], main [role="meter"]'),
     ).toHaveCount(0);
     expect(await page.locator('main').innerText()).not.toMatch(/\d\s?%|percent/i);
+  });
+
+  test('fits a 320 px screen without sideways scrolling, long titles included', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto('/roadmap/');
+    await page.getByRole('button', { name: 'Expand all phases' }).click();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+    const title = page.locator('#sprint-15 h4');
+    const box = await title.boundingBox();
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
   });
 
   test('says which kind of update each page is and links the other two', async ({ page }) => {
@@ -101,9 +336,14 @@ test.describe('changelog', () => {
       await expect(entry.getByRole('heading', { level: 3, name: title })).toBeVisible();
     // Exactly one version is listed: the Alpha. Beta and the final demo have no notes.
     await expect(page.getByRole('heading', { name: /^Version / })).toHaveCount(1);
-    const main = page.locator('main');
-    // No sprint plan dressed up as release notes.
-    expect((await main.innerText()).toLowerCase()).not.toMatch(/sprint|package \d|work package/);
+    // No sprint plan dressed up as release notes; the plan is one link away, on the roadmap.
+    expect((await entry.locator('ul').allInnerTexts()).join(' ').toLowerCase()).not.toMatch(
+      /sprint|package \d|work package/,
+    );
+    await expect(entry.getByRole('link', { name: 'Sprints 01–04, Public Alpha' })).toHaveAttribute(
+      'href',
+      '/roadmap/#sprints-01-04',
+    );
   });
 });
 

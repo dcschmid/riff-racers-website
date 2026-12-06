@@ -1,0 +1,11 @@
+publish: published
+phase: road-to-beta
+sprint: 8
+title: 'Complete Tactical Pitstop & Racing Strategy'
+summary: 'Pit stops become a real tactical decision, so a smart race strategy can matter as much as a fast lap.'
+status: planned
+targetVersion: 0.5.0-beta.1
+milestone: true
+features:
+  - 'Tactical pitstop decisions'
+sources: [owner-roadmap-2026-12]

@@ -1,14 +1,34 @@
+# One roadmap item: a sprint and its planned release. File name = id = page anchor: sprint-36.yaml -> /roadmap/#sprint-36.
+# Maintenance guide: docs/roadmap.md.
 publish: draft
-order: '<1, 2, 3: unique>'
-phase: alpha
-# planned | in-progress | done | dropped. `in-progress` needs a source that shows it; `done` needs an available or archived release.
-progress: planned
-# Title and summary come from this release record; nothing is written twice.
-release: '<release-id>'
-# Optional. The planned focus areas of the milestone, as the owner names them: plain names, no sprint numbers, no dates.
-focus:
-  - '<focus area>'
-# Optional. Any date needs a dateSource.
+# Id of the phase (src/content/phases/<id>.yaml).
+phase: '<phase-id>'
+# Sprints are numbered 1, 2, 3 ... without gaps across the whole roadmap.
+sprint: '<36>'
+# Optional. Only for an item that covers several sprints (the Alpha covers 1 to 4).
+lastSprint: '<36>'
+title: '<Sprint title, as the owner names it>'
+# One or two sentences for players: what the release is planned to bring. No dates, no promises, no internal tasks.
+summary: '<one or two sentences>'
+# planned | todo | in-development | testing | release-ready | released | on-hold | postponed | cancelled.
+# `released` needs an available or archived release record with `roadmap: <this id>`.
+status: planned
+# The planned version. Must come after the previous sprint's target (semantic version order).
+targetVersion: '<1.6.0>'
+# Optional. True for the one item of its phase that reaches the phase's milestone.
+milestone: false
+# Optional. The number of the music world this item adds (Metal World is 1).
+musicWorld: '<11>'
+# Optional. The DLC expansion this item supports (1 = DLC I). Needs musicWorld.
+dlc: '<6>'
+# Optional. Planned features the owner confirmed for this item, as short plain names.
+features:
+  - '<feature>'
+# Optional. One extra sentence the reader must know (a condition, a caveat).
+note: '<one sentence>'
+# Optional. Ids of published devlog posts about this item.
+devlog: ['<post-id>']
+# Optional. Only a confirmed date, and it needs a dateSource. A released item takes its date from the release record.
 targetDate: '<YYYY-MM-DD>'
 dateSource: '<source-id>'
 sources: ['<source-id>']

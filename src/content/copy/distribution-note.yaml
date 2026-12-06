@@ -1,4 +1,3 @@
 publish: published
-text: itch.io comes first. Steam and a browser version are not confirmed.
-sources: [project-brief, game-distribution-doc]
-blockedBy: [steam-availability, browser-build-availability]
+text: The Alpha runs on Windows and Linux and is distributed on itch.io, currently the only planned store for Riff Racers. Native versions for Windows, Linux and macOS are planned for future releases.
+sources: [owner-roadmap-2026-12, itch-alpha-download]

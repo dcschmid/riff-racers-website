@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-full-release
+sprint: 30
+title: 'Ultimate Dynamic Racing Universe'
+summary: 'The Dynamic Racing Universe ties the music worlds, drivers, careers and championships together into one game.'
+status: planned
+targetVersion: 1.0.0
+milestone: true
+note: 'Version 1.0.0 is the proposed full-release target. It depends on successful implementation, testing and final approval.'
+sources: [owner-roadmap-2026-12]

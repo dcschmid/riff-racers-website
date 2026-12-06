@@ -24,6 +24,7 @@ All commands, the pinned dependency table and CI details: [docs/development.md](
 
 - [Architecture](docs/architecture.md) and [route plan](docs/routes.md) (ready and planned pages)
 - [Design system](docs/design-system.md) (tokens, components, worlds, visual QA)
+- [Roadmap maintenance](docs/roadmap.md): sprints, statuses, releases
 - [Content guide](docs/content.md), [source register](docs/source-register.md) and [templates](docs/content-templates/README.md)
 - [Decisions (ADRs)](docs/adr/)
 - [Source and asset inventory](docs/inventory.md)

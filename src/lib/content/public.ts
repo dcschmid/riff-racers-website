@@ -26,6 +26,8 @@ export function publicEntries<
     | 'karts'
     | 'features'
     | 'roadmap'
+    | 'phases'
+    | 'scope'
     | 'media'
     | 'faqs'
     | 'copy'

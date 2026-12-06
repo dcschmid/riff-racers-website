@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-beta
+sprint: 6
+title: 'Ultimate Track Design & Pitlane Engineering'
+summary: 'Work on the tracks themselves: how they flow from corner to corner, and pit lanes that are engineered as part of the race.'
+status: planned
+targetVersion: 0.3.0-alpha.1
+features:
+  - 'Track flow and pitlane engineering'
+sources: [owner-roadmap-2026-12]

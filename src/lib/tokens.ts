@@ -126,6 +126,18 @@ export const CONTRAST_RULES: readonly ContrastRule[] = [
   ...forSurfaces('Status ok marker', '--color-status-ok', 3, SURFACES.slice(0, 2)),
   ...forSurfaces('Status info marker', '--color-status-info', 3, SURFACES.slice(0, 2)),
   ...forSurfaces('Status stop marker', '--color-status-stop', 3, SURFACES.slice(0, 2)),
+  // Roadmap status markers sit on every surface, the raised status chip included.
+  ...[
+    'planned',
+    'todo',
+    'in-development',
+    'testing',
+    'release-ready',
+    'released',
+    'on-hold',
+    'postponed',
+    'cancelled',
+  ].flatMap((status) => forSurfaces(`Roadmap ${status} marker`, `--color-roadmap-${status}`, 3)),
 ];
 
 export interface ContrastResult {

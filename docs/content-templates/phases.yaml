@@ -1,0 +1,9 @@
+# One development phase. Its sprint range, status and target version are counted from the roadmap items.
+publish: draft
+# The phase number: 1, 2, 3 ... without gaps. Shown as "Phase 06".
+order: '<6>'
+title: '<Phase title>'
+summary: '<one sentence: what the phase is about>'
+# The milestone the phase works towards. Exactly one roadmap item of the phase sets `milestone: true`.
+milestone: '<Milestone name>'
+sources: ['<source-id>']

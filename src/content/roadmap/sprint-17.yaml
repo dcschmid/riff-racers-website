@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-final-demo
+sprint: 17
+title: 'Ultimate Adaptive Music & Rhythm Experience'
+summary: 'Music that responds to the race, and environments that move with the rhythm of the soundtrack.'
+status: planned
+targetVersion: 0.14.0-beta.1
+features:
+  - 'Adaptive music and rhythmic environments'
+sources: [owner-roadmap-2026-12]

@@ -1,0 +1,5 @@
+publish: published
+order: 6
+question: Where can I get it, and on which platforms?
+answer: '{{copy:distribution-note}}'
+sources: [owner-roadmap-2026-12, itch-alpha-download]

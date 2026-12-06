@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (43)
+## Sources (44)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,8 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
 | `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
-| `owner-roadmap-plan` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner listed on 2026-11-30 the planned focus areas of Beta (four) and of the final demo (six). The owner's list came with sprint numbers; they are not published (decision 46). The list is a plan: no dates, and no promise that every item ships in that milestone. |
+| `owner-roadmap-2026-12` | verified | owner-statement | Owner brief for the roadmap overhaul, 2026-12-06 | n/a | 2026-12-06 | The owner's roadmap of 2026-12-06: 35 sprints in five phases, a target version per sprint from Sprint 05, the milestones, the planned scope (10 worlds of 5 tracks with 4 layouts, 12 drivers, 5 DLC), itch.io as the only planned store, native Linux, Windows and macOS later. Sprint 05 is in development (owner, same day). No dates. |
+| `owner-roadmap-plan` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner listed on 2026-11-30 the planned focus areas of Beta (four) and of the final demo (six). Superseded on 2026-12-06 by the full sprint roadmap (owner-roadmap-2026-12), which also publishes the sprint numbers. |
 | `owner-roster-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the twelve drivers for the public site and noted that the art is not final yet. Only the names are published: no biography, no image and no kart is covered by this approval. |
 | `owner-track-maps` | verified | owner-statement | Owner message and image files, 2026-12-02 | n/a | 2026-12-02 | The owner supplied an isometric overview image for each of the five Alpha tracks and asked for them on the track pages. How the images were produced is not recorded. Used: the forward view of each track, cropped (the empty bars at the bottom of Thunderforge and Razorline Riot removed), scaled to 1920 px wide and converted to WebP. The reverse views and the bird's-eye views are not used. |
 | `project-brief` | verified | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Alpha, Beta and a final demo are target milestones, not promised dates. itch.io comes first; Steam and a browser version only after they are actually confirmed. The brand is genre-neutral and Metal World 1 is the first world. |
@@ -76,7 +77,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/circuits` | Each circuit drives differently: some tracks are wide and fast, others | `itch-page` | - |
 | `copy/devlog-intro` | How Riff Racers is made, told in posts from development, newest first. | `owner-devlog-migration`, `project-brief` | - |
 | `copy/devlog-post-note` | This post shows the game on the day it was written. Plans in it may ha | `owner-devlog-migration`, `project-brief` | - |
-| `copy/distribution-note` | itch.io comes first. Steam and a browser version are not confirmed. | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
+| `copy/distribution-note` | The Alpha runs on Windows and Linux and is distributed on itch.io, cur | `owner-roadmap-2026-12`, `itch-alpha-download` | - |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
 | `copy/driver-status` | This driver is in the Alpha. {{release:alpha}} | `game-racers-registry`, `game-roster-doc`, `alpha-scope` | - |
 | `copy/drivers-art-note` | The driver art is still a work in progress. | `owner-roster-approval` | - |
@@ -97,7 +98,11 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/press-contact` | For press enquiries, use the contact details in {{link:brimframe-impri | `owner-a08-decisions` | - |
 | `copy/press-genre` | Arcade racing game | `itch-page` | - |
 | `copy/press-usage` | Please credit BrimFrame. The screenshots are from development builds a | `owner-a08-decisions` | - |
-| `copy/roadmap-intro` | The milestones ahead are targets, not promises. | `project-brief` | - |
+| `copy/roadmap-disclaimer` | All upcoming releases, features and target versions are subject to cha | `owner-roadmap-2026-12` | `release-dates` |
+| `copy/roadmap-intro` | From the first lap to a whole racing universe. | `owner-roadmap-2026-12` | - |
+| `copy/roadmap-lead` | Follow the development of Riff Racers, discover upcoming releases and  | `owner-roadmap-2026-12` | - |
+| `copy/roadmap-scope` | These figures describe the planned scope of the finished game and its  | `owner-roadmap-2026-12` | - |
+| `copy/roadmap-versions` | From Sprint 05 on, every sprint has its own planned release version. V | `owner-roadmap-2026-12` | - |
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
 | `copy/track-status` | This track is in the Alpha. {{release:alpha}} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme`, `alpha-scope` | - |
 | `copy/updates-changelog` | The changelog lists what an official release contains. | `project-brief` | - |
@@ -143,11 +148,44 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `features/local-coop` | Two-player local co-op | `game-coop-doc`, `game-readme`, `alpha-scope` | - |
 | `features/keyboard-gamepad` | Keyboard and gamepad | `game-readme`, `game-gameplay-doc`, `owner-controller-confirmation`, `alpha-scope` | - |
 | `releases/alpha` | Alpha | `project-brief`, `game-changelog`, `game-distribution-doc`, `owner-alpha-release`, `itch-alpha-download`, `github-alpha-release` | - |
-| `releases/beta` | Beta | `project-brief`, `game-changelog` | - |
-| `releases/final-demo` | Final demo | `project-brief`, `game-changelog` | - |
-| `roadmap/alpha` | alpha | `project-brief`, `owner-alpha-progress`, `owner-alpha-release`, `itch-alpha-download`, `github-alpha-release` | - |
-| `roadmap/beta` | beta | `project-brief`, `owner-roadmap-plan` | - |
-| `roadmap/final-demo` | demo | `project-brief`, `owner-roadmap-plan` | - |
+| `phases/alpha` | Alpha | `owner-roadmap-2026-12` | - |
+| `phases/road-to-beta` | Road to Beta | `owner-roadmap-2026-12` | - |
+| `phases/road-to-final-demo` | Road to Final Demo | `owner-roadmap-2026-12` | - |
+| `phases/road-to-full-release` | Road to Full Release | `owner-roadmap-2026-12` | - |
+| `phases/beyond-the-base-game` | Beyond the Base Game | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-05` | Ultimate Racing Experience | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-06` | Ultimate Track Design & Pitlane Engineering | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-07` | Character Reactions & Rivalries | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-08` | Complete Tactical Pitstop & Racing Strategy | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-09` | Riff Rewind | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-10` | Driver & Kart Visual Fidelity Overhaul | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-11` | Driver & Kart Animation Overhaul | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-12` | Intro Cinematic & Main Menu Overhaul | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-13` | Local Co-op & Split-Screen Overhaul | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-14` | Dynamic Day & Night Racing System | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-15` | Ultimate Race Day Atmosphere & Live Event Experience | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-16` | Ultimate Racing AI & Difficulty Balancing | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-17` | Ultimate Adaptive Music & Rhythm Experience | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-18` | Ultimate Cinematic Racing Moments & Highlight Experience | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-19` | Ultimate Demo Release & Production Hardening | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-20` | Ultimate Driving Physics & Drift System | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-21` | Ultimate Racing Camera System | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-22` | Ultimate World 02: Electro & Groove | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-23` | Ultimate World 03: Global Rhythms | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-24` | Ultimate World 04: Melody & Motion | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-25` | Ultimate World 05: Punk & Rebellion | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-26` | Ultimate Racing Game Modes | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-27` | Ultimate Track Variations | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-28` | Ultimate Career Mode | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-29` | Ultimate Championship System | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-30` | Ultimate Dynamic Racing Universe | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-31` | Ultimate World 06: Street Beats & DLC Foundation | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-32` | Ultimate World 07: Roots & Bass | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-33` | Ultimate World 08: Psychedelic Horizons | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-34` | Ultimate World 09: Dark Frequency | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-35` | Ultimate World 10: The Grand Remix | `owner-roadmap-2026-12` | - |
+| `roadmap/sprints-01-04` | Public Alpha | `project-brief`, `owner-roadmap-2026-12`, `owner-alpha-release`, `itch-alpha-download`, `github-alpha-release` | - |
+| `scope/planned` | planned | `owner-roadmap-2026-12` | - |
 | `media/key-art-banner` | brand/riff-racers-itch-banner.png | `itch-page`, `owner-approval` | - |
 | `media/logo` | brand/riff-racers-logo.png | `logo-record`, `owner-approval` | - |
 | `media/social-card` | brand/riff-racers-social-card.jpg | `itch-page`, `owner-approval` | - |
@@ -268,7 +306,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `faqs/tech` | What is it made with? | `itch-page` | - |
 | `faqs/play` | Can I play it? | `game-changelog`, `project-brief` | `release-dates` |
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
-| `faqs/steam` | Is it on Steam, or in the browser? | `project-brief`, `game-distribution-doc` | `steam-availability`, `browser-build-availability` |
+| `faqs/platforms` | Where can I get it, and on which platforms? | `owner-roadmap-2026-12`, `itch-alpha-download` | - |
 | `devlog/riff-racers-beyond-the-finish-line-championship-career` | Beyond the Finish Line – Building Championships and a Racing Career in Riff Racers | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-first-public-alpha` | The first public Alpha of Riff Racers | `owner-alpha-release`, `itch-alpha-download` | - |
 | `devlog/riff-racers-frostfire-run` | Riff Racers – Building Frostfire Run | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
@@ -283,7 +321,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `changelog/v0-1-0-alpha-1` | v0-1-0-alpha-1 | `github-alpha-release`, `owner-alpha-release`, `itch-alpha-download` | - |
 
-216 published entries.
+253 published entries.
 
 ## Assets that ship (115)
 
@@ -405,11 +443,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `track-thunderforge-map` | `src/assets/media/tracks/thunderforge-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
 | `track-thunderforge` | `src/assets/media/tracks/thunderforge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 
-## Release state (3)
+## Release state (1)
 
 | Release | Phase | State | Version | Date | Platforms | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | `alpha` | alpha | available | 0.1.0-alpha.1 | 2026-11-30 | windows/itch-io (available), linux/itch-io (available) | `itch-alpha-download`, `github-alpha-release` |
-| `beta` | beta | upcoming | - | none | none | - |
-| `final-demo` | demo | upcoming | - | none | none | - |
 

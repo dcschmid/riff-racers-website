@@ -1,7 +1,12 @@
 # draft (internal) | upcoming (announced, no build) | available (a build can be obtained) | archived
 state: upcoming
 order: '<1, 2, 3: unique>'
+# The public channel (alpha | beta | demo): {{release:alpha}} and "Play Alpha" read it. One live release per channel.
 phase: alpha
+# sprint (the planned release of a roadmap item) | maintenance | hotfix. Maintenance and hotfix need `roadmap`.
+kind: sprint
+# The roadmap item this release ships. Once available, that item's status must be `released`.
+roadmap: '<roadmap-id>'
 title: '<Alpha>'
 summary: '<one sentence>'
 # Required when available or archived. As in game/core/version.lua.

@@ -7,7 +7,7 @@ import RichText from '../components/ui/RichText.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import { getRoute } from '../config/routes';
 import { getLinksByGroup } from '../config/site';
-import { getCopy, getRelease } from '../lib/content';
+import { getCopy, getRelease, getRoadmapView } from '../lib/content';
 import { describeRelease } from '../lib/content/release-text';
 
 const route = getRoute('download');
@@ -16,21 +16,25 @@ const available = alpha.data.state === 'available';
 const [itch] = getLinksByGroup('follow');
 const [itchFirst, follow] = await Promise.all([getCopy('itch-first'), getCopy('download-follow')]);
 
-// Platform status comes from the release record: a platform without a record is "not confirmed".
+// A platform is "available" only when the release record has a build for it; the planned native platforms of future
+// releases come from the planned scope (src/content/scope). itch.io is the only planned store.
+const scope = (await getRoadmapView()).scope;
+const NAMES = { windows: 'Windows', linux: 'Linux', macos: 'macOS', web: 'Web' } as const;
+const inAlpha = alpha.data.platforms.filter((p) => p.availability === 'available');
 const platforms = [
-  { name: 'Windows', match: (p: { platform: string }) => p.platform === 'windows' },
-  { name: 'Linux', match: (p: { platform: string }) => p.platform === 'linux' },
-  { name: 'Steam', match: (p: { distribution: string }) => p.distribution === 'steam' },
-  { name: 'In the browser', match: (p: { platform: string }) => p.platform === 'web' },
-].map(({ name, match }) => {
-  const record = alpha.data.platforms.find(match);
-  const status = record
-    ? record.availability === 'available'
-      ? 'verified'
-      : 'planned'
-    : 'blocked';
-  return { name, status } as const;
-});
+  ...inAlpha.map((p) => ({
+    name: NAMES[p.platform],
+    status: 'verified' as const,
+    text: 'Available in the Alpha',
+  })),
+  ...(scope?.platforms ?? [])
+    .filter((p) => !inAlpha.some((a) => a.platform === p.platform))
+    .map((p) => ({
+      name: p.name,
+      status: 'planned' as const,
+      text: 'Planned for future releases',
+    })),
+];
 ---
 
 <Base title={route.title ?? route.label} description={route.description ?? ''}>
@@ -65,10 +69,13 @@ const platforms = [
         {platforms.map((platform) => (
           <li>
             <strong>{platform.name}</strong>
-            <StatusLabel status={platform.status} />
+            <StatusLabel status={platform.status}>{platform.text}</StatusLabel>
           </li>
         ))}
       </ul>
+      <p>
+        <a href={getRoute('roadmap').path}>Roadmap</a>: what comes after the Alpha
+      </p>
     </FeatureBlock>
   </div>
 </Base>

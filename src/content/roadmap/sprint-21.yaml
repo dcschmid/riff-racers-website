@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-full-release
+sprint: 21
+title: 'Ultimate Racing Camera System'
+summary: 'New racing cameras that frame the action more clearly.'
+status: planned
+targetVersion: 0.18.0-preview.1
+features:
+  - 'Advanced racing cameras'
+sources: [owner-roadmap-2026-12]

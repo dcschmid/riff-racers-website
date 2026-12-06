@@ -1,0 +1,10 @@
+publish: published
+phase: beyond-the-base-game
+sprint: 34
+title: 'Ultimate World 09: Dark Frequency'
+summary: 'Dark Frequency, the ninth music world, planned as the fourth DLC expansion.'
+status: planned
+targetVersion: 1.4.0
+musicWorld: 9
+dlc: 4
+sources: [owner-roadmap-2026-12]

@@ -18,7 +18,9 @@ export const COLLECTIONS = [
   'karts',
   'features',
   'releases',
+  'phases',
   'roadmap',
+  'scope',
   'media',
   'faqs',
   'devlog',
@@ -193,22 +195,31 @@ const platformSchema = z.strictObject({
   link: idSchema.optional(),
 });
 
+/** A semantic version (MAJOR.MINOR.PATCH with an optional pre-release such as `-alpha.1`). Compared in semver.ts. */
+const version = z
+  .string()
+  .regex(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?$/, 'use MAJOR.MINOR.PATCH[-pre.N]');
+
 /**
- * A release record, independent of marketing copy. `state` drives what the site may claim:
- * draft (internal), upcoming (announced, no build), available (a build can be obtained), archived.
+ * A release record: a build that exists or is announced, independent of marketing copy. `state` drives what the site
+ * may claim: draft (internal), upcoming (announced, no build), available (a build can be obtained), archived.
+ * The plan (target versions per sprint) lives in the roadmap; this is what really shipped, so the actual `version`
+ * can differ from the roadmap's target. Several releases may belong to one roadmap item (a sprint release and later
+ * maintenance or hotfix releases).
  */
 export const releaseSchema = z.strictObject({
   state: z.enum(['draft', 'upcoming', 'available', 'archived']),
   order,
+  /** The public channel this release belongs to: the {{release:alpha}} sentence and "Play Alpha" read it. */
   phase: z.enum(['alpha', 'beta', 'demo']),
+  /** sprint: the planned release of a roadmap item. maintenance or hotfix: a later fix release of the same item. */
+  kind: z.enum(['sprint', 'maintenance', 'hotfix']).default('sprint'),
+  /** The roadmap item (sprint) this release ships. */
+  roadmap: idSchema.optional(),
   title: text(80),
   summary: text(240),
   /** Build version, as in game/core/version.lua. Required when available or archived. */
-  version: z
-    .string()
-    .regex(/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/)
-    .nullable()
-    .default(null),
+  version: version.nullable().default(null),
   buildId: text(80).nullable().default(null),
   releaseDate: isoDate.nullable().default(null),
   /** Source that confirms the date. Required whenever a date is set. */
@@ -219,20 +230,85 @@ export const releaseSchema = z.strictObject({
   sources,
 });
 
+/** A development phase of the roadmap (Alpha, Road to Beta, ...). Its sprints, version and status come from the roadmap items. */
+export const phaseSchema = z.strictObject({
+  publish,
+  /** The phase number, shown as "Phase 01". Phases are numbered 1, 2, 3, ... without gaps. */
+  order,
+  title: text(60),
+  summary: text(300),
+  /** The milestone the phase works towards ("Public Beta"). Exactly one roadmap item of the phase reaches it. */
+  milestone: text(60),
+  sources,
+});
+
 /**
- * A public roadmap step. Title and summary come from the linked release record, so nothing is written twice;
- * this entry only adds the order, the progress and an optional confirmed date.
+ * The development status of a roadmap item. Public labels, icons and colours live in roadmap.ts.
+ * `released` needs an available or archived release record that points at the item (rules.ts).
+ */
+export const ROADMAP_STATUSES = [
+  'planned',
+  'todo',
+  'in-development',
+  'testing',
+  'release-ready',
+  'released',
+  'on-hold',
+  'postponed',
+  'cancelled',
+] as const;
+export type RoadmapStatus = (typeof ROADMAP_STATUSES)[number];
+
+/**
+ * One item of the public roadmap: a sprint and its planned release. The file name is the id and the page anchor
+ * (`sprint-05`). Sprints are numbered without gaps; an item can cover a range (`sprint` to `lastSprint`).
  */
 export const roadmapSchema = z.strictObject({
   publish,
-  order,
-  phase: z.enum(['alpha', 'beta', 'demo']),
-  progress: z.enum(['planned', 'in-progress', 'done', 'dropped']),
-  release: idSchema,
-  /** The planned focus areas of this milestone, as the owner names them. Targets, not promises; no sprint numbers. */
-  focus: z.array(z.string().trim().min(3).max(80)).max(10).default([]),
+  /** Id of the phase this item belongs to. */
+  phase: idSchema,
+  sprint: z.number().int().positive(),
+  /** For an item that covers several sprints (the Alpha: sprints 1 to 4). */
+  lastSprint: z.number().int().positive().optional(),
+  title: text(100),
+  /** What the item is planned to bring players, in one or two sentences. No dates, no promises. */
+  summary: text(280),
+  status: z.enum(ROADMAP_STATUSES),
+  /** The planned version of the release of this item. The actual version is on the release record. */
+  targetVersion: version,
+  /** True for the item that reaches its phase's milestone. */
+  milestone: z.boolean().default(false),
+  /** The number of the music world this item adds or belongs to (Metal World is 1). */
+  musicWorld: z.number().int().positive().optional(),
+  /** The DLC expansion this item supports (1 = DLC I). */
+  dlc: z.number().int().positive().optional(),
+  /** Planned features the owner has confirmed for this item. Plans, not promises. */
+  features: z.array(z.string().trim().min(3).max(90)).max(8).default([]),
+  /** One extra sentence, for a condition the reader must know (the full release is a proposal). */
+  note: text(240).optional(),
+  /** Ids of published devlog posts about this item. */
+  devlog: z.array(idSchema).default([]),
+  /** Only a confirmed date, with a dateSource. Release dates of shipped items come from the release record. */
   targetDate: isoDate.nullable().default(null),
   dateSource: idSchema.optional(),
+  sources,
+});
+
+/**
+ * The planned scope of the whole game (one entry). The counts of sprints, worlds and DLC come from the roadmap; this
+ * adds what the roadmap does not say: tracks per world, the layouts of a track, the size of the field and the planned
+ * native platforms.
+ */
+export const scopeSchema = z.strictObject({
+  publish,
+  tracksPerWorld: z.number().int().positive(),
+  /** The planned layouts of every track, in order (Original, Reverse, ...). */
+  layouts: z.array(text(30)).min(1).max(8),
+  drivers: z.number().int().positive(),
+  /** Native platforms planned for future releases. Never a claim about a released build. */
+  platforms: z
+    .array(z.strictObject({ platform: z.enum(['windows', 'linux', 'macos']), name: text(40) }))
+    .min(1),
   sources,
 });
 
@@ -351,7 +427,7 @@ const noteList = z.array(text(200)).default([]);
 export const changelogSchema = z.strictObject({
   publish,
   release: idSchema,
-  version: z.string().regex(/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/),
+  version,
   date: isoDate,
   summary: text(240).optional(),
   added: noteList,
@@ -371,7 +447,9 @@ export const SCHEMAS = {
   karts: kartSchema,
   features: featureSchema,
   releases: releaseSchema,
+  phases: phaseSchema,
   roadmap: roadmapSchema,
+  scope: scopeSchema,
   media: mediaSchema,
   faqs: faqSchema,
   devlog: devlogSchema,

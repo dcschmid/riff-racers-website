@@ -1,0 +1,202 @@
+---
+/**
+ * RoadmapPhase: one development phase. Its overview (number, sprints, summary, milestone, target version, status) is
+ * always visible; its sprint entries sit in a native <details>, so they open and close by keyboard and screen reader
+ * without any script, and stay in the HTML for search engines and find-in-page.
+ */
+import ReleaseStatus from './ReleaseStatus.astro';
+import RoadmapSprint from './RoadmapSprint.astro';
+import type { PhaseView, RoadmapItemView } from '../../lib/content/roadmap';
+
+interface Props {
+  phase: PhaseView;
+  current?: RoadmapItemView;
+}
+
+const { phase, current } = Astro.props;
+const d = phase.entry.data;
+const headingId = `${phase.id}-title`;
+const count = phase.items.length;
+const released = phase.status === 'released';
+---
+
+<section class="phase" id={phase.id} data-status={phase.status} aria-labelledby={headingId}>
+  <div class="phase__head">
+    <p class="label phase__number">
+      <span>{phase.number}</span>
+      <span>{phase.label}</span>
+    </p>
+    <h3 class="phase__title" id={headingId}>
+      {d.title}
+    </h3>
+    <p>{d.summary}</p>
+    <dl class="phase__facts">
+      <div>
+        <dt>{released ? 'Milestone' : 'Target milestone'}</dt>
+        <dd>{d.milestone}</dd>
+      </div>
+      {phase.milestoneVersion && (
+        <div>
+          <dt>{released ? 'Version' : 'Target version'}</dt>
+          <dd class="phase__version">{phase.milestoneVersion}</dd>
+        </div>
+      )}
+      <div>
+        <dt>Status</dt>
+        <dd>
+          <ReleaseStatus status={phase.status} />
+        </dd>
+      </div>
+    </dl>
+  </div>
+  <details class="phase__details" open={phase.expanded} data-roadmap-phase>
+    <summary class="phase__toggle">
+      <span class="phase__toggle-closed">Show</span>
+      <span class="phase__toggle-open">Hide</span>
+      {count === 1 ? ' the release of ' : ` ${count} sprint releases of `}
+      {phase.number}
+    </summary>
+    <ol class="phase__sprints" aria-labelledby={headingId}>
+      {phase.items.map((item) => (
+        <li>
+          <RoadmapSprint item={item} milestone={d.milestone} current={item === current} />
+        </li>
+      ))}
+    </ol>
+  </details>
+</section>
+
+<!-- Global, not scoped: every selector starts with the block class `.phase`, so nothing leaks. It keeps Astro's
+     scope attribute off the many elements of the roadmap page (HTML budget). -->
+<style is:global>
+  .phase {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+    padding: var(--space-5) 0 var(--space-5) var(--space-5);
+    /* The timeline: one line through every phase, with a slanted node at each phase (decorative). */
+    border-left: var(--border-width) solid var(--color-border-strong);
+  }
+  .phase::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--space-5) + 0.2em);
+    left: calc(-0.5rem - var(--border-width) / 2);
+    width: 1rem;
+    height: 1rem;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border-strong);
+    transform: skewX(-20deg);
+  }
+  .phase[data-status='released']::before {
+    background: var(--color-roadmap-released);
+    border-color: var(--color-roadmap-released);
+  }
+  .phase[data-status='in-development']::before,
+  .phase[data-status='todo']::before {
+    background: var(--color-brand-cyan);
+    border-color: var(--color-brand-cyan);
+  }
+  .phase__head {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .phase__number {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+  .phase__number span + span::before {
+    content: '·';
+    margin-right: var(--space-3);
+  }
+  .phase__title {
+    margin: 0;
+    font-size: var(--step-2);
+    font-style: italic;
+    font-weight: 900;
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .phase__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding-top: var(--space-2);
+  }
+  .phase__facts div {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+  }
+  .phase__facts dt {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+  .phase__facts dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .phase__version {
+    font-variant-numeric: tabular-nums;
+  }
+  .phase__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: var(--target-min);
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+    transition: background-color var(--motion-fast) var(--ease-out);
+  }
+  .phase__toggle::-webkit-details-marker {
+    display: none;
+  }
+  /* The disclosure triangle, drawn as a chevron that turns when the phase opens. */
+  .phase__toggle::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: var(--space-2);
+    border-right: var(--border-width) solid currentColor;
+    border-bottom: var(--border-width) solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+  .phase__details[open] > .phase__toggle::before {
+    transform: rotate(45deg);
+  }
+  .phase__toggle:hover {
+    background: var(--color-raised);
+  }
+  .phase__toggle-open,
+  .phase__details[open] .phase__toggle-closed {
+    display: none;
+  }
+  .phase__details[open] .phase__toggle-open {
+    display: inline;
+  }
+  .phase__sprints {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .phase__sprints > li {
+    max-width: none;
+  }
+  @media (min-width: 40rem) {
+    .phase {
+      padding-left: var(--space-6);
+    }
+  }
+</style>

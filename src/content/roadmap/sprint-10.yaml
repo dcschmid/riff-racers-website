@@ -1,0 +1,11 @@
+publish: published
+phase: road-to-final-demo
+sprint: 10
+title: 'Driver & Kart Visual Fidelity Overhaul'
+summary: 'A visual pass over every driver and kart, towards a clean and consistent low-poly look.'
+status: planned
+targetVersion: 0.7.0-beta.1
+features:
+  - 'True low-poly visual identity'
+  - 'Driver and kart visual improvements'
+sources: [owner-roadmap-2026-12]

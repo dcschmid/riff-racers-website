@@ -1,0 +1,290 @@
+---
+/**
+ * RoadmapSprint: one roadmap item (a sprint and its planned release). Its id is the page anchor (#sprint-05).
+ * A planned item shows its target version; a released one the version that shipped, its date, release notes and
+ * download. Nothing that the records do not hold is shown: no date until one is confirmed, no download until a
+ * release can be obtained.
+ */
+import ReleaseStatus from './ReleaseStatus.astro';
+import { contentPath, getRoute } from '../../config/routes';
+import { EXTERNAL_LINKS, getPublicLinks } from '../../config/site';
+import { formatDate } from '../../lib/content/release-text';
+import { toRoman } from '../../lib/content/roadmap';
+import type { RoadmapItemView } from '../../lib/content/roadmap';
+
+interface Props {
+  item: RoadmapItemView;
+  milestone: string;
+  current: boolean;
+}
+
+const { item, milestone, current } = Astro.props;
+const d = item.entry.data;
+const shipped = item.shipped;
+const headingId = `${item.id}-title`;
+const links = getPublicLinks(EXTERNAL_LINKS);
+const downloads = shipped
+  ? [
+      ...new Map(
+        shipped.data.platforms
+          .filter((p) => p.availability === 'available' && p.link)
+          .flatMap((p) => {
+            const link = links.find((l) => l.id === p.link);
+            return link ? [[link.id, link] as const] : [];
+          }),
+      ).values(),
+    ]
+  : [];
+const later = item.releases.filter((r) => r !== shipped && r.data.state !== 'draft');
+const available = shipped?.data.state === 'available' && downloads.length > 0;
+// A date appears only once confirmed (the page says once, above the timeline, that no future date is announced).
+const hasFacts =
+  item.releaseDate !== null ||
+  (shipped?.data.version !== undefined && shipped.data.version !== d.targetVersion) ||
+  d.musicWorld !== undefined ||
+  later.length > 0 ||
+  item.changelog.length > 0 ||
+  item.devlog.length > 0 ||
+  available;
+const KIND = { sprint: 'Release', maintenance: 'Maintenance release', hotfix: 'Hotfix' } as const;
+---
+
+<article
+  class="sprint"
+  id={item.id}
+  data-status={d.status}
+  data-current={current ? '' : undefined}
+  aria-labelledby={headingId}
+>
+  <div class="sprint__head">
+    <p class="label sprint__number">
+      {item.label}
+      {current && <span class="sprint__focus">Current focus</span>}
+    </p>
+    <h4 class="sprint__title" id={headingId}>
+      {d.title}
+    </h4>
+    <div class="sprint__meta">
+      <ReleaseStatus status={d.status} prefix />
+      <span class="sprint__version">
+        {shipped?.data.version ? 'Version' : 'Target version'}{' '}
+        <strong>{shipped?.data.version ?? d.targetVersion}</strong>
+      </span>
+      {d.milestone && <span class="sprint__tag">Milestone: {milestone}</span>}
+      {d.dlc && <span class="sprint__tag">DLC {toRoman(d.dlc)}</span>}
+    </div>
+  </div>
+  <p>{d.summary}</p>
+  {d.features.length > 0 && (
+    <div class="sprint__features">
+      <p class="label">{d.status === 'released' ? 'Features' : 'Planned features'}</p>
+      <ul>
+        {d.features.map((feature) => (
+          <li>{feature}</li>
+        ))}
+      </ul>
+    </div>
+  )}
+  {d.note && <p class="sprint__note">{d.note}</p>}
+  {d.dlc && (
+    <p class="sprint__note">
+      Version {d.targetVersion} is the planned base-game update that supports DLC {toRoman(d.dlc)}.
+    </p>
+  )}
+  {hasFacts && (
+    <dl class="sprint__facts">
+      {item.releaseDate && (
+        <div>
+          <dt>Release date</dt>
+          <dd>{formatDate(item.releaseDate)}</dd>
+        </div>
+      )}
+      {shipped?.data.version && shipped.data.version !== d.targetVersion && (
+        <div>
+          <dt>Planned as</dt>
+          <dd>{d.targetVersion}</dd>
+        </div>
+      )}
+      {d.musicWorld !== undefined && (
+        <div>
+          <dt>Music world</dt>
+          <dd>
+            {item.world ? (
+              <a href={contentPath(getRoute('world'), item.world.id)}>{item.world.data.name}</a>
+            ) : (
+              `World ${String(d.musicWorld).padStart(2, '0')} (planned)`
+            )}
+          </dd>
+        </div>
+      )}
+      {later.map((r) => (
+        <div>
+          <dt>{KIND[r.data.kind]}</dt>
+          <dd>
+            {r.data.version}
+            {r.data.releaseDate && `, ${formatDate(r.data.releaseDate)}`}
+          </dd>
+        </div>
+      ))}
+      {item.changelog.length > 0 && (
+        <div>
+          <dt>Release notes</dt>
+          <dd>
+            <ul class="sprint__links">
+              {item.changelog.map((c) => (
+                <li>
+                  <a href={`${getRoute('changelog').path}#${c.id}`}>Version {c.data.version}</a>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )}
+      {item.devlog.length > 0 && (
+        <div>
+          <dt>Devlog</dt>
+          <dd>
+            <ul class="sprint__links">
+              {item.devlog.map((post) => (
+                <li>
+                  <a href={contentPath(getRoute('devlog-post'), post.id)}>{post.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )}
+      {available && (
+        <div>
+          <dt>Download</dt>
+          <dd>
+            <ul class="sprint__links">
+              {downloads.map((link) => (
+                <li>
+                  <a href={link.url}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )}
+    </dl>
+  )}
+</article>
+
+<!-- Global, not scoped: every selector starts with the block class `.sprint`, so nothing leaks. It keeps Astro's
+     scope attribute off every element, which this component repeats dozens of times on the roadmap page (HTML budget). -->
+<style is:global>
+  .sprint {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    background: var(--color-bg);
+  }
+  /* The current sprint: a cyan edge on the left and a raised surface. The label "Current focus" says it in words. */
+  .sprint[data-current] {
+    border-color: var(--color-border-strong);
+    border-left: var(--edge-width) solid var(--color-brand-cyan);
+    background: var(--color-raised);
+  }
+  .sprint:target {
+    outline: var(--border-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+  .sprint__head {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .sprint__number {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+  .sprint__focus {
+    color: var(--color-text);
+  }
+  .sprint__focus::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.875em;
+    margin-right: var(--space-2);
+    background: var(--color-brand-cyan);
+    transform: skewX(-20deg);
+  }
+  .sprint__title {
+    margin: 0;
+    font-size: var(--step-1);
+    font-style: italic;
+    font-weight: 900;
+    line-height: var(--leading-snug);
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .sprint__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+  }
+  .sprint__version {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .sprint__version strong {
+    color: var(--color-text);
+  }
+  .sprint__tag {
+    padding: 0 var(--space-2);
+    border-left: var(--border-width) solid var(--color-brand-orange);
+    color: var(--color-text);
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+  .sprint__features {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .sprint__features ul {
+    margin: 0;
+    padding-inline-start: 1.25em;
+  }
+  .sprint__note {
+    color: var(--color-text-muted);
+  }
+  .sprint__facts {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding-top: var(--space-3);
+    border-top: var(--border-width) solid var(--color-border);
+    font-size: var(--step--1);
+  }
+  .sprint__facts div {
+    display: grid;
+    gap: 0 var(--space-3);
+  }
+  .sprint__facts dt {
+    color: var(--color-text-muted);
+  }
+  .sprint__facts dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sprint__links {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 40rem) {
+    .sprint__facts div {
+      grid-template-columns: 9rem minmax(0, 1fr);
+    }
+  }
+</style>

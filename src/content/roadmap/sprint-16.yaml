@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-final-demo
+sprint: 16
+title: 'Ultimate Racing AI & Difficulty Balancing'
+summary: 'Smarter opponents and a careful balance of the difficulty levels, so races stay fair and exciting at every level.'
+status: planned
+targetVersion: 0.13.0-beta.1
+features:
+  - 'Improved racing AI'
+sources: [owner-roadmap-2026-12]

@@ -1,108 +1,84 @@
 ---
 /**
- * The plan. Steps come from the roadmap entries; title and summary from the linked release records. A step is only
- * "released" when its release record says a build can be obtained. No percentages, no bars: text and shape only.
+ * The plan, from the released Alpha to the last planned expansion. Everything comes from the roadmap view
+ * (lib/content/roadmap.ts): phases, sprints, the latest release, the current sprint and the planned scope. A status
+ * change is one line in src/content/roadmap/<id>.yaml (docs/roadmap.md). No percentages, no bars, no invented dates:
+ * a status is a word and a shape, and a date appears only once a record confirms it.
  */
 import Base from '../layouts/Base.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
-import StatusLabel from '../components/ui/StatusLabel.astro';
 import UpdateKinds from '../components/ui/UpdateKinds.astro';
+import ReleaseOverview from '../components/roadmap/ReleaseOverview.astro';
+import RoadmapScope from '../components/roadmap/RoadmapScope.astro';
+import RoadmapTimeline from '../components/roadmap/RoadmapTimeline.astro';
 import { getRoute } from '../config/routes';
-import { getChangelog, getCopy, getReleases, getRoadmap } from '../lib/content';
-import { formatDate } from '../lib/content/release-text';
+import { getCopy, getRoadmapView } from '../lib/content';
 
 const route = getRoute('roadmap');
-const [items, releases, changelog, intro] = await Promise.all([
-  getRoadmap(),
-  getReleases(),
-  getChangelog(),
+const [view, intro, lead, disclaimer, versions, scopeNote] = await Promise.all([
+  getRoadmapView(),
   getCopy('roadmap-intro'),
+  getCopy('roadmap-lead'),
+  getCopy('roadmap-disclaimer'),
+  getCopy('roadmap-versions'),
+  getCopy('roadmap-scope'),
 ]);
-const releaseById = new Map(releases.map((r) => [r.id, r]));
-const datesConfirmed = items.some((item) => item.data.targetDate !== null);
-
-// The state is a word and a shape, never only a colour. "Planned" and "in progress" both say "not released"; only a step whose release is available says "Released".
-const PROGRESS = {
-  planned: { status: 'planned', label: 'Planned, not released' },
-  'in-progress': { status: 'planned', label: 'In progress, not released' },
-  done: { status: 'verified', label: 'Released' },
-  dropped: { status: 'blocked', label: 'Dropped' },
-} as const;
 ---
 
 <Base title={route.title ?? route.label} description={route.description ?? ''}>
-  <div class="content">
+  <div class="content hero">
     <Heading level={1} size="display">
       Roadmap
     </Heading>
     <p class="lead">{intro}</p>
-    {!datesConfirmed && (
-      <p>
-        <StatusLabel status="planned">No dates confirmed for the next steps</StatusLabel>
-      </p>
-    )}
+    <p>{lead}</p>
+    <p class="disclaimer" id="roadmap-disclaimer">
+      <span class="label">Please note</span>
+      <span>{disclaimer}</span>
+    </p>
   </div>
-  <div class="pad">
-    <UpdateKinds current="roadmap" />
-    {items.map((item) => {
-      const release = releaseById.get(item.data.release)!;
-      const progress = PROGRESS[item.data.progress];
-      const notes = changelog.find((entry) => entry.data.release === item.data.release);
-      return (
-        <FeatureBlock label={`Step ${item.data.order}`} heading={release.data.title}>
-          <p>{release.data.summary}</p>
-          {item.data.focus.length > 0 && (
-            <>
-              <p class="focus-label">Planned focus</p>
-              <ul class="focus">
-                {item.data.focus.map((name) => (
-                  <li>{name}</li>
-                ))}
-              </ul>
-            </>
-          )}
-          <p>
-            <StatusLabel status={progress.status}>{progress.label}</StatusLabel>
-          </p>
-          <ul class="facts">
-            <li>
-              {item.data.targetDate
-                ? `Target date: ${formatDate(item.data.targetDate)}.`
-                : release.data.state === 'available' && release.data.releaseDate
-                  ? `Released on ${formatDate(release.data.releaseDate)}.`
-                  : 'Release date: not confirmed.'}
-            </li>
-            {notes && (
-              <li>
-                <a href={`${getRoute('changelog').path}#${notes.id}`}>
-                  Release notes for version {notes.data.version}
-                </a>
-              </li>
-            )}
-          </ul>
-        </FeatureBlock>
-      );
-    })}
+  <div class="pad sections">
+    <FeatureBlock label="Now" heading="Current development" id="current-development">
+      <ReleaseOverview view={view} />
+    </FeatureBlock>
+
+    {view.scope && (
+      <FeatureBlock label="Vision" heading="The long-term plan" id="long-term-plan">
+        <RoadmapScope scope={view.scope} note={scopeNote} />
+      </FeatureBlock>
+    )}
+
+    <FeatureBlock label="Timeline" heading="Phases and sprints" id="timeline">
+      <p>{versions}</p>
+      <RoadmapTimeline view={view} />
+    </FeatureBlock>
+
+    <FeatureBlock label="Updates" heading="Plans, releases and stories" id="updates">
+      <UpdateKinds current="roadmap" />
+    </FeatureBlock>
   </div>
 </Base>
 
 <style>
-  .focus-label {
-    margin-block-end: var(--space-1);
+  .hero {
+    padding-bottom: var(--space-6);
+  }
+  .lead {
+    max-width: var(--measure);
+    font-size: var(--step-1);
     font-weight: 700;
+    line-height: var(--leading-snug);
   }
-  .focus {
+  .disclaimer {
     display: grid;
     gap: var(--space-1);
-    margin: 0;
-    padding-inline-start: 1.25em;
+    padding: var(--space-3) var(--space-4);
+    border-left: var(--edge-width) solid var(--color-focus);
+    background: var(--color-bg);
   }
-  .facts {
+  .sections {
     display: grid;
-    gap: var(--space-1);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: var(--space-2);
   }
 </style>

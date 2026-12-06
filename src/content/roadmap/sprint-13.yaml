@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-final-demo
+sprint: 13
+title: 'Local Co-op & Split-Screen Overhaul'
+summary: 'A rework of local multiplayer, so friends can race each other side by side on one screen.'
+status: planned
+targetVersion: 0.10.0-beta.1
+features:
+  - 'Local split-screen multiplayer'
+sources: [owner-roadmap-2026-12]

@@ -1,0 +1,13 @@
+publish: published
+phase: road-to-full-release
+sprint: 26
+title: 'Ultimate Racing Game Modes'
+summary: 'New race modes beyond the standard race, each asking for a different way to drive.'
+status: planned
+targetVersion: 0.23.0-preview.1
+features:
+  - 'Elimination races'
+  - 'Endurance races'
+  - 'Drift challenges'
+  - 'Time trials'
+sources: [owner-roadmap-2026-12]

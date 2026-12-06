@@ -122,16 +122,30 @@ export function baseRaw(): RawSet {
         sources: ['ok-source'],
       },
     },
-    roadmap: {
-      'step-alpha': {
+    phases: {
+      'phase-one': {
         publish: 'published',
         order: 1,
-        phase: 'alpha',
-        progress: 'planned',
-        release: 'alpha',
+        title: 'Alpha',
+        summary: 'The first playable phase of the game.',
+        milestone: 'Public Alpha',
         sources: ['ok-source'],
       },
     },
+    roadmap: {
+      'step-alpha': {
+        publish: 'published',
+        phase: 'phase-one',
+        sprint: 1,
+        title: 'First sprint',
+        summary: 'The first sprint and its planned release, written for players.',
+        status: 'planned',
+        targetVersion: '0.1.0',
+        milestone: true,
+        sources: ['ok-source'],
+      },
+    },
+    scope: {},
     media: {
       shot: {
         publish: 'published',

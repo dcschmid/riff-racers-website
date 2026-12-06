@@ -9,6 +9,7 @@ import Heading from '../components/ui/Heading.astro';
 import MediaFrame from '../components/ui/MediaFrame.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import WaveRule from '../components/ui/WaveRule.astro';
+import ReleaseOverview from '../components/roadmap/ReleaseOverview.astro';
 import TrackList from '../components/ui/TrackList.astro';
 import { contentPath, getRoute } from '../config/routes';
 import { SITE, getLinksByGroup } from '../config/site';
@@ -19,7 +20,7 @@ import {
   getDrivers,
   getFeatures,
   getMedia,
-  getRoadmap,
+  getRoadmapView,
   getTracksWithMedia,
   getWorlds,
   isAlphaAvailable,
@@ -33,7 +34,7 @@ const [heroLead, worldsIntro, circuits, banner, capture, roadmap, features, driv
     getCopy('circuits'),
     getMedia('key-art-banner'),
     getMedia('cathedral-circuit-race-hud'),
-    getRoadmap(),
+    getRoadmapView(),
     getFeatures(),
     getDrivers(),
     getWorlds(),
@@ -50,8 +51,8 @@ const portraits = await Promise.all(
 const primary = getPrimaryAction(alphaAvailable);
 const worldPath = contentPath(getRoute('world'), world.id);
 const links = [...getLinksByGroup('follow'), ...getLinksByGroup('studio')];
-// The next dates are only "not confirmed" while no roadmap step has a confirmed target date.
-const datesConfirmed = roadmap.some((item) => item.data.targetDate !== null);
+// The next release date is "not announced" until the current sprint has a confirmed date.
+const nextDateConfirmed = roadmap.current?.releaseDate != null;
 import { websiteLd } from '../lib/structured-data';
 ---
 
@@ -169,14 +170,15 @@ import { websiteLd } from '../lib/structured-data';
 
     <FeatureBlock label="Status" heading="Where it stands">
       <p>{releaseSentence}</p>
-      {!datesConfirmed && (
+      <ReleaseOverview view={roadmap} variant="compact" />
+      {!nextDateConfirmed && (
         <p>
-          <StatusLabel status="planned">Next release dates: not confirmed</StatusLabel>
+          <StatusLabel status="planned">Next release date: not announced</StatusLabel>
         </p>
       )}
       <ul class="plain">
         <li>
-          <a href={getRoute('roadmap').path}>Roadmap</a>: Alpha, Beta and a final demo
+          <a href={getRoute('roadmap').path}>Roadmap</a>: what is planned, sprint by sprint
         </li>
         <li>
           <a href={getRoute('download').path}>Download</a>: the current release status

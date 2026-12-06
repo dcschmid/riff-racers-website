@@ -1,0 +1,8 @@
+publish: published
+phase: road-to-final-demo
+sprint: 12
+title: 'Intro Cinematic & Main Menu Overhaul'
+summary: 'A new opening cinematic and a reworked main menu, so the game makes a stronger first impression.'
+status: planned
+targetVersion: 0.9.0-beta.1
+sources: [owner-roadmap-2026-12]

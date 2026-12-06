@@ -1,0 +1,10 @@
+publish: published
+phase: beyond-the-base-game
+sprint: 33
+title: 'Ultimate World 08: Psychedelic Horizons'
+summary: 'Psychedelic Horizons, the eighth music world, planned as the third DLC expansion.'
+status: planned
+targetVersion: 1.3.0
+musicWorld: 8
+dlc: 3
+sources: [owner-roadmap-2026-12]

@@ -36,6 +36,12 @@
   --p-amber-300: #ffd166;
   --p-ok-300: #80f2a6;
   --p-stop-300: #ff8b91;
+  /* roadmap status markers: the Core roles above plus blue, violet and three muted tones */
+  --p-blue-300: #7fa8ff;
+  --p-violet-300: #c4a1ff;
+  --p-amber-muted: #c8a75e;
+  --p-orange-muted: #d99262;
+  --p-red-muted: #d0868b;
   /* logo / brand trio: decorative only (waveform, key-art echoes); never carries meaning */
   --p-brand-cyan: #0ad9ff;
   --p-brand-pink: #ff0fa6;
@@ -55,6 +61,16 @@
   --color-status-ok: var(--p-ok-300);
   --color-status-info: var(--p-cyan-400);
   --color-status-stop: var(--p-stop-300);
+  /* Development status of a roadmap item (lib/content/roadmap.ts). Markers only, never text. */
+  --color-roadmap-planned: var(--p-night-400);
+  --color-roadmap-todo: var(--p-cyan-400);
+  --color-roadmap-in-development: var(--p-blue-300);
+  --color-roadmap-testing: var(--p-amber-300);
+  --color-roadmap-release-ready: var(--p-violet-300);
+  --color-roadmap-released: var(--p-ok-300);
+  --color-roadmap-on-hold: var(--p-amber-muted);
+  --color-roadmap-postponed: var(--p-orange-muted);
+  --color-roadmap-cancelled: var(--p-red-muted);
   --color-brand-cyan: var(--p-brand-cyan);
   --color-brand-pink: var(--p-brand-pink);
   --color-brand-orange: var(--p-brand-orange);

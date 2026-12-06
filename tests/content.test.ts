@@ -24,6 +24,7 @@ import { isPublic, validateContent } from '../src/lib/content/rules';
 import type { Issue } from '../src/lib/content/rules';
 import { COLLECTIONS, SCHEMAS, releaseSchema } from '../src/lib/content/schemas';
 import { parseWorlds } from '../src/lib/tokens';
+import { buildRoadmap } from '../src/lib/content/roadmap';
 import { baseRaw, build, ctx } from './support/content-fixtures';
 import type { Overrides } from './support/content-fixtures';
 
@@ -425,7 +426,7 @@ describe('the real content', () => {
     );
   });
 
-  it('shows only the Alpha as available, with its version, date and itch.io links; Beta and the final demo are upcoming', () => {
+  it('shows only the Alpha as available, with its version, date and itch.io links', () => {
     expect(isPhaseAvailable(set, 'alpha')).toBe(true);
     expect(isPhaseAvailable(set, 'beta')).toBe(false);
     expect(isPhaseAvailable(set, 'demo')).toBe(false);
@@ -492,24 +493,145 @@ describe('the real content', () => {
     }
   });
 
-  it('shows the Alpha as done and Beta and the final demo as planned, with no date and no sprint number', () => {
-    const items = publicEntries(set, 'roadmap');
-    expect(items.map((i) => [i.data.phase, i.data.progress])).toEqual([
-      ['alpha', 'done'],
-      ['beta', 'planned'],
-      ['demo', 'planned'],
+  it('has the 35-sprint roadmap of the owner: phases, titles, target versions and statuses', () => {
+    const view = buildRoadmap(set);
+    const rows = view.items.map((i) => [
+      i.label,
+      i.entry.data.phase,
+      i.entry.data.targetVersion,
+      i.entry.data.status,
     ]);
-    for (const item of items) {
-      // No future date is confirmed for any step: a hope is not a date.
-      expect(item.data.targetDate, item.id).toBeNull();
-      expect(item.data, item.id).not.toHaveProperty('targetSprint');
-      expect(item.data.sources, item.id).toContain('project-brief');
+    const phaseOf = (n: number) =>
+      n <= 4
+        ? 'alpha'
+        : n <= 8
+          ? 'road-to-beta'
+          : n <= 19
+            ? 'road-to-final-demo'
+            : n <= 30
+              ? 'road-to-full-release'
+              : 'beyond-the-base-game';
+    const TARGETS: Record<number, string> = {
+      5: '0.2.0-alpha.1',
+      6: '0.3.0-alpha.1',
+      7: '0.4.0-alpha.1',
+      8: '0.5.0-beta.1',
+      19: '0.16.0',
+      30: '1.0.0',
+      31: '1.1.0',
+      35: '1.5.0',
+    };
+    for (let n = 9; n <= 18; n++) TARGETS[n] = `0.${n - 3}.0-beta.1`;
+    for (let n = 20; n <= 29; n++) TARGETS[n] = `0.${n - 3}.0-preview.1`;
+    for (let n = 32; n <= 34; n++) TARGETS[n] = `1.${n - 30}.0`;
+    expect(rows).toEqual([
+      ['Sprints 01–04', 'alpha', '0.1.0-alpha.1', 'released'],
+      ...Array.from({ length: 31 }, (_, i) => {
+        const n = i + 5;
+        return [
+          `Sprint ${String(n).padStart(2, '0')}`,
+          phaseOf(n),
+          TARGETS[n],
+          // The owner said on 2026-12-06 that Sprint 05 is in development; every later sprint is planned.
+          n === 5 ? 'in-development' : 'planned',
+        ];
+      }),
+    ]);
+    // Every sprint number from 1 to 35 is covered exactly once.
+    const covered = view.items.flatMap((i) =>
+      Array.from({ length: i.lastSprint - i.firstSprint + 1 }, (_, k) => i.firstSprint + k),
+    );
+    expect(covered).toEqual(Array.from({ length: 35 }, (_, i) => i + 1));
+    // Titles, as the owner wrote them; the long ones must survive unchanged.
+    expect(view.items.find((i) => i.id === 'sprint-05')?.entry.data.title).toBe(
+      'Ultimate Racing Experience',
+    );
+    expect(view.items.find((i) => i.id === 'sprint-18')?.entry.data.title).toBe(
+      'Ultimate Cinematic Racing Moments & Highlight Experience',
+    );
+    // No released item without its release record; no unreleased item with a date or a shipped build.
+    for (const item of view.items) {
+      expect(item.entry.data.targetDate, item.id).toBeNull();
+      if (item.entry.data.status === 'released') expect(item.shipped, item.id).toBeDefined();
+      else expect(item.shipped, item.id).toBeUndefined();
     }
-    // "Done" rests on the owner's statement of the release and the download on itch.io; only the Alpha is done.
-    expect(items[0]!.data.sources).toContain('owner-alpha-release');
-    expect(items.filter((i) => i.data.progress === 'done').map((i) => i.data.phase)).toEqual([
-      'alpha',
+  });
+
+  it('groups the sprints into five phases with one milestone each, and opens the phase of the current sprint', () => {
+    const view = buildRoadmap(set);
+    expect(
+      view.phases.map((p) => [
+        p.number,
+        p.entry.data.title,
+        p.label,
+        p.entry.data.milestone,
+        p.milestoneVersion,
+        p.status,
+        p.expanded,
+      ]),
+    ).toEqual([
+      ['Phase 01', 'Alpha', 'Sprints 01–04', 'Public Alpha', '0.1.0-alpha.1', 'released', false],
+      [
+        'Phase 02',
+        'Road to Beta',
+        'Sprints 05–08',
+        'Public Beta',
+        '0.5.0-beta.1',
+        'in-development',
+        true,
+      ],
+      ['Phase 03', 'Road to Final Demo', 'Sprints 09–19', 'Final Demo', '0.16.0', 'planned', false],
+      [
+        'Phase 04',
+        'Road to Full Release',
+        'Sprints 20–30',
+        'Full Game 1.0',
+        '1.0.0',
+        'planned',
+        false,
+      ],
+      [
+        'Phase 05',
+        'Beyond the Base Game',
+        'Sprints 31–35',
+        'Ten Music Worlds',
+        '1.5.0',
+        'planned',
+        false,
+      ],
     ]);
+    expect(view.current?.id).toBe('sprint-05');
+    expect(view.latest?.release.id).toBe('alpha');
+    expect(view.latest?.item?.id).toBe('sprints-01-04');
+    // The five expansions are DLC I to V, on sprints 31 to 35.
+    expect(
+      view.items.filter((i) => i.entry.data.dlc).map((i) => [i.firstSprint, i.entry.data.dlc]),
+    ).toEqual([
+      [31, 1],
+      [32, 2],
+      [33, 3],
+      [34, 4],
+      [35, 5],
+    ]);
+    // The full release is a proposal, and the roadmap says so.
+    expect(view.items.find((i) => i.id === 'sprint-30')?.entry.data.note).toMatch(
+      /proposed full-release target.*approval/,
+    );
+  });
+
+  it('counts the planned scope from the roadmap: 35 sprints, 10 worlds, 50 tracks, 200 layouts, 12 drivers, 5 DLC', () => {
+    const scope = buildRoadmap(set).scope!;
+    expect(scope.sprints).toBe(35);
+    expect(scope.worlds).toEqual({ base: 5, dlc: 5, total: 10 });
+    expect(scope.tracks).toEqual({ base: 25, dlc: 25, total: 50 });
+    expect(scope.layouts).toEqual({ base: 100, dlc: 100, total: 200 });
+    expect(scope.layoutNames).toEqual(['Original', 'Reverse', 'Alternative', 'Mirror']);
+    expect(scope.drivers).toBe(12);
+    expect(scope.dlcCount).toBe(5);
+    // itch.io only; macOS is planned for later releases and never claimed for the Alpha.
+    expect(scope.platforms.map((p) => p.platform)).toEqual(['linux', 'windows', 'macos']);
+    const alpha = set.releases.find((r) => r.id === 'alpha')!;
+    expect(alpha.data.platforms.some((p) => p.platform === 'macos')).toBe(false);
   });
 
   it('does not say that gamepad support is untested: the owner confirmed it on 2026-11-30', () => {
@@ -527,30 +649,19 @@ describe('the real content', () => {
     expect(feature?.data.sources).toContain('owner-controller-confirmation');
   });
 
-  it('lists the planned focus of Beta (four areas) and the final demo (six), and none for the Alpha', () => {
-    const focus = Object.fromEntries(
-      publicEntries(set, 'roadmap').map((i) => [i.data.phase, i.data.focus]),
-    );
-    expect(focus['alpha']).toEqual([]);
-    expect(focus['beta']).toHaveLength(4);
-    expect(focus['demo']).toHaveLength(6);
-    expect(focus['beta']![0]).toBe('Ultimate Racing Experience');
-    expect(focus['demo']![0]).toBe('Riff Rewind');
-  });
-
-  it('has no sprint number in any public text: milestones are not tied to numbered sprints', () => {
+  it('names no store but itch.io and no browser build in public text', () => {
     const text = JSON.stringify(
       [
         ...publicEntries(set, 'copy'),
         ...publicEntries(set, 'releases'),
+        ...publicEntries(set, 'phases'),
         ...publicEntries(set, 'roadmap'),
+        ...publicEntries(set, 'scope'),
         ...publicEntries(set, 'features'),
         ...publicEntries(set, 'faqs'),
-        ...publicEntries(set, 'tracks'),
-        ...publicEntries(set, 'drivers'),
       ].map((e) => e.data),
     );
-    expect(text).not.toMatch(/sprint\s*#?\d|\d+(st|nd|rd|th)?\s+sprint/i);
+    expect(text).not.toMatch(/\bsteam\b|\bgog\b|html5|webassembly|\bwasm\b/i);
   });
 
   it('publishes release notes only for the Alpha, the one release that can be obtained', () => {
@@ -1107,7 +1218,13 @@ describe('references and identity (criterion 1)', () => {
     expect(codes(check({ faqs: { what: { sources: ['no-such-source'] } } }))).toContain(
       'ref-missing',
     );
-    expect(codes(check({ roadmap: { 'step-alpha': { release: 'no-such-release' } } }))).toContain(
+    expect(codes(check({ roadmap: { 'step-alpha': { phase: 'no-such-phase' } } }))).toContain(
+      'ref-missing',
+    );
+    expect(codes(check({ releases: { alpha: { roadmap: 'no-such-item' } } }))).toContain(
+      'ref-missing',
+    );
+    expect(codes(check({ roadmap: { 'step-alpha': { devlog: ['no-such-post'] } } }))).toContain(
       'ref-missing',
     );
     expect(codes(check({ copy: { lead: { blockedBy: ['no-such-source'] } } }))).toContain(
@@ -1491,18 +1608,139 @@ describe('release state and evidence (criterion 1)', () => {
     ).toBe(true);
   });
 
-  it('ties roadmap progress to the release record', () => {
-    expect(codes(check({ roadmap: { 'step-alpha': { progress: 'done' } } }))).toContain(
-      'roadmap-done',
+  it('ties the roadmap status to the release record', () => {
+    // "Released" needs a build that names the item; a shipped build needs its item to say "released".
+    expect(codes(check({ roadmap: { 'step-alpha': { status: 'released' } } }))).toContain(
+      'roadmap-released',
     );
     expect(
       codes(
-        check({ roadmap: { 'step-alpha': { progress: 'done' } }, releases: { alpha: AVAILABLE } }),
+        check({
+          roadmap: { 'step-alpha': { status: 'released' } },
+          releases: { alpha: { ...AVAILABLE, roadmap: 'step-alpha' } },
+        }),
       ),
-    ).not.toContain('roadmap-done');
-    expect(codes(check({ roadmap: { 'step-alpha': { phase: 'beta' } } }))).toContain(
-      'roadmap-phase',
+    ).not.toContain('roadmap-released');
+    expect(
+      codes(check({ releases: { alpha: { ...AVAILABLE, roadmap: 'step-alpha' } } })),
+    ).toContain('release-roadmap');
+    // An upcoming release may name a planned item: nothing shipped yet.
+    expect(codes(check({ releases: { alpha: { roadmap: 'step-alpha' } } }))).not.toContain(
+      'release-roadmap',
     );
+    // A released item takes its date from the release, never from a hand-written target date.
+    expect(
+      codes(
+        check({
+          roadmap: {
+            'step-alpha': { status: 'released', targetDate: '2026-12-01', dateSource: 'ok-source' },
+          },
+          releases: { alpha: { ...AVAILABLE, roadmap: 'step-alpha' } },
+        }),
+      ),
+    ).toContain('roadmap-released');
+    // A maintenance or hotfix release must say which item it fixes, and versions are never reused.
+    expect(codes(check({ releases: { alpha: { kind: 'hotfix' } } }))).toContain('release-roadmap');
+    expect(codes(check({ releases: { alpha: AVAILABLE, beta: { version: '0.1.0' } } }))).toContain(
+      'release-version-duplicate',
+    );
+  });
+
+  it('keeps the sprints numbered without gaps or overlaps, in phase order, with rising target versions', () => {
+    const second = {
+      publish: 'published',
+      phase: 'phase-one',
+      sprint: 2,
+      title: 'Second sprint',
+      summary: 'The second sprint, with its own planned release for players.',
+      status: 'planned',
+      targetVersion: '0.2.0',
+      sources: ['ok-source'],
+    };
+    expect(formatIssues(check({ roadmap: { 'step-two': second } }))).toBe('');
+    expect(codes(check({ roadmap: { 'step-two': { ...second, sprint: 3 } } }))).toContain(
+      'roadmap-sprint',
+    );
+    expect(codes(check({ roadmap: { 'step-two': { ...second, sprint: 1 } } }))).toContain(
+      'roadmap-sprint',
+    );
+    expect(
+      codes(check({ roadmap: { 'step-alpha': { lastSprint: 2 }, 'step-two': second } })),
+    ).toContain('roadmap-sprint');
+    expect(codes(check({ roadmap: { 'step-alpha': { lastSprint: 1 } } }))).toContain(
+      'roadmap-sprint',
+    );
+    // Versions compare as versions: 0.10.0 comes after 0.9.0, and a pre-release before its release.
+    expect(
+      codes(
+        check({
+          roadmap: {
+            'step-alpha': { targetVersion: '0.9.0' },
+            'step-two': { ...second, targetVersion: '0.10.0' },
+          },
+        }),
+      ),
+    ).not.toContain('roadmap-version-order');
+    expect(
+      codes(check({ roadmap: { 'step-alpha': { targetVersion: '0.2.0' }, 'step-two': second } })),
+    ).toContain('roadmap-version-order');
+    expect(
+      codes(
+        check({
+          roadmap: {
+            'step-alpha': { targetVersion: '1.0.0' },
+            'step-two': { ...second, targetVersion: '1.0.0-beta.1' },
+          },
+        }),
+      ),
+    ).toContain('roadmap-version-order');
+    // A later phase never comes before an earlier one.
+    const phaseTwo = {
+      publish: 'published',
+      order: 2,
+      title: 'Beta',
+      summary: 'The second phase of the game, towards the Beta.',
+      milestone: 'Public Beta',
+      sources: ['ok-source'],
+    };
+    expect(
+      codes(
+        check({
+          phases: { 'phase-two': phaseTwo },
+          roadmap: {
+            'step-alpha': { phase: 'phase-two' },
+            'step-two': { ...second, phase: 'phase-one', milestone: true },
+          },
+        }),
+      ),
+    ).toContain('roadmap-phase-order');
+    expect(codes(check({ phases: { 'phase-two': { ...phaseTwo, order: 3 } } }))).toEqual(
+      expect.arrayContaining(['phase-order', 'phase-empty']),
+    );
+  });
+
+  it('gives every phase exactly one milestone, and numbers the DLC expansions without gaps', () => {
+    expect(codes(check({ roadmap: { 'step-alpha': { milestone: false } } }))).toContain(
+      'roadmap-milestone',
+    );
+    expect(codes(check({ roadmap: { 'step-alpha': { dlc: 1 } } }))).toContain('roadmap-dlc');
+    expect(codes(check({ roadmap: { 'step-alpha': { dlc: 2, musicWorld: 6 } } }))).toContain(
+      'roadmap-dlc',
+    );
+    expect(formatIssues(check({ roadmap: { 'step-alpha': { dlc: 1, musicWorld: 6 } } }))).toBe('');
+  });
+
+  it('never lets a plan offer a build or a date, and validates its version format', () => {
+    expect(
+      codes(
+        check({ roadmap: { 'step-alpha': { summary: 'Play it now on every platform you own.' } } }),
+      ),
+    ).toContain('availability-claim');
+    expect(
+      codes(check({ roadmap: { 'step-alpha': { features: ['Ships in March 2027'] } } })),
+    ).toContain('date-in-copy');
+    expect(() => build({ roadmap: { 'step-alpha': { targetVersion: '1.0' } } })).toThrow();
+    expect(() => build({ roadmap: { 'step-alpha': { status: 'done' } } })).toThrow();
   });
 
   it('derives availability for the interface only from an available release', () => {

@@ -1,0 +1,131 @@
+---
+/**
+ * RoadmapTimeline: every phase in order, a jump list, and "Expand all" / "Collapse all".
+ *
+ * Without JavaScript every phase still opens and closes on its own (native <details>), and the controls stay hidden,
+ * so no control is ever shown that does nothing. The script only adds the two buttons and opens a closed phase when
+ * a link points into it (#sprint-12), so a shared link never lands on hidden content.
+ */
+import RoadmapPhase from './RoadmapPhase.astro';
+import type { RoadmapView } from '../../lib/content/roadmap';
+
+interface Props {
+  view: RoadmapView;
+}
+
+const { view } = Astro.props;
+---
+
+<div class="timeline" data-roadmap>
+  <div class="timeline__bar">
+    <nav aria-label="Roadmap phases">
+      <ol class="timeline__jump">
+        {view.phases.map((phase) => (
+          <li>
+            <a href={`#${phase.id}`}>
+              <span class="visually-hidden">{phase.number}: </span>
+              <span aria-hidden="true">{phase.number.replace('Phase ', '')}</span>{' '}
+              {phase.entry.data.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="timeline__controls" data-roadmap-controls hidden>
+      <button type="button" class="timeline__control" data-roadmap-expand>
+        Expand all phases
+      </button>
+      <button type="button" class="timeline__control" data-roadmap-collapse>
+        Collapse all phases
+      </button>
+      <p class="visually-hidden" role="status" data-roadmap-announce></p>
+    </div>
+  </div>
+  <div class="timeline__phases">
+    {view.phases.map((phase) => (
+      <RoadmapPhase phase={phase} current={view.current} />
+    ))}
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-roadmap]');
+  if (root) {
+    const phases = [...root.querySelectorAll<HTMLDetailsElement>('details[data-roadmap-phase]')];
+    const controls = root.querySelector<HTMLElement>('[data-roadmap-controls]');
+    const announce = root.querySelector<HTMLElement>('[data-roadmap-announce]');
+    const setAll = (open: boolean) => {
+      for (const details of phases) details.open = open;
+      if (announce) announce.textContent = open ? 'All phases expanded.' : 'All phases collapsed.';
+    };
+    root.querySelector('[data-roadmap-expand]')?.addEventListener('click', () => setAll(true));
+    root.querySelector('[data-roadmap-collapse]')?.addEventListener('click', () => setAll(false));
+    if (controls) controls.hidden = false;
+
+    // Open the phase that holds the linked sprint, then bring the sprint into view.
+    const reveal = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      const details = target?.closest<HTMLDetailsElement>('details[data-roadmap-phase]');
+      if (!target || !details || details.open) return;
+      details.open = true;
+      target.scrollIntoView();
+    };
+    reveal();
+    window.addEventListener('hashchange', reveal);
+  }
+</script>
+
+<style>
+  .timeline {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .timeline__bar {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .timeline__jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .timeline__jump li {
+    max-width: none;
+  }
+  .timeline__jump span[aria-hidden] {
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  .timeline__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .timeline__controls[hidden] {
+    display: none;
+  }
+  .timeline__control {
+    min-height: var(--target-min);
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-control);
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--motion-fast) var(--ease-out);
+  }
+  .timeline__control:hover {
+    background: var(--color-raised);
+  }
+  .timeline__control:active {
+    border-color: var(--color-text);
+  }
+</style>

@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-beta
+sprint: 5
+title: 'Ultimate Racing Experience'
+summary: 'The next step for the heart of the game: refining how a race feels from the start lights to the finish line, so every lap of arcade racing is tighter and more fun.'
+status: in-development
+targetVersion: 0.2.0-alpha.1
+features:
+  - 'Improved arcade racing experience'
+sources: [owner-roadmap-2026-12]

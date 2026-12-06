@@ -1,0 +1,157 @@
+---
+/**
+ * RoadmapScope: the planned size of the whole game. Every number is counted from the roadmap and the scope entry
+ * (lib/content/roadmap.ts), never typed into the page, and every number is labelled as a plan.
+ */
+import type { ScopeView } from '../../lib/content/roadmap';
+
+interface Props {
+  scope: ScopeView;
+  note: string;
+}
+
+const { scope, note } = Astro.props;
+const figures = [
+  [scope.sprints, 'development sprints'],
+  [scope.worlds.total, 'music worlds'],
+  [scope.tracks.total, 'original racing tracks'],
+  [scope.layouts.total, 'track layouts'],
+  [scope.drivers, 'unique drivers and karts'],
+  [scope.dlcCount, 'DLC expansions'],
+] as const;
+const rows = [
+  ['Music worlds', scope.worlds],
+  ['Original racing tracks', scope.tracks],
+  ['Track layouts', scope.layouts],
+] as const;
+const names = scope.layoutNames;
+const layoutList =
+  names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : (names[0] ?? '');
+---
+
+<div class="scope">
+  <p class="scope__note">
+    <span class="label">Planned scope</span>
+    {note}
+  </p>
+  <dl class="scope__figures">
+    {figures.map(([value, label]) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="scope__table">
+    <table>
+      <caption class="label">Base game and DLC expansions (planned)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Planned content</th>
+          <th scope="col">Base game</th>
+          <th scope="col">DLC expansions</th>
+          <th scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, count]) => (
+          <tr>
+            <th scope="row">{label}</th>
+            <td>{count.base}</td>
+            <td>{count.dlc}</td>
+            <td>{count.total}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    Each music world is planned with {scope.tracksPerWorld} original tracks, and each original track
+    is planned to support {names.length} layouts: {layoutList}. These layouts are part of the plan,
+    not of the current build.
+  </p>
+</div>
+
+<style>
+  .scope {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .scope__note {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .scope__figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: 0;
+  }
+  .scope__figures div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: start;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+    border-left: var(--edge-width) solid var(--color-border-strong);
+  }
+  /* The brand trio runs down the figures as a decorative left edge, like the start-page portraits. */
+  .scope__figures div:nth-child(3n + 1) {
+    border-left-color: var(--color-brand-pink);
+  }
+  .scope__figures div:nth-child(3n + 2) {
+    border-left-color: var(--color-brand-cyan);
+  }
+  .scope__figures div:nth-child(3n) {
+    border-left-color: var(--color-brand-orange);
+  }
+  .scope__figures dt {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+    line-height: var(--leading-snug);
+  }
+  .scope__figures dd {
+    margin: 0;
+    font-size: var(--step-3);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .scope__table {
+    max-width: 100%;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    padding-bottom: var(--space-2);
+    text-align: left;
+  }
+  th,
+  td {
+    padding: var(--space-2) var(--space-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+    text-align: right;
+    vertical-align: top;
+  }
+  th:first-child {
+    text-align: left;
+  }
+  thead th {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+    font-weight: 700;
+    line-height: var(--leading-snug);
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  @media (min-width: 40rem) {
+    .scope__figures {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

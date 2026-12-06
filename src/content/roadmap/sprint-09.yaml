@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-final-demo
+sprint: 9
+title: 'Riff Rewind'
+summary: 'A closer look at Riff Rewind, which replays the best moments of a race, with race highlights to relive and keep.'
+status: planned
+targetVersion: 0.6.0-beta.1
+features:
+  - 'Riff Rewind and race highlights'
+sources: [owner-roadmap-2026-12]

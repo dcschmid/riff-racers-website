@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-final-demo
+sprint: 18
+title: 'Ultimate Cinematic Racing Moments & Highlight Experience'
+summary: 'Cinematic presentation for the big moments of a race, from a last-corner overtake to the finish.'
+status: planned
+targetVersion: 0.15.0-beta.1
+features:
+  - 'Cinematic racing moments'
+sources: [owner-roadmap-2026-12]

@@ -1,0 +1,10 @@
+publish: published
+phase: beyond-the-base-game
+sprint: 32
+title: 'Ultimate World 07: Roots & Bass'
+summary: 'Roots & Bass, the seventh music world, planned as the second DLC expansion.'
+status: planned
+targetVersion: 1.2.0
+musicWorld: 7
+dlc: 2
+sources: [owner-roadmap-2026-12]

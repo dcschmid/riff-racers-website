@@ -1,0 +1,10 @@
+publish: published
+phase: road-to-final-demo
+sprint: 11
+title: 'Driver & Kart Animation Overhaul'
+summary: 'New and improved animations that give the drivers and their karts more life on and off the track.'
+status: planned
+targetVersion: 0.8.0-beta.1
+features:
+  - 'Driver and kart animations'
+sources: [owner-roadmap-2026-12]

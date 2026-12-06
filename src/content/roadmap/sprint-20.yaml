@@ -1,0 +1,11 @@
+publish: published
+phase: road-to-full-release
+sprint: 20
+title: 'Ultimate Driving Physics & Drift System'
+summary: 'Reworked driving physics and a deeper drift system, for more control at speed.'
+status: planned
+targetVersion: 0.17.0-preview.1
+features:
+  - 'Improved driving physics'
+  - 'Drift mechanics'
+sources: [owner-roadmap-2026-12]

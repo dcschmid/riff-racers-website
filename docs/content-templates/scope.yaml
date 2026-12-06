@@ -1,0 +1,12 @@
+# The planned scope of the whole game: one entry only (src/content/scope/planned.yaml). The numbers of sprints,
+# music worlds and DLC are counted from the roadmap; this adds what the roadmap cannot say.
+publish: draft
+tracksPerWorld: '<5>'
+# The planned layouts of every track, in order. Their count is the number of layouts per track.
+layouts: ['<Original>', '<Reverse>']
+drivers: '<12>'
+# Native platforms planned for future releases. Never a claim about a released build: that is the release record.
+platforms:
+  - platform: linux
+    name: '<Linux x64>'
+sources: ['<source-id>']
