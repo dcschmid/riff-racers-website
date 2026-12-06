@@ -2,8 +2,19 @@ publish: published
 phase: road-to-full-release
 sprint: 24
 title: 'Ultimate World 04: Melody & Motion'
-summary: 'Melody & Motion, the fourth music world, planned with five new tracks and its own music.'
+summary: >-
+  Melody & Motion is the fourth music world. Where the worlds before it lead with riffs and beats, this one lets
+  melody lead, with tracks shaped around flowing lines and movement.
 status: planned
 targetVersion: 0.21.0-preview.1
 musicWorld: 4
-sources: [owner-roadmap-2026-12]
+contentStatus: provisional
+features:
+  - 'Music World 04: Melody & Motion'
+  - 'Five new original tracks'
+  - 'Music led by melody'
+  - 'Racing that follows the flow of the music'
+worldOverview: >-
+  In Melody & Motion the racing is meant to follow the music: a world about movement and flow. Its sound and its look
+  are still being worked out.
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

@@ -2,9 +2,17 @@ publish: published
 phase: road-to-final-demo
 sprint: 16
 title: 'Ultimate Racing AI & Difficulty Balancing'
-summary: 'Smarter opponents and a careful balance of the difficulty levels, so races stay fair and exciting at every level.'
+summary: >-
+  The AI field gets a full review. Rivals should race hard and make human mistakes without ever feeling unfair, and
+  the five difficulty tiers are balanced again against everything this phase adds, from night racing to the new
+  race-day presentation.
+playerExperience: 'Losing should feel like being out-driven, and winning like something you earned.'
 status: planned
 targetVersion: 0.13.0-beta.1
+contentStatus: provisional
 features:
-  - 'Improved racing AI'
-sources: [owner-roadmap-2026-12]
+  - 'A stronger and more varied AI field'
+  - 'Rivals who make believable mistakes'
+  - 'Fair difficulty across all five tiers'
+  - 'AI tested against night racing and changing weather'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

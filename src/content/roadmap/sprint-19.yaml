@@ -2,8 +2,19 @@ publish: published
 phase: road-to-final-demo
 sprint: 19
 title: 'Ultimate Demo Release & Production Hardening'
-summary: 'Stability, performance and polish for a complete, dependable demo of the game.'
+summary: >-
+  Before the Final Demo goes out, everything added since the Public Beta is tested, fixed and polished. Sprint 19 is
+  about stability, performance and testing on more hardware, so the demo shows Riff Racers at its best.
+milestoneContext: >-
+  This sprint completes the Road to Final Demo. Version 0.16.0 is the planned Final Demo: the first version meant to
+  bring the racing, the look, the sound and local multiplayer together at full presentation.
 status: planned
 targetVersion: 0.16.0
 milestone: true
-sources: [owner-roadmap-2026-12]
+contentStatus: provisional
+features:
+  - 'Stability and bug fixing across the whole game'
+  - 'Performance work for a wider range of PCs'
+  - 'Testing on more hardware and controllers'
+  - 'Polish for everything added since the Public Beta'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

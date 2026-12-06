@@ -1,8 +1,10 @@
 ---
 /**
  * RoadmapSprint: one roadmap item (a sprint and its planned release). Its id is the page anchor (#sprint-05).
- * A planned item shows its target version; a released one the version that shipped, its date, release notes and
- * download. Nothing that the records do not hold is shown: no date until one is confirmed, no download until a
+ * The overview is always visible; the planned highlights (with what changes for the player and the way to the
+ * milestone) and a world item's music world sit in native <details>, open only for the current sprint. A planned item
+ * shows its target version; a released one the version that shipped, its date, release notes and download, and keeps
+ * its highlights as the original plan. Nothing that the records do not hold is shown: no date until one is confirmed, no download until a
  * release can be obtained.
  */
 import ReleaseStatus from './ReleaseStatus.astro';
@@ -46,6 +48,16 @@ const hasFacts =
   item.changelog.length > 0 ||
   item.devlog.length > 0 ||
   available;
+// The tracks of a world: the published track pages once they exist, else the approved planned names, else none.
+const tracks =
+  item.world && item.tracks.length > 0
+    ? item.tracks.map((t) => ({
+        name: t.data.name,
+        genre: t.data.genre,
+        href: contentPath(getRoute('track'), item.world!.id, t.id),
+      }))
+    : d.plannedTracks.map((t) => ({ ...t, href: undefined }));
+const hasWorld = d.worldOverview !== undefined || item.world !== undefined;
 const KIND = { sprint: 'Release', maintenance: 'Maintenance release', hotfix: 'Hotfix' } as const;
 ---
 
@@ -76,14 +88,59 @@ const KIND = { sprint: 'Release', maintenance: 'Maintenance release', hotfix: 'H
   </div>
   <p>{d.summary}</p>
   {d.features.length > 0 && (
-    <div class="sprint__features">
-      <p class="label">{d.status === 'released' ? 'Features' : 'Planned features'}</p>
-      <ul>
-        {d.features.map((feature) => (
-          <li>{feature}</li>
-        ))}
-      </ul>
-    </div>
+    <details class="sprint__more" open={current}>
+      <summary class="sprint__toggle">
+        Explore planned features<span class="visually-hidden"> of {item.label}</span>
+      </summary>
+      <div class="sprint__panel">
+        {shipped && (
+          <p class="sprint__basis">
+            The original plan for this release. What actually shipped is in its release notes.
+          </p>
+        )}
+        <ul>
+          {d.features.map((feature) => (
+            <li>{feature}</li>
+          ))}
+        </ul>
+        {d.playerExperience && (
+          <p>
+            <strong>What changes for you:</strong> {d.playerExperience}
+          </p>
+        )}
+        {d.milestoneContext && (
+          <p>
+            <strong>Towards {milestone}:</strong> {d.milestoneContext}
+          </p>
+        )}
+        {!shipped && d.contentStatus === 'provisional' && (
+          <p class="sprint__basis">
+            Early plan: the details may change once this sprint is designed.
+          </p>
+        )}
+      </div>
+    </details>
+  )}
+  {hasWorld && (
+    <details class="sprint__more">
+      <summary class="sprint__toggle">
+        Explore the music world<span class="visually-hidden"> of {item.label}</span>
+      </summary>
+      <div class="sprint__panel">
+        <p>{d.worldOverview ?? item.world?.data.description}</p>
+        {tracks.length > 0 ? (
+          <ul>
+            {tracks.map((t) => (
+              <li>
+                {t.href ? <a href={t.href}>{t.name}</a> : t.name}, {t.genre}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="sprint__basis">Track names have not been announced yet.</p>
+        )}
+      </div>
+    </details>
   )}
   {d.note && <p class="sprint__note">{d.note}</p>}
   {d.dlc && (
@@ -244,13 +301,53 @@ const KIND = { sprint: 'Release', maintenance: 'Maintenance release', hotfix: 'H
     font-size: var(--step--1);
     font-weight: 700;
   }
-  .sprint__features {
-    display: grid;
-    gap: var(--space-1);
+  /* Planned features and the music world: native disclosures, closed by default except for the current sprint. */
+  .sprint__toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    padding-block: var(--space-1);
+    cursor: pointer;
+    color: var(--color-text);
+    font-weight: 700;
+    list-style: none;
+    text-decoration: underline;
+    text-decoration-thickness: var(--border-width);
+    text-underline-offset: 0.2em;
   }
-  .sprint__features ul {
+  .sprint__toggle::-webkit-details-marker {
+    display: none;
+  }
+  .sprint__toggle::before {
+    content: '';
+    flex: none;
+    width: 0.45em;
+    height: 0.45em;
+    margin-right: var(--space-3);
+    border-right: var(--border-width) solid currentColor;
+    border-bottom: var(--border-width) solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+  .sprint__more[open] > .sprint__toggle::before {
+    transform: rotate(45deg);
+  }
+  .sprint__toggle:hover {
+    text-decoration-color: var(--color-brand-cyan);
+  }
+  .sprint__panel {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-2) 0 var(--space-2) var(--space-4);
+    border-left: var(--border-width) solid var(--color-border-strong);
+  }
+  .sprint__panel ul {
     margin: 0;
     padding-inline-start: 1.25em;
+  }
+  .sprint__basis {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
   }
   .sprint__note {
     color: var(--color-text-muted);

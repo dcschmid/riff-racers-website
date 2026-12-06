@@ -271,8 +271,15 @@ export const roadmapSchema = z.strictObject({
   /** For an item that covers several sprints (the Alpha: sprints 1 to 4). */
   lastSprint: z.number().int().positive().optional(),
   title: text(100),
-  /** What the item is planned to bring players, in one or two sentences. No dates, no promises. */
-  summary: text(280),
+  /**
+   * The overview: what the release is planned to bring players and why it matters, in two to four plain sentences.
+   * Always visible on the roadmap. No dates, no promises.
+   */
+  summary: text(480),
+  /** Optional: how the update is meant to change a race for the player, in one or two sentences. */
+  playerExperience: text(280).optional(),
+  /** Optional: how this release leads to its phase's milestone. Only where it adds something; never boilerplate. */
+  milestoneContext: text(280).optional(),
   status: z.enum(ROADMAP_STATUSES),
   /** The planned version of the release of this item. The actual version is on the release record. */
   targetVersion: version,
@@ -282,8 +289,23 @@ export const roadmapSchema = z.strictObject({
   musicWorld: z.number().int().positive().optional(),
   /** The DLC expansion this item supports (1 = DLC I). */
   dlc: z.number().int().positive().optional(),
-  /** Planned features the owner has confirmed for this item. Plans, not promises. */
+  /**
+   * The planned highlights, four to six for a planned sprint. Plans, not promises: a released item keeps them as its
+   * original plan, and what actually shipped is in its release notes.
+   */
   features: z.array(z.string().trim().min(3).max(90)).max(8).default([]),
+  /**
+   * How firm the wording is. `documented`: backed by the sprint's own design brief (a project-brief or game-doc
+   * source). `provisional`: written from the long-term roadmap only; the details may change once the sprint is designed.
+   */
+  contentStatus: z.enum(['documented', 'provisional']).default('provisional'),
+  /** Only with musicWorld: the identity of the world this item adds (music, look, how it races). */
+  worldOverview: text(600).optional(),
+  /** Only with musicWorld and only approved names: the world's tracks and their genres. Unnamed tracks stay out. */
+  plannedTracks: z
+    .array(z.strictObject({ name: text(60), genre: text(60) }))
+    .max(5)
+    .default([]),
   /** One extra sentence, for a condition the reader must know (the full release is a proposal). */
   note: text(240).optional(),
   /** Ids of published devlog posts about this item. */

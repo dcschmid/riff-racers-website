@@ -8,8 +8,13 @@ sprint: '<36>'
 # Optional. Only for an item that covers several sprints (the Alpha covers 1 to 4).
 lastSprint: '<36>'
 title: '<Sprint title, as the owner names it>'
-# One or two sentences for players: what the release is planned to bring. No dates, no promises, no internal tasks.
-summary: '<one or two sentences>'
+# The overview, always visible: two to four plain sentences on what the release is planned to bring, why it matters
+# and how it changes a race. Written for players, no game-development jargon. No dates, no promises, no internal tasks.
+summary: '<two to four sentences>'
+# Optional. One or two sentences: how the update is meant to change a race for the player ("What changes for you").
+playerExperience: '<one or two sentences>'
+# Optional. How this release leads to its phase's milestone ("Towards <milestone>"). Only where it adds something.
+milestoneContext: '<one or two sentences>'
 # planned | todo | in-development | testing | release-ready | released | on-hold | postponed | cancelled.
 # `released` needs an available or archived release record with `roadmap: <this id>`.
 status: planned
@@ -21,9 +26,21 @@ milestone: false
 musicWorld: '<11>'
 # Optional. The DLC expansion this item supports (1 = DLC I). Needs musicWorld.
 dlc: '<6>'
-# Optional. Planned features the owner confirmed for this item, as short plain names.
+# documented: the wording comes from the sprint's own design brief (cite a project-brief or game-doc source).
+# provisional (default): written from the long-term roadmap only; the page says the details may change.
+contentStatus: provisional
+# The planned highlights: four to six short, player-facing lines (at most 90 characters). Directions the owner
+# confirmed, never internal work packages. Once released they stay as the original plan; the release notes say what
+# shipped.
 features:
-  - '<feature>'
+  - '<highlight>'
+# Optional, only with musicWorld: the identity of the world (its music, its look, how it races). No invented track
+# names, genres or mechanics.
+worldOverview: '<two or three sentences>'
+# Optional, only with musicWorld and only approved names. Without them the page says the names are not announced.
+plannedTracks:
+  - name: '<Track name>'
+    genre: '<Genre>'
 # Optional. One extra sentence the reader must know (a condition, a caveat).
 note: '<one sentence>'
 # Optional. Ids of published devlog posts about this item.

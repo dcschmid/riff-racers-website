@@ -2,9 +2,20 @@ publish: published
 phase: road-to-final-demo
 sprint: 14
 title: 'Dynamic Day & Night Racing System'
-summary: 'Racing at different times of day, from daylight to night.'
+summary: >-
+  Races will no longer be tied to one time of day. The light changes as a race goes on, night races bring lit karts
+  and lit tracks, and blackouts can plunge a section into darkness for a moment. A track you know by heart should feel
+  new again after dark.
+playerExperience: >-
+  Light becomes part of the challenge. Braking points you know by day look different at night, and a blackout tests
+  how well you really know a track.
 status: planned
 targetVersion: 0.11.0-beta.1
+contentStatus: provisional
 features:
-  - 'Dynamic day and night racing'
-sources: [owner-roadmap-2026-12]
+  - 'Time of day that changes during a race'
+  - 'Night races'
+  - 'Headlights on the karts and lighting along the tracks'
+  - 'Blackouts that briefly darken parts of a track'
+  - 'Day and night combined with rain and snow'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

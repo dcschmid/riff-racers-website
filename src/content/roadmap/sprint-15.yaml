@@ -2,10 +2,16 @@ publish: published
 phase: road-to-final-demo
 sprint: 15
 title: 'Ultimate Race Day Atmosphere & Live Event Experience'
-summary: 'Races that feel like live events, with introductions before the start, spectators around the track and the buzz of a race day.'
+summary: >-
+  Sprint 15 is about everything around a race that makes it feel like an event. Drivers are introduced before the
+  start, spectators react to what happens on track, and the build-up to the lights going out gets the same care as the
+  race itself.
 status: planned
 targetVersion: 0.12.0-beta.1
+contentStatus: provisional
 features:
-  - 'Race introductions'
-  - 'Dynamic spectators and race atmosphere'
-sources: [owner-roadmap-2026-12]
+  - 'Race introductions before the start'
+  - 'Spectators who react to the race'
+  - 'A build-up on the grid before the lights go out'
+  - 'A live-event feel from the grid to the podium'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

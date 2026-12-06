@@ -2,10 +2,17 @@ publish: published
 phase: road-to-full-release
 sprint: 29
 title: 'Ultimate Championship System'
-summary: 'Expanded championships, including racing series you put together yourself.'
+summary: >-
+  Championships give races a bigger story. Alongside the official championship of each music world, Sprint 29 plans
+  championships across several worlds, series built around a single discipline and championships you set up yourself.
 status: planned
 targetVersion: 0.26.0-preview.1
+contentStatus: provisional
 features:
-  - 'Championships'
-  - 'Custom racing series'
-sources: [owner-roadmap-2026-12]
+  - 'Official championships for each music world'
+  - 'Championships across several worlds'
+  - 'Custom championships of your own'
+  - 'Individual racing series'
+  - 'Championships in extreme conditions'
+  - 'Competitions for a single racing discipline'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

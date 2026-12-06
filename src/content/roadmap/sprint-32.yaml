@@ -2,9 +2,18 @@ publish: published
 phase: beyond-the-base-game
 sprint: 32
 title: 'Ultimate World 07: Roots & Bass'
-summary: 'Roots & Bass, the seventh music world, planned as the second DLC expansion.'
+summary: 'The second DLC world goes low. Roots & Bass is built around deep bass lines and grooves with roots.'
 status: planned
 targetVersion: 1.2.0
 musicWorld: 7
 dlc: 2
-sources: [owner-roadmap-2026-12]
+contentStatus: provisional
+features:
+  - 'Music World 07: Roots & Bass'
+  - 'Five new original tracks'
+  - 'Deep bass at the heart of the music'
+  - 'A look of its own for the second DLC world'
+worldOverview: >-
+  Roots & Bass is the world where the low end leads: rooted grooves and bass you feel as much as hear. The details of
+  its sound and its look are still open.
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

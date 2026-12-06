@@ -2,9 +2,19 @@ publish: published
 phase: road-to-final-demo
 sprint: 13
 title: 'Local Co-op & Split-Screen Overhaul'
-summary: 'A rework of local multiplayer, so friends can race each other side by side on one screen.'
+summary: >-
+  Two-player local co-op is part of the Alpha, and Sprint 13 gives it a full overhaul. The split screen should be easy
+  to read for both players, each with a clear view of their own race, while the two of you take on the full field
+  together.
+playerExperience: >-
+  Riff Racers is made for sharing a sofa. Co-op stays local, on one machine: online multiplayer is not part of the
+  game.
 status: planned
 targetVersion: 0.10.0-beta.1
+contentStatus: provisional
 features:
-  - 'Local split-screen multiplayer'
-sources: [owner-roadmap-2026-12]
+  - 'Reworked two-player split screen'
+  - 'A clear HUD for each half of the screen'
+  - 'Both players in the same race against the full field'
+  - 'A quicker way to bring in a second player'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

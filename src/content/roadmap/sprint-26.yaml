@@ -2,12 +2,18 @@ publish: published
 phase: road-to-full-release
 sprint: 26
 title: 'Ultimate Racing Game Modes'
-summary: 'New race modes beyond the standard race, each asking for a different way to drive.'
+summary: >-
+  Not every race has to be a straight sprint to the flag. Sprint 26 adds new ways to race on the same tracks:
+  elimination races, endurance races, drift challenges and time trials, each asking for a different skill.
+playerExperience: >-
+  An endurance race is about tyres and patience, a drift challenge about style, a time trial about the perfect lap.
+  Each mode should make you drive the same track differently.
 status: planned
 targetVersion: 0.23.0-preview.1
+contentStatus: provisional
 features:
   - 'Elimination races'
   - 'Endurance races'
   - 'Drift challenges'
   - 'Time trials'
-sources: [owner-roadmap-2026-12]
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

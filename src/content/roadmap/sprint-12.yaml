@@ -2,7 +2,15 @@ publish: published
 phase: road-to-final-demo
 sprint: 12
 title: 'Intro Cinematic & Main Menu Overhaul'
-summary: 'A new opening cinematic and a reworked main menu, so the game makes a stronger first impression.'
+summary: >-
+  First impressions get a sprint of their own. A new intro cinematic sets the tone when the game starts, and the main
+  menu is rebuilt so the way into a race, a championship or your career is quick and clear, on keyboard or gamepad.
 status: planned
 targetVersion: 0.9.0-beta.1
-sources: [owner-roadmap-2026-12]
+contentStatus: provisional
+features:
+  - 'An intro cinematic when the game starts'
+  - 'A rebuilt main menu'
+  - 'A quicker way from the menu onto the grid'
+  - 'Menus designed for keyboard and gamepad alike'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

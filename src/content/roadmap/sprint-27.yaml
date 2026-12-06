@@ -2,10 +2,18 @@ publish: published
 phase: road-to-full-release
 sprint: 27
 title: 'Ultimate Track Variations'
-summary: 'More ways to drive every track, with layouts picked intelligently from race to race.'
+summary: >-
+  Every track is planned to come in four layouts: Original, Reverse, Alternative and Mirror. A smart random selection
+  picks the one you race and avoids repeats, so even a track you know well can still surprise you.
+milestoneContext: 'Four layouts turn the 50 planned tracks into 200 ways to race.'
 status: planned
 targetVersion: 0.24.0-preview.1
+contentStatus: provisional
 features:
-  - 'Original, Reverse, Alternative and Mirror track layouts'
-  - 'Intelligent randomized track layout selection'
-sources: [owner-roadmap-2026-12]
+  - 'The original layout of every track'
+  - 'Reverse layouts'
+  - 'Alternative routes'
+  - 'Mirror layouts'
+  - 'Smart random layout selection'
+  - 'Protection against racing the same layout again and again'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

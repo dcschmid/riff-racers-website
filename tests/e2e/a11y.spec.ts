@@ -51,13 +51,18 @@ test('axe with the mobile menu open', async ({ browser }) => {
   await context.close();
 });
 
-// The roadmap hides most sprints in closed phases, which axe skips; scan it with every phase open, on every viewport.
+// The roadmap hides most sprints in closed phases and their details in closed disclosures, which axe skips; scan it
+// with everything open, on every viewport.
 for (const [name, viewport] of Object.entries(VIEWPORTS)) {
   test(`axe with every roadmap phase open (${name})`, async ({ browser }) => {
     const context = await browser.newContext({ viewport });
     const page = await context.newPage();
     await page.goto('/roadmap/');
     await page.getByRole('button', { name: 'Expand all phases' }).click();
+    // ... and every sprint's highlights and music world open too, so axe sees all of their text.
+    await page
+      .locator('details.sprint__more')
+      .evaluateAll((els) => els.forEach((d) => ((d as HTMLDetailsElement).open = true)));
     const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
     expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
     // One h1, phases as h3 under "Phases and sprints", sprints as h4: no skipped level.

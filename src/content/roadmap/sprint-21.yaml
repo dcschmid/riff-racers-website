@@ -2,9 +2,15 @@ publish: published
 phase: road-to-full-release
 sprint: 21
 title: 'Ultimate Racing Camera System'
-summary: 'New racing cameras that frame the action more clearly.'
+summary: >-
+  The camera shapes how a race feels as much as the handling does. Sprint 21 rebuilds it: steadier through jumps and
+  drifts, better at showing the road ahead, and with more than one view to choose from.
 status: planned
 targetVersion: 0.18.0-preview.1
+contentStatus: provisional
 features:
-  - 'Advanced racing cameras'
-sources: [owner-roadmap-2026-12]
+  - 'A rebuilt chase camera'
+  - 'A smoother camera through jumps, drifts and contact'
+  - 'A clearer view of the road ahead'
+  - 'More camera views to choose from'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

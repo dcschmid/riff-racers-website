@@ -2,9 +2,19 @@ publish: published
 phase: road-to-final-demo
 sprint: 11
 title: 'Driver & Kart Animation Overhaul'
-summary: 'New and improved animations that give the drivers and their karts more life on and off the track.'
+summary: >-
+  With the new models in place, Sprint 11 brings them to life. Drivers move with their karts through corners, jumps
+  and contact, and the karts show their weight over bumps and landings, so what you see matches what the kart is
+  doing.
+playerExperience: >-
+  Animation is feedback too. A kart that visibly settles after a landing tells you it is ready to push again, without
+  a glance at the HUD.
 status: planned
 targetVersion: 0.8.0-beta.1
+contentStatus: provisional
 features:
-  - 'Driver and kart animations'
-sources: [owner-roadmap-2026-12]
+  - 'New driving animations for all twelve drivers'
+  - 'Kart movement that shows bumps, jumps and landings'
+  - 'Personality in the way each driver moves'
+  - 'Animations that tie in with the driver reactions'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

@@ -2,9 +2,18 @@ publish: published
 phase: road-to-final-demo
 sprint: 17
 title: 'Ultimate Adaptive Music & Rhythm Experience'
-summary: 'Music that responds to the race, and environments that move with the rhythm of the soundtrack.'
+summary: >-
+  Music is the heart of Riff Racers, and Sprint 17 makes it part of the race rather than a backdrop. The soundtrack
+  reacts to what happens on track, the final lap grows more urgent, and parts of the scenery and lighting move to the
+  rhythm, so each music world sounds and feels like itself.
 status: planned
 targetVersion: 0.14.0-beta.1
+contentStatus: provisional
 features:
-  - 'Adaptive music and rhythmic environments'
-sources: [owner-roadmap-2026-12]
+  - 'Soundtracks that adapt to the race'
+  - 'More musical intensity on the final lap'
+  - 'Scenery that moves to the rhythm'
+  - 'Lighting driven by the music'
+  - 'A musical identity for each driver'
+  - 'Music that shifts as racing conditions change'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

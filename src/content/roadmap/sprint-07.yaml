@@ -2,9 +2,19 @@ publish: published
 phase: road-to-beta
 sprint: 7
 title: 'Character Reactions & Rivalries'
-summary: 'Drivers react to what happens around them, and rivalries between them carry more weight from race to race.'
+summary: >-
+  The twelve drivers already remember who bumped whom. Sprint 07 builds out how they show it: reactions to overtakes,
+  contact and close finishes, and rivalries you can read in a driver's body language, on track and after the line.
+  Every reaction is meant to come from something that really happened in that race.
+playerExperience: >-
+  Beating a rival should feel personal. When the driver you spun out last race sees you coming, you should be able to
+  tell.
 status: planned
 targetVersion: 0.4.0-alpha.1
+contentStatus: provisional
 features:
-  - 'Driver reactions and rivalries'
-sources: [owner-roadmap-2026-12]
+  - 'Driver reactions to overtakes, contact and close calls'
+  - 'Rivalries that show in how drivers react to each other'
+  - 'Reactions after the finish line and on the podium'
+  - 'A personality of their own for each of the twelve drivers'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12, game-sprint-5-plan]

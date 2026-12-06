@@ -2,9 +2,19 @@ publish: published
 phase: road-to-final-demo
 sprint: 9
 title: 'Riff Rewind'
-summary: 'A closer look at Riff Rewind, which replays the best moments of a race, with race highlights to relive and keep.'
+summary: >-
+  Riff Rewind lets you replay and keep the best moments of a race. Sprint 09 grows it into a proper highlight tool,
+  with longer replays and highlights picked from the moments that decided the race: a big jump, a risky shortcut, a
+  pit stop that paid off or a finish decided by a nose.
+milestoneContext: >-
+  The first step on the road to the Final Demo, a phase that is as much about presentation as about racing. A stronger
+  Rewind is the base for the cinematic work planned later in this phase.
 status: planned
 targetVersion: 0.6.0-beta.1
+contentStatus: provisional
 features:
-  - 'Riff Rewind and race highlights'
-sources: [owner-roadmap-2026-12]
+  - "Longer replays of a race's key moments"
+  - 'Highlights picked from real race events'
+  - 'Strategic pit stops and position changes as highlights'
+  - 'Close finishes worth watching again'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12, game-sprint-5-plan]

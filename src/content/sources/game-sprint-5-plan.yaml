@@ -1,0 +1,12 @@
+kind: project-brief
+title: Owner brief for game Sprint 5, Ultimate Racing Experience
+location: Owner's Sprint 5 brief and work packages (not public); progress in docs/engineering/gameplay-sprint-5/
+repo: riff-racers
+checkedOn: '2026-12-06'
+sourceDate: '2026-12-01'
+status: verified
+summary: >-
+  Sprint 5 covers driving feel, tyre wear and pit strategy by race length, individual AI pit strategies, pit advice
+  that says when, why and which tyre, shortcuts and jumps as risk and reward, the five difficulty tiers and natural
+  race variation without scripted drama. It names Sprint 7 rivalry reactions, Sprint 8 the pit strategy overhaul,
+  Sprint 9 a longer Riff Rewind.

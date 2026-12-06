@@ -2,9 +2,25 @@ publish: published
 phase: road-to-full-release
 sprint: 30
 title: 'Ultimate Dynamic Racing Universe'
-summary: 'The Dynamic Racing Universe ties the music worlds, drivers, careers and championships together into one game.'
+summary: >-
+  Version 1.0 is planned to tie everything together into one living racing world. Results, rivalries and memorable
+  moments are remembered and reported: news about your season, interviews with drivers, records that stand until
+  someone breaks them, and music festivals that bring special events.
+milestoneContext: >-
+  This is the planned Full Game 1.0: five music worlds, 25 tracks with four layouts each, twelve drivers, new race
+  modes, a full career and championships, joined up by the Dynamic Racing Universe.
 status: planned
 targetVersion: 1.0.0
 milestone: true
-note: 'Version 1.0.0 is the proposed full-release target. It depends on successful implementation, testing and final approval.'
-sources: [owner-roadmap-2026-12]
+contentStatus: provisional
+features:
+  - 'Riff Racing News about your races'
+  - 'Driver interviews'
+  - 'Driver reputation and fan popularity'
+  - 'Historical race records'
+  - 'A Hall of Fame'
+  - 'Music festivals and special racing events'
+note: >-
+  Version 1.0.0 is the proposed full-release target. It depends on successful implementation, testing and final
+  approval.
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

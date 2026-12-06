@@ -2,9 +2,18 @@ publish: published
 phase: road-to-full-release
 sprint: 28
 title: 'Ultimate Career Mode'
-summary: 'A deeper career mode with long-term progression for your driver.'
+summary: >-
+  My Racing Career in the Alpha is a first step. Sprint 28 is planned to turn it into a longer personal journey
+  through the music worlds: you build a reputation, climb the driver ranks, master each world and pick up rivals along
+  the way.
 status: planned
 targetVersion: 0.25.0-preview.1
+contentStatus: provisional
 features:
-  - 'Career progression'
-sources: [owner-roadmap-2026-12]
+  - 'A career across all the music worlds'
+  - 'Driver ranks to climb'
+  - 'World Mastery for each music world'
+  - 'Rivalries that carry through your career'
+  - 'Career events and rewards'
+  - 'A Career Hub as your home base'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

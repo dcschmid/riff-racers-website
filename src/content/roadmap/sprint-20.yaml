@@ -2,10 +2,22 @@ publish: published
 phase: road-to-full-release
 sprint: 20
 title: 'Ultimate Driving Physics & Drift System'
-summary: 'Reworked driving physics and a deeper drift system, for more control at speed.'
+summary: >-
+  The road to the full game starts at the wheel again. Sprint 20 goes deeper than the handling work before the Beta: a
+  reworked physics model and a richer drift system with more control going into and out of a slide, while Riff Racers
+  stays an arcade racer anyone can pick up.
+playerExperience: >-
+  A good drift should feel earned: hold the right angle, catch the slide and come out of the corner faster than you
+  went in.
+milestoneContext: >-
+  The full game needs handling that carries five music worlds and new race modes. That is why the last phase before
+  1.0 begins with physics, before any new content arrives.
 status: planned
 targetVersion: 0.17.0-preview.1
+contentStatus: provisional
 features:
-  - 'Improved driving physics'
-  - 'Drift mechanics'
-sources: [owner-roadmap-2026-12]
+  - 'Reworked kart physics'
+  - 'A richer drift system with more control'
+  - 'Drift boost that rewards skill'
+  - 'Arcade handling that stays approachable'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

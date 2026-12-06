@@ -2,8 +2,20 @@ publish: published
 phase: road-to-full-release
 sprint: 22
 title: 'Ultimate World 02: Electro & Groove'
-summary: 'Electro & Groove, the second music world, planned with five new tracks and its own music.'
+summary: >-
+  Riff Racers leaves Metal World behind for the first time. Electro & Groove is the second music world, built around
+  electronic music and groove, and the first test of how far the game's look and sound can travel beyond heavy
+  guitars.
 status: planned
 targetVersion: 0.19.0-preview.1
 musicWorld: 2
-sources: [owner-roadmap-2026-12]
+contentStatus: provisional
+features:
+  - 'Music World 02: Electro & Groove'
+  - 'Five new original tracks'
+  - 'Electronic music at the centre of the racing'
+  - 'A visual identity separate from Metal World'
+worldOverview: >-
+  Electro & Groove swaps the guitars of Metal World for synths, drum machines and grooves built to move to. It opens
+  the four new worlds planned for the base game, and its look is still being designed.
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

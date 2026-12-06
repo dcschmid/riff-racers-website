@@ -138,11 +138,24 @@ function textFields<K extends CollectionName>(collection: K, data: EntryData<K>)
       return pick('title', 'summary', 'milestone');
     case 'roadmap':
       return [
-        ...pick('title', 'summary', 'note'),
+        ...pick(
+          'title',
+          'summary',
+          'playerExperience',
+          'milestoneContext',
+          'note',
+          'worldOverview',
+        ),
         ...((d.features as string[] | undefined) ?? []).map((text, i) => ({
           field: `features[${i}]`,
           text,
         })),
+        ...((d.plannedTracks as { name: string; genre: string }[] | undefined) ?? []).flatMap(
+          (t, i) => [
+            { field: `plannedTracks[${i}].name`, text: t.name },
+            { field: `plannedTracks[${i}].genre`, text: t.genre },
+          ],
+        ),
       ];
     case 'media':
       return [
@@ -570,6 +583,25 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     }
     if (d.dlc !== undefined && d.musicWorld === undefined)
       add('roadmap-dlc', where, 'a DLC item names the music world it adds');
+    if (d.musicWorld === undefined && (d.worldOverview || d.plannedTracks.length > 0))
+      add(
+        'roadmap-world',
+        where,
+        'worldOverview and plannedTracks belong to an item with a musicWorld',
+      );
+    // "documented" says the wording comes from the sprint's own design brief: one must be cited.
+    if (
+      d.contentStatus === 'documented' &&
+      !d.sources.some((id) => {
+        const kind = set.sources.find((s) => s.id === id)?.data.kind;
+        return kind === 'project-brief' || kind === 'game-doc';
+      })
+    )
+      add(
+        'roadmap-basis',
+        where,
+        'contentStatus "documented" needs a project-brief or game-doc source for the sprint',
+      );
     if (d.targetDate !== null && !d.dateSource)
       add('date-needs-source', where, 'a target date needs a dateSource');
     const built = set.releases.filter(

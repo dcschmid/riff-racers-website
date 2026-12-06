@@ -634,6 +634,53 @@ describe('the real content', () => {
     expect(alpha.data.platforms.some((p) => p.platform === 'macos')).toBe(false);
   });
 
+  it('gives every planned sprint its own overview and four to six planned highlights', () => {
+    const view = buildRoadmap(set);
+    const planned = view.items.filter((i) => i.firstSprint >= 5);
+    expect(planned).toHaveLength(31);
+    const summaries = new Set<string>();
+    for (const { id, entry } of planned) {
+      const d = entry.data;
+      // Two to four sentences, each one ending in a full stop.
+      const sentences = d.summary.split(/(?<=\.)\s+/).length;
+      expect(sentences, id).toBeGreaterThanOrEqual(2);
+      expect(sentences, id).toBeLessThanOrEqual(4);
+      expect(d.features.length, id).toBeGreaterThanOrEqual(4);
+      expect(d.features.length, id).toBeLessThanOrEqual(6);
+      expect(new Set(d.features).size, id).toBe(d.features.length);
+      expect(summaries.has(d.summary), id).toBe(false);
+      summaries.add(d.summary);
+    }
+    // Only Sprints 05 and 06 have a design brief of their own; every later sprint is an early plan.
+    expect(
+      planned.filter((i) => i.entry.data.contentStatus === 'documented').map((i) => i.id),
+    ).toEqual(['sprint-05', 'sprint-06']);
+  });
+
+  it('describes each new music world on its own, without inventing track names', () => {
+    const view = buildRoadmap(set);
+    const worlds = view.items.filter((i) => (i.entry.data.musicWorld ?? 0) >= 2);
+    expect(worlds.map((i) => i.entry.data.musicWorld)).toEqual([2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const overviews = worlds.map((i) => i.entry.data.worldOverview);
+    for (const [k, text] of overviews.entries()) expect(text, worlds[k]!.id).toBeTruthy();
+    expect(new Set(overviews).size).toBe(overviews.length);
+    // No approved track names exist beyond Metal World, so none are listed.
+    for (const i of worlds) {
+      expect(i.entry.data.plannedTracks, i.id).toEqual([]);
+      expect(i.tracks, i.id).toEqual([]);
+    }
+    // Metal World shows its five published tracks, in order.
+    expect(
+      view.items.find((i) => i.id === 'sprints-01-04')?.tracks.map((t) => t.data.name),
+    ).toEqual([
+      'Iron Chorus',
+      'Razorline Riot',
+      'Cathedral Circuit',
+      'Thunderforge',
+      'Frostfire Run',
+    ]);
+  });
+
   it('does not say that gamepad support is untested: the owner confirmed it on 2026-11-30', () => {
     const text = JSON.stringify(
       [
@@ -1728,6 +1775,48 @@ describe('release state and evidence (criterion 1)', () => {
       'roadmap-dlc',
     );
     expect(formatIssues(check({ roadmap: { 'step-alpha': { dlc: 1, musicWorld: 6 } } }))).toBe('');
+  });
+
+  it('keeps world texts on world items and a documented plan tied to its design brief', () => {
+    expect(
+      codes(check({ roadmap: { 'step-alpha': { worldOverview: 'A world of loud guitars.' } } })),
+    ).toContain('roadmap-world');
+    expect(
+      codes(
+        check({
+          roadmap: { 'step-alpha': { plannedTracks: [{ name: 'Iron Road', genre: 'Metal' }] } },
+        }),
+      ),
+    ).toContain('roadmap-world');
+    expect(
+      formatIssues(
+        check({
+          roadmap: {
+            'step-alpha': { musicWorld: 2, worldOverview: 'A world of electronic music.' },
+          },
+        }),
+      ),
+    ).toBe('');
+    // ok-source is a game doc; an owner statement alone does not make a plan "documented".
+    expect(
+      formatIssues(check({ roadmap: { 'step-alpha': { contentStatus: 'documented' } } })),
+    ).toBe('');
+    expect(
+      codes(
+        check({
+          sources: { 'ok-two': { kind: 'owner-statement', repo: undefined } },
+          roadmap: { 'step-alpha': { contentStatus: 'documented', sources: ['ok-two'] } },
+        }),
+      ),
+    ).toContain('roadmap-basis');
+    // The new text fields go through the same public-text checks.
+    expect(
+      codes(check({ roadmap: { 'step-alpha': { playerExperience: 'Out now on itch.io.' } } })),
+    ).toContain('availability-claim');
+    expect(
+      codes(check({ roadmap: { 'step-alpha': { milestoneContext: 'Planned for March 2027.' } } })),
+    ).toContain('date-in-copy');
+    expect(() => build({ roadmap: { 'step-alpha': { contentStatus: 'approved' } } })).toThrow();
   });
 
   it('never lets a plan offer a build or a date, and validates its version format', () => {

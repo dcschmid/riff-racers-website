@@ -184,6 +184,10 @@ const BUDGETS = {
   imageBytes: 300 * 1024, // each served image that is not a press download
   fontBytes: 60 * 1024, // each font file
 };
+// The roadmap holds every sprint with its overview, planned highlights and music world in one server-rendered page,
+// mostly inside closed <details> (about 100 KB, 17 KB compressed). It gets a budget of its own so the rest of the site
+// keeps the strict one (decision 66). Each further sprint adds about 2 KB.
+const PAGE_HTML_BUDGETS = new Map([['/roadmap/index.html', 140 * 1024]]);
 const originOf = (html) => /<link rel="canonical" href="(https:\/\/[^/"]+)\//.exec(html)?.[1];
 const origin = [...htmlOf.values()].map(originOf).find(Boolean);
 const titles = new Map();
@@ -193,10 +197,9 @@ const ldAddress = /^https:\/\/(riff-racers\.brimframe\.de|brimframe\.de)(\/|$)/;
 for (const [page, html] of htmlOf) {
   const name = rel(page);
   const is404 = page.endsWith('404.html');
-  if (Buffer.byteLength(html) > BUDGETS.htmlBytes)
-    fail(
-      `${name}: ${Buffer.byteLength(html)} bytes of HTML exceed the budget of ${BUDGETS.htmlBytes}`,
-    );
+  const htmlBudget = PAGE_HTML_BUDGETS.get(name) ?? BUDGETS.htmlBytes;
+  if (Buffer.byteLength(html) > htmlBudget)
+    fail(`${name}: ${Buffer.byteLength(html)} bytes of HTML exceed the budget of ${htmlBudget}`);
   const titleTags = html.match(/<title>/g) ?? [];
   if (titleTags.length !== 1) fail(`${name}: expected exactly one <title>`);
   const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '';

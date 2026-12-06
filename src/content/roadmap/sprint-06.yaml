@@ -2,9 +2,21 @@ publish: published
 phase: road-to-beta
 sprint: 6
 title: 'Ultimate Track Design & Pitlane Engineering'
-summary: 'Work on the tracks themselves: how they flow from corner to corner, and pit lanes that are engineered as part of the race.'
+summary: >-
+  The five Metal World tracks get their biggest design pass since they were first built. Each keeps its landmarks but
+  is reworked corner by corner: how the sections link up, where you can overtake and which risks are worth taking. The
+  pit lanes are rebuilt as a proper part of every circuit, with a real bay for each of the twelve drivers.
+playerExperience: >-
+  You should be able to read a track at speed: see a hazard coming, know where a shortcut leads and decide in time.
+  Mastering a circuit becomes a matter of choices, not of memorising traps.
 status: planned
 targetVersion: 0.3.0-alpha.1
+contentStatus: documented
 features:
-  - 'Track flow and pitlane engineering'
-sources: [owner-roadmap-2026-12]
+  - 'Reworked layouts and flow on all five Metal World tracks'
+  - 'Two risky shortcuts on every track, never a guaranteed gain'
+  - 'Two optional jumps per track, each with a safe way around'
+  - 'At least four hazards per track, each with a clear visual warning'
+  - 'Twelve pit bays per track, with their own entry and exit'
+  - "Crowds, grandstands and pit areas that fit each track's music"
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12, game-sprint-6-plan]

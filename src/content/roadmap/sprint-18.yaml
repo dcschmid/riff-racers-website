@@ -2,9 +2,16 @@ publish: published
 phase: road-to-final-demo
 sprint: 18
 title: 'Ultimate Cinematic Racing Moments & Highlight Experience'
-summary: 'Cinematic presentation for the big moments of a race, from a last-corner overtake to the finish.'
+summary: >-
+  Some moments deserve a camera of their own: a photo finish, a last-corner overtake, a jump that only just works.
+  Sprint 18 adds cinematic presentation for those moments and ties it into Riff Rewind, so the best parts of a race
+  look as good as they felt.
 status: planned
 targetVersion: 0.15.0-beta.1
+contentStatus: provisional
 features:
-  - 'Cinematic racing moments'
-sources: [owner-roadmap-2026-12]
+  - 'Cinematic shots for key race moments'
+  - 'Photo finishes shown in full'
+  - 'Highlights that connect with Riff Rewind'
+  - 'A more dramatic finish and podium'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

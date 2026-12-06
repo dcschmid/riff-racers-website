@@ -97,6 +97,8 @@ export interface RoadmapItemView {
   readonly devlog: readonly Entry<'devlog'>[];
   /** The published world page of this item's music world, when one exists. */
   readonly world?: Entry<'worlds'>;
+  /** The published tracks of that world, in track order (empty while a world is only planned). */
+  readonly tracks: readonly Entry<'tracks'>[];
 }
 
 export interface PhaseView {
@@ -154,6 +156,7 @@ export function buildRoadmap(set: ContentSet): RoadmapView {
   const changelog = publicEntries(set, 'changelog');
   const posts = publicEntries(set, 'devlog');
   const worlds = publicEntries(set, 'worlds');
+  const tracks = publicEntries(set, 'tracks');
 
   const items: RoadmapItemView[] = publicEntries(set, 'roadmap')
     .sort((a, b) => a.data.sprint - b.data.sprint)
@@ -163,6 +166,10 @@ export function buildRoadmap(set: ContentSet): RoadmapView {
         .sort((a, b) => compareVersions(a.data.version!, b.data.version!));
       const shipped = own.find(isBuilt);
       const last = entry.data.lastSprint ?? entry.data.sprint;
+      const world =
+        entry.data.musicWorld === undefined
+          ? undefined
+          : worlds.find((w) => w.data.order === entry.data.musicWorld);
       return {
         entry,
         id: entry.id,
@@ -174,10 +181,12 @@ export function buildRoadmap(set: ContentSet): RoadmapView {
         releaseDate: shipped?.data.releaseDate ?? entry.data.targetDate,
         changelog: changelog.filter((c) => own.some((r) => r.id === c.data.release)),
         devlog: entry.data.devlog.flatMap((id) => posts.filter((p) => p.id === id)),
-        world:
-          entry.data.musicWorld === undefined
-            ? undefined
-            : worlds.find((w) => w.data.order === entry.data.musicWorld),
+        world,
+        tracks: world
+          ? tracks
+              .filter((t) => t.data.world === world.id)
+              .sort((a, b) => a.data.order - b.data.order)
+          : [],
       };
     });
 

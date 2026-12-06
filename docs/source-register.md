@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (44)
+## Sources (47)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,6 +29,8 @@ How to add or change content: [docs/content.md](content.md).
 | `game-readme` | verified | game-doc | riff-racers: README.md | 2026-11-12 | 2026-11-29 | Lists what the game contains today: Metal World 1 with five tracks, interchangeable drivers and karts, difficulty tiers, and two-player local co-op. Gives the keyboard and gamepad controls and states that real controller hardware still needs testing. |
 | `game-roster` | verified | game-doc | riff-racers: docs/roster.md | 2026-11-11 | 2026-11-29 | The game fixes a roster of exactly twelve drivers (decided 2026-10-17). The owner approved the names for this site on 2026-11-29; driver art, biographies and karts are not approved, and roster art maturity still differs between drivers. |
 | `game-roster-doc` | verified | game-doc | riff-racers: docs/roster.md | 2026-11-11 | 2026-11-29 | Twelve drivers, each with one fixed kart (nobody can be put on another kart). All kart handling factors are identical, so the karts drive alike. Lists the art state of each driver and kart pair; the roster is stylistically mixed on purpose. |
+| `game-sprint-5-plan` | verified | project-brief | riff-racers: Owner's Sprint 5 brief and work packages (not public); progress in docs/engineering/gameplay-sprint-5/ | 2026-12-01 | 2026-12-06 | Sprint 5 covers driving feel, tyre wear and pit strategy by race length, individual AI pit strategies, pit advice that says when, why and which tyre, shortcuts and jumps as risk and reward, the five difficulty tiers and natural race variation without scripted drama. It names Sprint 7 rivalry reactions, Sprint 8 the pit strategy overhaul, Sprint 9 a longer Riff Rewind. |
+| `game-sprint-6-plan` | verified | project-brief | Owner's Sprint 6 package, version 3 (not public), 2026-12-02 | 2026-12-02 | 2026-12-06 | Sprint 6 reworks the five Metal World tracks: per track two risky shortcuts, two optional jumps with a safe way round, at least four hazards with a visual warning, twelve reachable pit bays with their own entry and exit, at least two overtaking zones, and crowds, grandstands and pit areas in each track's style. Names in it are drafts. |
 | `game-tracks-registry` | verified | game-config | riff-racers: game/content/tracks.json | 2026-10-12 | 2026-11-29 | The five Metal World 1 tracks with their game ids and display names (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run), in registry order. |
 | `game-version-file` | verified | game-config | riff-racers: game/core/version.lua | 2026-11-06 | 2026-11-29 | GAME_VERSION is 0.1.0 and BUILD_CHANNEL is dev. This is a development build, not a release. |
 | `game-world-track-docs` | verified | game-doc | riff-racers: docs/worlds/iron-chorus.md, razorline-riot.md, cathedral-of-ash.md, machine-reign.md and frostfire-run.md | 2026-10-16 | 2026-11-29 | The named sections, hazards, jumps, shortcuts and pit lane of each Metal World 1 track, as the game's own track docs state them. Lengths, heights and lap times differ between these docs and the world doc, and the Iron Chorus doc still describes the earlier art direction, so no figures are used. |
@@ -48,6 +50,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
 | `owner-roadmap-2026-12` | verified | owner-statement | Owner brief for the roadmap overhaul, 2026-12-06 | n/a | 2026-12-06 | The owner's roadmap of 2026-12-06: 35 sprints in five phases, a target version per sprint from Sprint 05, the milestones, the planned scope (10 worlds of 5 tracks with 4 layouts, 12 drivers, 5 DLC), itch.io as the only planned store, native Linux, Windows and macOS later. Sprint 05 is in development (owner, same day). No dates. |
+| `owner-roadmap-content-2026-12` | verified | owner-statement | Owner brief "Public Roadmap Content Enhancement", 2026-12-06 | n/a | 2026-12-06 | The owner's follow-up brief of 2026-12-06: an overview and planned highlights per sprint, the names of worlds 02 to 10, and the owner's own example highlights for Sprints 05, 06, 14, 17 and 27 to 30. Plans, not promises: no dates, prices or released features. Track names exist for Metal World only. |
 | `owner-roadmap-plan` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner listed on 2026-11-30 the planned focus areas of Beta (four) and of the final demo (six). Superseded on 2026-12-06 by the full sprint roadmap (owner-roadmap-2026-12), which also publishes the sprint numbers. |
 | `owner-roster-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the twelve drivers for the public site and noted that the art is not final yet. Only the names are published: no biography, no image and no kart is covered by this approval. |
 | `owner-track-maps` | verified | owner-statement | Owner message and image files, 2026-12-02 | n/a | 2026-12-02 | The owner supplied an isometric overview image for each of the five Alpha tracks and asked for them on the track pages. How the images were produced is not recorded. Used: the forward view of each track, cropped (the empty bars at the bottom of Thunderforge and Razorline Riot removed), scaled to 1920 px wide and converted to WebP. The reverse views and the bird's-eye views are not used. |
@@ -153,37 +156,37 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `phases/road-to-final-demo` | Road to Final Demo | `owner-roadmap-2026-12` | - |
 | `phases/road-to-full-release` | Road to Full Release | `owner-roadmap-2026-12` | - |
 | `phases/beyond-the-base-game` | Beyond the Base Game | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-05` | Ultimate Racing Experience | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-06` | Ultimate Track Design & Pitlane Engineering | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-07` | Character Reactions & Rivalries | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-08` | Complete Tactical Pitstop & Racing Strategy | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-09` | Riff Rewind | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-10` | Driver & Kart Visual Fidelity Overhaul | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-11` | Driver & Kart Animation Overhaul | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-12` | Intro Cinematic & Main Menu Overhaul | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-13` | Local Co-op & Split-Screen Overhaul | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-14` | Dynamic Day & Night Racing System | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-15` | Ultimate Race Day Atmosphere & Live Event Experience | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-16` | Ultimate Racing AI & Difficulty Balancing | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-17` | Ultimate Adaptive Music & Rhythm Experience | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-18` | Ultimate Cinematic Racing Moments & Highlight Experience | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-19` | Ultimate Demo Release & Production Hardening | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-20` | Ultimate Driving Physics & Drift System | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-21` | Ultimate Racing Camera System | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-22` | Ultimate World 02: Electro & Groove | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-23` | Ultimate World 03: Global Rhythms | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-24` | Ultimate World 04: Melody & Motion | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-25` | Ultimate World 05: Punk & Rebellion | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-26` | Ultimate Racing Game Modes | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-27` | Ultimate Track Variations | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-28` | Ultimate Career Mode | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-29` | Ultimate Championship System | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-30` | Ultimate Dynamic Racing Universe | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-31` | Ultimate World 06: Street Beats & DLC Foundation | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-32` | Ultimate World 07: Roots & Bass | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-33` | Ultimate World 08: Psychedelic Horizons | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-34` | Ultimate World 09: Dark Frequency | `owner-roadmap-2026-12` | - |
-| `roadmap/sprint-35` | Ultimate World 10: The Grand Remix | `owner-roadmap-2026-12` | - |
+| `roadmap/sprint-05` | Ultimate Racing Experience | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-5-plan` | - |
+| `roadmap/sprint-06` | Ultimate Track Design & Pitlane Engineering | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-6-plan` | - |
+| `roadmap/sprint-07` | Character Reactions & Rivalries | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-5-plan` | - |
+| `roadmap/sprint-08` | Complete Tactical Pitstop & Racing Strategy | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-5-plan` | - |
+| `roadmap/sprint-09` | Riff Rewind | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-5-plan` | - |
+| `roadmap/sprint-10` | Driver & Kart Visual Fidelity Overhaul | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-11` | Driver & Kart Animation Overhaul | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-12` | Intro Cinematic & Main Menu Overhaul | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-13` | Local Co-op & Split-Screen Overhaul | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-14` | Dynamic Day & Night Racing System | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-15` | Ultimate Race Day Atmosphere & Live Event Experience | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-16` | Ultimate Racing AI & Difficulty Balancing | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-17` | Ultimate Adaptive Music & Rhythm Experience | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-18` | Ultimate Cinematic Racing Moments & Highlight Experience | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-19` | Ultimate Demo Release & Production Hardening | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-20` | Ultimate Driving Physics & Drift System | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-21` | Ultimate Racing Camera System | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-22` | Ultimate World 02: Electro & Groove | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-23` | Ultimate World 03: Global Rhythms | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-24` | Ultimate World 04: Melody & Motion | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-25` | Ultimate World 05: Punk & Rebellion | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-26` | Ultimate Racing Game Modes | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-27` | Ultimate Track Variations | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-28` | Ultimate Career Mode | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-29` | Ultimate Championship System | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-30` | Ultimate Dynamic Racing Universe | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-31` | Ultimate World 06: Street Beats & DLC Foundation | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-32` | Ultimate World 07: Roots & Bass | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-33` | Ultimate World 08: Psychedelic Horizons | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-34` | Ultimate World 09: Dark Frequency | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
+| `roadmap/sprint-35` | Ultimate World 10: The Grand Remix | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
 | `roadmap/sprints-01-04` | Public Alpha | `project-brief`, `owner-roadmap-2026-12`, `owner-alpha-release`, `itch-alpha-download`, `github-alpha-release` | - |
 | `scope/planned` | planned | `owner-roadmap-2026-12` | - |
 | `media/key-art-banner` | brand/riff-racers-itch-banner.png | `itch-page`, `owner-approval` | - |

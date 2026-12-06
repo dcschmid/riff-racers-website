@@ -2,9 +2,24 @@ publish: published
 phase: road-to-beta
 sprint: 5
 title: 'Ultimate Racing Experience'
-summary: 'The next step for the heart of the game: refining how a race feels from the start lights to the finish line, so every lap of arcade racing is tighter and more fun.'
+summary: >-
+  Sprint 05 is all about how a race feels. Steering, braking, drifting and landings are being tuned so the kart does
+  what you ask, tyres and pit stops become real decisions on the longer race lengths, and every shortcut and jump has
+  to earn its risk. It is the groundwork everything else on the Road to Beta stands on.
+playerExperience: >-
+  Races should be decided by your driving, your tyre calls and the risks you take, not by luck. Nothing is scripted to
+  make a race look closer than it is: a close finish has to come out of the racing itself.
+milestoneContext: >-
+  The Public Beta needs a core that holds up race after race. This sprint sets the handling, strategy and balance that
+  the track, rivalry and pit work of the next three sprints builds on.
 status: in-development
 targetVersion: 0.2.0-alpha.1
+contentStatus: documented
 features:
-  - 'Improved arcade racing experience'
-sources: [owner-roadmap-2026-12]
+  - 'Tighter steering, braking and drift control'
+  - 'Steadier landings after jumps and fairer recoveries after contact'
+  - 'Tyre wear and pit stops that matter on the longest race lengths'
+  - 'Pit advice that says when to stop, why, and on which tyres'
+  - 'Shortcuts and jumps rebalanced as real risk-and-reward choices'
+  - 'Five difficulty tiers that each feel different'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12, game-sprint-5-plan]

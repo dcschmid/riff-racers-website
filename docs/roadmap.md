@@ -17,8 +17,35 @@ one YAML file; no page is edited by hand.
 | Status labels, icons and colours           | `src/lib/content/roadmap.ts` (`STATUS_META`), `tokens.css`      | One vocabulary for every page. Colours: `--color-roadmap-<status>`.                                                   |
 | Validation rules                           | `src/lib/content/rules.ts` (section "releases and the roadmap") | Run on every build and by `pnpm run content:check`.                                                                   |
 
-The source of the plan is the owner's roadmap of 2026-12-06 (`src/content/sources/owner-roadmap-2026-12.yaml`). Cite a new
-source when the owner changes the plan.
+The source of the plan is the owner's roadmap of 2026-12-06 (`src/content/sources/owner-roadmap-2026-12.yaml`), and for
+the sprint texts the owner's content brief of the same day (`owner-roadmap-content-2026-12`). Sprints 05 and 06 also
+cite their own design briefs (`game-sprint-5-plan`, `game-sprint-6-plan`). Cite a new source when the owner changes the
+plan.
+
+## What a sprint entry says
+
+| Field              | Shown as                                                      | Rule of thumb                                                                                     |
+| ------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `summary`          | The overview, always visible (and in the "Next release" card) | Two to four plain sentences: what is planned, why it matters, how a race changes. No jargon.      |
+| `features`         | "Explore planned features" (open for the current sprint only) | Four to six player-facing highlights, at most 90 characters each. Never internal work packages.   |
+| `playerExperience` | "What changes for you:" inside that panel                     | Optional, one or two sentences.                                                                   |
+| `milestoneContext` | "Towards <milestone>:" inside that panel                      | Optional, only where it says something new about the milestone. Not on every sprint.              |
+| `contentStatus`    | `provisional` adds "Early plan: the details may change …"     | `documented` only when a project-brief or game-doc source for that sprint is cited.               |
+| `worldOverview`    | "Explore the music world" (only with `musicWorld`)            | The world's music, look and feel. Write what is known; do not invent tracks, genres or mechanics. |
+| `plannedTracks`    | The track list in the world panel                             | Only approved names, with their genre. Without them the panel says the names are not announced.   |
+
+A world that has a published world page (Metal World) shows its published tracks, linked, instead of `plannedTracks`.
+
+**After a release** the highlights stay as they were written: the panel then says they are the original plan and the
+release notes say what shipped. Never edit the highlights into a list of delivered features; delivered features are
+confirmed in the changelog only.
+
+**Refining a sprint while it is in development.** Rewrite `summary` and `features` as the design firms up, set
+`contentStatus: documented` once the sprint's own brief is cited, and keep everything a plan ("is planned", "should").
+
+**Writing.** English, for players, in the voice of a developer talking to the community: concrete, calm, no hype words,
+no promises, no dates, no prices. Each sprint gets its own wording; do not reuse a sentence from another sprint. The
+build refuses dates, availability claims ("out now") and repeated copy in all of these fields.
 
 ## Statuses
 
@@ -95,7 +122,8 @@ its date from the release record instead.
 Unknown phases or posts, duplicate or missing sprint numbers, overlapping ranges, target versions out of order, a phase
 without exactly one milestone, DLC numbers with gaps or without a music world, a released sprint without a release, a
 shipped release whose sprint is not released, duplicate release versions, a maintenance release without its sprint, a date
-without a source, a plan that offers a download ("play it now"), dates, placeholders and repeated sentences in public text.
+without a source, a plan that offers a download ("play it now"), dates, placeholders and repeated sentences in public text,
+a world text or track list on a sprint without a music world, and `contentStatus: documented` without a design brief.
 
 ## Checks
 
@@ -108,9 +136,9 @@ pnpm dev                 # preview at http://localhost:4321/roadmap/
 
 ## Limits to know
 
-- **HTML budget.** The dist gate allows 80 KB of HTML per page. With 35 sprints the roadmap page is about 76 KB. Every new
-  sprint adds roughly 1 KB, so at about 38 sprints the gate fails. Before that, decide with the owner whether to raise the
-  budget in `scripts/check-dist.mjs` or to show the sprints of completed phases in a shorter form.
+- **HTML budget.** The dist gate allows 80 KB of HTML per page, but the roadmap page has its own budget of 140 KB
+  (`PAGE_HTML_BUDGETS` in `scripts/check-dist.mjs`, decision 66). With 35 sprints and their texts it is about 100 KB
+  (17 KB compressed); every further sprint adds about 2 KB, so there is room for about 18 more.
 - **One live release per channel.** `phase` on a release (`alpha`, `beta`, `demo`) is the public channel the start page
   and "Play Alpha" read. A Beta channel needs `{{release:beta}}` texts and a decision about the header action.
 - The roadmap never shows percentages, progress bars or invented dates, and the changelog never holds plans.

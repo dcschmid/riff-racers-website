@@ -2,10 +2,21 @@ publish: published
 phase: beyond-the-base-game
 sprint: 35
 title: 'Ultimate World 10: The Grand Remix'
-summary: 'The Grand Remix, the tenth music world, planned as the fifth DLC expansion.'
+summary: >-
+  The plan ends with a finale. The Grand Remix is the tenth music world and the last planned DLC, a world meant to
+  bring together the sounds of the nine before it.
+milestoneContext: 'With this world the long-term plan reaches ten music worlds and 50 tracks.'
 status: planned
 targetVersion: 1.5.0
 milestone: true
 musicWorld: 10
 dlc: 5
-sources: [owner-roadmap-2026-12]
+contentStatus: provisional
+features:
+  - 'Music World 10: The Grand Remix'
+  - 'Five new original tracks'
+  - 'A finale that draws on all nine worlds before it'
+  - 'The last of the five planned DLC worlds'
+worldOverview: >-
+  The Grand Remix is the closing world of the plan: one that remixes the music of the other nine into something new.
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

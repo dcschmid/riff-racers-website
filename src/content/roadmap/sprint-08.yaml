@@ -2,10 +2,22 @@ publish: published
 phase: road-to-beta
 sprint: 8
 title: 'Complete Tactical Pitstop & Racing Strategy'
-summary: 'Pit stops become a real tactical decision, so a smart race strategy can matter as much as a fast lap.'
+summary: >-
+  Pit stops and tyre choice are part of the Alpha. Sprint 08 turns them into a complete racing strategy: when to stop,
+  which tyres to take, how the weather changes the plan and what an early or a late stop does to your position.
+playerExperience: >-
+  A race can be won in the pit lane as well as on the track. Reading the weather and the field, and stopping a lap
+  earlier or later than a rival, should be a choice you feel.
+milestoneContext: >-
+  With handling, tracks, rivalries and strategy in place, this release is planned to open the Public Beta: the point
+  where the core of Riff Racers is complete enough for wider testing and feedback.
 status: planned
 targetVersion: 0.5.0-beta.1
 milestone: true
+contentStatus: provisional
 features:
-  - 'Tactical pitstop decisions'
-sources: [owner-roadmap-2026-12]
+  - 'Tyre choice before the race, with clear trade-offs'
+  - 'Weather that changes the right strategy during a race'
+  - 'Undercut and overcut: gaining places with a well-timed stop'
+  - 'Rival drivers who pick strategies of their own'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12, game-sprint-5-plan]

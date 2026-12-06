@@ -2,10 +2,15 @@ publish: published
 phase: road-to-final-demo
 sprint: 10
 title: 'Driver & Kart Visual Fidelity Overhaul'
-summary: 'A visual pass over every driver and kart, towards a clean and consistent low-poly look.'
+summary: >-
+  Every driver and every kart gets a visual overhaul. The aim is a true low-poly look: clean faceted shapes, bold
+  colours and silhouettes you can tell apart at racing speed, so you know who is next to you at a glance.
 status: planned
 targetVersion: 0.7.0-beta.1
+contentStatus: provisional
 features:
-  - 'True low-poly visual identity'
-  - 'Driver and kart visual improvements'
-sources: [owner-roadmap-2026-12]
+  - 'Reworked models for all twelve drivers'
+  - 'Reworked karts, each matched to its driver'
+  - 'One consistent low-poly style across the whole field'
+  - 'Drivers and karts you can recognise in a full field'
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

@@ -151,9 +151,8 @@ test.describe('roadmap', () => {
       await expect(facts).toContainText(version);
       await expect(facts.getByText(status, { exact: true })).toBeVisible();
       // Only the phase of the current sprint is open on arrival.
-      expect(await phase.locator('details').evaluate((d: HTMLDetailsElement) => d.open)).toBe(
-        id === 'road-to-beta',
-      );
+      const details = phase.locator('details[data-roadmap-phase]');
+      expect(await details.evaluate((d: HTMLDetailsElement) => d.open)).toBe(id === 'road-to-beta');
     }
     // Every sprint is in the page, open or not: 1 Alpha entry for sprints 1-4 and one entry each for 5-35.
     const sprints = page.locator('article.sprint');
@@ -220,7 +219,7 @@ test.describe('roadmap', () => {
     await collapse.click();
     expect(await open()).toEqual([false, false, false, false, false]);
     // A single phase, by keyboard: the summary is a native disclosure button.
-    const toggle = page.locator('#road-to-final-demo summary');
+    const toggle = page.locator('#road-to-final-demo details[data-roadmap-phase] > summary');
     // The words that are shown say what the control will do (the hidden word is display: none, so not in the name).
     await expect
       .poll(async () => (await toggle.innerText()).replace(/\s+/g, ' '))
@@ -239,6 +238,55 @@ test.describe('roadmap', () => {
     await expect(page.locator('#sprint-27')).toBeInViewport();
   });
 
+  test('shows every overview, with the planned highlights and the music world behind disclosures', async ({
+    page,
+  }) => {
+    await page.goto('/roadmap/');
+    // The next-release card says in a few sentences what Sprint 05 is for.
+    await expect(page.locator('.overview__card--next')).toContainText(
+      'Sprint 05 is all about how a race feels.',
+    );
+    // One highlights disclosure per planned sprint, one world disclosure per music world (Metal World plus nine).
+    const more = page.locator('article.sprint details.sprint__more');
+    const features = more.filter({
+      has: page.locator('summary', { hasText: 'Explore planned features' }),
+    });
+    const worlds = more.filter({
+      has: page.locator('summary', { hasText: 'Explore the music world' }),
+    });
+    await expect(features).toHaveCount(31);
+    await expect(worlds).toHaveCount(10);
+    // Only the current sprint's highlights are open on arrival; its overview is always visible.
+    const openOnes = await more.evaluateAll((els) =>
+      els.filter((d) => (d as HTMLDetailsElement).open).map((d) => d.closest('article')!.id),
+    );
+    expect(openOnes).toEqual(['sprint-05']);
+    await expect(page.locator('#sprint-05')).toContainText('What changes for you:');
+    await expect(page.locator('#sprint-05')).toContainText('Towards Public Beta:');
+    await expect(page.locator('#sprint-06 > p').first()).toBeVisible();
+    // A disclosure is a native button with a name that says which sprint it belongs to, and it opens by keyboard.
+    const toggle = page.locator('#sprint-06 summary', { hasText: 'Explore planned features' });
+    await expect(toggle).toHaveText(/Explore planned features of Sprint 06/);
+    await toggle.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#sprint-06')).toContainText('Twelve pit bays per track');
+    // Sprints 05 and 06 come from their own design briefs; later sprints say they are an early plan.
+    await expect(page.locator('#sprint-06')).not.toContainText('Early plan');
+    await page.locator('#sprint-07 summary').press('Enter');
+    await expect(page.locator('#sprint-07').getByText(/^Early plan:/)).toBeVisible();
+    // A new world names no tracks yet; Metal World lists and links its five.
+    await page.getByRole('button', { name: 'Expand all phases' }).click();
+    const world2 = page.locator('#sprint-22 summary', { hasText: 'Explore the music world' });
+    await world2.click();
+    await expect(page.locator('#sprint-22')).toContainText(
+      'Track names have not been announced yet.',
+    );
+    await page.locator('#sprints-01-04 summary', { hasText: 'Explore the music world' }).click();
+    await expect(
+      page.locator('#sprints-01-04 .sprint__panel a[href^="/worlds/metal-world/tracks/"]'),
+    ).toHaveCount(5);
+  });
+
   test('works without JavaScript: no dead controls, Phase 02 open, every sprint in the HTML', async ({
     browser,
   }) => {
@@ -246,8 +294,19 @@ test.describe('roadmap', () => {
     const page = await context.newPage();
     await page.goto('/roadmap/');
     await expect(page.getByRole('button', { name: /all phases/ })).toHaveCount(0);
-    await expect(page.locator('#road-to-beta details')).toHaveAttribute('open', '');
+    await expect(page.locator('#road-to-beta details[data-roadmap-phase]')).toHaveAttribute(
+      'open',
+      '',
+    );
     await expect(page.locator('#sprint-05')).toBeVisible();
+    // The highlights of Sprint 05 are open, and every other disclosure still opens natively.
+    await expect(
+      page.getByText('Pit advice that says when to stop, why, and on which tyres'),
+    ).toBeVisible();
+    await page.locator('#sprint-06 summary').click();
+    await expect(
+      page.getByText('Two risky shortcuts on every track, never a guaranteed gain'),
+    ).toBeVisible();
     await expect(page.locator('article.sprint')).toHaveCount(32);
     await context.close();
   });

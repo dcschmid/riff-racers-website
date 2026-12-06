@@ -2,8 +2,20 @@ publish: published
 phase: road-to-full-release
 sprint: 25
 title: 'Ultimate World 05: Punk & Rebellion'
-summary: 'Punk & Rebellion, the fifth music world, planned with five new tracks and its own music.'
+summary: >-
+  Punk & Rebellion is the fifth music world and the last new one planned for the base game. Its music is fast, raw and
+  do-it-yourself.
+milestoneContext: 'With this world the full game reaches its planned five music worlds, 25 tracks in all.'
 status: planned
 targetVersion: 0.22.0-preview.1
 musicWorld: 5
-sources: [owner-roadmap-2026-12]
+contentStatus: provisional
+features:
+  - 'Music World 05: Punk & Rebellion'
+  - 'Five new original tracks'
+  - 'Fast, raw music with a do-it-yourself attitude'
+  - 'The last new world of the base game'
+worldOverview: >-
+  Punk & Rebellion is the rough-edged counterpart to the worlds around it: short, fast songs, loud guitars and an
+  attitude that does not ask for permission.
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

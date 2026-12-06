@@ -2,9 +2,19 @@ publish: published
 phase: beyond-the-base-game
 sprint: 34
 title: 'Ultimate World 09: Dark Frequency'
-summary: 'Dark Frequency, the ninth music world, planned as the fourth DLC expansion.'
+summary: >-
+  The fourth DLC world turns the lights down. Dark Frequency is meant to be the darkest-sounding world in the game.
 status: planned
 targetVersion: 1.4.0
 musicWorld: 9
 dlc: 4
-sources: [owner-roadmap-2026-12]
+contentStatus: provisional
+features:
+  - 'Music World 09: Dark Frequency'
+  - 'Five new original tracks'
+  - 'The darkest sound in the game'
+  - 'A darker look to match the music'
+worldOverview: >-
+  Dark Frequency is the darkest corner of the Riff Racers universe, in sound and in look. What exactly it sounds like
+  is still being decided.
+sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12]

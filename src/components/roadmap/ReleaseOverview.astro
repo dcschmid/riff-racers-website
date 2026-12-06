@@ -132,6 +132,7 @@ const nextDate = next?.releaseDate ? formatDate(next.releaseDate) : 'Not announc
         <H id="overview-next" class="overview__title">
           {next.entry.data.title}
         </H>
+        <p>{next.entry.data.summary}</p>
         <dl class="overview__facts">
           <div>
             <dt>Target version</dt>
@@ -149,7 +150,7 @@ const nextDate = next?.releaseDate ? formatDate(next.releaseDate) : 'Not announc
           </div>
         </dl>
         <p>
-          <a href={`#${next.id}`}>{next.label} on the timeline</a>
+          <a href={`#${next.id}`}>Planned features of {next.label} on the timeline</a>
         </p>
       </section>
     )}
