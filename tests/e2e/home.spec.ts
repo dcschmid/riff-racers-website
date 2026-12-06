@@ -347,19 +347,23 @@ test.describe('music worlds and track pages', () => {
       await expect(
         page.getByText('The World Championship in the Alpha runs across all five tracks.'),
       ).toBeVisible();
-      // One lead capture (eager) and three described captures (lazy), each with credit.
+      // One lead capture (eager), the owner's track map and three described captures (lazy), each with credit.
       const images = page.locator('main img');
-      await expect(images).toHaveCount(4);
+      await expect(images).toHaveCount(5);
       for (const alt of await images.evaluateAll((els) =>
         els.map((el) => el.getAttribute('alt') ?? ''),
       ))
         expect(alt.length, alt).toBeGreaterThan(40);
       expect(await page.locator('main img:not([loading="lazy"])').count()).toBe(1);
-      await expect(page.getByText('Credit: BrimFrame')).toHaveCount(4);
-      // No invented geometry: no map, canvas or svg track drawing.
-      await expect(
-        page.locator('main canvas, main svg:not(.status__marker), main [class*="map"]'),
-      ).toHaveCount(0);
+      await expect(page.getByText('Credit: BrimFrame')).toHaveCount(5);
+      // The map is the owner-supplied isometric image (2026-12-02), under its own heading, loaded lazily.
+      await expect(page.getByRole('heading', { name: 'The whole lap' })).toBeVisible();
+      const map = page.locator(`main img[src*="/${track.id}-map."]`);
+      await expect(map).toHaveCount(1);
+      await expect(map).toHaveAttribute('loading', 'lazy');
+      await expect(map).toHaveAttribute('alt', new RegExp(`^${track.name} from above`));
+      // No invented geometry: no track drawn in code as a canvas or an svg.
+      await expect(page.locator('main canvas, main svg:not(.status__marker)')).toHaveCount(0);
     });
   }
 
