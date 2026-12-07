@@ -128,8 +128,7 @@ export const ROUTES: readonly SiteRoute[] = [
     path: '/download/',
     label: 'Download',
     title: 'Download and play',
-    description:
-      'Get the free Riff Racers Alpha for Windows and Linux on itch.io, and see which platforms are planned for future releases.',
+    description: 'Get the free Riff Racers Alpha for Windows, Linux and macOS on itch.io.',
     status: 'ready',
     nav: null,
   },

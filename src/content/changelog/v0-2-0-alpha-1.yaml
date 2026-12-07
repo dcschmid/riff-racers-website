@@ -1,0 +1,25 @@
+publish: published
+release: sprint-05
+version: 0.2.0-alpha.1
+date: '2026-12-06'
+summary: The Alpha now runs on macOS as well as Windows and Linux, with handling and racing fixes and a game icon on every platform.
+added:
+  - 'macOS builds for Apple Silicon and Intel Macs.'
+  - 'A game icon on every platform: on the Windows executable, in the Linux desktop entry and on the macOS app.'
+  - 'On Linux, ./install-desktop-entry adds the game to your menu, and --remove takes it out again.'
+  - 'A BRAKE TO STOP hint on the way into the pit lane.'
+changed:
+  - 'The steering dead zone of gamepads was adjusted.'
+  - 'The HUD shows the current weather, and the pit-loss estimate was reworked.'
+  - 'The AI picks its route better in the Thunderforge tunnel and when its tyres are worn out.'
+fixed:
+  - 'Braking above the speed cap and braking on worn tyres.'
+  - 'The cause given for tyre damage.'
+  - 'The photo-finish clip at the podium.'
+  - 'Small HUD and track asset problems.'
+knownIssues:
+  - 'The macOS builds are untested on a real Mac and not signed or notarized, so macOS may block the first start. Right-click the app and choose Open.'
+  - 'The Windows build was only run under Wine, not on a real Windows machine.'
+  - 'Co-op is still tested only with virtual controllers, and only one physical gamepad was tried.'
+  - 'Updating from 0.1.0-alpha.1 through the itch.io app has not been tested. Saves of 0.1.0-alpha.1 still load.'
+sources: [github-0-2-0-alpha-1-release, itch-macos-download]

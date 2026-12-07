@@ -112,3 +112,14 @@ export function listPublicPages(
 export function isPhaseAvailable(set: ContentSet, phase: 'alpha' | 'beta' | 'demo'): boolean {
   return set.releases.some((r) => r.data.phase === phase && r.data.state === 'available');
 }
+
+/**
+ * The release a phase stands for on the site: its live one (available or upcoming, at most one per phase, rules.ts),
+ * otherwise the latest by order, so an archived earlier build never speaks for the phase.
+ */
+export function currentRelease(set: ContentSet, phase: string): Entry<'releases'> | undefined {
+  const own = set.releases
+    .filter((r) => r.data.phase === phase && isPublic('releases', r.data))
+    .sort((a, b) => b.data.order - a.data.order);
+  return own.find((r) => r.data.state === 'available' || r.data.state === 'upcoming') ?? own[0];
+}

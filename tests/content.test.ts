@@ -11,7 +11,12 @@ import {
   parseRichText,
   plainText,
 } from '../src/lib/content/rich-text';
-import { isPhaseAvailable, listPublicPages, publicEntries } from '../src/lib/content/public';
+import {
+  currentRelease,
+  isPhaseAvailable,
+  listPublicPages,
+  publicEntries,
+} from '../src/lib/content/public';
 import {
   defaultContext,
   formatIssues,
@@ -426,19 +431,25 @@ describe('the real content', () => {
     );
   });
 
-  it('shows only the Alpha as available, with its version, date and itch.io links', () => {
+  it('shows only the current Alpha as available, with its version, date and itch.io links', () => {
     expect(isPhaseAvailable(set, 'alpha')).toBe(true);
     expect(isPhaseAvailable(set, 'beta')).toBe(false);
     expect(isPhaseAvailable(set, 'demo')).toBe(false);
-    const alpha = set.releases.find((r) => r.id === 'alpha')!;
+    // The first Alpha is archived; 0.2.0-alpha.1 (Sprint 05) is the build itch.io serves, macOS included.
+    const first = set.releases.find((r) => r.id === 'alpha')!;
+    expect(first.data.state).toBe('archived');
+    expect(first.data.version).toBe('0.1.0-alpha.1');
+    expect(first.data.releaseDate).toBe('2026-11-30');
+    const alpha = currentRelease(set, 'alpha')!;
+    expect(alpha.id).toBe('sprint-05');
     expect(alpha.data.state).toBe('available');
-    expect(alpha.data.version).toBe('0.1.0-alpha.1');
-    expect(alpha.data.releaseDate).toBe('2026-11-30');
-    expect(alpha.data.dateSource).toBe('github-alpha-release');
+    expect(alpha.data.version).toBe('0.2.0-alpha.1');
+    expect(alpha.data.releaseDate).toBe('2026-12-06');
+    expect(alpha.data.dateSource).toBe('github-0-2-0-alpha-1-release');
     expect(
       alpha.data.platforms.map((p) => `${p.platform}/${p.distribution}/${p.availability}`),
-    ).toEqual(['windows/itch-io/available', 'linux/itch-io/available']);
-    for (const r of set.releases.filter((r) => r.id !== 'alpha')) {
+    ).toEqual(['windows/itch-io/available', 'linux/itch-io/available', 'macos/itch-io/available']);
+    for (const r of set.releases.filter((r) => r.id !== 'alpha' && r.id !== 'sprint-05')) {
       expect(r.data.state, r.id).toBe('upcoming');
       expect(r.data.releaseDate, r.id).toBeNull();
     }
@@ -532,8 +543,8 @@ describe('the real content', () => {
           `Sprint ${String(n).padStart(2, '0')}`,
           phaseOf(n),
           TARGETS[n],
-          // The owner said on 2026-12-06 that Sprint 05 is in development; every later sprint is planned.
-          n === 5 ? 'in-development' : 'planned',
+          // Sprint 05 shipped as 0.2.0-alpha.1 on 2026-12-06; the owner then put Sprint 06 in development.
+          n === 5 ? 'released' : n === 6 ? 'in-development' : 'planned',
         ];
       }),
     ]);
@@ -600,9 +611,9 @@ describe('the real content', () => {
         false,
       ],
     ]);
-    expect(view.current?.id).toBe('sprint-05');
-    expect(view.latest?.release.id).toBe('alpha');
-    expect(view.latest?.item?.id).toBe('sprints-01-04');
+    expect(view.current?.id).toBe('sprint-06');
+    expect(view.latest?.release.id).toBe('sprint-05');
+    expect(view.latest?.item?.id).toBe('sprint-05');
     // The five expansions are DLC I to V, on sprints 31 to 35.
     expect(
       view.items.filter((i) => i.entry.data.dlc).map((i) => [i.firstSprint, i.entry.data.dlc]),
@@ -711,10 +722,11 @@ describe('the real content', () => {
     expect(text).not.toMatch(/\bsteam\b|\bgog\b|html5|webassembly|\bwasm\b/i);
   });
 
-  it('publishes release notes only for the Alpha, the one release that can be obtained', () => {
+  it('publishes release notes only for the two Alpha builds that shipped', () => {
     const notes = publicEntries(set, 'changelog');
     expect(notes.map((n) => [n.id, n.data.release, n.data.version, n.data.date])).toEqual([
       ['v0-1-0-alpha-1', 'alpha', '0.1.0-alpha.1', '2026-11-30'],
+      ['v0-2-0-alpha-1', 'sprint-05', '0.2.0-alpha.1', '2026-12-06'],
     ]);
     expect(notes[0]!.data.knownIssues.length).toBeGreaterThan(0);
   });
@@ -741,7 +753,7 @@ describe('the real content', () => {
       (p) => p.id === 'riff-racers-first-public-alpha',
     );
     expect(post).toBeDefined();
-    expect(publicEntries(set, 'devlog')).toHaveLength(12);
+    expect(publicEntries(set, 'devlog')).toHaveLength(13);
     expect(post?.data.sources).toEqual(['owner-alpha-release', 'itch-alpha-download']);
     expect(post?.data.body?.length ?? 0).toBeGreaterThan(1500);
     expect(post?.data.videos).toHaveLength(1);
@@ -797,6 +809,7 @@ describe('the real content', () => {
           'riff-racers-frostfire-run',
           'riff-racers-into-the-cathedral',
           'riff-racers-iron-chorus-reworked',
+          'riff-racers-making-every-lap-count',
           'riff-racers-razorline-riot',
           'riff-racers-road-to-first-demo',
           'riff-racers-the-grid-fights-back',

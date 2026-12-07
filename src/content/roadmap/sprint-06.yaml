@@ -9,7 +9,7 @@ summary: >-
 playerExperience: >-
   You should be able to read a track at speed: see a hazard coming, know where a shortcut leads and decide in time.
   Mastering a circuit becomes a matter of choices, not of memorising traps.
-status: planned
+status: in-development
 targetVersion: 0.3.0-alpha.1
 contentStatus: documented
 features:
@@ -19,4 +19,5 @@ features:
   - 'At least four hazards per track, each with a clear visual warning'
   - 'Twelve pit bays per track, with their own entry and exit'
   - "Crowds, grandstands and pit areas that fit each track's music"
-sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12, game-sprint-6-plan]
+sources:
+  [owner-roadmap-2026-12, owner-roadmap-content-2026-12, game-sprint-6-plan, owner-sprint-6-start]

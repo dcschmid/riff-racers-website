@@ -1,0 +1,10 @@
+kind: public-page
+title: GitHub release v0.2.0-alpha.1 of Riff Racers
+location: https://github.com/dcschmid/riff-racers/releases/tag/v0.2.0-alpha.1
+checkedOn: 2026-12-06
+status: verified
+summary: >-
+  The public release page "Riff Racers 0.2.0-alpha.1 - Desktop Release Update (Windows, Linux, macOS)", published on
+  2026-12-06 (20:51 UTC) as a pre-release. New: the game icon on every platform, macOS builds for Apple Silicon and
+  Intel (untested on real Macs, not signed or notarized, so macOS may block the first start), and handling and racing
+  fixes from Sprint 5. Saves of 0.1.0-alpha.1 still load.

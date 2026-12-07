@@ -12,7 +12,7 @@ import { EXTERNAL_LINKS } from '../../config/site';
 import { MARKDOWN_COLLECTIONS, mergeBody } from './markdown';
 import { describeRelease } from './release-text';
 import { expandRichText } from './rich-text';
-import { isPhaseAvailable, listPublicPages, publicEntries } from './public';
+import { currentRelease, isPhaseAvailable, listPublicPages, publicEntries } from './public';
 import { parsePostText } from './post-text';
 import { buildRoadmap } from './roadmap';
 import { compareVersions } from './semver';
@@ -204,7 +204,7 @@ export const getRoadmapView = async () => buildRoadmap(await loadContent());
 
 /** The release record behind a phase (alpha, beta, demo). */
 export async function getRelease(phase: 'alpha' | 'beta' | 'demo'): Promise<Entry<'releases'>> {
-  const release = (await getReleases()).find((r) => r.data.phase === phase);
+  const release = currentRelease(await loadContent(), phase);
   if (!release) throw new Error(`No public release for phase "${phase}"`);
   return release;
 }
@@ -226,7 +226,7 @@ function expand(set: ContentSet, text: string): string {
   return expandRichText(text, {
     copy: (id) => publicEntries(set, 'copy').find((c) => c.id === id)?.data.text,
     release: (phase) => {
-      const release = publicEntries(set, 'releases').find((r) => r.data.phase === phase);
+      const release = currentRelease(set, phase);
       return release ? describeRelease(release.data) : undefined;
     },
   });

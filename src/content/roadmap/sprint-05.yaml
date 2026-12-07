@@ -12,7 +12,7 @@ playerExperience: >-
 milestoneContext: >-
   The Public Beta needs a core that holds up race after race. This sprint sets the handling, strategy and balance that
   the track, rivalry and pit work of the next three sprints builds on.
-status: in-development
+status: released
 targetVersion: 0.2.0-alpha.1
 contentStatus: documented
 features:
@@ -22,4 +22,5 @@ features:
   - 'Pit advice that says when to stop, why, and on which tyres'
   - 'Shortcuts and jumps rebalanced as real risk-and-reward choices'
   - 'Five difficulty tiers that each feel different'
-sources: [owner-roadmap-2026-12, owner-roadmap-content-2026-12, game-sprint-5-plan]
+sources:
+  [owner-roadmap-2026-12, owner-roadmap-content-2026-12, game-sprint-5-plan, owner-sprint-6-start]

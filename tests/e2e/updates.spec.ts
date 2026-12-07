@@ -71,29 +71,33 @@ test.describe('roadmap', () => {
     ).toBeVisible();
 
     const latest = page.locator('section[aria-labelledby="overview-latest"]');
-    await expect(latest.getByRole('heading', { level: 3 })).toHaveText('Public Alpha');
-    await expect(latest.getByText('0.1.0-alpha.1', { exact: true })).toBeVisible();
-    await expect(latest.getByText('30 November 2026')).toBeVisible();
-    await expect(latest.getByText('Windows and Linux')).toBeVisible();
+    await expect(latest.getByRole('heading', { level: 3 })).toHaveText(
+      'Ultimate Racing Experience',
+    );
+    await expect(latest.getByText('0.2.0-alpha.1', { exact: true })).toBeVisible();
+    await expect(latest.getByText('6 December 2026')).toBeVisible();
+    await expect(latest.getByText('Windows, Linux and macOS')).toBeVisible();
     await expect(latest.getByRole('link', { name: 'Download on itch.io' })).toHaveAttribute(
       'href',
       SITE_ITCH,
     );
     await expect(
-      latest.getByRole('link', { name: 'Release notes for version 0.1.0-alpha.1' }),
-    ).toHaveAttribute('href', '/changelog/#v0-1-0-alpha-1');
+      latest.getByRole('link', { name: 'Release notes for version 0.2.0-alpha.1' }),
+    ).toHaveAttribute('href', '/changelog/#v0-2-0-alpha-1');
 
     const next = page.locator('section[aria-labelledby="overview-next"]');
-    await expect(next.getByText('Next release · Sprint 05')).toBeVisible();
-    await expect(next.getByRole('heading', { level: 3 })).toHaveText('Ultimate Racing Experience');
-    await expect(next.getByText('0.2.0-alpha.1', { exact: true })).toBeVisible();
+    await expect(next.getByText('Next release · Sprint 06')).toBeVisible();
+    await expect(next.getByRole('heading', { level: 3 })).toHaveText(
+      'Ultimate Track Design & Pitlane Engineering',
+    );
+    await expect(next.getByText('0.3.0-alpha.1', { exact: true })).toBeVisible();
     await expect(next.getByText('In Development', { exact: true })).toBeVisible();
     await expect(next.getByText('Not announced', { exact: true })).toBeVisible();
     // The next release offers no download and no date.
     await expect(next.locator('a[href^="http"]')).toHaveCount(0);
     const text = await page.locator('main').innerText();
-    // The only date on the page is the Alpha's real release date.
-    expect(text.replaceAll('30 November 2026', '')).not.toMatch(/\b(19|20)\d{2}\b/);
+    // The only date on the page is the real release date of the latest build.
+    expect(text.replaceAll('6 December 2026', '')).not.toMatch(/\b(19|20)\d{2}\b/);
     expect(text).not.toMatch(/next week|this week|\bsoon\b|coming soon/i);
   });
 
@@ -165,26 +169,29 @@ test.describe('roadmap', () => {
     const statuses = await sprints.evaluateAll((els) =>
       els.map((el) => el.getAttribute('data-status')),
     );
-    expect(statuses.filter((s) => s === 'released')).toHaveLength(1);
+    expect(statuses.filter((s) => s === 'released')).toHaveLength(2);
     expect(statuses.filter((s) => s === 'in-development')).toHaveLength(1);
-    expect(statuses.filter((s) => s === 'planned')).toHaveLength(30);
+    expect(statuses.filter((s) => s === 'planned')).toHaveLength(29);
     expect(statuses.filter((s) => s === 'todo')).toHaveLength(0);
-    // Sprint 05 is the current focus, said in words, and the Alpha links its notes, its post and its download.
-    const sprint5 = page.locator('#sprint-05');
-    await expect(sprint5).toHaveAttribute('data-current', '');
-    await expect(sprint5.getByText('Current focus')).toBeVisible();
-    await expect(sprint5.getByText('Target version 0.2.0-alpha.1')).toBeVisible();
+    // Sprint 06 is the current focus, said in words, and the Alpha links its notes and its post.
+    const sprint6 = page.locator('#sprint-06');
+    await expect(sprint6).toHaveAttribute('data-current', '');
+    await expect(sprint6.getByText('Current focus')).toBeVisible();
+    await expect(sprint6.getByText('Target version 0.3.0-alpha.1')).toBeVisible();
+    // Sprint 05 shipped as 0.2.0-alpha.1 and links its release notes.
+    await expect(page.locator('#sprint-05 a[href="/changelog/#v0-2-0-alpha-1"]')).toHaveCount(1);
     await expect(page.locator('article[data-current]')).toHaveCount(1);
     const alpha = page.locator('#sprints-01-04');
     await expect(alpha.locator('a[href="/changelog/#v0-1-0-alpha-1"]')).toHaveCount(1);
     await expect(alpha.locator('a[href="/devlog/riff-racers-first-public-alpha/"]')).toHaveCount(1);
-    await expect(alpha.locator(`a[href="${SITE_ITCH}"]`)).toHaveCount(1);
+    // The first Alpha is archived, so the download sits with Sprint 05, the build itch.io serves now.
+    await expect(alpha.locator(`a[href="${SITE_ITCH}"]`)).toHaveCount(0);
+    await expect(page.locator(`#sprint-05 a[href="${SITE_ITCH}"]`)).toHaveCount(1);
     await expect(alpha.locator('a[href="/worlds/metal-world/"]')).toHaveCount(1);
     // Downloads and release notes exist only where a release exists.
-    await expect(page.locator('article.sprint:not(#sprints-01-04) a[href^="http"]')).toHaveCount(0);
-    await expect(
-      page.locator('article.sprint:not(#sprints-01-04) a[href^="/changelog/"]'),
-    ).toHaveCount(0);
+    const unreleased = 'article.sprint:not(#sprints-01-04):not(#sprint-05)';
+    await expect(page.locator(`${unreleased} a[href^="http"]`)).toHaveCount(0);
+    await expect(page.locator(`${unreleased} a[href^="/changelog/"]`)).toHaveCount(0);
     // The milestones and the DLC expansions are named.
     await expect(page.locator('#sprint-08')).toContainText('Milestone: Public Beta');
     await expect(page.locator('#sprint-19')).toContainText('Milestone: Final Demo');
@@ -242,9 +249,9 @@ test.describe('roadmap', () => {
     page,
   }) => {
     await page.goto('/roadmap/');
-    // The next-release card says in a few sentences what Sprint 05 is for.
+    // The next-release card says in a few sentences what Sprint 06 is for.
     await expect(page.locator('.overview__card--next')).toContainText(
-      'Sprint 05 is all about how a race feels.',
+      'The five Metal World tracks get their biggest design pass',
     );
     // One highlights disclosure per planned sprint, one world disclosure per music world (Metal World plus nine).
     const more = page.locator('article.sprint details.sprint__more');
@@ -260,16 +267,18 @@ test.describe('roadmap', () => {
     const openOnes = await more.evaluateAll((els) =>
       els.filter((d) => (d as HTMLDetailsElement).open).map((d) => d.closest('article')!.id),
     );
-    expect(openOnes).toEqual(['sprint-05']);
-    await expect(page.locator('#sprint-05')).toContainText('What changes for you:');
-    await expect(page.locator('#sprint-05')).toContainText('Towards Public Beta:');
-    await expect(page.locator('#sprint-06 > p').first()).toBeVisible();
+    expect(openOnes).toEqual(['sprint-06']);
+    await expect(page.locator('#sprint-06')).toContainText('Twelve pit bays per track');
+    await expect(page.locator('#sprint-05 > p').first()).toBeVisible();
     // A disclosure is a native button with a name that says which sprint it belongs to, and it opens by keyboard.
-    const toggle = page.locator('#sprint-06 summary', { hasText: 'Explore planned features' });
-    await expect(toggle).toHaveText(/Explore planned features of Sprint 06/);
+    const toggle = page.locator('#sprint-05 summary', { hasText: 'Explore planned features' });
+    await expect(toggle).toHaveText(/Explore planned features of Sprint 05/);
     await toggle.focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#sprint-06')).toContainText('Twelve pit bays per track');
+    await expect(page.locator('#sprint-05')).toContainText('What changes for you:');
+    await expect(page.locator('#sprint-05')).toContainText('Towards Public Beta:');
+    // A shipped sprint keeps its plan and says that its release notes tell what actually shipped.
+    await expect(page.locator('#sprint-05')).toContainText('The original plan for this release.');
     // Sprints 05 and 06 come from their own design briefs; later sprints say they are an early plan.
     await expect(page.locator('#sprint-06')).not.toContainText('Early plan');
     await page.locator('#sprint-07 summary').press('Enter');
@@ -299,13 +308,13 @@ test.describe('roadmap', () => {
       '',
     );
     await expect(page.locator('#sprint-05')).toBeVisible();
-    // The highlights of Sprint 05 are open, and every other disclosure still opens natively.
-    await expect(
-      page.getByText('Pit advice that says when to stop, why, and on which tyres'),
-    ).toBeVisible();
-    await page.locator('#sprint-06 summary').click();
+    // The highlights of Sprint 06 are open, and every other disclosure still opens natively.
     await expect(
       page.getByText('Two risky shortcuts on every track, never a guaranteed gain'),
+    ).toBeVisible();
+    await page.locator('#sprint-05 summary').click();
+    await expect(
+      page.getByText('Pit advice that says when to stop, why, and on which tyres'),
     ).toBeVisible();
     await expect(page.locator('article.sprint')).toHaveCount(32);
     await context.close();
@@ -377,7 +386,7 @@ test.describe('roadmap', () => {
 });
 
 test.describe('changelog', () => {
-  test('has the release notes of the Alpha, with its known issues, and no sprint plan', async ({
+  test('has the release notes of both Alpha builds, with their known issues, and no sprint plan', async ({
     page,
   }) => {
     await page.goto('/changelog/');
@@ -393,8 +402,11 @@ test.describe('changelog', () => {
     await expect(page.getByText('30 November 2026')).toBeVisible();
     for (const title of ['Added', 'Changed', 'Fixed', 'Known issues'])
       await expect(entry.getByRole('heading', { level: 3, name: title })).toBeVisible();
-    // Exactly one version is listed: the Alpha. Beta and the final demo have no notes.
-    await expect(page.getByRole('heading', { name: /^Version / })).toHaveCount(1);
+    // The two Alpha builds that shipped are listed, newest first. Beta and the final demo have no notes.
+    await expect(page.getByRole('heading', { name: /^Version / })).toHaveText([
+      'Version 0.2.0-alpha.1',
+      'Version 0.1.0-alpha.1',
+    ]);
     // No sprint plan dressed up as release notes; the plan is one link away, on the roadmap.
     expect((await entry.locator('ul').allInnerTexts()).join(' ').toLowerCase()).not.toMatch(
       /sprint|package \d|work package/,
@@ -412,13 +424,13 @@ const POSTS = PUBLIC_PAGES.filter((p) => p.routeId === 'devlog-post');
 const VIDEO_HOSTS = /youtube|ytimg|googlevideo|google\.com|doubleclick/i;
 
 test.describe('devlog list', () => {
-  test('lists the twelve posts newest first, each with its image, a teaser and a page of its own here', async ({
+  test('lists the thirteen posts newest first, each with its image, a teaser and a page of its own here', async ({
     page,
   }) => {
     const external = watchRequests(page);
     await page.goto('/devlog/');
     const rows = page.locator('main .posts li');
-    await expect(rows).toHaveCount(12);
+    await expect(rows).toHaveCount(13);
     const dates = await rows
       .locator('time')
       .evaluateAll((els) => els.map((el) => el.getAttribute('datetime') ?? ''));
@@ -426,7 +438,7 @@ test.describe('devlog list', () => {
     const hrefs = await rows
       .locator('a.title')
       .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-    expect(new Set(hrefs).size).toBe(12);
+    expect(new Set(hrefs).size).toBe(13);
     for (const href of hrefs) expect(href).toMatch(/^\/devlog\/riff-racers-[a-z0-9-]+\/$/);
     for (const row of await rows.all()) {
       await expect(row.locator('p')).not.toBeEmpty();
@@ -446,10 +458,10 @@ test.describe('devlog list', () => {
 });
 
 test.describe('devlog posts', () => {
-  test('there is one page for each of the twelve posts, with its own title and description', async ({
+  test('there is one page for each of the thirteen posts, with its own title and description', async ({
     page,
   }) => {
-    expect(POSTS).toHaveLength(12);
+    expect(POSTS).toHaveLength(13);
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     for (const { path } of POSTS) {
@@ -478,8 +490,8 @@ test.describe('devlog posts', () => {
         '/devlog/',
       );
     }
-    expect(titles.size).toBe(12);
-    expect(descriptions.size).toBe(12);
+    expect(titles.size).toBe(POSTS.length);
+    expect(descriptions.size).toBe(POSTS.length);
   });
 
   test('every image has a description and a size, and loads', async ({ page }) => {
@@ -541,7 +553,7 @@ test.describe('devlog posts', () => {
     expect(links).toEqual([order[4], order[6]]);
     await page.goto(order[0] as string);
     await expect(nav.getByText('Newer post')).toHaveCount(0);
-    await page.goto(order[11] as string);
+    await page.goto(order.at(-1) as string);
     await expect(nav.getByText('Older post')).toHaveCount(0);
   });
 

@@ -32,15 +32,18 @@ const download = latest?.release.data.platforms
   .map((p) => links.find((l) => l.id === p.link))
   .find((l) => l !== undefined);
 const PLATFORM = { windows: 'Windows', linux: 'Linux', macos: 'macOS', web: 'Web' } as const;
-const platforms = latest
+const platformNames = latest
   ? [
       ...new Set(
         latest.release.data.platforms
           .filter((p) => p.availability === 'available')
           .map((p) => PLATFORM[p.platform]),
       ),
-    ].join(' and ')
-  : '';
+    ]
+  : [];
+const platforms = new Intl.ListFormat('en', { type: 'conjunction' })
+  .format(platformNames)
+  .replace(/, and /, ' and ');
 const latestTitle = latest?.item?.entry.data.title ?? latest?.release.data.title;
 const nextDate = next?.releaseDate ? formatDate(next.releaseDate) : 'Not announced';
 ---

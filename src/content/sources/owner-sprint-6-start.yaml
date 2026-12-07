@@ -1,0 +1,8 @@
+kind: owner-statement
+title: Owner statement that Sprint 05 is released and Sprint 06 is in development
+location: Owner message, 2026-12-07
+checkedOn: 2026-12-07
+status: verified
+summary: >-
+  After 0.2.0-alpha.1 shipped on 2026-12-06, the owner said that Sprint 05 is released, that Sprint 06 is now in
+  development, and that the site should name Windows, Linux and macOS as the platforms of the Alpha.

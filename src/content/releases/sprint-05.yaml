@@ -1,0 +1,25 @@
+state: available
+order: 2
+phase: alpha
+roadmap: sprint-05
+title: Alpha
+summary: The current Alpha, a free early build for Windows, Linux and macOS on itch.io, with the handling and racing fixes of Sprint 05.
+version: 0.2.0-alpha.1
+buildId: 0.2.0-alpha.1-beta-7c36f2c-c22a2b113f76
+releaseDate: '2026-12-06'
+dateSource: github-0-2-0-alpha-1-release
+platforms:
+  - platform: windows
+    distribution: itch-io
+    availability: available
+    link: itch-io
+  - platform: linux
+    distribution: itch-io
+    availability: available
+    link: itch-io
+  - platform: macos
+    distribution: itch-io
+    availability: available
+    link: itch-io
+evidence: [itch-macos-download, github-0-2-0-alpha-1-release]
+sources: [github-0-2-0-alpha-1-release, itch-macos-download, owner-sprint-5-devlog]
