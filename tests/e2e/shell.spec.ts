@@ -66,7 +66,7 @@ test.describe('desktop navigation', () => {
       seen.push(await focused(page));
     }
     expect(seen[0]).toContain('Skip to content');
-    expect(seen[1]).toContain('Riff Racers, home');
+    expect(seen[1]).toContain('Riffcharged Racing, home');
     expect(seen.slice(2, 2 + getPrimaryNav().length).map((s) => s.split(':')[1])).toEqual(
       getPrimaryNav().map((r) => r.label),
     );
@@ -264,7 +264,9 @@ test.describe('structure', () => {
       });
 
       const title = await page.title();
-      expect(title.endsWith('Riff Racers') || title.includes('Riff Racers')).toBe(true);
+      expect(title.endsWith('Riffcharged Racing') || title.includes('Riffcharged Racing')).toBe(
+        true,
+      );
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         'content',
         route.description,
@@ -275,7 +277,8 @@ test.describe('structure', () => {
       );
       await expectRobotsMeta(page);
       const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
-      expect(ogImage).toMatch(/^https:\/\/riff-racers\.brimframe\.de\/.+\.jpe?g$/);
+      expect(ogImage?.startsWith(`${SITE.url}/`)).toBe(true);
+      expect(ogImage).toMatch(/\.jpe?g$/);
       await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
         'content',
         'summary_large_image',
@@ -335,7 +338,7 @@ test.describe('structure', () => {
     await expect(page.getByText('The Alpha is available on itch.io.')).toBeVisible();
     await expect(
       page.locator('main').getByRole('link', { name: 'Get it on itch.io' }),
-    ).toHaveAttribute('href', 'https://brimframe.itch.io/riff-racers');
+    ).toHaveAttribute('href', 'https://brimframe.itch.io/riffcharged-racing');
   });
 });
 

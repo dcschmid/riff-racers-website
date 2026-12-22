@@ -5,6 +5,8 @@ kind: image
 category: screenshot
 # A path inside src/assets. The file must exist and be listed here: unregistered images fail the tests.
 file: '<media/example.webp>'
+# Optional: other sizes or formats of the same artwork that page code uses (the logo and the key art).
+exports: ['<brand/example-960.webp>']
 # What the image shows, for people who cannot see it. English, specific, 10 to 300 characters.
 alt: '<description>'
 # Optional. A capture date is allowed here and nowhere else.

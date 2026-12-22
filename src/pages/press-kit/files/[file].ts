@@ -1,4 +1,4 @@
-/** The approved press originals as static downloads: `/press-kit/files/riff-racers-<id>.<ext>`. */
+/** The approved press originals as static downloads: `/press-kit/files/riffcharged-racing-<id>.<ext>`. */
 import type { APIRoute } from 'astro';
 import { getPressMedia } from '../../../lib/content';
 import { readPressFile } from '../../../lib/press';

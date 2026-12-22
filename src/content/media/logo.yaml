@@ -2,14 +2,15 @@ publish: published
 order: 2
 kind: image
 category: logo
-file: brand/riff-racers-logo.png
-alt: 'Riff Racers logo: chrome, orange and pink lettering with a cyan outline and a small equaliser.'
-caption: Riff Racers logo.
+file: brand/riffcharged-racing-logo.png
+exports: [brand/riffcharged-racing-logo.webp]
+alt: 'Riffcharged Racing logo: chrome and orange lettering with a lightning bolt and cyan accents.'
+caption: Riffcharged Racing logo.
 credit: BrimFrame
 provenance:
-  Owner-supplied logo (2172 x 724), copied unchanged from the BrimFrame repository. It is the same artwork
-  as the game's logo.
+  Owner-supplied logo master (2172 x 724) from the rebranding package v1.0 of 2026-12-22, copied unchanged. The header
+  and the start page use the WebP export (900 x 300) from the same package.
 license: owner-supplied
-approval: { by: owner, on: 2026-11-29, scope: website }
-press: { by: owner, on: 2026-11-29 }
-sources: [logo-record, owner-approval]
+approval: { by: owner, on: 2026-12-22, scope: website }
+press: { by: owner, on: 2026-12-22 }
+sources: [owner-rebranding-2026-12]

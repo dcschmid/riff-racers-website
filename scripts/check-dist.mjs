@@ -193,7 +193,7 @@ const origin = [...htmlOf.values()].map(originOf).find(Boolean);
 const titles = new Map();
 const descriptions = new Map();
 const LD_TYPES = new Set(['WebSite', 'VideoGame', 'BlogPosting', 'BreadcrumbList']);
-const ldAddress = /^https:\/\/(riff-racers\.brimframe\.de|brimframe\.de)(\/|$)/;
+const ldAddress = (url) => [origin, 'https://brimframe.de'].includes(new URL(url).origin);
 for (const [page, html] of htmlOf) {
   const name = rel(page);
   const is404 = page.endsWith('404.html');
@@ -281,7 +281,7 @@ for (const { name, body } of structuredData) {
   if (data['@context'] !== 'https://schema.org' || !LD_TYPES.has(data['@type']))
     fail(`${name}: structured data of type "${data['@type']}" is not one the site may state`);
   const walk = (value) => {
-    if (typeof value === 'string' && /^https?:\/\//.test(value) && !ldAddress.test(value))
+    if (typeof value === 'string' && /^https?:\/\//.test(value) && !ldAddress(value))
       fail(`${name}: structured data points outside the site and the studio: ${value}`);
     else if (value && typeof value === 'object')
       for (const [key, inner] of Object.entries(value)) if (key !== '@context') walk(inner);
@@ -325,7 +325,7 @@ for (const [page, html] of htmlOf) {
   const name = rel(page);
   for (const m of html.matchAll(/\shref="([^"]+)"/g)) {
     const href = m[1].replace(/&amp;/g, '&');
-    if (/^(https?:|mailto:|tel:|\/\/)/.test(href) || href === 'data:,') continue; // data:, is the empty favicon
+    if (/^(https?:|mailto:|tel:|\/\/)/.test(href)) continue;
     const [pathPart, hash] = href.split('#');
     let target = page;
     if (pathPart) {

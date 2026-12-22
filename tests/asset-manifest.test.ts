@@ -87,10 +87,13 @@ describe('imageSize', () => {
       format: 'png',
     });
     expect(read('media/tracks/iron-chorus.webp')?.format).toBe('webp');
-    expect(read('brand/riff-racers-social-card.jpg')).toEqual({
+    expect(
+      read('devlog/2026-12-first-public-alpha/riff-racers-alpha-trailer-poster.jpg')?.format,
+    ).toBe('jpeg');
+    expect(read('brand/riffcharged-racing-social-card.png')).toEqual({
       width: 1200,
       height: 630,
-      format: 'jpeg',
+      format: 'png',
     });
   });
 
@@ -144,12 +147,12 @@ describe('press kit downloads', () => {
       const source = readFileSync(join(REPO_ROOT, 'src/assets', file.entry.data.file));
       expect(Buffer.from(file.bytes).equals(source), `${file.name} is not the original`).toBe(true);
       expect(file.sha256, file.name).toBe(files.get(file.entry.data.file)!.sha256);
-      expect(file.name).toMatch(/^riff-racers-[a-z0-9-]+\.(png|webp|jpg)$/);
+      expect(file.name).toMatch(/^riffcharged-racing-[a-z0-9-]+\.(png|webp|jpg)$/);
     }
     expect(new Set(served.map((f) => f.name)).size).toBe(served.length);
     const sums = renderChecksums(served);
     for (const line of sums.trim().split('\n'))
-      expect(line).toMatch(/^[0-9a-f]{64} {2}riff-racers-[a-z0-9-]+\.(png|webp|jpg)$/);
+      expect(line).toMatch(/^[0-9a-f]{64} {2}riffcharged-racing-[a-z0-9-]+\.(png|webp|jpg)$/);
     expect(sums.trim().split('\n')).toHaveLength(23);
   });
 

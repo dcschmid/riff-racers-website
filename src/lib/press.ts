@@ -19,7 +19,7 @@ export interface PressFile {
   /** The media record this file belongs to. */
   readonly id: string;
   readonly entry: Entry<'media'>;
-  /** The download name, `riff-racers-<media id>.<ext>`. */
+  /** The download name, `riffcharged-racing-<media id>.<ext>`. */
   readonly name: string;
   readonly href: string;
   readonly mime: string;
@@ -51,7 +51,7 @@ export function readPressFile(entry: Entry<'media'>): PressFile {
   if (!mime) throw new Error(`Press file "${entry.id}" has an unsupported type: ${extension}`);
   const size = imageSize(bytes);
   if (!size) throw new Error(`Press file "${entry.id}" is not a readable image`);
-  const name = `riff-racers-${entry.id}.${extension === 'jpeg' ? 'jpg' : extension}`;
+  const name = `riffcharged-racing-${entry.id}.${extension === 'jpeg' ? 'jpg' : extension}`;
   return {
     id: entry.id,
     entry,

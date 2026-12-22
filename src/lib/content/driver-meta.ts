@@ -16,5 +16,5 @@ export function driverDescription(
 ): string {
   const head = d.epithet ? `${d.name}, ${d.epithet}` : d.name;
   if (d.summary) return `${head}: ${d.summary}`;
-  return `${head} is a Riff Racers driver${d.genre ? `, racing to ${d.genre}` : ''}.`;
+  return `${head} is a Riffcharged Racing driver${d.genre ? `, racing to ${d.genre}` : ''}.`;
 }

@@ -2,17 +2,21 @@ publish: published
 order: 1
 kind: image
 category: key-art
-file: brand/riff-racers-itch-banner.png
+file: brand/riffcharged-racing-key-art.png
+exports:
+  - brand/riffcharged-racing-hero.webp
+  - brand/riffcharged-racing-hero-1440.webp
+  - brand/riffcharged-racing-hero-960.webp
 alt:
-  'Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd and
-  stacks of speakers.'
-caption: Riff Racers key art, as published on the itch.io page.
+  'Riffcharged Racing key art: a driver with black and red hair in a red low-poly kart, with two more karts and a
+  lit stage behind.'
+caption: Riffcharged Racing key art.
 credit: BrimFrame
 provenance:
-  Header image of the owner's itch.io page, downloaded unchanged. How it was produced (render, composite
-  or concept art) is not documented.
-context: Official key art as published on the itch.io page. How it was made is not recorded.
+  Owner-supplied key art master (1912 x 823) from the rebranding package v1.0 of 2026-12-22, copied unchanged. The start
+  page uses its WebP exports (1912, 1440 and 960 wide). How it was made is not recorded.
+context: Promotional artwork, not a screenshot. Drivers and karts look different in the game.
 license: owner-supplied
-approval: { by: owner, on: 2026-11-29, scope: website }
-press: { by: owner, on: 2026-11-29 }
-sources: [itch-page, owner-approval]
+approval: { by: owner, on: 2026-12-22, scope: website }
+press: { by: owner, on: 2026-12-22 }
+sources: [owner-rebranding-2026-12]

@@ -113,9 +113,8 @@ Performance is 98 or more on every page (target 95+ met), Accessibility 100, Bes
 
 Findings and what was done:
 
-- **Console error on every page** (Best Practices was 96, now 100): the browser asked for `/favicon.ico` and got a 404. The layout now declares an empty icon (`<link rel="icon" href="data:,">`) so no request is made. **A real
-  favicon is an owner decision (54):** the only candidate in the brand sources is a crop of the approved logo's RR
-  emblem, which would be a derived brand asset.
+- **Console error on every page** (Best Practices was 96, now 100): the browser asked for `/favicon.ico` and got a 404. The layout now declares an empty icon (`<link rel="icon" href="data:,">`) so no request is made. Since the
+  rebranding (2026-12-22) the site has real icons in `public/`, supplied by the owner (decision 54).
 - **SEO 69 on every page** was measured while the site was `noindex` ("Page is blocked from indexing", 66 before
   `robots.txt` existed). The site is open since 2026-11-29; the other SEO audits passed. Re-measure on the live site.
 - **Layout shift** was 0.10 to 0.12 on `/worlds/` and `/media/` in the first run, in Chromium only. The culprit

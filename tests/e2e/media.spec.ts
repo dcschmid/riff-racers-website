@@ -184,7 +184,9 @@ test.describe('press kit', () => {
     const main = page.locator('main');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Press kit');
     await expect(main.getByText('The Alpha is available on itch.io.').first()).toBeVisible();
-    await expect(main.getByText(/currently the only planned store for Riff Racers/)).toBeVisible();
+    await expect(
+      main.getByText(/currently the only planned store for Riffcharged Racing/),
+    ).toBeVisible();
     await expect(main.getByText('Arcade racing game', { exact: true })).toBeVisible();
     // The only contact is a link to the studio's imprint: no address, no form, no phone.
     const imprint = main.getByRole('link', { name: "BrimFrame's imprint" });
@@ -246,8 +248,8 @@ test.describe('press kit', () => {
     const names = await page
       .locator('main a[download]')
       .evaluateAll((els) => els.map((el) => el.getAttribute('download') ?? ''));
-    expect(names).toContain('riff-racers-logo.png');
-    expect(names).toContain('riff-racers-key-art-banner.png');
+    expect(names).toContain('riffcharged-racing-logo.png');
+    expect(names).toContain('riffcharged-racing-key-art-banner.png');
     expect(names.filter((n) => n.includes('-driver-'))).toEqual([]);
     expect(names.filter((n) => n.includes('social-card'))).toEqual([]);
     expect(names.filter((n) => n.includes('-track-')).length).toBe(20);

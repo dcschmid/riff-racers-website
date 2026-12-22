@@ -469,7 +469,7 @@ describe('the real content', () => {
   });
 
   it('registers every shipped brand and media asset, so no unregistered image ships', () => {
-    const registered = new Set(set.media.map((m) => m.data.file));
+    const registered = new Set(set.media.flatMap((m) => [m.data.file, ...(m.data.exports ?? [])]));
     const files = (dir: string): string[] =>
       readdirSync(join(REPO_ROOT, 'src/assets', dir), { withFileTypes: true }).flatMap((entry) =>
         entry.name.startsWith('.')

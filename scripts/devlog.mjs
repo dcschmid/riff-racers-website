@@ -1,7 +1,7 @@
 // The studio's feed against the posts kept here: `node scripts/devlog.mjs check`.
 //
-// The Riff Racers devlog lives in this repository (src/content/devlog/). The studio's RSS feed is only a release-gate
-// warning: it says when the studio has published a Riff Racers post that has not been moved here yet. It reports
+// The Riffcharged Racing devlog lives in this repository (src/content/devlog/). The studio's RSS feed is only a release-gate
+// warning: it says when the studio has published a Riffcharged Racing post that has not been moved here yet. It reports
 //   NEW   a post in the feed that is not kept here          -> a problem (exit 1): move it, or decide not to
 //   GONE  a post kept here that the feed no longer lists    -> a note (the studio may have retired it)
 //   DIFF  the same post with another title or day           -> a note

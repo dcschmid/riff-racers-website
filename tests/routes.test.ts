@@ -87,6 +87,8 @@ describe('route registry', () => {
         if (entry.isDirectory()) walk(full);
         else if (/\.astro$/.test(entry.name)) {
           for (const m of readFileSync(full, 'utf8').matchAll(/href="(\/[^"#?]*)"/g)) {
+            // The icons are files in public/, not routes.
+            if (existsSync(new URL(`../public${m[1]!}`, import.meta.url)) && m[1] !== '/') continue;
             if (!readyPaths.has(m[1]!)) bad.push(`${full}: ${m[1]}`);
           }
         }
@@ -232,7 +234,7 @@ describe('footer and menu links', () => {
     const blocked = EXTERNAL_LINKS.filter((l) => l.status !== 'verified').map((l) => l.id);
     expect(blocked).toEqual(expect.arrayContaining(['steam', 'html5-demo']));
     expect(getFooterGroups().flatMap((g) => g.items.map((i) => i.label.toLowerCase()))).not.toEqual(
-      expect.arrayContaining(['riff racers on steam']),
+      expect.arrayContaining(['riffcharged racing on steam']),
     );
     for (const l of getMenuExtras()) expect(l.status).toBe('verified');
   });
@@ -245,6 +247,6 @@ describe('footer and menu links', () => {
   it('links to the studio and to the itch.io page', () => {
     const hrefs = groups.flatMap((g) => g.items.map((i) => i.href));
     expect(hrefs).toContain('https://brimframe.de/');
-    expect(hrefs).toContain('https://brimframe.itch.io/riff-racers');
+    expect(hrefs).toContain('https://brimframe.itch.io/riffcharged-racing');
   });
 });

@@ -3,6 +3,10 @@
 Date: 2026-11-29. Status legend: **verified** (read or fetched this session), **pending** (needs the
 owner), **not copied** (deliberately left out).
 
+> **Superseded in part (2026-12-22):** the game is now Riffcharged Racing with a new logo, key art, social card and icons
+> (`src/assets/brand/riffcharged-racing-*`, `public/`). The files `riff-racers-*` named below were removed from the site
+> and remain in the git history. Colours, type and tokens are unchanged.
+
 ## Scope and permission
 
 The project owner granted read access to the game repository and the Brimframe repository on

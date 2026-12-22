@@ -1,7 +1,11 @@
 ---
 /** Start page: key art, what the game is, status and the way into every section. All facts come from content. */
 import Photo from '../components/ui/Photo.astro';
-import { Picture } from 'astro:assets';
+import { Image } from 'astro:assets';
+import heroWide from '../assets/brand/riffcharged-racing-hero.webp';
+import heroMedium from '../assets/brand/riffcharged-racing-hero-1440.webp';
+import heroSmall from '../assets/brand/riffcharged-racing-hero-960.webp';
+import logo from '../assets/brand/riffcharged-racing-logo.webp';
 import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
@@ -27,18 +31,29 @@ import {
 } from '../lib/content';
 
 const route = getRoute('home');
-const [heroLead, worldsIntro, circuits, banner, capture, roadmap, features, drivers, worlds] =
-  await Promise.all([
-    getCopy('hero-lead'),
-    getCopy('worlds-intro'),
-    getCopy('circuits'),
-    getMedia('key-art-banner'),
-    getMedia('cathedral-circuit-race-hud'),
-    getRoadmapView(),
-    getFeatures(),
-    getDrivers(),
-    getWorlds(),
-  ]);
+const [
+  tagline,
+  heroLead,
+  worldsIntro,
+  circuits,
+  banner,
+  capture,
+  roadmap,
+  features,
+  drivers,
+  worlds,
+] = await Promise.all([
+  getCopy('tagline'),
+  getCopy('hero-lead'),
+  getCopy('worlds-intro'),
+  getCopy('circuits'),
+  getMedia('key-art-banner'),
+  getMedia('cathedral-circuit-race-hud'),
+  getRoadmapView(),
+  getFeatures(),
+  getDrivers(),
+  getWorlds(),
+]);
 const [world] = worlds;
 const [tracks, releaseSentence, alphaAvailable] = await Promise.all([
   getTracksWithMedia(world.id),
@@ -48,6 +63,7 @@ const [tracks, releaseSentence, alphaAvailable] = await Promise.all([
 const portraits = await Promise.all(
   drivers.map((d) => (d.data.media ? getMedia(d.data.media) : undefined)),
 );
+const heroFiles = [heroSmall, heroMedium, heroWide];
 const primary = getPrimaryAction(alphaAvailable);
 const worldPath = contentPath(getRoute('world'), world.id);
 const links = [...getLinksByGroup('follow'), ...getLinksByGroup('studio')];
@@ -61,17 +77,30 @@ import { websiteLd } from '../lib/structured-data';
   description={route.description ?? heroLead}
   jsonLd={[websiteLd(SITE)]}
 >
-  <Picture
-    class="banner"
-    src={banner.image}
-    widths={[640, 800, 1080, 1600, 2172]}
-    sizes="(min-width: 64rem) 64rem, 100vw"
-    formats={['avif', 'webp']}
-    fallbackFormat="webp"
-    loading="eager"
-    fetchpriority="high"
-    alt={banner.entry.data.alt}
-  />
+  {/* The owner's own exports of the key art, served as supplied. On a phone the frame is taller and shows the
+      right-hand side (the driver), so the image is wider than the screen: `sizes` says how wide. */}
+  <div class="banner-frame">
+    <img
+      class="banner"
+      src={heroWide.src}
+      srcset={heroFiles.map((file) => `${file.src} ${file.width}w`).join(', ')}
+      sizes="(min-width: 64rem) 64rem, (min-width: 40rem) 100vw, 131vw"
+      width={heroWide.width}
+      height={heroWide.height}
+      loading="eager"
+      fetchpriority="high"
+      alt={banner.entry.data.alt}
+    />
+    {/* Only from 40rem up, where the artwork leaves room for it. Lazy, so a phone never requests it. */}
+    <Image
+      class="banner-logo"
+      src={logo}
+      widths={[320, 480, 900]}
+      sizes="(min-width: 64rem) 26rem, 40vw"
+      loading="lazy"
+      alt={SITE.name}
+    />
+  </div>
 
   <section class="hero pad" aria-labelledby="hero-title">
     <Heading level={1} size="display" id="hero-title">
@@ -94,6 +123,7 @@ import { websiteLd } from '../lib/structured-data';
         </Button>
       </li>
     </ul>
+    <p class="label">{tagline}</p>
     <WaveRule animated />
   </section>
 
@@ -203,14 +233,23 @@ import { websiteLd } from '../lib/structured-data';
 </Base>
 
 <style>
+  .banner-frame {
+    position: relative;
+  }
   .banner {
+    display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 1;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
+    /* The driver and the red kart are on the right of the artwork. */
+    object-position: 96% 50%;
     /* The key art melts into the column instead of ending on a hard edge. */
-    -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent);
-    mask-image: linear-gradient(to bottom, black 72%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent);
+    mask-image: linear-gradient(to bottom, black 82%, transparent);
+  }
+  .banner-logo {
+    display: none;
   }
   .hero {
     display: grid;
@@ -323,12 +362,20 @@ import { websiteLd } from '../lib/structured-data';
   .field li {
     --plate: radial-gradient(80% 70% at 50% 35%, var(--plate-glow), transparent), var(--color-bg);
   }
-  @media (min-width: 64rem) {
-    .banner {
-      aspect-ratio: 4 / 1;
-    }
-  }
   @media (min-width: 40rem) {
+    .banner {
+      aspect-ratio: 10 / 3;
+      object-position: 50% 64%;
+    }
+    .banner-logo {
+      position: absolute;
+      top: 46%;
+      left: var(--layout-gutter);
+      display: block;
+      width: 40%;
+      height: auto;
+      transform: translateY(-50%);
+    }
     .field {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }

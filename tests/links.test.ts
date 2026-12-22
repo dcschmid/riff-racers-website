@@ -3,11 +3,11 @@ import { externalLinks, judge } from '../scripts/links-lib.mjs';
 
 describe('external link check', () => {
   const html = `<a href="/game/">x</a><a href="https://example.test/a#top">a</a><a href="https://example.test/a">a</a>
-    <a href="https://riff-racers.brimframe.de/devlog/">own</a><a href="https://example.test/b?x=1&amp;y=2">b</a>
+    <a href="https://game.example.test/devlog/">own</a><a href="https://example.test/b?x=1&amp;y=2">b</a>
     <link rel="icon" href="data:,"><a href="mailto:x@example.test">m</a>`;
 
   it('finds each outside address once, without the fragment, and skips this site and non-web links', () => {
-    expect(externalLinks(html, 'https://riff-racers.brimframe.de')).toEqual([
+    expect(externalLinks(html, 'https://game.example.test')).toEqual([
       'https://example.test/a',
       'https://example.test/b?x=1&y=2',
     ]);

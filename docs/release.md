@@ -1,5 +1,7 @@
 # Release runbook: hosting, deploy, verification, rollback and handoff
 
+The move to the new address `riffcharged-racing.brimframe.de` has its own runbook: [domain-migration.md](domain-migration.md).
+
 For `https://riff-racers.brimframe.de/`. State on 2026-11-29: **live in the approved pre-launch state** (open to search
 engines, no download offered, the Alpha is in progress). The Alpha release itself is a different public state with
 its own gate (below).

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://render.com/schema/render.yaml.json
 #
-# Render Blueprint for the Riff Racers website: a static site, set up like BrimFrame (owner decision
+# Render Blueprint for the Riffcharged Racing website: a static site, set up like BrimFrame (owner decision
 # 2026-11-29). Committing this file deploys nothing: a service exists only when the owner creates the
 # Blueprint in Render and points the domain at it. Plan and rationale: docs/hosting-and-analytics.md.
 services:
@@ -15,8 +15,11 @@ services:
     staticPublishPath: dist
     # There is no CI on GitHub, so `checksPass` would never deploy (Render deploys nothing when a commit has zero checks).
     autoDeployTrigger: commit
+    # Rebranding (2026-12-22): both addresses serve this site while the new one gets its certificate. SITE.url decides
+    # which one is canonical. The order of the move, and the redirect of the old address: docs/domain-migration.md.
     domains:
       - riff-racers.brimframe.de
+      - riffcharged-racing.brimframe.de
     renderSubdomainPolicy: enabled
     # Only changes that can alter the built site trigger a deploy.
     buildFilter:
@@ -79,6 +82,10 @@ services:
       - type: redirect
         source: /worlds/metal-world-1/tracks/thunderforge/
         destination: /worlds/metal-world/tracks/thunderforge/
+      # The press downloads carry the game's new name since the rebranding (2026-12-22); `*` is the rest of the file name.
+      - type: redirect
+        source: /press-kit/files/riff-racers-*
+        destination: /press-kit/files/riffcharged-racing-*
     headers:
       - path: /*
         name: X-Content-Type-Options

@@ -1,5 +1,5 @@
 publish: published
 order: 1
-question: What is Riff Racers?
-answer: '{{copy:lead}}'
-sources: [itch-page]
+question: What is Riffcharged Racing?
+answer: '{{copy:lead}} It was formerly called Riff Racers.'
+sources: [itch-page, owner-rebranding-2026-12]

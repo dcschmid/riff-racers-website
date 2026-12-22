@@ -8,7 +8,7 @@ import {
 } from '../scripts/smoke-lib.mjs';
 
 const page = (extra = '') =>
-  `<html lang="en"><head><title>T</title><link rel="canonical" href="https://riff-racers.brimframe.de/game/"><meta http-equiv="content-security-policy" content="default-src 'self'">${extra}</head><body><h1>x</h1></body></html>`;
+  `<html lang="en"><head><title>T</title><link rel="canonical" href="https://game.example.test/game/"><meta http-equiv="content-security-policy" content="default-src 'self'">${extra}</head><body><h1>x</h1></body></html>`;
 
 describe('smoke test helpers', () => {
   it('reads the paths of a sitemap whatever its origin', () => {

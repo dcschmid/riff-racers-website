@@ -30,7 +30,10 @@ describe('render.yaml: the hosting contract', () => {
     expect(blueprint.services).toHaveLength(1);
     expect(service.type).toBe('web');
     expect(service.runtime).toBe('static');
-    expect(service.domains).toEqual([new URL(SITE.url).host]);
+    // The former address stays attached until the redirect service takes it over (docs/domain-migration.md).
+    expect(service.domains).toContain(new URL(SITE.url).host);
+    for (const domain of service.domains)
+      expect(['riff-racers.brimframe.de', 'riffcharged-racing.brimframe.de']).toContain(domain);
     expect(service.staticPublishPath).toBe('dist');
     expect(service.buildCommand).toContain('check:dist');
   });
@@ -40,7 +43,7 @@ describe('render.yaml: the hosting contract', () => {
   });
 
   it('redirects the old Metal World 1 addresses to the renamed world, with and without the trailing slash', () => {
-    const redirects = (service.routes ?? []).filter((r) => r.type === 'redirect');
+    const redirects = (service.routes ?? []).filter((r) => r.source.startsWith('/worlds/'));
     const pages = [
       '',
       '/tracks/cathedral-circuit',
@@ -56,6 +59,14 @@ describe('render.yaml: the hosting contract', () => {
       }
     }
     expect(redirects).toHaveLength(pages.length * 2);
+  });
+
+  it('redirects the press downloads that carried the former name', () => {
+    expect(service.routes).toContainEqual({
+      type: 'redirect',
+      source: '/press-kit/files/riff-racers-*',
+      destination: '/press-kit/files/riffcharged-racing-*',
+    });
   });
 
   it('creates no pull request previews, which would be public copies without protection', () => {

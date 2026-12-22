@@ -21,12 +21,14 @@ export interface ExternalLink {
   readonly group: LinkGroup;
   readonly url: string | null;
   readonly status: FactStatus;
+  /** An earlier address that redirects to `url`. Older devlog posts keep it; nothing else links to it. */
+  readonly formerUrl?: string;
   /** Why the link has this status; shown in docs, never rendered publicly. */
   readonly note: string;
 }
 
 export const SITE = {
-  name: 'Riff Racers',
+  name: 'Riffcharged Racing',
   /** Production origin. Must equal `site` in astro.config.mjs. */
   url: 'https://riff-racers.brimframe.de',
   /** Document language. English only; no locale routes or switcher. */
@@ -38,11 +40,12 @@ export const SITE = {
 export const EXTERNAL_LINKS = [
   {
     id: 'itch-io',
-    label: 'Riff Racers on itch.io',
+    label: 'Riffcharged Racing on itch.io',
     group: 'follow',
-    url: 'https://brimframe.itch.io/riff-racers',
+    url: 'https://brimframe.itch.io/riffcharged-racing',
     status: 'verified',
-    note: 'URL supplied by the project owner; page fetched on 2026-11-29 (HTTP 200) and again on 2026-12-01, when it offered the Alpha download.',
+    formerUrl: 'https://brimframe.itch.io/riff-racers',
+    note: 'URL supplied by the project owner; page fetched on 2026-12-22 (HTTP 200) with the Alpha download.',
   },
   {
     id: 'brimframe-studio',
@@ -70,7 +73,7 @@ export const EXTERNAL_LINKS = [
   },
   {
     id: 'steam',
-    label: 'Riff Racers on Steam',
+    label: 'Riffcharged Racing on Steam',
     group: 'follow',
     url: null,
     status: 'blocked',

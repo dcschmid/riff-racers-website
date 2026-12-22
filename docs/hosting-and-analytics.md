@@ -39,6 +39,8 @@ HTML needs both `/*.html` and `/**/*.html`.
 
 Creating the Blueprint in Render, attaching the domain and changing DNS remain owner actions (open decision 27).
 
+The move to `riffcharged-racing.brimframe.de` (rebranding, 2026-12-22): [domain-migration.md](domain-migration.md).
+
 ## Analytics: Fathom with opt-in consent
 
 How BrimFrame does it, and therefore what "exactly the same" means:

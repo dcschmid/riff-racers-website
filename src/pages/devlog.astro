@@ -1,6 +1,6 @@
 ---
 /**
- * The devlog: every post about making Riff Racers, newest first, each with its lead image and a short teaser. The
+ * The devlog: every post about making Riffcharged Racing, newest first, each with its lead image and a short teaser. The
  * posts are written here; the studio's feed is only compared with them before a release (scripts/devlog.mjs).
  */
 import Photo from '../components/ui/Photo.astro';
@@ -29,7 +29,7 @@ const items = await Promise.all(
   </div>
   <div class="pad sections">
     <UpdateKinds current="devlog" />
-    <FeatureBlock label="Posts" heading={`${posts.length} posts about Riff Racers`}>
+    <FeatureBlock label="Posts" heading={`${posts.length} posts about Riffcharged Racing`}>
       <ol class="posts">
         {items.map(({ post, hero }, index) => (
           <li>

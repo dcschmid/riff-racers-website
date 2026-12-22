@@ -109,7 +109,7 @@ export function renderAssetManifest(set: ContentSet, files: ReadonlyMap<string, 
     const a = m.data.approval;
     const press = m.data.press ? `${m.data.press.by}, ${m.data.press.on}` : 'no';
     const context = m.data.context ? esc(m.data.context) : 'not stated';
-    return `| \`${m.id}\` | ${m.data.category} | \`${m.data.file}\` | ${shows} | ${f ? `${f.width} x ${f.height}` : '**missing**'} | ${f ? kb(f.bytes) : '-'} | ${m.data.license} | ${a ? `${a.by}, ${a.on}, ${a.scope}` : '**none**'} | ${press} | ${context} | ${m.data.sources.map((s) => `\`${s}\``).join(', ')} | ${usedBy(set, m.id).join(', ') || 'page code'} |`;
+    return `| \`${m.id}\` | ${m.data.category} | ${[m.data.file, ...(m.data.exports ?? [])].map((name) => `\`${name}\``).join(', ')} | ${shows} | ${f ? `${f.width} x ${f.height}` : '**missing**'} | ${f ? kb(f.bytes) : '-'} | ${m.data.license} | ${a ? `${a.by}, ${a.on}, ${a.scope}` : '**none**'} | ${press} | ${context} | ${m.data.sources.map((s) => `\`${s}\``).join(', ')} | ${usedBy(set, m.id).join(', ') || 'page code'} |`;
   };
   for (const m of media) line(row(m));
   line();
@@ -128,7 +128,7 @@ export function renderAssetManifest(set: ContentSet, files: ReadonlyMap<string, 
     const f = files.get(m.data.file);
     const extension = (m.data.file.split('.').pop() ?? '').toLowerCase().replace('jpeg', 'jpg');
     line(
-      `| \`riff-racers-${m.id}.${extension}\` | ${m.data.category} | \`${f?.sha256 ?? 'missing'}\` |`,
+      `| \`riffcharged-racing-${m.id}.${extension}\` | ${m.data.category} | \`${f?.sha256 ?? 'missing'}\` |`,
     );
   }
   line();

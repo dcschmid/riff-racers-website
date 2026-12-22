@@ -3,6 +3,7 @@
 // could not run. It touches the network, so it is a release-gate command and never part of the build.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import astroConfig from '../astro.config.mjs';
 import { externalLinks, judge } from './links-lib.mjs';
 
 const dist = resolve(process.argv[2] ?? 'dist');
@@ -15,7 +16,7 @@ const walk = (dir) =>
     const full = join(dir, name);
     return statSync(full).isDirectory() ? walk(full) : [full];
   });
-const origin = 'https://riff-racers.brimframe.de';
+const origin = astroConfig.site;
 const where = new Map();
 for (const file of walk(dist).filter((f) => f.endsWith('.html')))
   for (const url of externalLinks(readFileSync(file, 'utf8'), origin))
@@ -51,7 +52,10 @@ for (const [url, pages] of [...where].sort()) {
       error: error.name === 'AbortError' ? 'timeout' : error.message,
     };
   }
-  const verdict = result.status === 0 ? 'broken' : judge(result.status);
+  // An address that redirects to another one the site links to is fine: older devlog posts keep the itch.io address the
+  // game had under its former name.
+  const known = result.status === 0 ? false : where.has(result.location);
+  const verdict = result.status === 0 ? 'broken' : known ? 'ok' : judge(result.status);
   if (verdict !== 'ok') problems += 1;
   console.log(
     `${verdict === 'ok' ? 'ok   ' : verdict === 'moved' ? 'MOVED' : 'BROKE'} ${String(result.status || result.error).padEnd(7)} ${url}${result.location ? ` -> ${result.location}` : ''}  (${pages.length} page${pages.length === 1 ? '' : 's'})`,

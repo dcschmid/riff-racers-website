@@ -4,8 +4,8 @@ import { buildMeta, formatTitle } from '../src/lib/meta';
 
 describe('title', () => {
   it('appends the site name once', () => {
-    expect(formatTitle('Roadmap')).toBe('Roadmap | Riff Racers');
-    expect(formatTitle('Riff Racers | something')).toBe('Riff Racers | something');
+    expect(formatTitle('Roadmap')).toBe('Roadmap | Riffcharged Racing');
+    expect(formatTitle('Riffcharged Racing | something')).toBe('Riffcharged Racing | something');
   });
 });
 
@@ -30,7 +30,7 @@ describe('buildMeta', () => {
 
   it('adds social tags, with an image card only when there is an image', () => {
     const plain = buildMeta(base);
-    expect(plain.og['og:title']).toBe('Roadmap | Riff Racers');
+    expect(plain.og['og:title']).toBe('Roadmap | Riffcharged Racing');
     expect(plain.twitter['twitter:card']).toBe('summary');
     const withImage = buildMeta({ ...base, imageUrl: `${SITE.url}/x.jpg`, imageAlt: 'Alt text' });
     expect(withImage.twitter['twitter:card']).toBe('summary_large_image');

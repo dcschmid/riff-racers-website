@@ -26,6 +26,7 @@ import { CHECKSUMS_NAME, PRESS_BASE, readPressFile } from '../lib/press';
 const route = getRoute('press-kit');
 const [
   lead,
+  tagline,
   circuits,
   goal,
   studio,
@@ -37,6 +38,7 @@ const [
   releaseSentence,
 ] = await Promise.all([
   getCopy('lead'),
+  getCopy('tagline'),
   getCopy('circuits'),
   getCopy('goal'),
   getCopy('studio'),
@@ -78,7 +80,9 @@ const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
     <Heading level={1} size="display">
       Press kit
     </Heading>
-    <p class="lead">Facts, a short description and downloads for writing about Riff Racers.</p>
+    <p class="lead">
+      Facts, a short description and downloads for writing about Riffcharged Racing.
+    </p>
     <p>
       <StatusLabel status="planned">In development</StatusLabel>
     </p>
@@ -86,10 +90,12 @@ const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
   </div>
 
   <div class="pad sections">
-    <FeatureBlock label="At a glance" heading="Riff Racers">
+    <FeatureBlock label="At a glance" heading="Riffcharged Racing">
       <dl class="facts">
         <dt class="label">Game</dt>
-        <dd>Riff Racers</dd>
+        <dd>Riffcharged Racing (formerly Riff Racers)</dd>
+        <dt class="label">Tagline</dt>
+        <dd>{tagline}</dd>
         <dt class="label">Genre</dt>
         <dd>{genre}</dd>
         <dt class="label">Studio</dt>

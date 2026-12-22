@@ -334,6 +334,14 @@ export const scopeSchema = z.strictObject({
   sources,
 });
 
+const assetFile = z
+  .string()
+  .regex(/^[a-z0-9][a-z0-9/._-]*\.(png|jpe?g|webp)$/i)
+  .refine(
+    (value) => !value.includes('..') && !value.includes('//'),
+    'no .. and no empty path segment',
+  );
+
 /** An image that ships on the site, with provenance and the owner's approval. */
 export const mediaSchema = z.strictObject({
   publish,
@@ -358,13 +366,9 @@ export const mediaSchema = z.strictObject({
    * Path inside src/assets. No `..`, no leading slash and no backslash, so a record can never point at a file
    * outside the asset folder (the press kit serves files from this path).
    */
-  file: z
-    .string()
-    .regex(/^[a-z0-9][a-z0-9/._-]*\.(png|jpe?g|webp)$/i)
-    .refine(
-      (value) => !value.includes('..') && !value.includes('//'),
-      'no .. and no empty path segment',
-    ),
+  file: assetFile,
+  /** Other sizes or formats of the same artwork, supplied by the owner and used by page code. Never a press download. */
+  exports: z.array(assetFile).optional(),
   alt: z.string().trim().min(10).max(300),
   caption: text(200).optional(),
   credit: text(80),

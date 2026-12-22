@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { SITE } from '../../src/config/site';
 import { PUBLIC_PAGES } from './helpers';
 
-const SITE_ITCH = 'https://brimframe.itch.io/riff-racers';
+const SITE_ITCH = 'https://brimframe.itch.io/riffcharged-racing';
 
 // A10: the roadmap, the changelog and the devlog list, kept apart; plus the sitemap.
 

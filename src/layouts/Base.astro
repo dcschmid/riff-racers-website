@@ -46,7 +46,7 @@ const {
 } = Astro.props;
 const pathname = normalizePath(Astro.url.pathname);
 
-// Social image: the owner's key-art banner centred on a 1200x630 card, nothing cropped. The file, its alt text
+// Social image: the owner's 1200x630 social graphic. The file, its alt text
 // and its provenance are the `social-card` media entry. JPEG on purpose: several link-preview crawlers do not
 // accept WebP for og:image.
 const { entry: socialEntry, image: socialSource } = await getMedia('social-card');
@@ -89,7 +89,10 @@ const themeColor = resolveToken('--color-surface', parseCustomProps(tokensCss));
     {Object.entries(meta.twitter).map(([name, content]) => (
       <meta name={name} content={content} />
     ))}
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <Font cssVariable="--font-lato" preload />
     {structuredData.map((data) => (
       <script type="application/ld+json" set:html={serializeJsonLd(data)} />

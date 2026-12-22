@@ -4,7 +4,7 @@ sprint: 19
 title: 'Ultimate Demo Release & Production Hardening'
 summary: >-
   Before the Final Demo goes out, everything added since the Public Beta is tested, fixed and polished. Sprint 19 is
-  about stability, performance and testing on more hardware, so the demo shows Riff Racers at its best.
+  about stability, performance and testing on more hardware, so the demo shows Riffcharged Racing at its best.
 milestoneContext: >-
   This sprint completes the Road to Final Demo. Version 0.16.0 is the planned Final Demo: the first version meant to
   bring the racing, the look, the sound and local multiplayer together at full presentation.

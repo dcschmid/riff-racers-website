@@ -8,14 +8,14 @@ import {
 } from '../src/lib/structured-data';
 
 const studio = { name: 'BrimFrame', url: 'https://brimframe.de/' };
-const origin = 'https://riff-racers.brimframe.de';
+const origin = 'https://game.example.test';
 
 describe('structured data', () => {
   it('names the site and nothing else', () => {
-    expect(websiteLd({ name: 'Riff Racers', url: origin, lang: 'en' })).toEqual({
+    expect(websiteLd({ name: 'Riffcharged Racing', url: origin, lang: 'en' })).toEqual({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'Riff Racers',
+      name: 'Riffcharged Racing',
       url: `${origin}/`,
       inLanguage: 'en',
     });
@@ -23,7 +23,7 @@ describe('structured data', () => {
 
   it('states the game as a video game by the studio, with no platform, price, date or rating', () => {
     const data = videoGameLd({
-      name: 'Riff Racers',
+      name: 'Riffcharged Racing',
       url: `${origin}/game/`,
       description: 'An arcade kart racer.',
       genre: 'Arcade kart racing',

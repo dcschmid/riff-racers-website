@@ -43,7 +43,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Home',
     title: 'A fast arcade racing game',
     description:
-      'Riff Racers is a fast arcade racing game built around speed, heavy music and tracks with their own personality. Currently in development.',
+      'Riffcharged Racing is a fast arcade racing game built around speed, heavy music and tracks with their own personality. Currently in development.',
     status: 'ready',
     nav: null,
   },
@@ -53,7 +53,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Game',
     title: 'About the game',
     description:
-      'What Riff Racers is: an arcade racing game with tracks that each feel different, made as a solo project by BrimFrame with Defold and Blender.',
+      'What Riffcharged Racing is: an arcade racing game with tracks that each feel different, made as a solo project by BrimFrame with Defold and Blender.',
     status: 'ready',
     nav: 'primary',
   },
@@ -63,7 +63,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Worlds',
     title: 'Music worlds',
     description:
-      'Riff Racers is built around music worlds. Metal World is the first one, with five tracks that each have their own genre flavour.',
+      'Riffcharged Racing is built around music worlds. Metal World is the first one, with five tracks that each have their own genre flavour.',
     status: 'ready',
     nav: 'primary',
   },
@@ -90,7 +90,8 @@ export const ROUTES: readonly SiteRoute[] = [
     path: '/drivers/',
     label: 'Drivers',
     title: 'Drivers',
-    description: 'Meet the twelve Riff Racers drivers and the music style each one comes with.',
+    description:
+      'Meet the twelve Riffcharged Racing drivers and the music style each one comes with.',
     status: 'ready',
     nav: 'primary',
   },
@@ -109,7 +110,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Media',
     title: 'Media',
     description:
-      'Screenshots, key art and the logo for Riff Racers, with captions, the build each image shows and where it comes from.',
+      'Screenshots, key art and the logo for Riffcharged Racing, with captions, the build each image shows and where it comes from.',
     status: 'ready',
     nav: 'footer',
   },
@@ -119,7 +120,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Press kit',
     title: 'Press kit',
     description:
-      'Facts about Riff Racers, a short description, the studio and downloadable logo, key art and screenshots for writing about the game.',
+      'Facts about Riffcharged Racing, a short description, the studio and downloadable logo, key art and screenshots for writing about the game.',
     status: 'ready',
     nav: 'footer',
   },
@@ -128,7 +129,7 @@ export const ROUTES: readonly SiteRoute[] = [
     path: '/download/',
     label: 'Download',
     title: 'Download and play',
-    description: 'Get the free Riff Racers Alpha for Windows, Linux and macOS on itch.io.',
+    description: 'Get the free Riffcharged Racing Alpha for Windows, Linux and macOS on itch.io.',
     status: 'ready',
     nav: null,
   },
@@ -138,7 +139,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Roadmap',
     title: 'Roadmap',
     description:
-      'The Riff Racers roadmap: the released Alpha, the sprint in development and every planned release up to the full game and its expansions.',
+      'The Riffcharged Racing roadmap: the released Alpha, the sprint in development and every planned release up to the full game and its expansions.',
     status: 'ready',
     nav: 'primary',
   },
@@ -148,7 +149,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Changelog',
     title: 'Changelog',
     description:
-      'Release notes for official Riff Racers releases, with version, date and known issues. What is only planned lives on the roadmap.',
+      'Release notes for official Riffcharged Racing releases, with version, date and known issues. What is only planned lives on the roadmap.',
     status: 'ready',
     nav: 'footer',
   },
@@ -158,7 +159,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Devlog posts',
     title: 'Devlog',
     description:
-      'The Riff Racers devlog: how the tracks, drivers, racing AI, weather and interface were built, with screenshots and trailers.',
+      'The Riffcharged Racing devlog: how the tracks, drivers, racing AI, weather and interface were built, with screenshots and trailers.',
     status: 'ready',
     nav: 'footer',
   },
@@ -177,7 +178,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'FAQ',
     title: 'Frequently asked questions',
     description:
-      'Short answers about Riff Racers: what it is, who makes it, what it is built with, where to follow it, and what is not confirmed yet.',
+      'Short answers about Riffcharged Racing: what it is, who makes it, what it is built with, where to follow it, and what is not confirmed yet.',
     status: 'ready',
     nav: 'primary',
   },

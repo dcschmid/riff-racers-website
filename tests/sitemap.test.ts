@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SITE } from '../src/config/site';
 import { loadContentFromDisk } from '../src/lib/content/load-raw';
 import { listPublicPages } from '../src/lib/content/public';
 import { renderRobots } from '../src/lib/robots';
@@ -6,7 +7,7 @@ import { renderSitemap } from '../src/lib/sitemap';
 import { build } from './support/content-fixtures';
 
 describe('sitemap', () => {
-  const origin = 'https://riff-racers.brimframe.de';
+  const origin = SITE.url;
 
   it('offers nothing while the site is pre-release, and says why', () => {
     const xml = renderSitemap(listPublicPages(loadContentFromDisk().set), origin, false);
@@ -42,7 +43,7 @@ describe('sitemap', () => {
 });
 
 describe('robots.txt', () => {
-  const origin = 'https://riff-racers.brimframe.de';
+  const origin = SITE.url;
 
   it('lets crawlers read the noindex tag before release and announces no sitemap', () => {
     const text = renderRobots(origin, false);

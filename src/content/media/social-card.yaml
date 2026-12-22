@@ -2,13 +2,12 @@ publish: published
 order: 3
 kind: image
 category: social-card
-file: brand/riff-racers-social-card.jpg
-alt: 'Riff Racers key art: the neon chrome logo above a night track, with karts racing past a cheering crowd.'
+file: brand/riffcharged-racing-social-card.png
+alt: 'Riffcharged Racing key art: the logo beside a driver in a red low-poly kart, with a lit concert stage behind.'
 credit: BrimFrame
 provenance:
-  'Derived from the key-art banner: the unaltered banner scaled to 1200 wide and centred on a 1200 x 630
-  card in the page background colour. Nothing is cropped or retouched.'
+  Owner-supplied social graphic (1200 x 630) from the rebranding package v1.0 of 2026-12-22, timestamps and
+  text chunks removed, pixels unchanged. The layout serves it as JPEG.
 license: owner-supplied
-approval: { by: owner, on: 2026-11-29, scope: website }
-derivedFrom: key-art-banner
-sources: [itch-page, owner-approval]
+approval: { by: owner, on: 2026-12-22, scope: website }
+sources: [owner-rebranding-2026-12]

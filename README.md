@@ -1,7 +1,8 @@
-# Riff Racers website
+# Riffcharged Racing website
 
-Static Astro site for **Riff Racers**, a music-world arcade kart racer built in Defold. Intended
-origin: `https://riff-racers.brimframe.de/`.
+Static Astro site for **Riffcharged Racing** (formerly Riff Racers), a music-world arcade kart racer built in Defold.
+Origin: `https://riff-racers.brimframe.de/`; the move to `https://riffcharged-racing.brimframe.de/` is prepared in
+[docs/domain-migration.md](docs/domain-migration.md). Repository, service and devlog addresses keep the former name.
 
 This is an independent project. The game and the Brimframe Studio site/devlog are separate
 repositories and are not modified from here.
@@ -27,6 +28,7 @@ All commands, the pinned dependency table and CI details: [docs/development.md](
 - [Roadmap maintenance](docs/roadmap.md): sprints, statuses, releases
 - [Content guide](docs/content.md), [source register](docs/source-register.md) and [templates](docs/content-templates/README.md)
 - [Decisions (ADRs)](docs/adr/)
+- [Domain migration](docs/domain-migration.md) to the new address
 - [Source and asset inventory](docs/inventory.md)
 - [Open decisions and blockers](docs/open-decisions.md)
 - [Work package reports](docs/workpackages/)

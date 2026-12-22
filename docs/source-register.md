@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (51)
+## Sources (52)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ How to add or change content: [docs/content.md](content.md).
 | `github-alpha-release` | verified | public-page | https://github.com/dcschmid/riff-racers/releases/tag/v0.1.0-alpha.1 | n/a | 2026-12-01 | The public release page "Riff Racers 0.1.0-alpha.1 - Public Alpha Demo", published on 2026-11-30 (20:58 UTC) and marked as a pre-release. It has the release notes (contents, what is new in this build, tested hardware, known issues, feedback, how AI was used) and the Windows and Linux 64-bit builds with their SHA-256 checksums. |
 | `itch-alpha-download` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-12-01 | The page lists "downloadable game for Windows and Linux", with riff-racers-windows.zip (143 MB) and riff-racers-linux.zip (149 MB), both version 0.1.0-alpha.1. Its AI disclosure reads "AI Assisted: Code, Graphics, Sounds, Text" (updated by the owner on 2026-12-01). |
 | `itch-macos-download` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-12-06 | On 2026-12-06 the page lists four files of version 0.2.0-alpha.1, uploaded between 20:37 and 20:39 UTC: riff-racers-windows.zip, riff-racers-linux.zip, riff-racers-macos-arm64.zip and riff-racers-macos-intel.zip. |
-| `itch-page` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-12-01 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It now offers the Alpha download (see itch-alpha-download). The key-art banner on this site is the page's header image. |
+| `itch-page` | verified | public-page | https://brimframe.itch.io/riffcharged-racing | n/a | 2026-12-22 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers the Alpha download (0.2.0-alpha.1 for Windows, Linux and macOS). The page was renamed on 2026-12-22; its old address, brimframe.itch.io/riff-racers, redirects to it (HTTP 302). |
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
 | `owner-a07-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Driver detail pages show the short biography only; the long biographies wait until the owner declares them canon. The twelve karts are listed with name and driver and no image until the owner supplies or approves renderings. |
 | `owner-a08-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Press downloads: the logo, the key art and the game screenshots, not the driver portraits. No video for now. The only press contact is the link to BrimFrame's imprint. |
@@ -51,6 +51,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
 | `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
+| `owner-rebranding-2026-12` | verified | owner-statement | Owner brief for the rebranding and rebranding package v1.0, 2026-12-22 | n/a | 2026-12-22 | The game formerly called Riff Racers is now Riffcharged Racing, tagline "Fueled by Music. Driven by Speed.". Same game, new name and artwork. The owner supplied the logo, key art, social card and icons for this website. The key art is promotional: its drivers and karts are not exact pictures of the models in the game. |
 | `owner-roadmap-2026-12` | verified | owner-statement | Owner brief for the roadmap overhaul, 2026-12-06 | n/a | 2026-12-06 | The owner's roadmap of 2026-12-06: 35 sprints in five phases, a target version per sprint from Sprint 05, the milestones, the planned scope (10 worlds of 5 tracks with 4 layouts, 12 drivers, 5 DLC), itch.io as the only planned store, native Linux, Windows and macOS later. Sprint 05 is in development (owner, same day). No dates. |
 | `owner-roadmap-content-2026-12` | verified | owner-statement | Owner brief "Public Roadmap Content Enhancement", 2026-12-06 | n/a | 2026-12-06 | The owner's follow-up brief of 2026-12-06: an overview and planned highlights per sprint, the names of worlds 02 to 10, and the owner's own example highlights for Sprints 05, 06, 14, 17 and 27 to 30. Plans, not promises: no dates, prices or released features. Track names exist for Metal World only. |
 | `owner-roadmap-plan` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner listed on 2026-11-30 the planned focus areas of Beta (four) and of the final demo (six). Superseded on 2026-12-06 by the full sprint roadmap (owner-roadmap-2026-12), which also publishes the sprint numbers. |
@@ -82,8 +83,8 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/changelog-intro` | Release notes appear here for every official release, with its version | `project-brief` | - |
 | `copy/changelog-until` | Until a release exists, the roadmap shows what is planned and the devl | `project-brief` | - |
 | `copy/circuits` | Each circuit drives differently: some tracks are wide and fast, others | `itch-page` | - |
-| `copy/devlog-intro` | How Riff Racers is made, told in posts from development, newest first. | `owner-devlog-migration`, `project-brief` | - |
-| `copy/devlog-post-note` | This post shows the game on the day it was written. Plans in it may ha | `owner-devlog-migration`, `project-brief` | - |
+| `copy/devlog-intro` | How Riffcharged Racing is made, told in posts from development, newest | `owner-devlog-migration`, `project-brief`, `owner-rebranding-2026-12` | - |
+| `copy/devlog-post-note` | This post shows the game on the day it was written. Older posts call t | `owner-devlog-migration`, `project-brief`, `owner-rebranding-2026-12` | - |
 | `copy/distribution-note` | The Alpha runs on Windows, Linux and macOS and is distributed on itch. | `owner-roadmap-2026-12`, `itch-alpha-download`, `owner-sprint-6-start` | - |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
 | `copy/driver-status` | This driver is in the Alpha. {{release:alpha}} | `game-racers-registry`, `game-roster-doc`, `alpha-scope` | - |
@@ -98,24 +99,25 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/kart-handling` | In the current development build every kart handles the same. The kart | `game-roster-doc` | - |
 | `copy/kart-image-note` | No approved image of this kart exists yet. | `owner-a07-decisions` | - |
 | `copy/kart-pairing` | Each driver has one fixed kart. Nobody can drive another driver's kart | `game-roster-doc`, `game-racers-registry` | - |
-| `copy/lead` | Riff Racers is a fast arcade racing game built around speed and heavy  | `itch-page` | - |
+| `copy/lead` | Riffcharged Racing is a fast arcade racing game built around speed and | `itch-page` | - |
 | `copy/limit-change` | Anything described here can still change before a release. | `project-brief`, `itch-page` | - |
-| `copy/media-intro` | Screenshots, key art and the logo of Riff Racers. Each image names whe | `owner-approval`, `project-brief` | - |
+| `copy/media-intro` | Screenshots, key art and the logo of Riffcharged Racing. Each image na | `owner-approval`, `project-brief` | - |
 | `copy/press-built-with` | Defold and Blender | `itch-page` | - |
 | `copy/press-contact` | For press enquiries, use the contact details in {{link:brimframe-impri | `owner-a08-decisions` | - |
 | `copy/press-genre` | Arcade racing game | `itch-page` | - |
 | `copy/press-usage` | Please credit BrimFrame. The screenshots are from development builds a | `owner-a08-decisions` | - |
 | `copy/roadmap-disclaimer` | All upcoming releases, features and target versions are subject to cha | `owner-roadmap-2026-12` | `release-dates` |
 | `copy/roadmap-intro` | From the first lap to a whole racing universe. | `owner-roadmap-2026-12` | - |
-| `copy/roadmap-lead` | Follow the development of Riff Racers, discover upcoming releases and  | `owner-roadmap-2026-12` | - |
+| `copy/roadmap-lead` | Follow the development of Riffcharged Racing, discover upcoming releas | `owner-roadmap-2026-12` | - |
 | `copy/roadmap-scope` | These figures describe the planned scope of the finished game and its  | `owner-roadmap-2026-12` | - |
 | `copy/roadmap-versions` | From Sprint 05 on, every sprint has its own planned release version. V | `owner-roadmap-2026-12` | - |
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
+| `copy/tagline` | Fueled by Music. Driven by Speed. | `owner-rebranding-2026-12` | - |
 | `copy/track-status` | This track is in the Alpha. {{release:alpha}} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme`, `alpha-scope` | - |
 | `copy/updates-changelog` | The changelog lists what an official release contains. | `project-brief` | - |
 | `copy/updates-devlog` | The devlog tells how the game is made, one post at a time. | `owner-devlog-migration` | - |
 | `copy/updates-roadmap` | The roadmap shows what is planned. Milestones are targets, not promise | `project-brief` | - |
-| `copy/worlds-intro` | Riff Racers is built around music worlds. Each world has its own genre | `project-brief`, `game-art-style` | - |
+| `copy/worlds-intro` | Riffcharged Racing is built around music worlds. Each world has its ow | `project-brief`, `game-art-style` | - |
 | `copy/worlds-more` | Other genres are possible. No other world is confirmed yet. | `game-art-style` | - |
 | `worlds/metal-world` | Metal World | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs` | - |
 | `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
@@ -194,9 +196,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `roadmap/sprint-35` | Ultimate World 10: The Grand Remix | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
 | `roadmap/sprints-01-04` | Public Alpha | `project-brief`, `owner-roadmap-2026-12`, `owner-alpha-release`, `itch-alpha-download`, `github-alpha-release` | - |
 | `scope/planned` | planned | `owner-roadmap-2026-12` | - |
-| `media/key-art-banner` | brand/riff-racers-itch-banner.png | `itch-page`, `owner-approval` | - |
-| `media/logo` | brand/riff-racers-logo.png | `logo-record`, `owner-approval` | - |
-| `media/social-card` | brand/riff-racers-social-card.jpg | `itch-page`, `owner-approval` | - |
+| `media/key-art-banner` | brand/riffcharged-racing-key-art.png | `owner-rebranding-2026-12` | - |
+| `media/logo` | brand/riffcharged-racing-logo.png | `owner-rebranding-2026-12` | - |
+| `media/social-card` | brand/riffcharged-racing-social-card.png | `owner-rebranding-2026-12` | - |
 | `media/cathedral-circuit-race-hud` | media/cathedral-circuit-race-hud.webp | `capture-record`, `owner-approval` | - |
 | `media/driver-mika-blaze` | media/drivers/mika-blaze.png | `game-driver-portraits`, `owner-portrait-approval` | - |
 | `media/driver-kira-pulse` | media/drivers/kira-pulse.png | `game-driver-portraits`, `owner-portrait-approval` | - |
@@ -309,7 +311,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/track-iron-chorus-map` | media/tracks/iron-chorus-map.webp | `owner-track-maps` | - |
 | `media/track-razorline-riot-map` | media/tracks/razorline-riot-map.webp | `owner-track-maps` | - |
 | `media/track-thunderforge-map` | media/tracks/thunderforge-map.webp | `owner-track-maps` | - |
-| `faqs/what` | What is Riff Racers? | `itch-page` | - |
+| `faqs/what` | What is Riffcharged Racing? | `itch-page`, `owner-rebranding-2026-12` | - |
 | `faqs/who` | Who makes it? | `itch-page` | - |
 | `faqs/tech` | What is it made with? | `itch-page` | - |
 | `faqs/play` | Can I play it? | `game-changelog`, `project-brief` | `release-dates` |
@@ -331,7 +333,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `changelog/v0-1-0-alpha-1` | v0-1-0-alpha-1 | `github-alpha-release`, `owner-alpha-release`, `itch-alpha-download` | - |
 | `changelog/v0-2-0-alpha-1` | v0-2-0-alpha-1 | `github-0-2-0-alpha-1-release`, `itch-macos-download` | - |
 
-256 published entries.
+257 published entries.
 
 ## Assets that ship (115)
 
@@ -424,9 +426,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `driver-tex-rivers` | `src/assets/media/drivers/tex-rivers.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
 | `driver-valen-koa` | `src/assets/media/drivers/valen-koa.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
 | `driver-zoe-volt` | `src/assets/media/drivers/zoe-volt.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `key-art-banner` | `src/assets/brand/riff-racers-itch-banner.png` | owner-supplied | owner, 2026-11-29, website | - | `itch-page`, `owner-approval` |
-| `logo` | `src/assets/brand/riff-racers-logo.png` | owner-supplied | owner, 2026-11-29, website | - | `logo-record`, `owner-approval` |
-| `social-card` | `src/assets/brand/riff-racers-social-card.jpg` | owner-supplied | owner, 2026-11-29, website | `key-art-banner` | `itch-page`, `owner-approval` |
+| `key-art-banner` | `src/assets/brand/riffcharged-racing-key-art.png` | owner-supplied | owner, 2026-12-22, website | - | `owner-rebranding-2026-12` |
+| `logo` | `src/assets/brand/riffcharged-racing-logo.png` | owner-supplied | owner, 2026-12-22, website | - | `owner-rebranding-2026-12` |
+| `social-card` | `src/assets/brand/riffcharged-racing-social-card.png` | owner-supplied | owner, 2026-12-22, website | - | `owner-rebranding-2026-12` |
 | `track-cathedral-circuit-broken-gallery` | `src/assets/media/tracks/cathedral-circuit-broken-gallery.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-cathedral-circuit-cloister-cut` | `src/assets/media/tracks/cathedral-circuit-cloister-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-cathedral-circuit-grand-apse` | `src/assets/media/tracks/cathedral-circuit-grand-apse.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { SITE } from '../../src/config/site';
 
 // A05: the start page and the game overview. First screen, status honesty, hero image, links, no autoplay.
 
@@ -95,7 +96,7 @@ test.describe('start page, hero image', () => {
     expect(((await hero.getAttribute('srcset')) ?? '').split(',').length).toBeGreaterThanOrEqual(3);
     await expect(hero).toHaveAttribute('width', /^\d+$/);
     await expect(hero).toHaveAttribute('height', /^\d+$/);
-    expect(await hero.getAttribute('alt')).toMatch(/Riff Racers key art/);
+    expect(await hero.getAttribute('alt')).toMatch(/Riffcharged Racing key art/);
     expect(await hero.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
   });
 
@@ -397,7 +398,7 @@ test.describe('music worlds and track pages', () => {
       expect(await page.locator('h1').count()).toBe(1);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        `https://riff-racers.brimframe.de/worlds/metal-world/tracks/${id}/`,
+        `${SITE.url}/worlds/metal-world/tracks/${id}/`,
       );
     }
   });
@@ -531,7 +532,7 @@ test.describe('driver directory and driver pages', () => {
       expect(description.length).toBeLessThanOrEqual(160);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         'href',
-        `https://riff-racers.brimframe.de/drivers/${id}/`,
+        `${SITE.url}/drivers/${id}/`,
       );
     }
     await context.close();

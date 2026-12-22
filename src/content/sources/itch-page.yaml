@@ -1,8 +1,9 @@
 kind: public-page
-title: itch.io page for Riff Racers
-location: https://brimframe.itch.io/riff-racers
-checkedOn: 2026-12-01
+title: itch.io page for Riffcharged Racing (until 2026-12-22 Riff Racers)
+location: https://brimframe.itch.io/riffcharged-racing
+checkedOn: 2026-12-22
 status: verified
 summary: >-
   The owner's public page: copy about the game and the studio, a Follow button and a development log. It
-  now offers the Alpha download (see itch-alpha-download). The key-art banner on this site is the page's header image.
+  offers the Alpha download (0.2.0-alpha.1 for Windows, Linux and macOS). The page was renamed on 2026-12-22; its old
+  address, brimframe.itch.io/riff-racers, redirects to it (HTTP 302).

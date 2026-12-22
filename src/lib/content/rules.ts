@@ -18,6 +18,7 @@ export interface ContentContext {
   readonly externalLinks: readonly {
     readonly id: string;
     readonly url: string | null;
+    readonly formerUrl?: string;
     readonly status: 'verified' | 'planned' | 'blocked';
   }[];
   /** Internal routes come from src/config/routes.ts. */
@@ -701,7 +702,9 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
   const postIds = new Set(set.devlog.filter((p) => isPublic('devlog', p.data)).map((p) => p.id));
   const routePaths = new Set(ctx.routes.filter((r) => r.status === 'ready').map((r) => r.path));
   const verifiedLinks = new Set(
-    ctx.externalLinks.filter((l) => l.status === 'verified' && l.url).map((l) => l.url as string),
+    ctx.externalLinks
+      .filter((l) => l.status === 'verified' && l.url)
+      .flatMap((l) => (l.formerUrl ? [l.url as string, l.formerUrl] : [l.url as string])),
   );
   const devlogImage = (id: string, where: string, what: string) => {
     const m = mediaById.get(id);

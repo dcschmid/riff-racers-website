@@ -1,6 +1,6 @@
 # Fonts: provenance and licence
 
-One family, **Lato**, as used by the Riff Racers game UI (Lato Black Italic and Lato Bold) and by the
+One family, **Lato**, as used by the Riffcharged Racing game UI (Lato Black Italic and Lato Bold) and by the
 itch.io page. Licensed under the **SIL Open Font License 1.1** (full text in `lato/OFL.txt`, copied
 unchanged from the npm package). The licence declares the Reserved Font Name "Lato"; the files are
 the **unmodified** Google Fonts distribution (via Fontsource) of the same 2010-2011 family the game

@@ -30,7 +30,7 @@ export interface Meta {
   readonly twitter: Record<string, string>;
 }
 
-/** `Page | Riff Racers`; the home page keeps its own descriptive title. */
+/** `Page | Riffcharged Racing`; the home page keeps its own descriptive title. */
 export function formatTitle(title: string, siteName: string = SITE.name): string {
   return title.includes(siteName) ? title : `${title} | ${siteName}`;
 }
