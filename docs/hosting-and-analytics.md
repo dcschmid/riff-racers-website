@@ -79,7 +79,7 @@ banner and no analytics**.
 
 ### Before going live (owner)
 
-1. In Fathom, restrict **Allowed domains** for site `IAROVUNW` to `riffcharged-racing.brimframe.de` and, until it redirects, `riff-racers.brimframe.de`, so previews and local
+1. In Fathom, restrict **Allowed domains** for site `IAROVUNW` to `riffcharged-racing.brimframe.de` (the former address only redirects since 2026-12-23), so previews and local
    runs stay out of the statistics (BrimFrame does the same for its site).
 2. Create the Render Blueprint and attach the domain; change DNS.
 3. After the first deployment, open a page, accept analytics and read the browser console: there must be no

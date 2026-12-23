@@ -1,9 +1,8 @@
 # Moving the site to riffcharged-racing.brimframe.de
 
 The game was renamed from Riff Racers to **Riffcharged Racing** on 2026-12-22. This is the order for moving the website
-to its new address without broken links. Steps 1, 2, 3 and 5 were done on
-2026-12-23, and so was the redirect service of step 4. **Open, for the owner: move the former domain to it in the Render
-Dashboard (step 4), Fathom's allowed domains (step 3, first point) and step 6.**
+to its new address without broken links. Steps 1 to 5 were done on
+2026-12-23. **Open, for the owner: Fathom's allowed domains (step 3, first point, not confirmed) and step 6.**
 
 ## What was measured (2026-12-22, read only)
 
@@ -53,8 +52,9 @@ pnpm run smoke https://riffcharged-racing.brimframe.de
 redirect rules. The push of 2026-12-23 created it. Tested on `https://riff-racers-redirect.onrender.com`: all 42 pages of
 the sitemap and ten other addresses answer 301 with the same path and query, and end at 200.
 
-**Moving the domain takes the Dashboard.** `render.yaml` already lists `riff-racers.brimframe.de` at the new service only,
-but Render does not detach a domain that disappears from the file (measured 2026-12-23): it still belongs to `riff-racers`.
+**Moving a domain takes the Dashboard.** Render does not detach a domain that disappears from `render.yaml` (measured
+2026-12-23). The owner did these two steps on 2026-12-23; the old address then passed the same test, with a certificate
+valid to 2027-02-21.
 
 1. Service `riff-racers`, Settings, Custom Domains: delete `riff-racers.brimframe.de`. Leave
    `riffcharged-racing.brimframe.de` alone.
@@ -92,6 +92,6 @@ That covers the links and the 22 devlog redirects, which then need one hop inste
 
 ## Going back
 
-Until step 4 both addresses serve the site: revert the commit of step 3 and push. After step 4: move the old domain back to
-the `riff-racers` service first, then revert. Browsers remember a 301, so do not start step 4 before step 3 has been
-live and checked.
+Since step 4 the old address only redirects. To go back: move the old domain back to
+the `riff-racers` service first, then revert. Browsers remember a 301, so visitors who followed one
+may need a while.

@@ -1,8 +1,8 @@
 # Riffcharged Racing website
 
 Static Astro site for **Riffcharged Racing** (formerly Riff Racers), a music-world arcade kart racer built in Defold.
-Origin: `https://riffcharged-racing.brimframe.de/`. The former address `https://riff-racers.brimframe.de/` still serves the
-same site until it redirects, see [docs/domain-migration.md](docs/domain-migration.md). Repository, service and devlog addresses keep the former name.
+Origin: `https://riffcharged-racing.brimframe.de/`. The former address `https://riff-racers.brimframe.de/` redirects
+there, see [docs/domain-migration.md](docs/domain-migration.md). Repository, service and devlog addresses keep the former name.
 
 This is an independent project. The game and the Brimframe Studio site/devlog are separate
 repositories and are not modified from here.
