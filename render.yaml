@@ -119,3 +119,28 @@ services:
       - path: /**/*.html
         name: Cache-Control
         value: public, max-age=0, must-revalidate
+
+  # The former address (docs/domain-migration.md, step 4). This service has no page: one text file, so that every other
+  # path falls through to the rules below and keeps its path and query. Keep it: old links point to that address.
+  - type: web
+    name: riff-racers-redirect
+    runtime: static
+    buildCommand: mkdir -p redirect && echo "Moved to riffcharged-racing.brimframe.de" > redirect/moved.txt
+    staticPublishPath: redirect
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - render.yaml
+    previews:
+      generation: 'off'
+    routes:
+      - type: redirect
+        source: /
+        destination: https://riffcharged-racing.brimframe.de/
+      - type: redirect
+        source: /*
+        destination: https://riffcharged-racing.brimframe.de/*
+    headers:
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000

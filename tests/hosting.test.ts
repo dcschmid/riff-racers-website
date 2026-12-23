@@ -12,7 +12,7 @@ interface Service {
   runtime: string;
   buildCommand: string;
   staticPublishPath: string;
-  domains: string[];
+  domains?: string[];
   envVars: { key: string; value?: string; sync?: boolean }[];
   headers: { path: string; name: string; value: string }[];
   previews?: { generation?: string };
@@ -21,18 +21,18 @@ interface Service {
 const blueprint = parse(readFileSync(join(REPO_ROOT, 'render.yaml'), 'utf8')) as {
   services: Service[];
 };
-const [service] = blueprint.services as [Service];
+const [service, former] = blueprint.services as [Service, Service];
 const header = (path: string, name: string) =>
   service.headers.find((h) => h.path === path && h.name === name)?.value;
 
 describe('render.yaml: the hosting contract', () => {
   it('is one static site for this domain, and its build runs the dist gate', () => {
-    expect(blueprint.services).toHaveLength(1);
+    expect(blueprint.services).toHaveLength(2);
     expect(service.type).toBe('web');
     expect(service.runtime).toBe('static');
     // The former address stays attached until the redirect service takes it over (docs/domain-migration.md).
     expect(service.domains).toContain(new URL(SITE.url).host);
-    for (const domain of service.domains)
+    for (const domain of service.domains ?? [])
       expect(['riff-racers.brimframe.de', 'riffcharged-racing.brimframe.de']).toContain(domain);
     expect(service.staticPublishPath).toBe('dist');
     expect(service.buildCommand).toContain('check:dist');
@@ -67,6 +67,16 @@ describe('render.yaml: the hosting contract', () => {
       source: '/press-kit/files/riff-racers-*',
       destination: '/press-kit/files/riffcharged-racing-*',
     });
+  });
+
+  it('sends the former address to the canonical one, path and all, from a service without a page', () => {
+    expect(former.buildCommand).not.toContain('.html');
+    expect(former.routes).toEqual([
+      { type: 'redirect', source: '/', destination: `${SITE.url}/` },
+      { type: 'redirect', source: '/*', destination: `${SITE.url}/*` },
+    ]);
+    expect(former.domains ?? []).not.toContain(new URL(SITE.url).host); // would be a loop
+    expect(former.previews?.generation).toBe('off');
   });
 
   it('creates no pull request previews, which would be public copies without protection', () => {
