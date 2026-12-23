@@ -1,0 +1,10 @@
+kind: owner-statement
+title: Owner devlog text on the new name (Riff Racers is becoming Riffcharged Racing)
+location: Owner message with the devlog text, 2026-12-23; also in the rebranding package v1.0
+checkedOn: 2026-12-23
+status: verified
+summary: >-
+  The owner supplied the text of the post. The section "What this means for you" was added from what was checked on
+  2026-12-23: the old website and itch.io addresses redirect, the Alpha builds up to 0.2.0-alpha.1 carry the former
+  name, and their update check asks itch.io for the former address, which answers "invalid game".
+license: Statement of fact; no licence needed.

@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (52)
+## Sources (53)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -52,6 +52,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
 | `owner-rebranding-2026-12` | verified | owner-statement | Owner brief for the rebranding and rebranding package v1.0, 2026-12-22 | n/a | 2026-12-22 | The game formerly called Riff Racers is now Riffcharged Racing, tagline "Fueled by Music. Driven by Speed.". Same game, new name and artwork. The owner supplied the logo, key art, social card and icons for this website. The key art is promotional: its drivers and karts are not exact pictures of the models in the game. |
+| `owner-rebranding-devlog` | verified | owner-statement | Owner message with the devlog text, 2026-12-23; also in the rebranding package v1.0 | n/a | 2026-12-23 | The owner supplied the text of the post. The section "What this means for you" was added from what was checked on 2026-12-23: the old website and itch.io addresses redirect, the Alpha builds up to 0.2.0-alpha.1 carry the former name, and their update check asks itch.io for the former address, which answers "invalid game". |
 | `owner-roadmap-2026-12` | verified | owner-statement | Owner brief for the roadmap overhaul, 2026-12-06 | n/a | 2026-12-06 | The owner's roadmap of 2026-12-06: 35 sprints in five phases, a target version per sprint from Sprint 05, the milestones, the planned scope (10 worlds of 5 tracks with 4 layouts, 12 drivers, 5 DLC), itch.io as the only planned store, native Linux, Windows and macOS later. Sprint 05 is in development (owner, same day). No dates. |
 | `owner-roadmap-content-2026-12` | verified | owner-statement | Owner brief "Public Roadmap Content Enhancement", 2026-12-06 | n/a | 2026-12-06 | The owner's follow-up brief of 2026-12-06: an overview and planned highlights per sprint, the names of worlds 02 to 10, and the owner's own example highlights for Sprints 05, 06, 14, 17 and 27 to 30. Plans, not promises: no dates, prices or released features. Track names exist for Metal World only. |
 | `owner-roadmap-plan` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner listed on 2026-11-30 the planned focus areas of Beta (four) and of the final demo (six). Superseded on 2026-12-06 by the full sprint roadmap (owner-roadmap-2026-12), which also publishes the sprint numbers. |
@@ -322,6 +323,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog/riff-racers-frostfire-run` | Riff Racers – Building Frostfire Run | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-into-the-cathedral` | Riff Racers Devlog: Into the Cathedral | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-iron-chorus-reworked` | Iron Chorus: From Demo Track to Real Circuit | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
+| `devlog/riff-racers-is-becoming-riffcharged-racing` | Riff Racers is becoming Riffcharged Racing! | `owner-rebranding-devlog`, `owner-rebranding-2026-12`, `itch-page` | - |
 | `devlog/riff-racers-making-every-lap-count` | Making every lap count – refining Riff Racers after the first Alpha | `owner-sprint-5-devlog`, `itch-macos-download`, `github-0-2-0-alpha-1-release` | - |
 | `devlog/riff-racers-razorline-riot` | Razorline Riot – Faster, Tighter, Meaner | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-road-to-first-demo` | Riff Racers: The Road to the First Demo | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
@@ -333,7 +335,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `changelog/v0-1-0-alpha-1` | v0-1-0-alpha-1 | `github-alpha-release`, `owner-alpha-release`, `itch-alpha-download` | - |
 | `changelog/v0-2-0-alpha-1` | v0-2-0-alpha-1 | `github-0-2-0-alpha-1-release`, `itch-macos-download` | - |
 
-257 published entries.
+258 published entries.
 
 ## Assets that ship (115)
 

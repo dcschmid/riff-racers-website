@@ -424,13 +424,13 @@ const POSTS = PUBLIC_PAGES.filter((p) => p.routeId === 'devlog-post');
 const VIDEO_HOSTS = /youtube|ytimg|googlevideo|google\.com|doubleclick/i;
 
 test.describe('devlog list', () => {
-  test('lists the thirteen posts newest first, each with its image, a teaser and a page of its own here', async ({
+  test('lists the fourteen posts newest first, each with its image, a teaser and a page of its own here', async ({
     page,
   }) => {
     const external = watchRequests(page);
     await page.goto('/devlog/');
     const rows = page.locator('main .posts li');
-    await expect(rows).toHaveCount(13);
+    await expect(rows).toHaveCount(14);
     const dates = await rows
       .locator('time')
       .evaluateAll((els) => els.map((el) => el.getAttribute('datetime') ?? ''));
@@ -438,7 +438,7 @@ test.describe('devlog list', () => {
     const hrefs = await rows
       .locator('a.title')
       .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-    expect(new Set(hrefs).size).toBe(13);
+    expect(new Set(hrefs).size).toBe(14);
     for (const href of hrefs) expect(href).toMatch(/^\/devlog\/riff-racers-[a-z0-9-]+\/$/);
     for (const row of await rows.all()) {
       await expect(row.locator('p')).not.toBeEmpty();
@@ -458,10 +458,10 @@ test.describe('devlog list', () => {
 });
 
 test.describe('devlog posts', () => {
-  test('there is one page for each of the thirteen posts, with its own title and description', async ({
+  test('there is one page for each of the fourteen posts, with its own title and description', async ({
     page,
   }) => {
-    expect(POSTS).toHaveLength(13);
+    expect(POSTS).toHaveLength(14);
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     for (const { path } of POSTS) {

@@ -753,7 +753,7 @@ describe('the real content', () => {
       (p) => p.id === 'riff-racers-first-public-alpha',
     );
     expect(post).toBeDefined();
-    expect(publicEntries(set, 'devlog')).toHaveLength(13);
+    expect(publicEntries(set, 'devlog')).toHaveLength(14);
     expect(post?.data.sources).toEqual(['owner-alpha-release', 'itch-alpha-download']);
     expect(post?.data.body?.length ?? 0).toBeGreaterThan(1500);
     expect(post?.data.videos).toHaveLength(1);
@@ -809,6 +809,7 @@ describe('the real content', () => {
           'riff-racers-frostfire-run',
           'riff-racers-into-the-cathedral',
           'riff-racers-iron-chorus-reworked',
+          'riff-racers-is-becoming-riffcharged-racing',
           'riff-racers-making-every-lap-count',
           'riff-racers-razorline-riot',
           'riff-racers-road-to-first-demo',

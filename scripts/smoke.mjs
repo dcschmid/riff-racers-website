@@ -120,6 +120,8 @@ if (production) {
   const slugs = existsSync(dir)
     ? readdirSync(dir)
         .filter((f) => f.endsWith('.md'))
+        // Only the posts that moved here from the studio's site had an address there.
+        .filter((f) => readFileSync(join(dir, f), 'utf8').includes('owner-devlog-migration'))
         .map((f) => f.replace(/\.md$/, ''))
     : [];
   const bad = [];
