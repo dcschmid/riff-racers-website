@@ -127,6 +127,8 @@ services:
     buildCommand: mkdir -p redirect && echo "Moved to riffcharged-racing.brimframe.de" > redirect/moved.txt
     staticPublishPath: redirect
     autoDeployTrigger: commit
+    domains:
+      - riff-racers.brimframe.de
     buildFilter:
       paths:
         - render.yaml

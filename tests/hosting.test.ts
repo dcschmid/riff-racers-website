@@ -30,10 +30,7 @@ describe('render.yaml: the hosting contract', () => {
     expect(blueprint.services).toHaveLength(2);
     expect(service.type).toBe('web');
     expect(service.runtime).toBe('static');
-    // The former address stays attached until the redirect service takes it over (docs/domain-migration.md).
-    expect(service.domains).toContain(new URL(SITE.url).host);
-    for (const domain of service.domains ?? [])
-      expect(['riff-racers.brimframe.de', 'riffcharged-racing.brimframe.de']).toContain(domain);
+    expect(service.domains).toEqual([new URL(SITE.url).host]);
     expect(service.staticPublishPath).toBe('dist');
     expect(service.buildCommand).toContain('check:dist');
   });
@@ -75,7 +72,7 @@ describe('render.yaml: the hosting contract', () => {
       { type: 'redirect', source: '/', destination: `${SITE.url}/` },
       { type: 'redirect', source: '/*', destination: `${SITE.url}/*` },
     ]);
-    expect(former.domains ?? []).not.toContain(new URL(SITE.url).host); // would be a loop
+    expect(former.domains).toEqual(['riff-racers.brimframe.de']); // never the canonical host: a loop
     expect(former.previews?.generation).toBe('off');
   });
 
