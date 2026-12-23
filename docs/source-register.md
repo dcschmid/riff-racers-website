@@ -76,7 +76,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 
 | Entry | Text or name | Sources | Relies on unconfirmed |
 | --- | --- | --- | --- |
-| `copy/alpha-driver-note` | The field of twelve in the Alpha uses all twelve drivers. | `alpha-scope`, `owner-alpha-release` | - |
+| `copy/alpha-driver-note` | All twelve drivers race in the Alpha. | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/alpha-scope-note` | All of these features are in the Alpha. | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/alpha-track-note` | The World Championship in the Alpha runs across all five tracks. | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/audience` | If you like arcade racers that reward a clean line, this is for you. I | `game-coop-doc`, `itch-page` | - |
@@ -86,19 +86,19 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/circuits` | Each circuit drives differently: some tracks are wide and fast, others | `itch-page` | - |
 | `copy/devlog-intro` | How Riffcharged Racing is made, told in posts from development, newest | `owner-devlog-migration`, `project-brief`, `owner-rebranding-2026-12` | - |
 | `copy/devlog-post-note` | This post shows the game on the day it was written. Older posts call t | `owner-devlog-migration`, `project-brief`, `owner-rebranding-2026-12` | - |
-| `copy/distribution-note` | The Alpha runs on Windows, Linux and macOS and is distributed on itch. | `owner-roadmap-2026-12`, `itch-alpha-download`, `owner-sprint-6-start` | - |
+| `copy/distribution-note` | The Alpha runs on Windows, Linux and macOS. You can get it on itch.io, | `owner-roadmap-2026-12`, `itch-alpha-download`, `owner-sprint-6-start` | - |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
 | `copy/driver-status` | This driver is in the Alpha. {{release:alpha}} | `game-racers-registry`, `game-roster-doc`, `alpha-scope` | - |
 | `copy/drivers-art-note` | The driver art is still a work in progress. | `owner-roster-approval` | - |
-| `copy/drivers-intro` | The field has exactly twelve drivers. Each one comes with a music styl | `game-roster`, `owner-driver-profiles` | - |
-| `copy/features-intro` | These features are built in the game. {{release:alpha}} | `game-readme`, `game-gameplay-doc`, `game-difficulty-doc`, `game-coop-doc`, `alpha-scope` | - |
+| `copy/drivers-intro` | Twelve drivers, each with their own music style. | `game-roster`, `owner-driver-profiles` | - |
+| `copy/features-intro` | Here is what the game can do so far. {{release:alpha}} | `game-readme`, `game-gameplay-doc`, `game-difficulty-doc`, `game-coop-doc`, `alpha-scope` | - |
 | `copy/footer-note` | A solo project under BrimFrame. | `itch-page` | - |
 | `copy/goal` | The aim is races that are easy to understand, hard to master and good  | `itch-page` | - |
 | `copy/hero-lead` | Races that are easy to understand and hard to master, on tracks that e | `itch-page` | - |
 | `copy/in-development` | Currently in development. | `itch-page`, `game-version-file` | - |
-| `copy/itch-first` | itch.io is the first distribution target. | `project-brief`, `game-distribution-doc` | - |
+| `copy/itch-first` | The only place to get the game for now. | `owner-roadmap-2026-12`, `project-brief`, `game-distribution-doc` | - |
 | `copy/kart-handling` | In the current development build every kart handles the same. The kart | `game-roster-doc` | - |
-| `copy/kart-image-note` | No approved image of this kart exists yet. | `owner-a07-decisions` | - |
+| `copy/kart-image-note` | There is no picture of this kart yet. | `owner-a07-decisions` | - |
 | `copy/kart-pairing` | Each driver has one fixed kart. Nobody can drive another driver's kart | `game-roster-doc`, `game-racers-registry` | - |
 | `copy/lead` | Riffcharged Racing is a fast arcade racing game built around speed and | `itch-page` | - |
 | `copy/limit-change` | Anything described here can still change before a release. | `project-brief`, `itch-page` | - |
@@ -119,7 +119,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/updates-devlog` | The devlog tells how the game is made, one post at a time. | `owner-devlog-migration` | - |
 | `copy/updates-roadmap` | The roadmap shows what is planned. Milestones are targets, not promise | `project-brief` | - |
 | `copy/worlds-intro` | Riffcharged Racing is built around music worlds. Each world has its ow | `project-brief`, `game-art-style` | - |
-| `copy/worlds-more` | Other genres are possible. No other world is confirmed yet. | `game-art-style` | - |
+| `copy/worlds-more` | More music worlds are planned. They are early ideas, so themes and ord | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
 | `worlds/metal-world` | Metal World | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs` | - |
 | `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
 | `tracks/razorline-riot` | Razorline Riot | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |

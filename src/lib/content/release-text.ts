@@ -50,7 +50,7 @@ export function describeRelease(release: Release): string | undefined {
             .map((p) => DISTRIBUTION_NAME[p.distribution]),
         ),
       ];
-      return `The ${release.title} is available${where.length ? ` on ${where.join(' and ')}` : ''}.`;
+      return `The ${release.free ? 'free ' : ''}${release.title} is available${where.length ? ` on ${where.join(' and ')}` : ''}.`;
     }
     case 'archived':
       return `The ${release.title} is archived and no longer the current build.`;

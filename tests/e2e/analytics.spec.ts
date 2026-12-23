@@ -88,6 +88,22 @@ test.describe('first visit', () => {
   }
 });
 
+for (const [name, viewport] of [
+  ['phone', { width: 390, height: 844 }],
+  ['laptop', { width: 1440, height: 900 }],
+] as const) {
+  test(`on a first visit the main action is on the first screen (${name})`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport });
+    await stubFathom(ctx);
+    const page = await ctx.newPage();
+    await page.goto('/');
+    await expect(banner(page)).toBeVisible();
+    const action = await page.locator('[data-cta="primary"]').boundingBox();
+    expect(action!.y + action!.height).toBeLessThanOrEqual(viewport.height);
+    await ctx.close();
+  });
+}
+
 test('accepting loads Fathom once, with auto tracking off, and is remembered', async ({
   context,
   page,

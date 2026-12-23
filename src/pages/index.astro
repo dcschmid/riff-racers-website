@@ -63,6 +63,12 @@ const [tracks, releaseSentence, alphaAvailable] = await Promise.all([
 const portraits = await Promise.all(
   drivers.map((d) => (d.data.media ? getMedia(d.data.media) : undefined)),
 );
+// The capture under the track list carries the credit for both; a second line appears only for somebody else's work.
+const trackCredit = [
+  ...new Set(tracks.flatMap(({ media }) => (media ? [media.entry.data.credit] : []))),
+]
+  .filter((credit) => credit !== capture.entry.data.credit)
+  .join(', ');
 const heroFiles = [heroSmall, heroMedium, heroWide];
 const primary = getPrimaryAction(alphaAvailable);
 const worldPath = contentPath(getRoute('world'), world.id);
@@ -104,13 +110,9 @@ import { websiteLd } from '../lib/structured-data';
 
   <section class="hero pad" aria-labelledby="hero-title">
     <Heading level={1} size="display" id="hero-title">
-      {route.title}
+      A fast arcade kart racer
     </Heading>
     <p class="lead">{heroLead}</p>
-    <p class="status">
-      <StatusLabel status="planned">In development</StatusLabel>
-      <span>{releaseSentence}</span>
-    </p>
     <ul class="actions">
       <li>
         <Button href={primary.href} data-cta="primary" data-cta-state={primary.state}>
@@ -123,7 +125,11 @@ import { websiteLd } from '../lib/structured-data';
         </Button>
       </li>
     </ul>
-    <p class="label">{tagline}</p>
+    <p class="status">{releaseSentence}</p>
+    <p class="stage">
+      <StatusLabel status="planned">In development</StatusLabel>
+      <span class="label">{tagline}</span>
+    </p>
     <WaveRule animated />
   </section>
 
@@ -133,7 +139,7 @@ import { websiteLd } from '../lib/structured-data';
       <p>{circuits}</p>
     </FeatureBlock>
 
-    <FeatureBlock label="In the build" heading="What the game does">
+    <FeatureBlock label="In the game" heading="What the game does">
       <ul class="features">
         {features.map((feature) => (
           <li>
@@ -158,9 +164,7 @@ import { websiteLd } from '../lib/structured-data';
           image: media?.image,
           alt: media?.entry.data.alt,
         }))}
-        credit={[
-          ...new Set(tracks.flatMap(({ media }) => (media ? [media.entry.data.credit] : []))),
-        ].join(', ')}
+        credit={trackCredit}
       />
       <MediaFrame caption={capture.entry.data.caption} credit={capture.entry.data.credit}>
         <Photo
@@ -211,7 +215,7 @@ import { websiteLd } from '../lib/structured-data';
           <a href={getRoute('roadmap').path}>Roadmap</a>: what is planned, sprint by sprint
         </li>
         <li>
-          <a href={getRoute('download').path}>Download</a>: the current release status
+          <a href={getRoute('download').path}>Download</a>: how to get the game
         </li>
         <li>
           <a href={getRoute('faq').path}>Questions</a>: short answers
@@ -253,7 +257,10 @@ import { websiteLd } from '../lib/structured-data';
   }
   .hero {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
+    /* The key art fades out at the bottom; the headline moves up into that empty part. */
+    position: relative;
+    margin-top: calc(-1 * var(--space-4));
     padding-block: var(--space-5) var(--space-6);
     max-width: var(--layout-max);
   }
@@ -265,6 +272,9 @@ import { websiteLd } from '../lib/structured-data';
     line-height: var(--leading-snug);
   }
   .status {
+    margin: 0;
+  }
+  .stage {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

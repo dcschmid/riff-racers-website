@@ -2064,6 +2064,9 @@ describe('rich text and release sentences', () => {
       'The Alpha is not available yet. It is planned for 1 December 2026.',
     );
     expect(describeRelease(data(AVAILABLE))).toBe('The Alpha is available on itch.io.');
+    expect(describeRelease(data({ ...AVAILABLE, free: true }))).toBe(
+      'The free Alpha is available on itch.io.',
+    );
     expect(describeRelease(data({ ...AVAILABLE, state: 'archived' }))).toBe(
       'The Alpha is archived and no longer the current build.',
     );

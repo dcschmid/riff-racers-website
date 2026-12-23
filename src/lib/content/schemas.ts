@@ -221,6 +221,8 @@ export const releaseSchema = z.strictObject({
   /** Build version, as in game/core/version.lua. Required when available or archived. */
   version: version.nullable().default(null),
   buildId: text(80).nullable().default(null),
+  /** The build costs nothing: the sentence about an available release then says "The free Alpha". */
+  free: z.boolean().optional(),
   releaseDate: isoDate.nullable().default(null),
   /** Source that confirms the date. Required whenever a date is set. */
   dateSource: idSchema.optional(),

@@ -335,7 +335,7 @@ test.describe('structure', () => {
     await page.goto('/download/');
     await expect(page.getByText('Alpha: available')).toBeVisible();
     // The sentence is generated from the Alpha release record, not written by hand.
-    await expect(page.getByText('The Alpha is available on itch.io.')).toBeVisible();
+    await expect(page.getByText('The free Alpha is available on itch.io.')).toBeVisible();
     await expect(
       page.locator('main').getByRole('link', { name: 'Get it on itch.io' }),
     ).toHaveAttribute('href', 'https://brimframe.itch.io/riffcharged-racing');

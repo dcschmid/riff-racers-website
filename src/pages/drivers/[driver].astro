@@ -95,12 +95,7 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
             />
           </MediaFrame>
         ) : (
-          <>
-            <p>
-              <StatusLabel status="blocked">Kart image not available</StatusLabel>
-            </p>
-            <p>{imageNote}</p>
-          </>
+          <p>{imageNote}</p>
         )}
       </FeatureBlock>
     )}
@@ -128,7 +123,7 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
           <a href={getRoute('roadmap').path}>Roadmap</a>: what is planned, sprint by sprint
         </li>
         <li>
-          <a href={getRoute('download').path}>Download</a>: the current release status
+          <a href={getRoute('download').path}>Download</a>: how to get the game
         </li>
       </ul>
     </FeatureBlock>

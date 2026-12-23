@@ -4,16 +4,19 @@ import FeatureBlock from '../../components/ui/FeatureBlock.astro';
 import Heading from '../../components/ui/Heading.astro';
 import StatusLabel from '../../components/ui/StatusLabel.astro';
 import { contentPath, getRoute } from '../../config/routes';
-import { getCopy, getTracks, getWorlds } from '../../lib/content';
+import { getCopy, getRoadmapView, getTracks, getWorlds } from '../../lib/content';
 
 const route = getRoute('worlds');
 const worldRoute = getRoute('world');
 const trackRoute = getRoute('track');
-const [intro, more, worlds] = await Promise.all([
+const [intro, more, worlds, roadmap] = await Promise.all([
   getCopy('worlds-intro'),
   getCopy('worlds-more'),
   getWorlds(),
+  getRoadmapView(),
 ]);
+// The number comes from the roadmap, so this page cannot disagree with it.
+const planned = (roadmap.scope?.worlds.total ?? worlds.length) - worlds.length;
 const trackLists = await Promise.all(worlds.map((world) => getTracks(world.id)));
 ---
 
@@ -40,12 +43,17 @@ const trackLists = await Promise.all(worlds.map((world) => getTracks(world.id)))
         </ol>
       </FeatureBlock>
     ))}
-    <FeatureBlock label="More" heading="Other worlds">
-      <p>{more}</p>
-      <p>
-        <StatusLabel status="blocked">No other world confirmed</StatusLabel>
-      </p>
-    </FeatureBlock>
+    {planned > 0 && (
+      <FeatureBlock label="More" heading="Worlds to come">
+        <p>{more}</p>
+        <p>
+          <StatusLabel status="planned">{planned} more worlds planned</StatusLabel>
+        </p>
+        <p>
+          <a href={getRoute('roadmap').path}>See them on the roadmap</a>
+        </p>
+      </FeatureBlock>
+    )}
   </div>
 </Base>
 

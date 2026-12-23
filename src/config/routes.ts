@@ -41,9 +41,9 @@ export const ROUTES: readonly SiteRoute[] = [
     id: 'home',
     path: '/',
     label: 'Home',
-    title: 'A fast arcade racing game',
+    title: 'Riffcharged Racing | Free Arcade Kart Racer',
     description:
-      'Riffcharged Racing is a fast arcade racing game built around speed, heavy music and tracks with their own personality. Currently in development.',
+      'A fast arcade kart racer built around heavy music and tracks with their own personality. Play the free Alpha on Windows, Linux and macOS.',
     status: 'ready',
     nav: null,
   },

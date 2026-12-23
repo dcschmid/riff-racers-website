@@ -12,6 +12,8 @@ summary: '<one sentence>'
 # Required when available or archived. As in game/core/version.lua.
 version: '<0.1.0>'
 buildId: "<build id from the game's build info>"
+# Optional: the build costs nothing. The generated sentence then says "The free Alpha is available on itch.io."
+free: true
 # Required when available or archived. Any date needs a dateSource.
 releaseDate: '<YYYY-MM-DD>'
 dateSource: '<source-id confirming the date>'

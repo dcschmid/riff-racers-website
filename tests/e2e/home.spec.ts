@@ -11,7 +11,7 @@ const SCREENS = [
   { name: 'desktop 1440x900', width: 1440, height: 900 },
 ] as const;
 
-const STATUS = 'The Alpha is available on itch.io.';
+const STATUS = 'The free Alpha is available on itch.io.';
 
 /** The element is inside the first screen: it starts and ends above the fold. */
 async function expectInFirstScreen(page: Page, selector: string, height: number) {
@@ -28,7 +28,7 @@ test.describe('start page, first screen', () => {
       const page = await context.newPage();
       await page.goto('/');
       await expect(page.getByRole('heading', { level: 1 })).toContainText(
-        'A fast arcade racing game',
+        'A fast arcade kart racer',
       );
       await expect(page.getByText(STATUS).first()).toBeVisible();
       await expectInFirstScreen(page, 'h1', height);
@@ -208,7 +208,13 @@ test.describe('track captures', () => {
       els.map((el) => el.getAttribute('loading')),
     ))
       expect(loading).toBe('lazy');
-    await expect(page.locator('main .tracks--compact + .credit')).toHaveText('Credit: BrimFrame');
+    // The capture under the list carries the credit for both, so the line appears once in the section.
+    await expect(page.locator('main .tracks--compact + .credit')).toHaveCount(0);
+    await expect(
+      page
+        .locator('main section', { has: page.locator('.tracks--compact') })
+        .getByText('Credit: BrimFrame'),
+    ).toHaveCount(1);
   });
 
   test('the world page shows a described capture for every track and the credit', async ({
@@ -279,7 +285,7 @@ test.describe('game overview', () => {
     await expect(main.getByRole('heading', { name: 'Limits of the Alpha' })).toBeVisible();
     await expect(main.getByText(STATUS).first()).toBeVisible();
     // Gamepad support is confirmed (owner, 2026-11-30): it is a feature, not a limit.
-    await expect(main.getByText('has been confirmed to work')).toBeVisible();
+    await expect(main.getByText('Race with the keyboard or a gamepad.')).toBeVisible();
     await expect(main.getByText('not been tested on real controllers')).toHaveCount(0);
     await expect(main.getByText('All of these features are in the Alpha.')).toBeVisible();
     for (const href of ['/faq/', '/download/', '/roadmap/']) {
@@ -316,7 +322,12 @@ test.describe('music worlds and track pages', () => {
         page.locator(`main a[href="/worlds/metal-world/tracks/${id}/"]`),
         name,
       ).toHaveText(name);
-    await expect(page.getByText('No other world is confirmed yet.')).toBeVisible();
+    // The number of planned worlds is the roadmap's: ten worlds in all, one of them is here.
+    await expect(page.getByText('9 more worlds planned')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'See them on the roadmap' })).toHaveAttribute(
+      'href',
+      '/roadmap/',
+    );
   });
 
   test('the world page links every track and states the visual direction', async ({ page }) => {
@@ -344,7 +355,7 @@ test.describe('music worlds and track pages', () => {
       await expect(page.getByText(track.group, { exact: true }).first()).toBeVisible();
       // The status is honest: the track is in the Alpha, which is available on itch.io.
       await expect(page.getByText('This track is in the Alpha.')).toBeVisible();
-      await expect(page.getByText('The Alpha is available on itch.io.')).toBeVisible();
+      await expect(page.getByText('The free Alpha is available on itch.io.')).toBeVisible();
       await expect(
         page.getByText('The World Championship in the Alpha runs across all five tracks.'),
       ).toBeVisible();
@@ -469,14 +480,12 @@ test.describe('driver directory and driver pages', () => {
       expect(await portrait.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
       await expect(page.getByRole('heading', { level: 2, name: kart })).toBeVisible();
       // No kart image exists yet, and the page says so instead of showing a stand-in.
-      await expect(page.getByText('Kart image not available')).toBeVisible();
+      await expect(page.getByText('There is no picture of this kart yet.')).toBeVisible();
       await expect(page.locator('main img')).toHaveCount(1);
       // Status: the driver is in the Alpha, which is available on itch.io.
       await expect(page.getByText('This driver is in the Alpha.')).toBeVisible();
-      await expect(page.getByText('The Alpha is available on itch.io.')).toBeVisible();
-      await expect(
-        page.getByText('The field of twelve in the Alpha uses all twelve drivers.'),
-      ).toBeVisible();
+      await expect(page.getByText('The free Alpha is available on itch.io.')).toBeVisible();
+      await expect(page.getByText('All twelve drivers race in the Alpha.')).toBeVisible();
       await expect(page.getByText('The driver art is still a work in progress.')).toBeVisible();
     });
   }

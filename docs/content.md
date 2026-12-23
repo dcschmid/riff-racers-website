@@ -156,13 +156,13 @@ a platform becomes "available" only on a release record with a verified link.
 Facts come from content. A few short **interface labels** are written in the page code, and each is derived from data or tied to
 a copy entry; none states a date, a platform or an availability by itself.
 
-| Label                                                                                   | Where               | Derived from                                                  |
-| --------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------- |
-| "Next release date: not announced", "Release date: Not announced"                       | home, roadmap       | shown only while the current sprint has no confirmed date     |
-| Status labels ("Planned", "In Development", ...), "Current focus", "Milestone", "DLC I" | home, roadmap       | the sprint's `status`, `milestone`, `dlc` (`STATUS_META`)     |
-| "Alpha status" / "Play Alpha"; "Alpha: not available yet" / "Alpha: available"          | header, download    | the Alpha release `state`                                     |
-| Platform rows "Available in the Alpha", "Planned for future releases"                   | download            | the Alpha release record and `scope/planned.yaml`             |
-| "In development", "Work in progress", "No other world confirmed"                        | game, world, worlds | the copy entries `in-development` and `worlds-more` (sourced) |
+| Label                                                                                   | Where               | Derived from                                                                                               |
+| --------------------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------- |
+| "Next release date: not announced", "Release date: Not announced"                       | home, roadmap       | shown only while the current sprint has no confirmed date                                                  |
+| Status labels ("Planned", "In Development", ...), "Current focus", "Milestone", "DLC I" | home, roadmap       | the sprint's `status`, `milestone`, `dlc` (`STATUS_META`)                                                  |
+| "Alpha status" / "Play Alpha"; "Alpha: not available yet" / "Alpha: available"          | header, download    | the Alpha release `state`                                                                                  |
+| Platform rows "Available in the Alpha", "Planned for future releases"                   | download            | the Alpha release record and `scope/planned.yaml`                                                          |
+| "In development", "Work in progress", "9 more worlds planned"                           | game, world, worlds | the copy entries `in-development` and `worlds-more` (sourced); the number of worlds comes from the roadmap |
 
 ## Editorial guide
 

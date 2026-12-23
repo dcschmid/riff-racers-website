@@ -1,9 +1,7 @@
 publish: published
 order: 7
 title: Keyboard and gamepad
-summary:
-  The game is driven from the keyboard or a gamepad. Gamepad support uses the engine's own controller mapping and
-  has been confirmed to work.
+summary: Race with the keyboard or a gamepad.
 stage: built
 availability: in-public-build
 release: alpha
