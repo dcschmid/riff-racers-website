@@ -2,8 +2,8 @@
 
 The game was renamed from Riff Racers to **Riffcharged Racing** on 2026-12-22. This is the order for moving the website
 to its new address without broken links. Steps 1, 2, 3 and 5 were done on
-2026-12-23. **Open: Fathom's allowed domains (step 3, first point), the redirect of the old address (step 4), the privacy
-policy (step 5) and step 6.** They need the owner.
+2026-12-23, and so was the redirect service of step 4. **Open, for the owner: move the former domain to it in the Render
+Dashboard (step 4), Fathom's allowed domains (step 3, first point) and step 6.**
 
 ## What was measured (2026-12-22, read only)
 
@@ -49,35 +49,23 @@ pnpm run smoke https://riffcharged-racing.brimframe.de
 
 ## 4. Redirect the old address
 
-Create a second static site in Render. It contains no page, so every path falls through to the redirect rules.
+`render.yaml` defines a second static site, `riff-racers-redirect`. It has no page, so every path falls through to its two
+redirect rules. The push of 2026-12-23 created it. Tested on `https://riff-racers-redirect.onrender.com`: all 42 pages of
+the sitemap and ten other addresses answer 301 with the same path and query, and end at 200.
 
-| Field             | Value                                                                                       |
-| ----------------- | ------------------------------------------------------------------------------------------- |
-| Name              | `riff-racers-redirect`                                                                      |
-| Repository        | this one, branch `main`, auto-deploy off                                                    |
-| Build command     | `mkdir -p redirect && echo "Moved to riffcharged-racing.brimframe.de" > redirect/moved.txt` |
-| Publish directory | `redirect`                                                                                  |
-| Rule 1 (Redirect) | `/` to `https://riffcharged-racing.brimframe.de/`                                           |
-| Rule 2 (Redirect) | `/*` to `https://riffcharged-racing.brimframe.de/*`                                         |
+**Moving the domain takes the Dashboard.** `render.yaml` already lists `riff-racers.brimframe.de` at the new service only,
+but Render does not detach a domain that disappears from the file (measured 2026-12-23): it still belongs to `riff-racers`.
 
-Test it on its own `onrender.com` address **before** the domain moves. Render's docs allow both rules, but `/` on a site
-without an `index.html` is not described there, so look at the first line in particular:
+1. Service `riff-racers`, Settings, Custom Domains: delete `riff-racers.brimframe.de`. Leave
+   `riffcharged-racing.brimframe.de` alone.
+2. Service `riff-racers-redirect`, Settings, Custom Domains: **Add Custom Domain**, `riff-racers.brimframe.de`, **Verify**.
+   Until the new certificate is there, the old address does not answer. DNS stays as it is.
+
+Then check. Render's edge cache shows old pages for up to five minutes, so use an address nobody has opened:
 
 ```bash
-OLD=https://riff-racers-redirect.onrender.com   # afterwards: https://riff-racers.brimframe.de
-for p in / /game/ /worlds/metal-world/tracks/iron-chorus/ '/faq/?a=1&b=2' /roadmap/ /drivers/mika-blaze/ \
-  /devlog/riff-racers-thunderforge/ /press-kit/files/riff-racers-logo.png /worlds/metal-world-1 /sitemap.xml; do
-  curl -s -o /dev/null -w "%{http_code} $p -> %{redirect_url}\n" "$OLD$p"
-  curl -sL -o /dev/null -w "    ends at %{http_code} %{url_effective} after %{num_redirects} redirect(s)\n" "$OLD$p"
-done
+curl -sI "https://riff-racers.brimframe.de/check-$RANDOM/" | grep -iE "^(HTTP|location)"   # 301, new host, same path
 ```
-
-Every line must say 301 with the same path and query, and end at 200. Then, at a quiet time (the old address has no
-service for the moment between the two steps):
-
-1. Take `riff-racers.brimframe.de` out of `render.yaml`, push, and check in the `riff-racers` service that it is gone from
-   Custom Domains (remove it there if not).
-2. Add `riff-racers.brimframe.de` to `riff-racers-redirect` and verify it. Run the loop above against the old address.
 
 Keep this service, the DNS wildcard and the old domain for good: old devlog links, YouTube descriptions, GitHub releases
 and search results point there.
@@ -93,9 +81,8 @@ sed -i 's/riff-racers\.brimframe\.de/riffcharged-racing.brimframe.de/g' render.y
 ```
 
 That covers the links and the 22 devlog redirects, which then need one hop instead of two. The privacy policy
-(`datenschutz.astro`) is left out on purpose: it names "the Riff Racers website at riff-racers.brimframe.de" and the owner
-decides on legal text. Suggested: "the Riffcharged Racing website (formerly Riff Racers) at
-riffcharged-racing.brimframe.de", and "the Riffcharged Racing website" in the five later places, with a new revision date.
+(`datenschutz.astro`) was changed separately, with the owner's go: the new name, the new address and a new revision date
+(2026-12-23).
 
 ## 6. Afterwards
 
