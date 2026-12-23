@@ -2,7 +2,8 @@
 
 The move to the new address `riffcharged-racing.brimframe.de` has its own runbook: [domain-migration.md](domain-migration.md).
 
-For `https://riff-racers.brimframe.de/`. State on 2026-11-29: **live in the approved pre-launch state** (open to search
+For `https://riffcharged-racing.brimframe.de/` (until 2026-12-23 `https://riff-racers.brimframe.de/`, which the measurements
+below name). State on 2026-11-29: **live in the approved pre-launch state** (open to search
 engines, no download offered, the Alpha is in progress). The Alpha release itself is a different public state with
 its own gate (below).
 
@@ -38,7 +39,7 @@ available to the agent, so settings that are not visible from outside are marked
    (this happened on 2026-11-29 and 2026-11-30 and the live site was untouched). The second failure was a stale content
    cache: Render keeps `node_modules`, and with it Astro's content store, so a new schema field was missing on unchanged
    entries. `pnpm run build` now deletes the store first (`scripts/clear-content-store.mjs`).
-5. **Verify the live site.** `pnpm run smoke https://riff-racers.brimframe.de --production` (see below). A deploy
+5. **Verify the live site.** `pnpm run smoke https://riffcharged-racing.brimframe.de --production` (see below). A deploy
    is finished when it prints `0 problem(s)`; the edge cache can show the old HTML for up to five minutes, so
    repeat after a few minutes rather than trusting one run.
 6. **Check by hand what a script must not do:** open a page, accept analytics once and read the browser console (no

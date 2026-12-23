@@ -39,7 +39,7 @@ HTML needs both `/*.html` and `/**/*.html`.
 
 Creating the Blueprint in Render, attaching the domain and changing DNS remain owner actions (open decision 27).
 
-The move to `riffcharged-racing.brimframe.de` (rebranding, 2026-12-22): [domain-migration.md](domain-migration.md).
+The move to `riffcharged-racing.brimframe.de` (rebranding, 2026-12-22; canonical since 2026-12-23): [domain-migration.md](domain-migration.md).
 
 ## Analytics: Fathom with opt-in consent
 
@@ -79,7 +79,7 @@ banner and no analytics**.
 
 ### Before going live (owner)
 
-1. In Fathom, restrict **Allowed domains** for site `IAROVUNW` to `riff-racers.brimframe.de`, so previews and local
+1. In Fathom, restrict **Allowed domains** for site `IAROVUNW` to `riffcharged-racing.brimframe.de` and, until it redirects, `riff-racers.brimframe.de`, so previews and local
    runs stay out of the statistics (BrimFrame does the same for its site).
 2. Create the Render Blueprint and attach the domain; change DNS.
 3. After the first deployment, open a page, accept analytics and read the browser console: there must be no

@@ -1,7 +1,8 @@
 # Rebranding: Riff Racers becomes Riffcharged Racing
 
 - Date: 2026-12-22
-- Status: **DONE**, pushed on 2026-12-23 with the owner's go. The move to the new address is prepared, not started.
+- Status: **DONE**, pushed on 2026-12-23 with the owner's go. The new address is canonical since the same day; the
+  redirect of the old one is open.
 - Input: the owner's brief and the rebranding package v1.0.
 
 ## What changed
@@ -22,7 +23,7 @@
 | 13 devlog posts: text, titles, addresses, image names, itch links                       | Historical originals. The itch.io address in them redirects (`formerUrl` in `site.ts`)     |
 | Devlog intro, post note, FAQ, press kit                                                 | Say on purpose that the game was formerly called Riff Racers                               |
 | Iron Chorus image texts, Razorline Riot description                                     | Describe a RIFF RACERS sign that is really in the picture and in the current build         |
-| `riff-racers.brimframe.de`                                                              | Canonical until the new address has a certificate                                          |
+| `riff-racers.brimframe.de`                                                              | In use until the redirect service takes it over; only in the hosting files and docs        |
 | Repository and package name, Render service, source register, the consent opt-out value | Technical or a record of what was checked. Changing the opt-out value would forget choices |
 
 ## Checks

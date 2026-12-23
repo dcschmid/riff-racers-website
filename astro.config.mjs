@@ -15,7 +15,7 @@ const withFathom = (directive) => (analytics ? `${directive} ${FATHOM}` : direct
 // `site` must match SITE.url in src/config/site.ts (guarded by tests/site-config.test.ts).
 // ASTRO_OUT_DIR lets the browser tests build a style-guide variant without touching dist/.
 export default defineConfig({
-  site: 'https://riff-racers.brimframe.de',
+  site: 'https://riffcharged-racing.brimframe.de',
   output: 'static',
   trailingSlash: 'always',
   outDir: process.env.ASTRO_OUT_DIR ?? './dist',

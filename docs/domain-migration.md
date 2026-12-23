@@ -1,15 +1,16 @@
 # Moving the site to riffcharged-racing.brimframe.de
 
 The game was renamed from Riff Racers to **Riffcharged Racing** on 2026-12-22. This is the order for moving the website
-to its new address without broken links. Step 1 was pushed on 2026-12-23. **The other steps are open**: each is
-the owner's, or needs the owner's go.
+to its new address without broken links. Steps 1, 2, 3 and 5 were done on
+2026-12-23. **Open: Fathom's allowed domains (step 3, first point), the redirect of the old address (step 4), the privacy
+policy (step 5) and step 6.** They need the owner.
 
 ## What was measured (2026-12-22, read only)
 
 | Topic                    | Finding                                                                                                                                                                                  |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | DNS                      | netcup zone with a wildcard: `*.brimframe.de A 216.24.57.1` (Render). `riffcharged-racing.brimframe.de` already resolves, no `AAAA`, no `CAA`. **No DNS change is needed.**              |
-| HTTPS on the new address | TLS handshake fails: Render does not know the domain yet, so there is no certificate.                                                                                                    |
+| HTTPS on the new address | Failed before step 1. Since the push of 2026-12-23 Render has the domain, with a certificate valid to 2027-02-20.                                                                        |
 | Redirects on Render      | HTTP 301. The query string is kept; its parameters come out in alphabetical order (measured on the live `/worlds/metal-world-1` rule).                                                   |
 | Redirect rules and hosts | Rules match paths, not hosts, and a rule is skipped where a file exists. The service that serves the site can therefore not redirect one of its two domains: that takes a second one.    |
 | Custom domains on Render | The Hobby plan includes two; each further one costs $0.25 a month (Render's docs). `brimframe.de` and `riff-racers.brimframe.de` are already two, so expect a small charge on that plan. |

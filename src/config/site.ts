@@ -30,7 +30,7 @@ export interface ExternalLink {
 export const SITE = {
   name: 'Riffcharged Racing',
   /** Production origin. Must equal `site` in astro.config.mjs. */
-  url: 'https://riff-racers.brimframe.de',
+  url: 'https://riffcharged-racing.brimframe.de',
   /** Document language. English only; no locale routes or switcher. */
   lang: 'en',
   /** Whether search engines may index the pages. Pre-release it is false; it was opened at the public release (2026-11-29). */
