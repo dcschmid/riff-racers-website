@@ -2,7 +2,7 @@
 
 The game was renamed from Riff Racers to **Riffcharged Racing** on 2026-12-22. This is the order for moving the website
 to its new address without broken links. Steps 1 to 5 were done on
-2026-12-23. **Open, for the owner: Fathom's allowed domains (step 3, first point, not confirmed) and step 6.**
+2026-12-23, Fathom's allowed domains included (owner). **Open, for the owner: Search Console (step 6).**
 
 ## What was measured (2026-12-22, read only)
 
