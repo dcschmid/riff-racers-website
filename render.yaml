@@ -15,10 +15,9 @@ services:
     staticPublishPath: dist
     # There is no CI on GitHub, so `checksPass` would never deploy (Render deploys nothing when a commit has zero checks).
     autoDeployTrigger: commit
-    # Rebranding (2026-12-22): the new address is the canonical one (SITE.url) since 2026-12-23. The old one serves the
-    # same site until the redirect service takes it over: docs/domain-migration.md, step 4.
+    # Rebranding (2026-12-22): this is the only address of the site since 2026-12-23. The former one
+    # belongs to the redirect service at the end of this file: docs/domain-migration.md, step 4.
     domains:
-      - riff-racers.brimframe.de
       - riffcharged-racing.brimframe.de
     renderSubdomainPolicy: enabled
     # Only changes that can alter the built site trigger a deploy.
@@ -140,7 +139,3 @@ services:
       - type: redirect
         source: /*
         destination: https://riffcharged-racing.brimframe.de/*
-    headers:
-      - path: /*
-        name: Strict-Transport-Security
-        value: max-age=31536000
