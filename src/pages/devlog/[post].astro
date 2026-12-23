@@ -30,6 +30,7 @@ const leadImage = await getImage({ src: hero.image, width: 1200, format: 'webp' 
   title={data.seoTitle ?? data.title}
   description={data.description}
   crumbLabel={data.title}
+  preview={hero.entry.data.category === 'key-art' ? undefined : hero}
   jsonLd={[
     blogPostingLd({
       headline: data.title,

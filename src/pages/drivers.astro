@@ -22,7 +22,11 @@ const portraits = await Promise.all(
 );
 ---
 
-<Base title={route.title ?? route.label} description={route.description ?? intro}>
+<Base
+  title={route.title ?? route.label}
+  description={route.description ?? intro}
+  preview={await getMedia('preview-drivers')}
+>
   <div class="content">
     <Heading level={1} size="display">
       Drivers

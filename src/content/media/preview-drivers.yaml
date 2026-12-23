@@ -1,0 +1,13 @@
+publish: published
+order: 128
+kind: image
+category: social-card
+file: media/previews/drivers.jpg
+alt: 'All twelve low-poly drivers in two rows under the Riffcharged Racing logo.'
+credit: BrimFrame
+provenance: >-
+  Link-preview card (1200 x 630), drawn by scripts/driver-cards.mjs from the twelve approved driver portraits and the
+  logo.
+license: owner-supplied
+approval: { by: owner, on: 2026-12-23, scope: website }
+sources: [game-driver-portraits, owner-portrait-approval, owner-rebranding-2026-12]

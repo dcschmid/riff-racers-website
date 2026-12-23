@@ -1,0 +1,15 @@
+publish: published
+order: 116
+kind: image
+category: social-card
+file: media/previews/driver-mika-blaze.jpg
+alt: 'Mika Blaze, The Headliner: a low-poly portrait beside the Riffcharged Racing logo.'
+credit: BrimFrame
+provenance: >-
+  Link-preview card (1200 x 630), drawn by scripts/driver-cards.mjs from the approved driver portrait, the logo and the
+  driver's name and epithet.
+derivedFrom: driver-mika-blaze
+license: owner-supplied
+shows: { driver: mika-blaze }
+approval: { by: owner, on: 2026-12-23, scope: website }
+sources: [game-driver-portraits, owner-portrait-approval, owner-rebranding-2026-12]

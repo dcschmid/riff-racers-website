@@ -244,6 +244,14 @@ export async function getMedia(
   return { entry, image };
 }
 
+/** The link-preview card that shows a driver (drawn by scripts/driver-cards.mjs). */
+export async function getDriverCard(driverId: string) {
+  const card = (await getMediaByCategory('social-card')).find(
+    (m) => m.data.shows?.driver === driverId,
+  );
+  return card && getMedia(card.id);
+}
+
 /** True only when a real Alpha build is available: the single input to "Play Alpha". */
 export async function isAlphaAvailable(): Promise<boolean> {
   return isPhaseAvailable(await loadContent(), 'alpha');

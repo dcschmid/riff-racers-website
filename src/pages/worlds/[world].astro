@@ -1,10 +1,9 @@
 ---
 /** One page per published world. Tracks and media come from content; see docs/content.md. */
-import Photo from '../../components/ui/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import FeatureBlock from '../../components/ui/FeatureBlock.astro';
 import Heading from '../../components/ui/Heading.astro';
-import MediaFrame from '../../components/ui/MediaFrame.astro';
+import LeadCapture from '../../components/ui/LeadCapture.astro';
 import StatusLabel from '../../components/ui/StatusLabel.astro';
 import TrackList from '../../components/ui/TrackList.astro';
 import { contentPath, getRoute } from '../../config/routes';
@@ -37,7 +36,12 @@ const [tracks, media, capturesNote] = await Promise.all([
 ]);
 ---
 
-<Base title={world.data.name} description={world.data.description} crumbLabel={world.data.name}>
+<Base
+  title={world.data.name}
+  description={world.data.description}
+  crumbLabel={world.data.name}
+  preview={media[0]}
+>
   <div class="content">
     <Heading level={1} size="display">
       {world.data.name}
@@ -47,20 +51,9 @@ const [tracks, media, capturesNote] = await Promise.all([
       <StatusLabel status="planned">Work in progress</StatusLabel>
     </p>
   </div>
-  <div class="pad hero">
-    {media.map(({ entry, image }) => (
-      <MediaFrame caption={entry.data.caption} credit={entry.data.credit}>
-        <Photo
-          src={image}
-          widths={[640, 1080, 1600]}
-          sizes="(min-width: 64rem) 64rem, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          alt={entry.data.alt}
-        />
-      </MediaFrame>
-    ))}
-  </div>
+  {media.map((capture) => (
+    <LeadCapture media={capture} />
+  ))}
   <div class="pad">
     {world.data.visualDirection && (
       <FeatureBlock label="Look" heading="Visual direction" world={world.data.accent}>
@@ -90,9 +83,3 @@ const [tracks, media, capturesNote] = await Promise.all([
     </FeatureBlock>
   </div>
 </Base>
-
-<style>
-  .hero {
-    padding-block: var(--space-5) var(--space-6);
-  }
-</style>

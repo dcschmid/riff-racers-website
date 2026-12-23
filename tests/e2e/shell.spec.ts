@@ -286,6 +286,41 @@ test.describe('structure', () => {
     });
   }
 
+  test('tracks, drivers, posts and the main pages have a link preview of their own, a 1200x630 JPEG', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const read = (paths: string[]) =>
+      page.evaluate(
+        (list) =>
+          Promise.all(
+            list.map(async (path) => {
+              const html = await (await fetch(path)).text();
+              const doc = new DOMParser().parseFromString(html, 'text/html');
+              const url = doc.querySelector<HTMLMetaElement>('meta[property="og:image"]')!.content;
+              const image = new Image();
+              image.src = new URL(url).pathname;
+              await image.decode();
+              return { path, url, size: `${image.naturalWidth}x${image.naturalHeight}` };
+            }),
+          ),
+        paths,
+      );
+    const [site] = await read(['/']);
+    // The rename post leads with the key art, which has no room for a crop: it keeps the card of the site.
+    const own = PUBLIC_PAGES.map((p) => p.path).filter(
+      (path) =>
+        /^\/(game|worlds|download|drivers)\/|^\/devlog\/./.test(path) &&
+        !path.includes('is-becoming-riffcharged-racing'),
+    );
+    expect(own.length).toBeGreaterThan(30);
+    for (const { path, url, size } of await read(own)) {
+      expect(url, path).not.toBe(site!.url);
+      expect(url, path).toMatch(/\.jpe?g$/);
+      expect(size, path).toBe('1200x630');
+    }
+  });
+
   test('breadcrumbs exist on detail pages only', async ({ page }) => {
     await page.goto('/worlds/metal-world/');
     const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });

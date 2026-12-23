@@ -1,0 +1,15 @@
+publish: published
+order: 117
+kind: image
+category: social-card
+file: media/previews/driver-kira-pulse.jpg
+alt: 'Kira Pulse, The Beat Setter: a low-poly portrait beside the Riffcharged Racing logo.'
+credit: BrimFrame
+provenance: >-
+  Link-preview card (1200 x 630), drawn by scripts/driver-cards.mjs from the approved driver portrait, the logo and the
+  driver's name and epithet.
+derivedFrom: driver-kira-pulse
+license: owner-supplied
+shows: { driver: kira-pulse }
+approval: { by: owner, on: 2026-12-23, scope: website }
+sources: [game-driver-portraits, owner-portrait-approval, owner-rebranding-2026-12]

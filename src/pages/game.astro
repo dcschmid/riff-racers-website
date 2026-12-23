@@ -4,12 +4,15 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
+import LeadCapture from '../components/ui/LeadCapture.astro';
+import MediaFrame from '../components/ui/MediaFrame.astro';
+import Photo from '../components/ui/Photo.astro';
 import RichText from '../components/ui/RichText.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import WaveRule from '../components/ui/WaveRule.astro';
 import { contentPath, getRoute } from '../config/routes';
 import { SITE, STUDIO, getLinksByGroup } from '../config/site';
-import { expandText, getCopy, getFeatures, getWorlds } from '../lib/content';
+import { expandText, getCopy, getFeatures, getMedia, getWorlds } from '../lib/content';
 import { videoGameLd } from '../lib/structured-data';
 
 const route = getRoute('game');
@@ -33,6 +36,11 @@ const [features, worlds, releaseSentence, distributionNote, artNote, change, wor
     getCopy('limit-change'),
     getCopy('worlds-intro'),
   ]);
+const [race, worldCapture, capturesNote] = await Promise.all([
+  getMedia('track-razorline-riot-knife-alley'),
+  getMedia('track-cathedral-circuit'),
+  getCopy('captures-note'),
+]);
 const [world] = worlds;
 const worldPath = contentPath(getRoute('world'), world.id);
 const stageLabel = { 'in-development': 'In development', planned: 'Planned' } as const;
@@ -41,6 +49,7 @@ const stageLabel = { 'in-development': 'In development', planned: 'Planned' } as
 <Base
   title={route.title ?? route.label}
   description={route.description ?? lead}
+  preview={race}
   jsonLd={[
     videoGameLd({
       name: SITE.name,
@@ -57,6 +66,11 @@ const stageLabel = { 'in-development': 'In development', planned: 'Planned' } as
       The game
     </Heading>
     <p class="lead">{lead}</p>
+  </div>
+
+  <LeadCapture media={race} />
+
+  <div class="content">
     <WaveRule />
     <p>{circuits}</p>
     <p>{goal}</p>
@@ -90,6 +104,18 @@ const stageLabel = { 'in-development': 'In development', planned: 'Planned' } as
       <p>
         <a href={worldPath}>About {world.data.name} and its five tracks</a>
       </p>
+      <MediaFrame
+        slot="media"
+        caption={worldCapture.entry.data.caption}
+        credit={worldCapture.entry.data.credit}
+      >
+        <Photo
+          src={worldCapture.image}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 64rem) 48rem, 100vw"
+          alt={worldCapture.entry.data.alt}
+        />
+      </MediaFrame>
     </FeatureBlock>
 
     <FeatureBlock label="Audience" heading="Who it is for">
@@ -101,6 +127,7 @@ const stageLabel = { 'in-development': 'In development', planned: 'Planned' } as
         <li>{releaseSentence}</li>
         <li>{distributionNote}</li>
         <li>{artNote}</li>
+        <li>{capturesNote}</li>
         <li>{change}</li>
       </ul>
     </FeatureBlock>

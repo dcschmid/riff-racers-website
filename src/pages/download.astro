@@ -3,18 +3,24 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
+import LeadCapture from '../components/ui/LeadCapture.astro';
 import RichText from '../components/ui/RichText.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import { getRoute } from '../config/routes';
 import { getLinksByGroup } from '../config/site';
-import { getCopy, getRelease, getRoadmapView } from '../lib/content';
+import { getCopy, getMedia, getRelease, getRoadmapView } from '../lib/content';
 import { describeRelease } from '../lib/content/release-text';
 
 const route = getRoute('download');
 const alpha = await getRelease('alpha');
 const available = alpha.data.state === 'available';
 const [itch] = getLinksByGroup('follow');
-const [itchFirst, follow] = await Promise.all([getCopy('itch-first'), getCopy('download-follow')]);
+const [itchFirst, follow, capturesNote, capture] = await Promise.all([
+  getCopy('itch-first'),
+  getCopy('download-follow'),
+  getCopy('captures-note'),
+  getMedia('track-razorline-riot-catwalk-jump'),
+]);
 
 // A platform is "available" only when the release record has a build for it; the planned native platforms of future
 // releases come from the planned scope (src/content/scope). itch.io is the only planned store.
@@ -37,7 +43,7 @@ const platforms = [
 ];
 ---
 
-<Base title={route.title ?? route.label} description={route.description ?? ''}>
+<Base title={route.title ?? route.label} description={route.description ?? ''} preview={capture}>
   <div class="content">
     <Heading level={1} size="display">
       Download and play
@@ -59,6 +65,7 @@ const platforms = [
       </p>
     )}
   </div>
+  <LeadCapture media={capture} />
   <div class="pad">
     <FeatureBlock label="Where" heading="Platforms">
       <ul class="platforms">
@@ -76,6 +83,7 @@ const platforms = [
       <p>
         <a href={getRoute('roadmap').path}>Roadmap</a>: what comes after the Alpha
       </p>
+      <p>{capturesNote}</p>
     </FeatureBlock>
   </div>
 </Base>

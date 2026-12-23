@@ -7,7 +7,7 @@ import Heading from '../../components/ui/Heading.astro';
 import MediaFrame from '../../components/ui/MediaFrame.astro';
 import StatusLabel from '../../components/ui/StatusLabel.astro';
 import { contentPath, getRoute } from '../../config/routes';
-import { getCopy, getDriverContext, getDrivers } from '../../lib/content';
+import { getCopy, getDriverCard, getDriverContext, getDrivers } from '../../lib/content';
 import { driverDescription, driverTitle } from '../../lib/content/driver-meta';
 
 export async function getStaticPaths() {
@@ -27,12 +27,18 @@ const [status, scopeNote, artNote, pairing, handling, imageNote] = await Promise
   getCopy('kart-handling'),
   getCopy('kart-image-note'),
 ]);
+const card = await getDriverCard(driver.id);
 const driverRoute = getRoute('driver');
 const pathOf = (id: string) => contentPath(driverRoute, id);
 const paragraphs = data.summary?.split('\n\n') ?? [];
 ---
 
-<Base title={driverTitle(data)} description={driverDescription(data)} crumbLabel={data.name}>
+<Base
+  title={driverTitle(data)}
+  description={driverDescription(data)}
+  crumbLabel={data.name}
+  preview={card}
+>
   <div class="pad profile">
     {portrait && (
       <Photo

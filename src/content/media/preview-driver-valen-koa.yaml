@@ -1,0 +1,15 @@
+publish: published
+order: 126
+kind: image
+category: social-card
+file: media/previews/driver-valen-koa.jpg
+alt: 'Valen Koa, The Heartbeat: a low-poly portrait beside the Riffcharged Racing logo.'
+credit: BrimFrame
+provenance: >-
+  Link-preview card (1200 x 630), drawn by scripts/driver-cards.mjs from the approved driver portrait, the logo and the
+  driver's name and epithet.
+derivedFrom: driver-valen-koa
+license: owner-supplied
+shows: { driver: valen-koa }
+approval: { by: owner, on: 2026-12-23, scope: website }
+sources: [game-driver-portraits, owner-portrait-approval, owner-rebranding-2026-12]

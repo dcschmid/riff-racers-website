@@ -316,6 +316,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
         blockedBy?: readonly string[];
         media?: string | readonly string[];
         map?: string;
+        preview?: string;
         gallery?: readonly string[];
         world?: string;
         driver?: string;
@@ -329,6 +330,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       for (const m of [
         ...(typeof d.media === 'string' ? [d.media] : (d.media ?? [])),
         ...(d.map ? [d.map] : []),
+        ...(d.preview ? [d.preview] : []),
         ...(d.gallery ?? []),
       ])
         requireRef(where, 'media', 'media', m);
@@ -354,6 +356,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       sources?: readonly string[];
       media?: string | readonly string[];
       map?: string;
+      preview?: string;
       gallery?: readonly string[];
       world?: string;
       driver?: string;
@@ -377,6 +380,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     for (const m of [
       ...(typeof d.media === 'string' ? [d.media] : (d.media ?? [])),
       ...(d.map ? [d.map] : []),
+      ...(d.preview ? [d.preview] : []),
       ...(d.gallery ?? []),
     ])
       dependsOn('media', m);

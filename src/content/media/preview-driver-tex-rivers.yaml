@@ -1,0 +1,15 @@
+publish: published
+order: 118
+kind: image
+category: social-card
+file: media/previews/driver-tex-rivers.jpg
+alt: 'Tex Rivers, The Long-Haul Fox: a low-poly portrait beside the Riffcharged Racing logo.'
+credit: BrimFrame
+provenance: >-
+  Link-preview card (1200 x 630), drawn by scripts/driver-cards.mjs from the approved driver portrait, the logo and the
+  driver's name and epithet.
+derivedFrom: driver-tex-rivers
+license: owner-supplied
+shows: { driver: tex-rivers }
+approval: { by: owner, on: 2026-12-23, scope: website }
+sources: [game-driver-portraits, owner-portrait-approval, owner-rebranding-2026-12]

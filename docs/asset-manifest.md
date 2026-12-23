@@ -21,7 +21,7 @@ Every image the site ships has a `media` record with its source, licence and the
 | Valen Koa | `driver-valen-koa` | Percussion Kart | **not available** |
 | Imani Reed | `driver-imani-reed` | Neo Soul Kart | **not available** |
 
-## Images (115)
+## Images (128)
 
 | Id | Category | File | Shows | Pixels | Size | Licence | Approved | Press | Context | Sources | Used by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -140,6 +140,19 @@ Every image the site ships has a `media` record with its source, licence and the
 | `track-iron-chorus-map` | track-map | `media/tracks/iron-chorus-map.webp` | - | 1920 x 1080 | 288 KB | owner-supplied | owner, 2026-12-02, website | no | not stated | `owner-track-maps` | page code |
 | `track-razorline-riot-map` | track-map | `media/tracks/razorline-riot-map.webp` | - | 1920 x 1399 | 253 KB | owner-supplied | owner, 2026-12-02, website | no | not stated | `owner-track-maps` | page code |
 | `track-thunderforge-map` | track-map | `media/tracks/thunderforge-map.webp` | - | 1920 x 1224 | 110 KB | owner-supplied | owner, 2026-12-02, website | no | not stated | `owner-track-maps` | page code |
+| `preview-driver-mika-blaze` | social-card | `media/previews/driver-mika-blaze.jpg` | driver mika-blaze | 1200 x 630 | 74 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-kira-pulse` | social-card | `media/previews/driver-kira-pulse.jpg` | driver kira-pulse | 1200 x 630 | 73 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-tex-rivers` | social-card | `media/previews/driver-tex-rivers.jpg` | driver tex-rivers | 1200 x 630 | 72 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-nia-solara` | social-card | `media/previews/driver-nia-solara.jpg` | driver nia-solara | 1200 x 630 | 71 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-rhythm-kaur` | social-card | `media/previews/driver-rhythm-kaur.jpg` | driver rhythm-kaur | 1200 x 630 | 81 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-zoe-volt` | social-card | `media/previews/driver-zoe-volt.jpg` | driver zoe-volt | 1200 x 630 | 67 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-jax-monroe` | social-card | `media/previews/driver-jax-monroe.jpg` | driver jax-monroe | 1200 x 630 | 72 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-luca-moretti` | social-card | `media/previews/driver-luca-moretti.jpg` | driver luca-moretti | 1200 x 630 | 76 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-leo-cruz` | social-card | `media/previews/driver-leo-cruz.jpg` | driver leo-cruz | 1200 x 630 | 71 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-sage-chen` | social-card | `media/previews/driver-sage-chen.jpg` | driver sage-chen | 1200 x 630 | 70 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-valen-koa` | social-card | `media/previews/driver-valen-koa.jpg` | driver valen-koa | 1200 x 630 | 71 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-driver-imani-reed` | social-card | `media/previews/driver-imani-reed.jpg` | driver imani-reed | 1200 x 630 | 74 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
+| `preview-drivers` | social-card | `media/previews/drivers.jpg` | - | 1200 x 630 | 133 KB | owner-supplied | owner, 2026-12-23, website | no | not stated | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | page code |
 
 ## Press kit downloads (23)
 

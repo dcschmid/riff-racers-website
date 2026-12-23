@@ -21,15 +21,17 @@ const { world, track, previous, next, count } = await getTrackContext(
   trackId as string,
 );
 const data = track.data;
-const [status, scopeNote, capturesNote, changeNote, hero, trackMap, gallery] = await Promise.all([
-  getCopy('track-status'),
-  getCopy('alpha-track-note'),
-  getCopy('captures-note'),
-  getCopy('limit-change'),
-  data.media ? getMedia(data.media) : undefined,
-  data.map ? getMedia(data.map) : undefined,
-  Promise.all(data.gallery.map((id) => getMedia(id))),
-]);
+const [status, scopeNote, capturesNote, changeNote, hero, trackMap, gallery, preview] =
+  await Promise.all([
+    getCopy('track-status'),
+    getCopy('alpha-track-note'),
+    getCopy('captures-note'),
+    getCopy('limit-change'),
+    data.media ? getMedia(data.media) : undefined,
+    data.map ? getMedia(data.map) : undefined,
+    Promise.all(data.gallery.map((id) => getMedia(id))),
+    data.preview ? getMedia(data.preview) : undefined,
+  ]);
 const trackRoute = getRoute('track');
 const worldPath = contentPath(getRoute('world'), world.id);
 const pathOf = (id: string) => contentPath(trackRoute, world.id, id);
@@ -48,6 +50,7 @@ const groups = [
   description={data.summary}
   crumbLabel={data.name}
   crumbLabels={{ world: world.data.name }}
+  preview={preview ?? hero}
 >
   <div class="content">
     <p class="label">

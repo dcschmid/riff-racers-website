@@ -243,7 +243,7 @@ test.describe('world page layout', () => {
   }) => {
     await page.setViewportSize({ width: 1024, height: 800 });
     await page.goto('/worlds/metal-world/');
-    const hero = await page.locator('.hero img').first().boundingBox();
+    const hero = await page.locator('.lead-capture img').first().boundingBox();
     const firstTrack = await page.locator('.tracks--large .track').first().boundingBox();
     expect(hero!.y, 'the race capture comes before the tracks').toBeLessThan(firstTrack!.y);
     const widths = await page
@@ -265,6 +265,26 @@ test.describe('world page layout', () => {
       320,
     );
   });
+});
+
+test.describe('captures on the overview pages', () => {
+  for (const [path, name, images] of [
+    ['/game/', 'Knife Alley', 2],
+    ['/worlds/', "Dragon's Maw", 6],
+    ['/download/', 'Catwalk Cut', 1],
+  ] as const) {
+    test(`${path} leads with a described and credited capture`, async ({ page }) => {
+      await page.goto(path);
+      const lead = page.locator('main .lead-capture');
+      await expect(lead).toHaveCount(1);
+      const image = lead.locator('img');
+      expect(await image.getAttribute('alt')).toContain(name);
+      await expect(image).toHaveAttribute('fetchpriority', 'high');
+      await expect(lead.getByText('Credit: BrimFrame')).toBeVisible();
+      await expect(page.locator('main img')).toHaveCount(images);
+      expect(await page.locator('main img:not([loading="lazy"])').count()).toBe(1);
+    });
+  }
 });
 
 test.describe('game overview', () => {

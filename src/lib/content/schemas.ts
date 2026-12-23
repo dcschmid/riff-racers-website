@@ -136,6 +136,8 @@ export const trackSchema = z.strictObject({
   pitLane: trackPart.optional(),
   /** Id of a published capture of this track (the lead image). */
   media: idSchema.optional(),
+  /** Id of a published capture for link previews, when the lead image does not suit (it shows the game's former name). */
+  preview: idSchema.optional(),
   /** Id of a published `track-map` image: the whole lap seen from above. Shown on the track page only. */
   map: idSchema.optional(),
   /** More captures, each showing one part of the track (ids of published media). */
@@ -351,7 +353,7 @@ export const mediaSchema = z.strictObject({
   kind: z.literal('image'),
   /**
    * What kind of image this is: it decides where it is shown (gallery, press kit) and what it may be used for.
-   * `social-card` is the derived link-preview card; it is not a promotional asset and is never offered for download.
+   * `social-card` is a derived link-preview card (the site's, or one that `shows` a driver); it is not a promotional asset and is never offered for download.
    * `devlog` is an image that belongs to a devlog post: shown there, not in the gallery, never offered for download.
    * `track-map` is an isometric overview of one track: shown on that track's page only, not in the gallery, never offered for download.
    */

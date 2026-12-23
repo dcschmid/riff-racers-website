@@ -31,6 +31,8 @@ interface Props {
   crumbLabel?: string;
   /** Names of the content pages above this one, by route id (`{ world: 'Metal World' }`), for the breadcrumb. */
   crumbLabels?: Record<string, string>;
+  /** The page's own link-preview image (from getMedia), cropped to 1200x630; without one the site's social card is used. */
+  preview?: Awaited<ReturnType<typeof getMedia>>;
   /** Structured data for the page (src/lib/structured-data.ts); the breadcrumb list is added from the trail. */
   jsonLd?: readonly JsonLd[];
 }
@@ -42,15 +44,22 @@ const {
   noindex = false,
   crumbLabel,
   crumbLabels,
+  preview,
   jsonLd = [],
 } = Astro.props;
 const pathname = normalizePath(Astro.url.pathname);
 
-// Social image: the owner's 1200x630 social graphic. The file, its alt text
-// and its provenance are the `social-card` media entry. JPEG on purpose: several link-preview crawlers do not
+// Social image: the page's own, else the owner's 1200x630 social graphic. The file, its alt text
+// and its provenance are a media entry. JPEG on purpose: several link-preview crawlers do not
 // accept WebP for og:image.
-const { entry: socialEntry, image: socialSource } = await getMedia('social-card');
-const social = await getImage({ src: socialSource, format: 'jpeg' });
+const { entry: socialEntry, image: socialSource } = preview ?? (await getMedia('social-card'));
+const social = await getImage({
+  src: socialSource,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpeg',
+});
 const imageAlt = socialEntry.data.alt;
 const meta = buildMeta({
   title,

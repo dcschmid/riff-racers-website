@@ -227,6 +227,17 @@ describe('the real content', () => {
     }
   });
 
+  it('gives every driver one link-preview card, drawn from the portrait and naming the driver', () => {
+    const cards = publicEntries(set, 'media').filter((m) => m.data.category === 'social-card');
+    for (const d of publicEntries(set, 'drivers')) {
+      const own = cards.filter((m) => m.data.shows?.driver === d.id);
+      expect(own, d.id).toHaveLength(1);
+      expect(own[0]!.data.derivedFrom, d.id).toBe(d.data.media);
+      expect(own[0]!.data.alt, d.id).toContain(`${d.data.name}, ${d.data.epithet}`);
+      expect(own[0]!.data.press, d.id).toBeUndefined();
+    }
+  });
+
   it('refuses a map that is not a track-map, one map for two tracks, and a track-map that no track uses', () => {
     const MAP = (extra = {}) => ({
       ...baseRaw().media.shot,
@@ -257,6 +268,8 @@ describe('the real content', () => {
     expect(codes(check({ media: { 'map-one': MAP() } }))).toContain('track-map');
     // A map that does not exist.
     expect(codes(check({ tracks: tracks({ map: 'nope' }) }))).toContain('ref-missing');
+    // The same goes for the image of the link preview.
+    expect(codes(check({ tracks: tracks({ preview: 'nope' }) }))).toContain('ref-missing');
   });
 
   it('does not describe layout changes as shipped: no redesign, rebuild or sprint wording in public track text', () => {

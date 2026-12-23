@@ -312,6 +312,19 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/track-iron-chorus-map` | media/tracks/iron-chorus-map.webp | `owner-track-maps` | - |
 | `media/track-razorline-riot-map` | media/tracks/razorline-riot-map.webp | `owner-track-maps` | - |
 | `media/track-thunderforge-map` | media/tracks/thunderforge-map.webp | `owner-track-maps` | - |
+| `media/preview-driver-mika-blaze` | media/previews/driver-mika-blaze.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-kira-pulse` | media/previews/driver-kira-pulse.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-tex-rivers` | media/previews/driver-tex-rivers.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-nia-solara` | media/previews/driver-nia-solara.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-rhythm-kaur` | media/previews/driver-rhythm-kaur.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-zoe-volt` | media/previews/driver-zoe-volt.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-jax-monroe` | media/previews/driver-jax-monroe.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-luca-moretti` | media/previews/driver-luca-moretti.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-leo-cruz` | media/previews/driver-leo-cruz.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-sage-chen` | media/previews/driver-sage-chen.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-valen-koa` | media/previews/driver-valen-koa.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-driver-imani-reed` | media/previews/driver-imani-reed.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/preview-drivers` | media/previews/drivers.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
 | `faqs/what` | What is Riffcharged Racing? | `itch-page`, `owner-rebranding-2026-12` | - |
 | `faqs/who` | Who makes it? | `itch-page` | - |
 | `faqs/tech` | What is it made with? | `itch-page` | - |
@@ -335,9 +348,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `changelog/v0-1-0-alpha-1` | v0-1-0-alpha-1 | `github-alpha-release`, `owner-alpha-release`, `itch-alpha-download` | - |
 | `changelog/v0-2-0-alpha-1` | v0-2-0-alpha-1 | `github-0-2-0-alpha-1-release`, `itch-macos-download` | - |
 
-258 published entries.
+271 published entries.
 
-## Assets that ship (115)
+## Assets that ship (128)
 
 | Media | File | Licence | Approval | Derived from | Sources |
 | --- | --- | --- | --- | --- | --- |
@@ -430,6 +443,19 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `driver-zoe-volt` | `src/assets/media/drivers/zoe-volt.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
 | `key-art-banner` | `src/assets/brand/riffcharged-racing-key-art.png` | owner-supplied | owner, 2026-12-22, website | - | `owner-rebranding-2026-12` |
 | `logo` | `src/assets/brand/riffcharged-racing-logo.png` | owner-supplied | owner, 2026-12-22, website | - | `owner-rebranding-2026-12` |
+| `preview-driver-imani-reed` | `src/assets/media/previews/driver-imani-reed.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-imani-reed` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-jax-monroe` | `src/assets/media/previews/driver-jax-monroe.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-jax-monroe` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-kira-pulse` | `src/assets/media/previews/driver-kira-pulse.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-kira-pulse` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-leo-cruz` | `src/assets/media/previews/driver-leo-cruz.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-leo-cruz` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-luca-moretti` | `src/assets/media/previews/driver-luca-moretti.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-luca-moretti` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-mika-blaze` | `src/assets/media/previews/driver-mika-blaze.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-mika-blaze` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-nia-solara` | `src/assets/media/previews/driver-nia-solara.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-nia-solara` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-rhythm-kaur` | `src/assets/media/previews/driver-rhythm-kaur.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-rhythm-kaur` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-sage-chen` | `src/assets/media/previews/driver-sage-chen.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-sage-chen` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-tex-rivers` | `src/assets/media/previews/driver-tex-rivers.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-tex-rivers` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-valen-koa` | `src/assets/media/previews/driver-valen-koa.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-valen-koa` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-driver-zoe-volt` | `src/assets/media/previews/driver-zoe-volt.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-zoe-volt` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
+| `preview-drivers` | `src/assets/media/previews/drivers.jpg` | owner-supplied | owner, 2026-12-23, website | - | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
 | `social-card` | `src/assets/brand/riffcharged-racing-social-card.png` | owner-supplied | owner, 2026-12-22, website | - | `owner-rebranding-2026-12` |
 | `track-cathedral-circuit-broken-gallery` | `src/assets/media/tracks/cathedral-circuit-broken-gallery.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-cathedral-circuit-cloister-cut` | `src/assets/media/tracks/cathedral-circuit-cloister-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |

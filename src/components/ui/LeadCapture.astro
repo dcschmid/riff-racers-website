@@ -1,0 +1,34 @@
+---
+/**
+ * LeadCapture: the large capture near the top of a page, with its caption and credit. It is on or near the first
+ * screen, so it loads eagerly and first; use it once per page.
+ */
+import MediaFrame from './MediaFrame.astro';
+import Photo from './Photo.astro';
+import type { getMedia } from '../../lib/content';
+
+interface Props {
+  media: Awaited<ReturnType<typeof getMedia>>;
+}
+
+const { entry, image } = Astro.props.media;
+---
+
+<div class="pad lead-capture">
+  <MediaFrame caption={entry.data.caption} credit={entry.data.credit}>
+    <Photo
+      src={image}
+      widths={[640, 1080, 1600]}
+      sizes="(min-width: 64rem) 64rem, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      alt={entry.data.alt}
+    />
+  </MediaFrame>
+</div>
+
+<style>
+  .lead-capture {
+    padding-block: var(--space-5) var(--space-6);
+  }
+</style>
