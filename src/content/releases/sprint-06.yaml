@@ -1,0 +1,26 @@
+state: available
+order: 3
+phase: alpha
+roadmap: sprint-06
+title: Alpha
+summary: The current Alpha, a free early build for Windows, Linux and macOS on itch.io, with five rebuilt tracks and the new name.
+version: 0.3.0-alpha.1
+buildId: 0.3.0-alpha.1-beta-d3caa61-11415ceb8ecb
+free: true
+releaseDate: '2026-12-30'
+dateSource: github-0-3-0-alpha-1-release
+platforms:
+  - platform: windows
+    distribution: itch-io
+    availability: available
+    link: itch-io
+  - platform: linux
+    distribution: itch-io
+    availability: available
+    link: itch-io
+  - platform: macos
+    distribution: itch-io
+    availability: available
+    link: itch-io
+evidence: [itch-0-3-0-download, github-0-3-0-alpha-1-release]
+sources: [github-0-3-0-alpha-1-release, itch-0-3-0-download, owner-sprint-6-release]

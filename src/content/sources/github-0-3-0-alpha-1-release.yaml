@@ -1,0 +1,9 @@
+kind: public-page
+title: GitHub release v0.3.0-alpha.1 of Riffcharged Racing
+location: https://github.com/dcschmid/riff-racers/releases/tag/v0.3.0-alpha.1
+checkedOn: 2026-12-30
+status: verified
+summary: >-
+  The public release page "Riffcharged Racing 0.3.0-alpha.1 - New Name, Five Rebuilt Tracks (Windows, Linux, macOS)",
+  published on 2026-12-30 (10:41 UTC) as a pre-release. It lists the shortcuts, jumps and hazards of each track, the
+  fixes, the known issues, and what was tested: the Windows and macOS builds were never started.

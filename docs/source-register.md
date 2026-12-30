@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (53)
+## Sources (56)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,10 +35,12 @@ How to add or change content: [docs/content.md](content.md).
 | `game-version-file` | verified | game-config | riff-racers: game/core/version.lua | 2026-11-06 | 2026-11-29 | GAME_VERSION is 0.1.0 and BUILD_CHANNEL is dev. This is a development build, not a release. |
 | `game-world-track-docs` | verified | game-doc | riff-racers: docs/worlds/iron-chorus.md, razorline-riot.md, cathedral-of-ash.md, machine-reign.md and frostfire-run.md | 2026-10-16 | 2026-11-29 | The named sections, hazards, jumps, shortcuts and pit lane of each Metal World 1 track, as the game's own track docs state them. Lengths, heights and lap times differ between these docs and the world doc, and the Iron Chorus doc still describes the earlier art direction, so no figures are used. |
 | `github-0-2-0-alpha-1-release` | verified | public-page | https://github.com/dcschmid/riff-racers/releases/tag/v0.2.0-alpha.1 | n/a | 2026-12-06 | The public release page "Riff Racers 0.2.0-alpha.1 - Desktop Release Update (Windows, Linux, macOS)", published on 2026-12-06 (20:51 UTC) as a pre-release. New: the game icon on every platform, macOS builds for Apple Silicon and Intel (untested on real Macs, not signed or notarized, so macOS may block the first start), and handling and racing fixes from Sprint 5. Saves of 0.1.0-alpha.1 still load. |
+| `github-0-3-0-alpha-1-release` | verified | public-page | https://github.com/dcschmid/riff-racers/releases/tag/v0.3.0-alpha.1 | n/a | 2026-12-30 | The public release page "Riffcharged Racing 0.3.0-alpha.1 - New Name, Five Rebuilt Tracks (Windows, Linux, macOS)", published on 2026-12-30 (10:41 UTC) as a pre-release. It lists the shortcuts, jumps and hazards of each track, the fixes, the known issues, and what was tested: the Windows and macOS builds were never started. |
 | `github-alpha-release` | verified | public-page | https://github.com/dcschmid/riff-racers/releases/tag/v0.1.0-alpha.1 | n/a | 2026-12-01 | The public release page "Riff Racers 0.1.0-alpha.1 - Public Alpha Demo", published on 2026-11-30 (20:58 UTC) and marked as a pre-release. It has the release notes (contents, what is new in this build, tested hardware, known issues, feedback, how AI was used) and the Windows and Linux 64-bit builds with their SHA-256 checksums. |
+| `itch-0-3-0-download` | verified | public-page | https://brimframe.itch.io/riffcharged-racing | n/a | 2026-12-30 | On 2026-12-30 the page lists four files of version 0.3.0-alpha.1, uploaded between 10:15 and 10:19 UTC, for Windows, Linux, macOS on Apple Silicon and macOS on Intel. The files still carry the names of the earlier uploads (riff-racers-windows.zip and so on). |
 | `itch-alpha-download` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-12-01 | The page lists "downloadable game for Windows and Linux", with riff-racers-windows.zip (143 MB) and riff-racers-linux.zip (149 MB), both version 0.1.0-alpha.1. Its AI disclosure reads "AI Assisted: Code, Graphics, Sounds, Text" (updated by the owner on 2026-12-01). |
 | `itch-macos-download` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-12-06 | On 2026-12-06 the page lists four files of version 0.2.0-alpha.1, uploaded between 20:37 and 20:39 UTC: riff-racers-windows.zip, riff-racers-linux.zip, riff-racers-macos-arm64.zip and riff-racers-macos-intel.zip. |
-| `itch-page` | verified | public-page | https://brimframe.itch.io/riffcharged-racing | n/a | 2026-12-22 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers the Alpha download (0.2.0-alpha.1 for Windows, Linux and macOS). The page was renamed on 2026-12-22; its old address, brimframe.itch.io/riff-racers, redirects to it (HTTP 302). |
+| `itch-page` | verified | public-page | https://brimframe.itch.io/riffcharged-racing | n/a | 2026-12-30 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers the Alpha download (0.3.0-alpha.1 for Windows, Linux and macOS). The page was renamed on 2026-12-22; its old address, brimframe.itch.io/riff-racers, redirects to it (HTTP 302). |
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
 | `owner-a07-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Driver detail pages show the short biography only; the long biographies wait until the owner declares them canon. The twelve karts are listed with name and driver and no image until the owner supplies or approves renderings. |
 | `owner-a08-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Press downloads: the logo, the key art and the game screenshots, not the driver portraits. No video for now. The only press contact is the link to BrimFrame's imprint. |
@@ -58,6 +60,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-roadmap-plan` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner listed on 2026-11-30 the planned focus areas of Beta (four) and of the final demo (six). Superseded on 2026-12-06 by the full sprint roadmap (owner-roadmap-2026-12), which also publishes the sprint numbers. |
 | `owner-roster-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner approved the twelve drivers for the public site and noted that the art is not final yet. Only the names are published: no biography, no image and no kart is covered by this approval. |
 | `owner-sprint-5-devlog` | verified | owner-statement | Owner message with the devlog package after Sprint 5, 2026-12-06 | n/a | 2026-12-06 | The owner supplied the text of the post "Making Every Lap Count" on 2026-12-06: the handling, shortcut, pit-stop and fairness work of Sprint 5, and that the free Alpha can be downloaded for macOS as well as Linux and Windows. No images came with it; the lead image is an approved Alpha capture already on the site. |
+| `owner-sprint-6-release` | verified | owner-statement | Owner messages, 2026-12-30; recorded in docs/releases/0.3.0-alpha.1 of the game repository | n/a | 2026-12-30 | On 2026-12-30 the owner declared Sprint 06 complete, approved the upload of 0.3.0-alpha.1 to itch.io and asked for the release to be entered on this site. Nothing was said about the start of Sprint 07, so it stays planned. |
 | `owner-sprint-6-start` | verified | owner-statement | Owner message, 2026-12-07 | n/a | 2026-12-07 | After 0.2.0-alpha.1 shipped on 2026-12-06, the owner said that Sprint 05 is released, that Sprint 06 is now in development, and that the site should name Windows, Linux and macOS as the platforms of the Alpha. |
 | `owner-track-maps` | verified | owner-statement | Owner message and image files, 2026-12-02 | n/a | 2026-12-02 | The owner supplied an isometric overview image for each of the five Alpha tracks and asked for them on the track pages. How the images were produced is not recorded. Used: the forward view of each track, cropped (the empty bars at the bottom of Thunderforge and Razorline Riot removed), scaled to 1920 px wide and converted to WebP. The reverse views and the bird's-eye views are not used. |
 | `project-brief` | verified | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Alpha, Beta and a final demo are target milestones, not promised dates. itch.io comes first; Steam and a browser version only after they are actually confirmed. The brand is genre-neutral and Metal World 1 is the first world. |
@@ -159,13 +162,14 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `features/keyboard-gamepad` | Keyboard and gamepad | `game-readme`, `game-gameplay-doc`, `owner-controller-confirmation`, `alpha-scope` | - |
 | `releases/alpha` | Alpha | `project-brief`, `game-changelog`, `game-distribution-doc`, `owner-alpha-release`, `itch-alpha-download`, `github-alpha-release` | - |
 | `releases/sprint-05` | Alpha | `github-0-2-0-alpha-1-release`, `itch-macos-download`, `owner-sprint-5-devlog` | - |
+| `releases/sprint-06` | Alpha | `github-0-3-0-alpha-1-release`, `itch-0-3-0-download`, `owner-sprint-6-release` | - |
 | `phases/alpha` | Alpha | `owner-roadmap-2026-12` | - |
 | `phases/road-to-beta` | Road to Beta | `owner-roadmap-2026-12` | - |
 | `phases/road-to-final-demo` | Road to Final Demo | `owner-roadmap-2026-12` | - |
 | `phases/road-to-full-release` | Road to Full Release | `owner-roadmap-2026-12` | - |
 | `phases/beyond-the-base-game` | Beyond the Base Game | `owner-roadmap-2026-12` | - |
 | `roadmap/sprint-05` | Ultimate Racing Experience | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-5-plan`, `owner-sprint-6-start` | - |
-| `roadmap/sprint-06` | Ultimate Track Design & Pitlane Engineering | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-6-plan`, `owner-sprint-6-start` | - |
+| `roadmap/sprint-06` | Ultimate Track Design & Pitlane Engineering | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-6-plan`, `owner-sprint-6-start`, `owner-sprint-6-release` | - |
 | `roadmap/sprint-07` | Character Reactions & Rivalries | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-5-plan` | - |
 | `roadmap/sprint-08` | Complete Tactical Pitstop & Racing Strategy | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-5-plan` | - |
 | `roadmap/sprint-09` | Riff Rewind | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12`, `game-sprint-5-plan` | - |
@@ -347,8 +351,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog/riff-racers-when-the-weather-changes-the-race` | Riff Racers – When the Weather Changes the Race | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `changelog/v0-1-0-alpha-1` | v0-1-0-alpha-1 | `github-alpha-release`, `owner-alpha-release`, `itch-alpha-download` | - |
 | `changelog/v0-2-0-alpha-1` | v0-2-0-alpha-1 | `github-0-2-0-alpha-1-release`, `itch-macos-download` | - |
+| `changelog/v0-3-0-alpha-1` | v0-3-0-alpha-1 | `github-0-3-0-alpha-1-release`, `itch-0-3-0-download` | - |
 
-271 published entries.
+273 published entries.
 
 ## Assets that ship (128)
 
@@ -483,10 +488,11 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `track-thunderforge-map` | `src/assets/media/tracks/thunderforge-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
 | `track-thunderforge` | `src/assets/media/tracks/thunderforge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 
-## Release state (2)
+## Release state (3)
 
 | Release | Phase | State | Version | Date | Platforms | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | `alpha` | alpha | archived | 0.1.0-alpha.1 | 2026-11-30 | windows/itch-io (available), linux/itch-io (available) | `itch-alpha-download`, `github-alpha-release` |
-| `sprint-05` | alpha | available | 0.2.0-alpha.1 | 2026-12-06 | windows/itch-io (available), linux/itch-io (available), macos/itch-io (available) | `itch-macos-download`, `github-0-2-0-alpha-1-release` |
+| `sprint-05` | alpha | archived | 0.2.0-alpha.1 | 2026-12-06 | windows/itch-io (available), linux/itch-io (available), macos/itch-io (available) | `itch-macos-download`, `github-0-2-0-alpha-1-release` |
+| `sprint-06` | alpha | available | 0.3.0-alpha.1 | 2026-12-30 | windows/itch-io (available), linux/itch-io (available), macos/itch-io (available) | `itch-0-3-0-download`, `github-0-3-0-alpha-1-release` |
 

@@ -1,9 +1,9 @@
-state: available
+state: archived
 order: 2
 phase: alpha
 roadmap: sprint-05
 title: Alpha
-summary: The current Alpha, a free early build for Windows, Linux and macOS on itch.io, with the handling and racing fixes of Sprint 05.
+summary: The second Alpha, a free early build for Windows, Linux and macOS on itch.io, with the handling and racing fixes of Sprint 05.
 version: 0.2.0-alpha.1
 buildId: 0.2.0-alpha.1-beta-7c36f2c-c22a2b113f76
 free: true

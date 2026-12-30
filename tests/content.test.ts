@@ -448,21 +448,26 @@ describe('the real content', () => {
     expect(isPhaseAvailable(set, 'alpha')).toBe(true);
     expect(isPhaseAvailable(set, 'beta')).toBe(false);
     expect(isPhaseAvailable(set, 'demo')).toBe(false);
-    // The first Alpha is archived; 0.2.0-alpha.1 (Sprint 05) is the build itch.io serves, macOS included.
+    // The earlier Alphas are archived; 0.3.0-alpha.1 (Sprint 06) is the build itch.io serves, macOS included.
     const first = set.releases.find((r) => r.id === 'alpha')!;
     expect(first.data.state).toBe('archived');
     expect(first.data.version).toBe('0.1.0-alpha.1');
     expect(first.data.releaseDate).toBe('2026-11-30');
+    const second = set.releases.find((r) => r.id === 'sprint-05')!;
+    expect(second.data.state).toBe('archived');
+    expect(second.data.version).toBe('0.2.0-alpha.1');
+    expect(second.data.releaseDate).toBe('2026-12-06');
     const alpha = currentRelease(set, 'alpha')!;
-    expect(alpha.id).toBe('sprint-05');
+    expect(alpha.id).toBe('sprint-06');
     expect(alpha.data.state).toBe('available');
-    expect(alpha.data.version).toBe('0.2.0-alpha.1');
-    expect(alpha.data.releaseDate).toBe('2026-12-06');
-    expect(alpha.data.dateSource).toBe('github-0-2-0-alpha-1-release');
+    expect(alpha.data.version).toBe('0.3.0-alpha.1');
+    expect(alpha.data.releaseDate).toBe('2026-12-30');
+    expect(alpha.data.dateSource).toBe('github-0-3-0-alpha-1-release');
     expect(
       alpha.data.platforms.map((p) => `${p.platform}/${p.distribution}/${p.availability}`),
     ).toEqual(['windows/itch-io/available', 'linux/itch-io/available', 'macos/itch-io/available']);
-    for (const r of set.releases.filter((r) => r.id !== 'alpha' && r.id !== 'sprint-05')) {
+    const shipped = ['alpha', 'sprint-05', 'sprint-06'];
+    for (const r of set.releases.filter((r) => !shipped.includes(r.id))) {
       expect(r.data.state, r.id).toBe('upcoming');
       expect(r.data.releaseDate, r.id).toBeNull();
     }
@@ -556,8 +561,8 @@ describe('the real content', () => {
           `Sprint ${String(n).padStart(2, '0')}`,
           phaseOf(n),
           TARGETS[n],
-          // Sprint 05 shipped as 0.2.0-alpha.1 on 2026-12-06; the owner then put Sprint 06 in development.
-          n === 5 ? 'released' : n === 6 ? 'in-development' : 'planned',
+          // Sprint 05 shipped as 0.2.0-alpha.1 on 2026-12-06, Sprint 06 as 0.3.0-alpha.1 on 2026-12-30.
+          n <= 6 ? 'released' : 'planned',
         ];
       }),
     ]);
@@ -624,9 +629,9 @@ describe('the real content', () => {
         false,
       ],
     ]);
-    expect(view.current?.id).toBe('sprint-06');
-    expect(view.latest?.release.id).toBe('sprint-05');
-    expect(view.latest?.item?.id).toBe('sprint-05');
+    expect(view.current?.id).toBe('sprint-07');
+    expect(view.latest?.release.id).toBe('sprint-06');
+    expect(view.latest?.item?.id).toBe('sprint-06');
     // The five expansions are DLC I to V, on sprints 31 to 35.
     expect(
       view.items.filter((i) => i.entry.data.dlc).map((i) => [i.firstSprint, i.entry.data.dlc]),
@@ -735,11 +740,12 @@ describe('the real content', () => {
     expect(text).not.toMatch(/\bsteam\b|\bgog\b|html5|webassembly|\bwasm\b/i);
   });
 
-  it('publishes release notes only for the two Alpha builds that shipped', () => {
+  it('publishes release notes only for the three Alpha builds that shipped', () => {
     const notes = publicEntries(set, 'changelog');
     expect(notes.map((n) => [n.id, n.data.release, n.data.version, n.data.date])).toEqual([
       ['v0-1-0-alpha-1', 'alpha', '0.1.0-alpha.1', '2026-11-30'],
       ['v0-2-0-alpha-1', 'sprint-05', '0.2.0-alpha.1', '2026-12-06'],
+      ['v0-3-0-alpha-1', 'sprint-06', '0.3.0-alpha.1', '2026-12-30'],
     ]);
     expect(notes[0]!.data.knownIssues.length).toBeGreaterThan(0);
   });
@@ -2029,6 +2035,13 @@ describe('public claims (criterion 2)', () => {
       sources: { 'steam-availability': { status: 'verified' } },
     });
     expect(codes(issues)).toContain('blockedby-not-blocked');
+  });
+
+  it('lets a text name the steam vents of Thunderforge, but not the store beside them', () => {
+    expect(codes(faq('Mind the Steam Vents on the climb.'))).toEqual([]);
+    expect(codes(faq('Mind the Steam Vents, and look on Steam.'))).toContain(
+      'unconfirmed-needs-source',
+    );
   });
 
   it('allows a Steam mention once a release carries a Steam platform record', () => {

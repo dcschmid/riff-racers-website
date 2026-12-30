@@ -68,7 +68,8 @@ const STATE_CLAIM =
 /** Text that says dates are unconfirmed must be bound to the blocked "release-dates" source. */
 const DATE_UNCONFIRMED =
   /\b(no|without|not|nor)\b[^.]{0,25}\bdates?\b|\bdates? (is|are) not confirmed\b/i;
-const STEAM = /\bsteam\b/i;
+/** The store, not the hazard: Thunderforge has steam vents. */
+const STEAM = /\bsteam\b(?! vents?\b)/i;
 const BROWSER = /\b(browser|html5|web version)\b/i;
 export const SOURCE_STEAM = 'steam-availability';
 export const SOURCE_BROWSER = 'browser-build-availability';
