@@ -1,0 +1,3 @@
+publish: published
+text: 'Pictures from earlier builds stay in the {{route:media|media gallery}}. Each one says which build it shows, or that the build is not recorded.'
+sources: [owner-approval, project-brief]

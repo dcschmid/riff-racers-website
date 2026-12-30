@@ -6,6 +6,8 @@ genre: Doom
 gameId: cathedral_of_ash
 summary: 'Race the moonlit ruins of a gothic cathedral: the grand apse, the Crypt Passage, the Choir
   Gallery and two leaps.'
+description: 'Cathedral Circuit in Riffcharged Racing: a ruined gothic cathedral by moonlight, with the narrow Crypt Passage, a swinging bell and two leaps.'
+hook: 'A ruined cathedral by moonlight. In the Bell Tower, a bronze bell swings along the road.'
 setting: A moonlit gothic cathedral in ruins, at night.
 difficulty: 3
 sections:
@@ -39,12 +41,15 @@ shortcuts:
 pitLane:
   name: Pit lane
   note: Twelve bays on a service lane before the start.
-media: track-cathedral-circuit
-map: track-cathedral-circuit-map
+media: track-cathedral-circuit-hero-0-3-0
+map: track-cathedral-circuit-overview-0-3-0
 gallery:
-  [
-    track-cathedral-circuit-grand-apse,
-    track-cathedral-circuit-cloister-cut,
-    track-cathedral-circuit-broken-gallery,
-  ]
-sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]
+  - track-cathedral-circuit-hazard-0-3-0
+  - track-cathedral-circuit-pitlane-0-3-0
+  - track-cathedral-circuit-crowd-0-3-0
+  - track-cathedral-circuit
+  - track-cathedral-circuit-grand-apse
+  - track-cathedral-circuit-cloister-cut
+  - track-cathedral-circuit-broken-gallery
+sources:
+  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]

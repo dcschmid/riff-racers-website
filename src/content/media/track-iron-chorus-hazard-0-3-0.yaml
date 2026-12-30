@@ -1,0 +1,21 @@
+publish: published
+order: 134
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-iron-chorus-hazard-d3caa61-20261230.webp
+alt:
+  'Iron Chorus: a yellow hammer block hangs from a steel arm on the right side of the road, and orange beacons
+  glow at both edges. Two karts keep to the left.'
+caption:
+  'Resonance Hammers on Iron Chorus: a warning on the right, a free road on the left. Staged in the game
+  with a free camera, version 0.3.0-alpha.1.'
+credit: BrimFrame
+provenance:
+  Free debug camera, scene set up for the picture. Screenshot of the running game, 3840 x 2160, display
+  hidden. Scaled to 1920 px wide and converted to WebP, not retouched. Recorded as 01-HAZARD in the media register.
+context: Game build 0.3.0-alpha.1 (d3caa61), captured on Linux on 30 December 2026.
+capturedOn: 2026-12-30
+license: owner-supplied
+approval: { by: owner, on: 2026-12-30, scope: website }
+press: { by: owner, on: 2026-12-30 }
+sources: [captures-0-3-0-alpha-1, owner-metal-world-refresh]

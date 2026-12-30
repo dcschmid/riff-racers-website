@@ -178,7 +178,7 @@ for (const [page, html] of htmlOf) {
 // Search, policy and budget invariants of every page: the title, description and canonical address are right and
 // unique, the Content Security Policy covers exactly the scripts that are there, and nothing outgrows its budget.
 const BUDGETS = {
-  htmlBytes: 80 * 1024, // the largest page is the media library, about 60 KB
+  htmlBytes: 80 * 1024, // every page but the three below
   inlineScriptBytes: 6 * 1024, // all inline scripts of one page together
   cssBytes: 20 * 1024, // each stylesheet file
   imageBytes: 300 * 1024, // each served image that is not a press download
@@ -187,7 +187,13 @@ const BUDGETS = {
 // The roadmap holds every sprint with its overview, planned highlights and music world in one server-rendered page,
 // mostly inside closed <details> (about 100 KB, 17 KB compressed). It gets a budget of its own so the rest of the site
 // keeps the strict one (decision 66). Each further sprint adds about 2 KB.
-const PAGE_HTML_BUDGETS = new Map([['/roadmap/index.html', 140 * 1024]]);
+// The media library lists every capture with its alt text, caption, build and credit (about 2.3 KB each, mostly
+// repeated words that compress well). With the 24 captures of 0.3.0-alpha.1 it needs a budget of its own too, and so does the press kit with its 47 downloads (decision 79).
+const PAGE_HTML_BUDGETS = new Map([
+  ['/roadmap/index.html', 140 * 1024],
+  ['/media/index.html', 160 * 1024],
+  ['/press-kit/index.html', 120 * 1024], // one row per download with its checksum, about 1.4 KB each
+]);
 const originOf = (html) => /<link rel="canonical" href="(https:\/\/[^/"]+)\//.exec(html)?.[1];
 const origin = [...htmlOf.values()].map(originOf).find(Boolean);
 const titles = new Map();

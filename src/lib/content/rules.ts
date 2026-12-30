@@ -127,7 +127,10 @@ function textFields<K extends CollectionName>(collection: K, data: EntryData<K>)
     case 'worlds':
       return pick('summary', 'description', 'visualDirection');
     case 'tracks':
-      return [...pick('name', 'genre', 'summary', 'setting'), ...trackPartFields(d)];
+      return [
+        ...pick('name', 'genre', 'summary', 'description', 'hook', 'setting'),
+        ...trackPartFields(d),
+      ];
     case 'drivers':
       return pick('name', 'epithet', 'genre', 'summary');
     case 'karts':
@@ -715,11 +718,11 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
     const m = mediaById.get(id);
     if (!m || !isPublic('media', m.data))
       add('devlog-media', where, `${what} "${id}" is not a published image`);
-    else if (!['devlog', 'screenshot', 'key-art'].includes(m.data.category))
+    else if (!['devlog', 'screenshot', 'key-art', 'track-map'].includes(m.data.category))
       add(
         'devlog-media',
         where,
-        `${what} "${id}" is a ${m.data.category}; a post shows screenshots, key art or devlog images`,
+        `${what} "${id}" is a ${m.data.category}; a post shows screenshots, key art, track maps or devlog images`,
       );
   };
   for (const post of set.devlog.filter((p) => isPublic('devlog', p.data))) {

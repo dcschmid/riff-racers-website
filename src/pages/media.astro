@@ -1,7 +1,8 @@
 ---
 /**
  * The media library: every approved screenshot, character render and branding image, each with its caption, its
- * credit and the build it shows. Thumbnails are ordinary links to the image file; Lightbox upgrades them when
+ * credit and the build it shows or a note that the build is not recorded.
+ * Captures of the available version come first; earlier ones have their own group. Thumbnails are ordinary links to the image file; Lightbox upgrades them when
  * JavaScript is available. Everything comes from `media` records; nothing is written here.
  */
 import Photo from '../components/ui/Photo.astro';
@@ -11,7 +12,7 @@ import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
 import Lightbox from '../components/ui/Lightbox.astro';
 import { contentPath, getRoute } from '../config/routes';
-import { getCopy, getDrivers, getMedia, getMediaByCategory } from '../lib/content';
+import { getCopy, getDrivers, getMedia, getMediaByCategory, splitCaptures } from '../lib/content';
 
 const route = getRoute('media');
 const [intro, capturesNote, screenshots, characters, logos, keyArt, drivers] = await Promise.all([
@@ -46,23 +47,33 @@ async function item(entry: (typeof screenshots)[number]) {
     driverHref: driver ? contentPath(driverRoute, driver.id) : undefined,
   };
 }
+const captures = await splitCaptures(screenshots, (entry) => entry);
 const groups = [
   {
+    id: 'screenshots',
     label: 'Screenshots',
-    heading: `${screenshots.length} screenshots`,
-    items: await Promise.all(screenshots.map(item)),
+    heading: `Metal World in ${captures.version}`,
+    items: await Promise.all(captures.current.map(item)),
   },
   {
+    id: 'earlier',
+    label: 'Earlier screenshots',
+    heading: `${captures.earlier.length} captures from earlier builds`,
+    items: await Promise.all(captures.earlier.map(item)),
+  },
+  {
+    id: 'characters',
     label: 'Characters',
     heading: `${characters.length} drivers`,
     items: await Promise.all(characters.map(item)),
   },
   {
+    id: 'branding',
     label: 'Branding',
     heading: 'Logo and key art',
     items: await Promise.all([...keyArt, ...logos].map(item)),
   },
-];
+].filter((group) => group.items.length > 0);
 ---
 
 <Base title={route.title ?? route.label} description={route.description ?? intro}>
@@ -81,7 +92,7 @@ const groups = [
   <div class="pad sections">
     {groups.map((group) => (
       <FeatureBlock label={group.label} heading={group.heading}>
-        <ul class:list={['gallery', `gallery--${group.label.toLowerCase()}`]}>
+        <ul class:list={['gallery', `gallery--${group.id}`]}>
           {group.items.map((it) => (
             <li class="gallery__item">
               <a

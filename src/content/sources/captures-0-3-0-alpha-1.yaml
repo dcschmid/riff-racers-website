@@ -1,0 +1,12 @@
+kind: asset-record
+title: Captures from Riffcharged Racing 0.3.0-alpha.1
+location: docs/releases/0.3.0-alpha.1/rc-manifest.json
+repo: riff-racers
+checkedOn: '2026-12-30'
+sourceDate: '2026-12-30'
+status: verified
+summary:
+  Screenshots of the running game taken on 2026-12-30 on Linux with a free debug camera. The source fingerprint
+  of the build equals the released version. Nothing is generated, retouched or composited. Camera, checksums and
+  alt texts are kept in the media register of the owner. The approval is recorded separately (owner-metal-world-refresh).
+license: Owner-supplied captures; copyright remains with its owners.

@@ -131,13 +131,13 @@ describe('press kit downloads', () => {
     expect(new Set(pressed.map((m) => m.data.category))).toEqual(
       new Set(['logo', 'key-art', 'screenshot']),
     );
-    expect(pressed).toHaveLength(23);
+    expect(pressed).toHaveLength(47);
     expect(
       publicEntries(set, 'media').filter(
         (m) => ['character', 'social-card'].includes(m.data.category) && m.data.press,
       ),
     ).toEqual([]);
-    expect(generated).toContain('## Press kit downloads (23)');
+    expect(generated).toContain('## Press kit downloads (47)');
   });
 
   it('serves the unchanged original: same bytes as the source, clean, and the checksum matches', async () => {
@@ -153,7 +153,7 @@ describe('press kit downloads', () => {
     const sums = renderChecksums(served);
     for (const line of sums.trim().split('\n'))
       expect(line).toMatch(/^[0-9a-f]{64} {2}riffcharged-racing-[a-z0-9-]+\.(png|webp|jpg)$/);
-    expect(sums.trim().split('\n')).toHaveLength(23);
+    expect(sums.trim().split('\n')).toHaveLength(47);
   });
 
   it('refuses a record that points outside the asset folder', async () => {

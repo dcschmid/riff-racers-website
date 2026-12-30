@@ -5,6 +5,8 @@ name: Iron Chorus
 genre: Metal
 gameId: iron_chorus
 summary: Carve the Amp Canyon, climb the giant guitar, dodge the presses and jump to the Main Stage.
+description: 'Iron Chorus opens Metal World in Riffcharged Racing: a metal festival in daylight, with a giant guitar to climb and a jump over an open pit.'
+hook: 'The lap is a ring around the Main Stage. Its horned skull stays in sight almost everywhere.'
 setting: A heavy-metal festival circuit in bright daylight, laid out as a ring around the Main Stage.
 difficulty: 2
 sections:
@@ -41,9 +43,18 @@ shortcuts:
 pitLane:
   name: Pit lane
   note: Twelve bays beside the start straight.
-media: track-iron-chorus
-preview: track-iron-chorus-backstage-cut
-map: track-iron-chorus-map
+media: track-iron-chorus-hero-0-3-0
+map: track-iron-chorus-overview-0-3-0
 gallery:
-  [track-iron-chorus-amp-canyon, track-iron-chorus-backstage-cut, track-iron-chorus-service-lane]
-sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]
+  - track-iron-chorus-hazard-0-3-0
+  - track-iron-chorus-pitlane-0-3-0
+  - track-iron-chorus-crowd-0-3-0
+  - track-iron-chorus-grandstand-view-0-3-0
+  - track-iron-chorus-pitlane-entry-0-3-0
+  - track-iron-chorus-pitlane-exit-0-3-0
+  - track-iron-chorus
+  - track-iron-chorus-amp-canyon
+  - track-iron-chorus-backstage-cut
+  - track-iron-chorus-service-lane
+sources:
+  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]

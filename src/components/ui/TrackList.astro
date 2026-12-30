@@ -13,6 +13,8 @@ interface Item {
   order: number;
   name: string;
   genre: string;
+  /** What you see there first, one or two short sentences. */
+  hook?: string;
   /** Page of the track; the name becomes a link to it. */
   href?: string;
   image?: ImageMetadata;
@@ -59,6 +61,7 @@ const large = variant === 'large';
           </strong>
         )}
         <span class="label">{item.genre}</span>
+        {item.hook && <span class="track__hook">{item.hook}</span>}
       </div>
     </li>
   ))}
@@ -135,6 +138,10 @@ const large = variant === 'large';
   }
   .tracks--large .track__text :global(h3) {
     margin: 0;
+  }
+  .track__hook {
+    max-width: var(--measure);
+    color: var(--color-text-muted);
   }
   .track__no {
     color: var(--world-accent-text, var(--color-text-muted));

@@ -1,0 +1,20 @@
+publish: published
+order: 148
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-thunderforge-hero-d3caa61-20261230.webp
+alt:
+  'Thunderforge: five karts race on a raised road under dark clouds toward a glowing orange arch with the sign
+  THE FORGE. Cranes, silos and lit furnaces stand behind it.'
+caption: On the way into The Forge on Thunderforge. Staged in the game with a free camera, version 0.3.0-alpha.1.
+credit: BrimFrame
+provenance:
+  Free debug camera, five karts placed on the road at racing speed. Screenshot of the running game, 3840
+  x 2160, display hidden. Scaled to 1920 px wide and converted to WebP, not retouched. Recorded as 04-HERO in the
+  media register.
+context: Game build 0.3.0-alpha.1 (d3caa61), captured on Linux on 30 December 2026.
+capturedOn: 2026-12-30
+license: owner-supplied
+approval: { by: owner, on: 2026-12-30, scope: website }
+press: { by: owner, on: 2026-12-30 }
+sources: [captures-0-3-0-alpha-1, owner-metal-world-refresh]

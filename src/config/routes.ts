@@ -61,9 +61,9 @@ export const ROUTES: readonly SiteRoute[] = [
     id: 'worlds',
     path: '/worlds/',
     label: 'Worlds',
-    title: 'Music worlds',
+    title: 'Music worlds and tracks',
     description:
-      'Riffcharged Racing is built around music worlds. Metal World is the first one, with five tracks that each have their own genre flavour.',
+      'Every world in Riffcharged Racing starts with a kind of music. The first is Metal World: five tracks, from a festival stage to a road between ice and fire.',
     status: 'ready',
     nav: 'primary',
   },
@@ -110,7 +110,7 @@ export const ROUTES: readonly SiteRoute[] = [
     label: 'Media',
     title: 'Media',
     description:
-      'Screenshots, key art and the logo for Riffcharged Racing, with captions, the build each image shows and where it comes from.',
+      'Screenshots, drivers, key art and the logo of Riffcharged Racing, with captions and credits, and the build of each image where it is recorded.',
     status: 'ready',
     nav: 'footer',
   },

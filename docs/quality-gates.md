@@ -23,7 +23,7 @@ network or on a browser.
 ## Search and indexing
 
 - **The site is open to search engines since 2026-11-29** (`SITE.indexable` is true in `src/config/site.ts`, set
-  on the owner's instruction). Every page except the 404 page is indexable, `sitemap.xml` lists exactly the 40
+  on the owner's instruction). Every page except the 404 page is indexable, `sitemap.xml` lists exactly the 44
   public pages, and `robots.txt` announces it. The dist gate reads the same setting: while it is false every page
   must be `noindex` and the sitemap empty, once it is true only the 404 page may be `noindex` and the sitemap must
   match the pages. `robots.txt` never blocks anything, so that `noindex` (before release, and on the 404 page) can be
@@ -50,7 +50,7 @@ network or on a browser.
 
 | Budget                                  | Limit  | Largest today                                                        |
 | --------------------------------------- | ------ | -------------------------------------------------------------------- |
-| HTML of one page                        | 80 KB  | 61 KB (`/media/`)                                                    |
+| HTML of one page                        | 80 KB  | under 80 KB; `/roadmap/`, `/media/` and `/press-kit/` have their own |
 | Inline script of one page, all together | 6 KB   | under 4 KB                                                           |
 | One stylesheet file                     | 20 KB  | 13 KB                                                                |
 | One served image (not a press download) | 300 KB | 247 KB                                                               |
@@ -261,10 +261,11 @@ copy any operator data and does not claim legal compliance.
 
 ## Image rights
 
-105 images are published: 93 `owner-supplied` (the studio's own captures and art, all with the owner's approval
-recorded), 12 recorded as `cc0-1.0` (the driver portraits). Each has credit, provenance, the build or "not
-recorded", and an approval; the build refuses an image without them. 23 are offered as press downloads, each with
-its own approval and checksum.
+152 images are published, all `owner-supplied` (the studio's own captures and art). Each has credit, provenance, the
+build or "not recorded", and the owner's approval; the build refuses an image without them. 47 are offered as press
+downloads, each with its own approval and checksum. The 12 driver portraits were recorded as `cc0-1.0` until
+2026-12-30; since then all rights are reserved (decision 80). Whoever took them from this repository before may still
+rely on CC0.
 
 - **"Under the Hood" header picture (decision 53, closed by the owner on 2026-11-29):** it shows a third party's
   band artwork (a shirt with a band logotype and mascot, a poster with the same mascot behind the author) and looks

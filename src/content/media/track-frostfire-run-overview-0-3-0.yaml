@@ -1,0 +1,18 @@
+publish: published
+order: 153
+kind: image
+category: track-map
+file: media/tracks/riffcharged-racing-world01-frostfire-run-overview-d3caa61-20261230.webp
+alt:
+  'Frostfire Run from above at an angle: one large loop of road through pale snow and mountain peaks, with black
+  rock and glowing lava at the lower right. A horned dragon skull spans the road between the two halves.'
+caption: Frostfire Run, seen from above. Captured in the game with a free camera, version 0.3.0-alpha.1.
+credit: BrimFrame
+provenance:
+  Free debug camera above the empty track. Screenshot of the running game, 3840 x 2160, display hidden.
+  Scaled to 1920 px wide and converted to WebP, not retouched. Recorded as 05-OVERVIEW in the media register.
+context: Game build 0.3.0-alpha.1 (d3caa61), captured on Linux on 30 December 2026.
+capturedOn: 2026-12-30
+license: owner-supplied
+approval: { by: owner, on: 2026-12-30, scope: website }
+sources: [captures-0-3-0-alpha-1, owner-metal-world-refresh]

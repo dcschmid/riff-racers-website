@@ -426,13 +426,13 @@ const POSTS = PUBLIC_PAGES.filter((p) => p.routeId === 'devlog-post');
 const VIDEO_HOSTS = /youtube|ytimg|googlevideo|google\.com|doubleclick/i;
 
 test.describe('devlog list', () => {
-  test('lists the fourteen posts newest first, each with its image, a teaser and a page of its own here', async ({
+  test('lists the fifteen posts newest first, each with its image, a teaser and a page of its own here', async ({
     page,
   }) => {
     const external = watchRequests(page);
     await page.goto('/devlog/');
     const rows = page.locator('main .posts li');
-    await expect(rows).toHaveCount(14);
+    await expect(rows).toHaveCount(15);
     const dates = await rows
       .locator('time')
       .evaluateAll((els) => els.map((el) => el.getAttribute('datetime') ?? ''));
@@ -440,8 +440,10 @@ test.describe('devlog list', () => {
     const hrefs = await rows
       .locator('a.title')
       .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-    expect(new Set(hrefs).size).toBe(14);
-    for (const href of hrefs) expect(href).toMatch(/^\/devlog\/riff-racers-[a-z0-9-]+\/$/);
+    expect(new Set(hrefs).size).toBe(15);
+    expect(hrefs[0]).toBe('/devlog/reforging-metal-world/');
+    for (const href of hrefs)
+      expect(href).toMatch(/^\/devlog\/(riff-racers|reforging)-[a-z0-9-]+\/$/);
     for (const row of await rows.all()) {
       await expect(row.locator('p')).not.toBeEmpty();
       await expect(row.locator('img')).toHaveAttribute('alt', '');
@@ -460,10 +462,10 @@ test.describe('devlog list', () => {
 });
 
 test.describe('devlog posts', () => {
-  test('there is one page for each of the fourteen posts, with its own title and description', async ({
+  test('there is one page for each of the fifteen posts, with its own title and description', async ({
     page,
   }) => {
-    expect(POSTS).toHaveLength(14);
+    expect(POSTS).toHaveLength(15);
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     for (const { path } of POSTS) {

@@ -1,0 +1,20 @@
+publish: published
+order: 143
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-cathedral-circuit-hero-d3caa61-20261230.webp
+alt:
+  'Cathedral Circuit at night: karts race under a long row of pointed stone arches with candle chandeliers and
+  glowing stained-glass windows. Small crowds with lanterns stand on both sides.'
+caption: Through the Nave on Cathedral Circuit. Staged in the game with a free camera, version 0.3.0-alpha.1.
+credit: BrimFrame
+provenance:
+  Free debug camera, five karts placed on the road at racing speed. Screenshot of the running game, 3840
+  x 2160, display hidden. Scaled to 1920 px wide and converted to WebP, not retouched. Recorded as 03-HERO in the
+  media register.
+context: Game build 0.3.0-alpha.1 (d3caa61), captured on Linux on 30 December 2026.
+capturedOn: 2026-12-30
+license: owner-supplied
+approval: { by: owner, on: 2026-12-30, scope: website }
+press: { by: owner, on: 2026-12-30 }
+sources: [captures-0-3-0-alpha-1, owner-metal-world-refresh]

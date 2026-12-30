@@ -1,0 +1,19 @@
+publish: published
+order: 147
+kind: image
+category: track-map
+file: media/tracks/riffcharged-racing-world01-thunderforge-overview-d3caa61-20261230.webp
+alt:
+  'Thunderforge from above at an angle: a raised road winds between rock pillars over dark blue ground. A forge
+  hall with flames and red-and-white chimneys stands at the top left, the start straight with the pit lane runs
+  along the bottom.'
+caption: Thunderforge, seen from above. Captured in the game with a free camera, version 0.3.0-alpha.1.
+credit: BrimFrame
+provenance:
+  Free debug camera above the empty track. Screenshot of the running game, 3528 x 2352, display hidden.
+  Scaled to 1920 px wide and converted to WebP, not retouched. Recorded as 04-OVERVIEW in the media register.
+context: Game build 0.3.0-alpha.1 (d3caa61), captured on Linux on 30 December 2026.
+capturedOn: 2026-12-30
+license: owner-supplied
+approval: { by: owner, on: 2026-12-30, scope: website }
+sources: [captures-0-3-0-alpha-1, owner-metal-world-refresh]

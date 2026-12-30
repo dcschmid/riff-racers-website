@@ -7,6 +7,8 @@ gameId: frostfire_run
 summary:
   "Ice meets fire: High Road or Low Road, the Dragon's Maw, the Frostfire Leap over the lava and the
   great Valhalla descent."
+description: 'Frostfire Run closes Metal World in Riffcharged Racing: frost on the left, fire on the right, a dragon skull over the road and a jump across the lava.'
+hook: 'Frost on the left, fire on the right. One long jump crosses the lava, and the road goes around it.'
 setting: A mountain road at dusk, with cold violet-blue snow against ember orange.
 difficulty: 5
 sections:
@@ -41,12 +43,15 @@ shortcuts:
 pitLane:
   name: Pit lane
   note: Twelve bays beside the final straight.
-media: track-frostfire-run
-map: track-frostfire-run-map
+media: track-frostfire-run-hero-0-3-0
+map: track-frostfire-run-overview-0-3-0
 gallery:
-  [
-    track-frostfire-run-dragons-maw,
-    track-frostfire-run-hellfire-leap,
-    track-frostfire-run-glacier-cut,
-  ]
-sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]
+  - track-frostfire-run-hazard-0-3-0
+  - track-frostfire-run-pitlane-0-3-0
+  - track-frostfire-run-crowd-0-3-0
+  - track-frostfire-run
+  - track-frostfire-run-dragons-maw
+  - track-frostfire-run-hellfire-leap
+  - track-frostfire-run-glacier-cut
+sources:
+  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]

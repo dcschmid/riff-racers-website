@@ -2,13 +2,11 @@ publish: published
 order: 1
 name: Metal World
 genre: Metal
-summary: The first Riffcharged Racing world. Five tracks, each leaning into a different corner of heavy music.
-description:
-  'Metal World is the first Riffcharged Racing world: five tracks, from Iron Chorus to Frostfire Run, each
-  with its own genre flavour.'
+summary: 'The first Riffcharged Racing world: five tracks around heavy music, from a festival in daylight to a mountain road between ice and fire.'
+description: 'Metal World has five tracks: Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge and Frostfire Run. Each has its own stage, shortcuts and hazards.'
 visualDirection:
   "Metal World follows the game's stylised low-poly look: faceted, readable shapes, bold colour
   blocking and strong silhouettes. Its five tracks run from bright daylight through dusk to night."
 accent: metal
-media: [cathedral-circuit-race-hud]
+media: [track-iron-chorus-grandstand-view-0-3-0]
 sources: [game-metal-world-doc, game-tracks-registry, game-art-style, game-world-track-docs]

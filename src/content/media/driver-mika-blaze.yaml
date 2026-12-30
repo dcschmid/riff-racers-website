@@ -12,7 +12,7 @@ provenance:
   of the game repository (2026-11-10).
 context: "Render of the game's driver model, 2026-11-09. It shows the current model."
 capturedOn: '2026-11-09'
-license: cc0-1.0
+license: owner-supplied
 shows: { driver: mika-blaze }
 approval: { by: owner, on: 2026-11-29, scope: website }
 sources: [game-driver-portraits, owner-portrait-approval]

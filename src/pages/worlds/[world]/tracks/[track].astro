@@ -7,7 +7,13 @@ import Heading from '../../../../components/ui/Heading.astro';
 import MediaFrame from '../../../../components/ui/MediaFrame.astro';
 import StatusLabel from '../../../../components/ui/StatusLabel.astro';
 import { contentPath, getRoute } from '../../../../config/routes';
-import { getAllTracks, getCopy, getMedia, getTrackContext } from '../../../../lib/content';
+import {
+  getAllTracks,
+  getCopy,
+  getMedia,
+  getTrackContext,
+  splitCaptures,
+} from '../../../../lib/content';
 
 export async function getStaticPaths() {
   return (await getAllTracks()).map((track) => ({
@@ -32,6 +38,12 @@ const [status, scopeNote, capturesNote, changeNote, hero, trackMap, gallery, pre
     Promise.all(data.gallery.map((id) => getMedia(id))),
     data.preview ? getMedia(data.preview) : undefined,
   ]);
+// Captures of the available version come first; the ones from earlier builds stay, under their own heading.
+const captures = await splitCaptures(gallery, (item) => item.entry);
+const captureGroups = [
+  { label: 'Captures', heading: 'Around the lap', items: captures.current },
+  { label: 'Earlier captures', heading: 'From earlier builds', items: captures.earlier },
+].filter((group) => group.items.length > 0);
 const trackRoute = getRoute('track');
 const worldPath = contentPath(getRoute('world'), world.id);
 const pathOf = (id: string) => contentPath(trackRoute, world.id, id);
@@ -47,7 +59,7 @@ const groups = [
 
 <Base
   title={`${data.name}: ${world.data.name}`}
-  description={data.summary}
+  description={data.description ?? data.summary}
   crumbLabel={data.name}
   crumbLabels={{ world: world.data.name }}
   preview={preview ?? hero}
@@ -150,10 +162,10 @@ const groups = [
       </FeatureBlock>
     )}
 
-    {gallery.length > 0 && (
-      <FeatureBlock label="Captures" heading="Around the lap" world={world.data.accent}>
+    {captureGroups.map((group, index) => (
+      <FeatureBlock label={group.label} heading={group.heading} world={world.data.accent}>
         <ul class="gallery">
-          {gallery.map(({ entry, image }) => (
+          {group.items.map(({ entry, image }) => (
             <li>
               <MediaFrame caption={entry.data.caption} credit={entry.data.credit}>
                 <Photo
@@ -166,10 +178,14 @@ const groups = [
             </li>
           ))}
         </ul>
-        <p>{capturesNote}</p>
-        <p>{changeNote}</p>
+        {index === captureGroups.length - 1 && (
+          <>
+            <p>{capturesNote}</p>
+            <p>{changeNote}</p>
+          </>
+        )}
       </FeatureBlock>
-    )}
+    ))}
 
     <FeatureBlock label="More" heading="Keep going" world={world.data.accent}>
       <nav aria-label="Tracks of this world">

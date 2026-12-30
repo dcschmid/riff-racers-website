@@ -5,6 +5,8 @@ name: Razorline Riot
 genre: Thrash
 gameId: razorline_riot
 summary: Drift the Knife Alley, cross the Razor Bridge, survive the press pit and cut over the Overdrive Deck.
+description: 'Race an arena of steel and containers at dusk: Razorline Riot, the thrash track of Riffcharged Racing, has a drift ring, heavy presses and a machinery pit.'
+hook: 'An arena of steel and containers at dusk. In the Core Pit, the presses always leave half the road open.'
 setting: A riot arena at crimson-and-black dusk, under a RIFFCHARGED gantry.
 difficulty: 4
 sections:
@@ -39,12 +41,15 @@ shortcuts:
 pitLane:
   name: Pit lane
   note: Twelve container garages beside the start straight.
-media: track-razorline-riot
-map: track-razorline-riot-map
+media: track-razorline-riot-hero-0-3-0
+map: track-razorline-riot-overview-0-3-0
 gallery:
-  [
-    track-razorline-riot-knife-alley,
-    track-razorline-riot-razor-bridge,
-    track-razorline-riot-catwalk-jump,
-  ]
-sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]
+  - track-razorline-riot-hazard-0-3-0
+  - track-razorline-riot-pitlane-0-3-0
+  - track-razorline-riot-crowd-0-3-0
+  - track-razorline-riot
+  - track-razorline-riot-knife-alley
+  - track-razorline-riot-razor-bridge
+  - track-razorline-riot-catwalk-jump
+sources:
+  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]

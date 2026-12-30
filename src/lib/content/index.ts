@@ -12,7 +12,13 @@ import { EXTERNAL_LINKS } from '../../config/site';
 import { MARKDOWN_COLLECTIONS, mergeBody } from './markdown';
 import { describeRelease } from './release-text';
 import { expandRichText } from './rich-text';
-import { currentRelease, isPhaseAvailable, listPublicPages, publicEntries } from './public';
+import {
+  currentRelease,
+  isPhaseAvailable,
+  listPublicPages,
+  publicEntries,
+  showsVersion,
+} from './public';
 import { parsePostText } from './post-text';
 import { buildRoadmap } from './roadmap';
 import { compareVersions } from './semver';
@@ -215,6 +221,23 @@ export async function getCopy(id: string): Promise<string> {
   const entry = publicEntries(set, 'copy').find((c) => c.id === id);
   if (!entry) throw new Error(`No published copy "${id}"`);
   return expand(set, entry.data.text);
+}
+
+/** Like getCopy, for a text that only some entries have (for example the texts of one world). */
+export async function findCopy(id: string): Promise<string | undefined> {
+  const entry = publicEntries(await loadContent(), 'copy').find((c) => c.id === id);
+  return entry && getCopy(id);
+}
+
+/** Splits captures into those of the version that is available now and those of earlier builds, order kept. */
+export async function splitCaptures<T>(items: readonly T[], entryOf: (item: T) => Entry<'media'>) {
+  const version = currentRelease(await loadContent(), 'alpha')?.data.version;
+  const isCurrent = (item: T) => showsVersion(entryOf(item), version);
+  return {
+    version,
+    current: items.filter(isCurrent),
+    earlier: items.filter((item) => !isCurrent(item)),
+  };
 }
 
 /** Expand `copy` and `release` tokens in any content string; links and routes stay for RichText. */

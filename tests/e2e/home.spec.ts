@@ -270,7 +270,7 @@ test.describe('world page layout', () => {
 test.describe('captures on the overview pages', () => {
   for (const [path, name, images] of [
     ['/game/', 'Knife Alley', 2],
-    ['/worlds/', "Dragon's Maw", 6],
+    ['/worlds/', 'Frostfire Run', 6],
     ['/download/', 'Catwalk Cut', 1],
   ] as const) {
     test(`${path} leads with a described and credited capture`, async ({ page }) => {
@@ -327,11 +327,23 @@ test.describe('game overview', () => {
 
 // A06: the music worlds overview, the world page and the five track pages.
 const TRACK_PAGES = [
-  { id: 'iron-chorus', name: 'Iron Chorus', difficulty: 2, group: 'Backstage Bridge' },
-  { id: 'razorline-riot', name: 'Razorline Riot', difficulty: 4, group: 'Overdrive Deck' },
-  { id: 'cathedral-circuit', name: 'Cathedral Circuit', difficulty: 3, group: 'Crypt Passage' },
-  { id: 'thunderforge', name: 'Thunderforge', difficulty: 4, group: 'Anvil Passage' },
-  { id: 'frostfire-run', name: 'Frostfire Run', difficulty: 5, group: 'Glacier Cut' },
+  { id: 'iron-chorus', name: 'Iron Chorus', difficulty: 2, group: 'Backstage Bridge', captures: 6 },
+  {
+    id: 'razorline-riot',
+    name: 'Razorline Riot',
+    difficulty: 4,
+    group: 'Overdrive Deck',
+    captures: 3,
+  },
+  {
+    id: 'cathedral-circuit',
+    name: 'Cathedral Circuit',
+    difficulty: 3,
+    group: 'Crypt Passage',
+    captures: 3,
+  },
+  { id: 'thunderforge', name: 'Thunderforge', difficulty: 4, group: 'Anvil Passage', captures: 4 },
+  { id: 'frostfire-run', name: 'Frostfire Run', difficulty: 5, group: 'Glacier Cut', captures: 3 },
 ] as const;
 
 test.describe('music worlds and track pages', () => {
@@ -350,15 +362,36 @@ test.describe('music worlds and track pages', () => {
     );
   });
 
-  test('the world page links every track and states the visual direction', async ({ page }) => {
+  test('the world page links every track and shows its overviews and what is new', async ({
+    page,
+  }) => {
     await page.goto('/worlds/metal-world/');
     for (const { id, name } of TRACK_PAGES)
       await expect(
         page.locator(`main a[href="/worlds/metal-world/tracks/${id}/"]`).first(),
         name,
       ).toHaveText(name);
-    await expect(page.getByRole('heading', { name: 'Visual direction' })).toBeVisible();
+    for (const name of [
+      'Sound becomes scenery',
+      'Five tracks, one championship',
+      'The whole lap',
+      'Rebuilt for 0.3.0-alpha.1',
+    ])
+      await expect(page.getByRole('heading', { name })).toBeVisible();
     await expect(page.getByText('stylised low-poly look')).toBeVisible();
+    // Every overview shows the available version, names its track first and leads to it.
+    const overviews = page.locator('main .overviews a');
+    await expect(overviews).toHaveCount(TRACK_PAGES.length);
+    for (const [i, { id, name }] of TRACK_PAGES.entries()) {
+      await expect(overviews.nth(i)).toHaveAttribute('href', `/worlds/metal-world/tracks/${id}/`);
+      await expect(overviews.nth(i).locator('img')).toHaveAttribute(
+        'alt',
+        new RegExp(`^${name} from above`),
+      );
+    }
+    await expect(
+      page.getByRole('link', { name: 'Read how the tracks were rebuilt' }),
+    ).toHaveAttribute('href', '/devlog/reforging-metal-world/');
   });
 
   for (const track of TRACK_PAGES) {
@@ -379,18 +412,28 @@ test.describe('music worlds and track pages', () => {
       await expect(
         page.getByText('The World Championship in the Alpha runs across all five tracks.'),
       ).toBeVisible();
-      // One lead capture (eager), the owner's track map and three described captures (lazy), each with credit.
+      // One lead capture (eager), the overview, the current captures and the four earlier ones (lazy), each with credit.
       const images = page.locator('main img');
-      await expect(images).toHaveCount(5);
+      const total = 1 + 1 + track.captures + 4;
+      await expect(images).toHaveCount(total);
+      await expect(page.getByRole('heading', { name: 'Around the lap' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'From earlier builds' })).toBeVisible();
+      await expect(page.locator('main .gallery').first().locator('img')).toHaveCount(
+        track.captures,
+      );
+      await expect(page.locator('main .gallery').last().locator('img')).toHaveCount(4);
+      await expect(
+        page.locator('main figcaption', { hasText: 'version 0.3.0-alpha.1' }),
+      ).toHaveCount(total - 4);
       for (const alt of await images.evaluateAll((els) =>
         els.map((el) => el.getAttribute('alt') ?? ''),
       ))
         expect(alt.length, alt).toBeGreaterThan(40);
       expect(await page.locator('main img:not([loading="lazy"])').count()).toBe(1);
-      await expect(page.getByText('Credit: BrimFrame')).toHaveCount(5);
-      // The map is the owner-supplied isometric image (2026-12-02), under its own heading, loaded lazily.
+      await expect(page.getByText('Credit: BrimFrame')).toHaveCount(total);
+      // The overview is a capture of the game from above, under its own heading, loaded lazily.
       await expect(page.getByRole('heading', { name: 'The whole lap' })).toBeVisible();
-      const map = page.locator(`main img[src*="/${track.id}-map."]`);
+      const map = page.locator(`main img[src*="-${track.id}-overview-"]`);
       await expect(map).toHaveCount(1);
       await expect(map).toHaveAttribute('loading', 'lazy');
       await expect(map).toHaveAttribute('alt', new RegExp(`^${track.name} from above`));

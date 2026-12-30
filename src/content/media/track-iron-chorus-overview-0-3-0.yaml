@@ -1,0 +1,19 @@
+publish: published
+order: 129
+kind: image
+category: track-map
+file: media/tracks/riffcharged-racing-world01-iron-chorus-overview-d3caa61-20261230.webp
+alt:
+  'Iron Chorus from above at an angle: the lap winds around a huge black stage with a horned steel skull on top,
+  in an orange canyon. Grandstands and the pit lane line the start straight at the top right, a Ferris wheel stands
+  inside the lap.'
+caption: Iron Chorus, seen from above. Captured in the game with a free camera, version 0.3.0-alpha.1.
+credit: BrimFrame
+provenance:
+  Free debug camera above the empty track. Screenshot of the running game, 3840 x 2160, display hidden.
+  Scaled to 1920 px wide and converted to WebP, not retouched. Recorded as 01-OVERVIEW in the media register.
+context: Game build 0.3.0-alpha.1 (d3caa61), captured on Linux on 30 December 2026.
+capturedOn: 2026-12-30
+license: owner-supplied
+approval: { by: owner, on: 2026-12-30, scope: website }
+sources: [captures-0-3-0-alpha-1, owner-metal-world-refresh]

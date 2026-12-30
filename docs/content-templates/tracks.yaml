@@ -6,8 +6,12 @@ name: '<Track name as in the game>'
 genre: '<genre label>'
 # The id the game uses (snake_case), for traceability.
 gameId: '<game_track_id>'
-# The game's own one-line description; also the meta description (50 to 160 characters).
+# The game's own one-line description (50 to 160 characters).
 summary: '<50 to 160 characters>'
+# Optional: the meta description, 50 to 160 characters, with the name of the game. Without it the summary is used.
+description: '<50 to 160 characters>'
+# Optional: one or two short sentences for the track lists (at most 120 characters).
+hook: '<what you see there first>'
 # Optional: where and when the track is set.
 setting: '<time of day and landmark>'
 # Optional: the game's difficulty rating, 1 to 5.
@@ -31,8 +35,8 @@ pitLane:
 media: '<media-id>'
 # Optional: another capture for link previews, when the lead image shows the game's former name.
 preview: '<media-id>'
-# Optional: id of a published `track-map` image (the whole lap from above), shown only on this track's page.
+# Optional: id of a published `track-map` image (the whole lap from above), shown on this track's page and on the world page.
 map: '<track-map-media-id>'
-# Optional: ids of published captures that each show one part of the track.
+# Optional: ids of published captures that each show one part of the track. The page itself separates current and earlier ones.
 gallery: []
 sources: ['<source-id>']

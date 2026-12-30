@@ -98,7 +98,7 @@ export function listPublicPages(
         pages.push({
           path: fillPath(route.path, { world: track.data.world, track: track.id }),
           title: track.data.name,
-          description: track.data.summary,
+          description: track.data.description ?? track.data.summary,
           kind: 'content',
           routeId: route.id,
         });
@@ -112,6 +112,13 @@ export function listPublicPages(
 export function isPhaseAvailable(set: ContentSet, phase: 'alpha' | 'beta' | 'demo'): boolean {
   return set.releases.some((r) => r.data.phase === phase && r.data.state === 'available');
 }
+
+/**
+ * True when an image shows the given game version: its context starts with "Game build <version>". A new release
+ * therefore turns every older capture into an earlier one by itself; nothing has to be relabelled.
+ */
+export const showsVersion = (media: Entry<'media'>, version: string | null | undefined): boolean =>
+  !!version && (media.data.context ?? '').startsWith(`Game build ${version} `);
 
 /**
  * The release a phase stands for on the site: its live one (available or upcoming, at most one per phase, rules.ts),

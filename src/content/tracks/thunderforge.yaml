@@ -7,6 +7,8 @@ gameId: machine_reign
 summary:
   'Storm over a mountain forge: the lightning climb, the Stormwalk, the Anvil Passage, the Hammer jump and
   the Maintenance Tunnel.'
+description: 'Climb through lightning to a mountain forge: Thunderforge in Riffcharged Racing has a crosswind over the gorge, giant war hammers and a tight anvil bend.'
+hook: 'A mountain forge in a thunderstorm. Lightning strikes beside you, and war hammers turn out over the road.'
 setting: A thunderstorm over a mountain forge at night.
 difficulty: 4
 sections:
@@ -43,12 +45,16 @@ shortcuts:
 pitLane:
   name: Pit lane
   note: Twelve bays on the right of the start straight.
-media: track-thunderforge
-map: track-thunderforge-map
+media: track-thunderforge-hero-0-3-0
+map: track-thunderforge-overview-0-3-0
 gallery:
-  [
-    track-thunderforge-lightning-climb,
-    track-thunderforge-broken-bridge,
-    track-thunderforge-furnace-cut,
-  ]
-sources: [game-tracks-registry, game-metal-world-doc, game-world-track-docs]
+  - track-thunderforge-hazard-0-3-0
+  - track-thunderforge-pitlane-0-3-0
+  - track-thunderforge-crowd-0-3-0
+  - track-thunderforge-twelve-bays-0-3-0
+  - track-thunderforge
+  - track-thunderforge-lightning-climb
+  - track-thunderforge-broken-bridge
+  - track-thunderforge-furnace-cut
+sources:
+  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]

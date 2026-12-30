@@ -1,0 +1,3 @@
+publish: published
+text: 'All five tracks were rebuilt for this version. Each one has at least two shortcuts, two jumps and four hazards of its own, and twelve pit bays. Every jump is optional, and every hazard shows a warning.'
+sources: [github-0-3-0-alpha-1-release, game-world-track-docs]

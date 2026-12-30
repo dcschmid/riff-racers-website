@@ -1,0 +1,20 @@
+publish: published
+order: 133
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-iron-chorus-pitlane-exit-d3caa61-20261230.webp
+alt:
+  'Iron Chorus: a red kart leaves the pit lane under a gantry with the words PIT EXIT. A MERGE sign with a green
+  arrow points back to the track, with the main stage and a grandstand ahead.'
+caption: The pit exit on Iron Chorus. Staged in the game with a free camera, version 0.3.0-alpha.1.
+credit: BrimFrame
+provenance:
+  Free debug camera, scene set up for the picture. Screenshot of the running game, 3840 x 2160, display
+  hidden. Scaled to 1920 px wide and converted to WebP, not retouched. Recorded as 01-PITLANE-EXIT in the media
+  register.
+context: Game build 0.3.0-alpha.1 (d3caa61), captured on Linux on 30 December 2026.
+capturedOn: 2026-12-30
+license: owner-supplied
+approval: { by: owner, on: 2026-12-30, scope: website }
+press: { by: owner, on: 2026-12-30 }
+sources: [captures-0-3-0-alpha-1, owner-metal-world-refresh]

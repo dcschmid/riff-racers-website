@@ -1,3 +1,4 @@
 publish: published
-text: The captures are from earlier development builds, and some places had other names then. The look of the game can still change.
-sources: [devlog-captures-documented, devlog-captures-undocumented, game-art-style]
+text: 'Pictures marked 0.3.0-alpha.1 show the current version. All other captures are from earlier development builds, and some places had other names then. The look of the game can still change.'
+sources:
+  [captures-0-3-0-alpha-1, devlog-captures-documented, devlog-captures-undocumented, game-art-style]

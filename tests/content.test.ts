@@ -16,6 +16,7 @@ import {
   isPhaseAvailable,
   listPublicPages,
   publicEntries,
+  showsVersion,
 } from '../src/lib/content/public';
 import {
   defaultContext,
@@ -123,15 +124,28 @@ describe('the real content', () => {
     }
   });
 
-  it('shows each driver portrait only with provenance, a CC0 licence and the owner approval', () => {
+  it('shows each driver portrait only with provenance, all rights reserved and the owner approval', () => {
     for (const d of publicEntries(set, 'drivers')) {
       const m = set.media.find((x) => x.id === d.data.media);
       expect(m, d.id).toBeDefined();
-      expect(m!.data.license, d.id).toBe('cc0-1.0');
+      expect(m!.data.license, d.id).toBe('owner-supplied');
       expect(m!.data.approval?.by, d.id).toBe('owner');
       expect(m!.data.sources, d.id).toContain('game-driver-portraits');
       expect(m!.data.alt, d.id).toContain(d.data.name);
     }
+  });
+
+  const CURRENT_VERSION = currentRelease(set, 'alpha')?.data.version;
+
+  it('tells captures of the available version from earlier ones by the build their context names', () => {
+    const shots = publicEntries(set, 'media').filter((m) => m.data.category === 'screenshot');
+    expect(CURRENT_VERSION).toBe('0.3.0-alpha.1');
+    expect(shots.filter((m) => showsVersion(m, CURRENT_VERSION))).toHaveLength(24);
+    expect(shots.filter((m) => !showsVersion(m, CURRENT_VERSION))).toHaveLength(21);
+    // The next release turns all of them into earlier captures; without a release nothing is current.
+    expect(shots.some((m) => showsVersion(m, '0.3.0-alpha.10') || showsVersion(m, undefined))).toBe(
+      false,
+    );
   });
 
   it('gives every published track a capture with provenance, the owner approval and a recorded source', () => {
@@ -139,12 +153,10 @@ describe('the real content', () => {
       const m = set.media.find((x) => x.id === t.data.media);
       expect(m, t.id).toBeDefined();
       expect(m!.data.approval?.by, t.id).toBe('owner');
-      expect(m!.data.provenance, t.id).toMatch(/BrimFrame devlog post/);
-      expect(
-        m!.data.sources.some((id) => id.startsWith('devlog-captures-')),
-        t.id,
-      ).toBe(true);
-      expect(m!.data.sources, t.id).toContain('owner-capture-approval');
+      expect(m!.data.provenance, t.id).toMatch(/Screenshot of the running game/);
+      expect(showsVersion(m!, CURRENT_VERSION), t.id).toBe(true);
+      expect(m!.data.sources, t.id).toContain('captures-0-3-0-alpha-1');
+      expect(m!.data.sources, t.id).toContain('owner-metal-world-refresh');
       expect(m!.data.alt, t.id).toContain(t.data.name.split(' ')[0]);
     }
   });
@@ -168,7 +180,7 @@ describe('the real content', () => {
     expect(tracks.map((t) => t.data.order)).toEqual([1, 2, 3, 4, 5]);
   });
 
-  it('gives every track a complete, sourced profile: summary, setting, sections, a lead capture and three captures', () => {
+  it('gives every track a complete, sourced profile: summary, setting, sections, a lead capture, current captures and the four earlier ones', () => {
     for (const t of publicEntries(set, 'tracks')) {
       expect(t.data.summary.length, t.id).toBeGreaterThanOrEqual(50);
       expect(t.data.summary.length, t.id).toBeLessThanOrEqual(160);
@@ -180,10 +192,32 @@ describe('the real content', () => {
       expect(t.data.hazards.length, t.id).toBeGreaterThanOrEqual(4);
       expect(t.data.pitLane, t.id).toBeDefined();
       expect(t.data.media, t.id).toBeTruthy();
-      expect(t.data.gallery, t.id).toHaveLength(3);
+      const shown = t.data.gallery.map((id) => set.media.find((m) => m.id === id)!);
+      const current = shown.filter((m) => showsVersion(m, CURRENT_VERSION));
+      expect(current.length, t.id).toBeGreaterThanOrEqual(3);
+      expect(shown.length - current.length, t.id).toBe(4);
+      expect(new Set([t.data.media, ...t.data.gallery]).size, t.id).toBe(t.data.gallery.length + 1);
+      expect(t.data.description, t.id).toContain('Riffcharged Racing');
+      expect(t.data.hook, t.id).toBeTruthy();
       expect(t.data.sources, t.id).toContain('game-tracks-registry');
       expect(t.data.sources, t.id).toContain('game-world-track-docs');
     }
+  });
+
+  it('lists every track page with its own meta description, and falls back to the summary without one', () => {
+    const pages = listPublicPages(set).filter((p) => p.path.includes('/tracks/'));
+    const tracks = publicEntries(set, 'tracks');
+    expect(pages.map((p) => p.description).sort()).toEqual(
+      tracks.map((t) => t.data.description).sort(),
+    );
+    const plain = {
+      ...set,
+      tracks: set.tracks.map((t) => ({ ...t, data: { ...t.data, description: undefined } })),
+    };
+    const fallback = listPublicPages(plain).filter((p) => p.path.includes('/tracks/'));
+    expect(fallback.map((p) => p.description).sort()).toEqual(
+      tracks.map((t) => t.data.summary).sort(),
+    );
   });
 
   it('has unique part names inside a track and unique track summaries', () => {
@@ -198,14 +232,16 @@ describe('the real content', () => {
     }
   });
 
-  it('shows every track capture with provenance, the owner approval and a recorded devlog source', () => {
+  it('shows every track capture with provenance, the owner approval and a recorded source', () => {
     for (const t of publicEntries(set, 'tracks')) {
       for (const id of [t.data.media!, ...t.data.gallery]) {
         const m = set.media.find((x) => x.id === id)!;
         expect(m, `${t.id} ${id}`).toBeDefined();
         expect(m.data.approval?.by, id).toBe('owner');
         expect(
-          m.data.sources.some((s) => s.startsWith('devlog-captures-')),
+          m.data.sources.some(
+            (s) => s.startsWith('devlog-captures-') || s === 'captures-0-3-0-alpha-1',
+          ),
           id,
         ).toBe(true);
         expect(m.data.alt, id).toContain(t.data.name.split(' ')[0]);
@@ -221,7 +257,7 @@ describe('the real content', () => {
       expect(m, t.id).toBeDefined();
       expect(m!.data.category, t.id).toBe('track-map');
       expect(m!.data.approval?.by, t.id).toBe('owner');
-      expect(m!.data.sources, t.id).toContain('owner-track-maps');
+      expect(m!.data.sources, t.id).toContain('captures-0-3-0-alpha-1');
       expect(m!.data.press, t.id).toBeUndefined();
       expect(m!.data.alt, t.id).toContain(t.data.name.split(' ')[0]);
       expect(m!.data.alt.length, t.id).toBeGreaterThan(40);
@@ -775,7 +811,7 @@ describe('the real content', () => {
       (p) => p.id === 'riff-racers-first-public-alpha',
     );
     expect(post).toBeDefined();
-    expect(publicEntries(set, 'devlog')).toHaveLength(14);
+    expect(publicEntries(set, 'devlog')).toHaveLength(15);
     expect(post?.data.sources).toEqual(['owner-alpha-release', 'itch-alpha-download']);
     expect(post?.data.body?.length ?? 0).toBeGreaterThan(1500);
     expect(post?.data.videos).toHaveLength(1);
@@ -826,6 +862,7 @@ describe('the real content', () => {
         '/changelog/',
         '/devlog/',
         ...[
+          'reforging-metal-world',
           'riff-racers-beyond-the-finish-line-championship-career',
           'riff-racers-first-public-alpha',
           'riff-racers-frostfire-run',

@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (56)
+## Sources (58)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,6 +15,7 @@ How to add or change content: [docs/content.md](content.md).
 | `brimframe-devlog-feed` | verified | public-page | brimframe: https://brimframe.de/devlog/ and https://brimframe.de/rss.xml | n/a | 2026-11-29 | The studio's own devlog (HTTP 200) and its RSS feed (HTTP 200, eleven posts, all tagged riff-racers). Used as a release-gate comparison: a post that appears there but not here is reported by `pnpm run devlog:check`. |
 | `browser-build-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | A browser version is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
 | `capture-record` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-11-ui-sprint/README.md | 2026-11-18 | 2026-11-29 | The devlog images of the UI sprint are screenshots from the running game (Defold 1.14.1, Linux, debug build, input from a virtual gamepad), captured on 2026-11-18; nothing is generated or composited. The Cathedral Circuit image used here is the exception that the README names: the poster still of the showcase footage (game build main@4de82a8, race driven by the game's AI). |
+| `captures-0-3-0-alpha-1` | verified | asset-record | riff-racers: docs/releases/0.3.0-alpha.1/rc-manifest.json | 2026-12-30 | 2026-12-30 | Screenshots of the running game taken on 2026-12-30 on Linux with a free debug camera. The source fingerprint of the build equals the released version. Nothing is generated, retouched or composited. Camera, checksums and alt texts are kept in the media register of the owner. The approval is recorded separately (owner-metal-world-refresh). |
 | `devlog-captures-documented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit, 2026-10-thunderforge and 2026-10-frostfire-run (README.md in each) | 2026-10-16 | 2026-11-29 | Screenshots from the running game, selected from the owner's capture folders. Thunderforge and Frostfire Run are native 2560 by 1440 captures converted unchanged to 1920 by 1080 WebP; no source file was modified. Used in the published devlog posts. |
 | `devlog-captures-undocumented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-iron-chorus and 2026-10-razorline-riot; used in content/devlog/riff-racers-iron-chorus-reworked.mdx and riff-racers-razorline-riot.mdx | 2026-10-18 | 2026-11-29 | No capture note exists for these two folders. The images are used in the published devlog posts as in-game images, and the Iron Chorus one shows the race interface. The owner confirmed on 2026-11-29 that both are real captures from the game; the capture build is not recorded. |
 | `game-art-style` | verified | game-doc | riff-racers: docs/art-style.md | 2026-11-09 | 2026-11-29 | Global Riff Racers branding stays genre-neutral and Metal imagery belongs to its world. Rock, Punk, Country, Pop, Electronic, Hip-Hop, Funk, Soul and further genres can have their own worlds; none of them is confirmed. |
@@ -22,7 +23,7 @@ How to add or change content: [docs/content.md](content.md).
 | `game-coop-doc` | verified | game-doc | riff-racers: docs/co-op-verification.md | 2026-10-09 | 2026-11-29 | The game supports Solo and two-player local co-op in one shared race, through gamepads. There is no networking, and online multiplayer is not implemented. |
 | `game-difficulty-doc` | verified | game-config | riff-racers: docs/difficulty.md and game/content/foundation/difficulties.json | 2026-11-18 | 2026-11-29 | Five tiers (Warm-Up, Opening Act, Headliner, Encore, Legendary Set) with 3, 5, 7, 9 and 11 laps and twelve racers on every tier. The configuration file and the doc agree. |
 | `game-distribution-doc` | verified | game-doc | riff-racers: docs/distribution.md | 2026-10-06 | 2026-11-29 | Store integration (itch.io, Steam) is optional and publishing is always a separate, explicit action. No accounts, URLs or uploads are created automatically. |
-| `game-driver-portraits` | verified | asset-record | riff-racers: assets/processed/ui/drivers/ and assets/licenses/registry.json (riff-career-presentation) | 2026-11-10 | 2026-11-29 | Twelve 384 by 512 portraits, one per driver, rendered with Cycles from the game's own driver models. The licence record lists them as CC0-1.0, created for the project, with no external mesh, texture or downloaded model. |
+| `game-driver-portraits` | verified | asset-record | riff-racers: assets/processed/ui/drivers/ and assets/licenses/registry.json (riff-career-presentation) | 2026-11-10 | 2026-12-30 | Twelve 384 by 512 portraits, one per driver, rendered with Cycles from the game's own driver models. The licence record lists them as project originals, all rights reserved, with no external mesh, texture or downloaded model. Until 2026-12-30 this site recorded them as CC0-1.0; the owner decided on that day that all rights are reserved. |
 | `game-gameplay-doc` | verified | game-doc | riff-racers: docs/gameplay.md | 2026-10-08 | 2026-11-29 | Describes the drift boost (charged by drifting, granted on release), boost pads, ramps, shortcut corridors, Groove and Amplify. Parts of it describe the earlier five-driver grid; only the mechanics are used here. |
 | `game-metal-world-doc` | verified | game-doc | riff-racers: docs/worlds/metal-world-1.md | 2026-12-29 | 2026-12-30 | Metal World 1 is the five-track demo world, and the document gives each track a genre label (Metal, Thrash, Doom, Industrial, Viking and folk metal). Lengths, tempos and heights in it are not published here because they change between builds. |
 | `game-racers-registry` | verified | game-config | riff-racers: game/content/racers.json | 2026-11-29 | 2026-11-29 | The single definition of the twelve drivers: permanent game id, display name and roster slot (Mika Blaze to Imani Reed). It also holds the kart definitions, which are not covered by the owner's approval yet. |
@@ -52,6 +53,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-devlog-migration` | verified | owner-statement | Owner messages, 2026-11-29 | n/a | 2026-11-29 | The owner decided to keep the eleven Riff Racers devlog posts in this repository, to take the click-to-load video embed from BrimFrame, and asked for the migration. This covers the posts, their images and the trailer links. |
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
 | `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
+| `owner-metal-world-refresh` | verified | owner-statement | Owner messages, 2026-12-30 | n/a | 2026-12-30 | The owner reviewed the 29 new captures of 0.3.0-alpha.1 one by one and then gave one approval for the whole refresh: the devlog post, the texts of the worlds and track pages, the page descriptions and the new captures, on the site and as press downloads. The same day the owner decided that the driver portraits are all rights reserved. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
 | `owner-rebranding-2026-12` | verified | owner-statement | Owner brief for the rebranding and rebranding package v1.0, 2026-12-22 | n/a | 2026-12-22 | The game formerly called Riff Racers is now Riffcharged Racing, tagline "Fueled by Music. Driven by Speed.". Same game, new name and artwork. The owner supplied the logo, key art, social card and icons for this website. The key art is promotional: its drivers and karts are not exact pictures of the models in the game. |
 | `owner-rebranding-devlog` | verified | owner-statement | Owner message with the devlog text, 2026-12-23; also in the rebranding package v1.0 | n/a | 2026-12-23 | The owner supplied the text of the post. The section "What this means for you" was added from what was checked on 2026-12-23: the old website and itch.io addresses redirect, the Alpha builds up to 0.2.0-alpha.1 carry the former name, and their update check asks itch.io for the former address, which answers "invalid game". |
@@ -83,7 +85,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/alpha-scope-note` | All of these features are in the Alpha. | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/alpha-track-note` | The World Championship in the Alpha runs across all five tracks. | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/audience` | If you like arcade racers that reward a clean line, this is for you. I | `game-coop-doc`, `itch-page` | - |
-| `copy/captures-note` | The captures are from earlier development builds, and some places had  | `devlog-captures-documented`, `devlog-captures-undocumented`, `game-art-style` | - |
+| `copy/captures-note` | Pictures marked 0.3.0-alpha.1 show the current version. All other capt | `captures-0-3-0-alpha-1`, `devlog-captures-documented`, `devlog-captures-undocumented`, `game-art-style` | - |
 | `copy/changelog-intro` | Release notes appear here for every official release, with its version | `project-brief` | - |
 | `copy/changelog-until` | Until a release exists, the roadmap shows what is planned and the devl | `project-brief` | - |
 | `copy/circuits` | Each circuit drives differently: some tracks are wide and fast, others | `itch-page` | - |
@@ -105,7 +107,12 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/kart-pairing` | Each driver has one fixed kart. Nobody can drive another driver's kart | `game-roster-doc`, `game-racers-registry` | - |
 | `copy/lead` | Riffcharged Racing is a fast arcade racing game built around speed and | `itch-page` | - |
 | `copy/limit-change` | Anything described here can still change before a release. | `project-brief`, `itch-page` | - |
-| `copy/media-intro` | Screenshots, key art and the logo of Riffcharged Racing. Each image na | `owner-approval`, `project-brief` | - |
+| `copy/media-intro` | Screenshots, drivers, key art and the logo of Riffcharged Racing. Unde | `owner-approval`, `project-brief` | - |
+| `copy/metal-world-championship` | The World Championship in the Alpha starts on Iron Chorus, the easiest | `game-tracks-registry`, `alpha-scope` | - |
+| `copy/metal-world-older-pictures` | Pictures from earlier builds stay in the {{route:media\|media gallery} | `owner-approval`, `project-brief` | - |
+| `copy/metal-world-overviews` | Every track from above, captured in version 0.3.0-alpha.1. Each pictur | `captures-0-3-0-alpha-1` | - |
+| `copy/metal-world-rebuilt` | All five tracks were rebuilt for this version. Each one has at least t | `github-0-3-0-alpha-1-release`, `game-world-track-docs` | - |
+| `copy/metal-world-scenery` | Each track has a concert stage of its own. On Razorline Riot it stands | `game-world-track-docs` | - |
 | `copy/press-built-with` | Defold and Blender | `itch-page` | - |
 | `copy/press-contact` | For press enquiries, use the contact details in {{link:brimframe-impri | `owner-a08-decisions` | - |
 | `copy/press-genre` | Arcade racing game | `itch-page` | - |
@@ -121,14 +128,16 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/updates-changelog` | The changelog lists what an official release contains. | `project-brief` | - |
 | `copy/updates-devlog` | The devlog tells how the game is made, one post at a time. | `owner-devlog-migration` | - |
 | `copy/updates-roadmap` | The roadmap shows what is planned. Milestones are targets, not promise | `project-brief` | - |
+| `copy/world-status` | All five tracks are in the Alpha, and none of them is final. {{release | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/worlds-intro` | Riffcharged Racing is built around music worlds. Each world has its ow | `project-brief`, `game-art-style` | - |
+| `copy/worlds-lead` | Every world in Riffcharged Racing starts with a kind of music. The sta | `project-brief`, `game-world-track-docs` | - |
 | `copy/worlds-more` | More music worlds are planned. They are early ideas, so themes and ord | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
 | `worlds/metal-world` | Metal World | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs` | - |
-| `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
-| `tracks/razorline-riot` | Razorline Riot | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
-| `tracks/cathedral-circuit` | Cathedral Circuit | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
-| `tracks/thunderforge` | Thunderforge | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
-| `tracks/frostfire-run` | Frostfire Run | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs` | - |
+| `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
+| `tracks/razorline-riot` | Razorline Riot | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
+| `tracks/cathedral-circuit` | Cathedral Circuit | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
+| `tracks/thunderforge` | Thunderforge | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
+| `tracks/frostfire-run` | Frostfire Run | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
 | `drivers/mika-blaze` | Mika Blaze | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
 | `drivers/kira-pulse` | Kira Pulse | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
 | `drivers/tex-rivers` | Tex Rivers | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
@@ -311,11 +320,6 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/devlog-first-alpha-razorline-riot-jump` | devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-razorline-riot-jump.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
 | `media/devlog-first-alpha-thunderforge-rain` | devlog/2026-12-first-public-alpha/riff-racers-alpha-gameplay-thunderforge-rain.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
 | `media/devlog-first-alpha-trailer-poster` | devlog/2026-12-first-public-alpha/riff-racers-alpha-trailer-poster.jpg | `owner-alpha-release`, `itch-alpha-download` | - |
-| `media/track-cathedral-circuit-map` | media/tracks/cathedral-circuit-map.webp | `owner-track-maps` | - |
-| `media/track-frostfire-run-map` | media/tracks/frostfire-run-map.webp | `owner-track-maps` | - |
-| `media/track-iron-chorus-map` | media/tracks/iron-chorus-map.webp | `owner-track-maps` | - |
-| `media/track-razorline-riot-map` | media/tracks/razorline-riot-map.webp | `owner-track-maps` | - |
-| `media/track-thunderforge-map` | media/tracks/thunderforge-map.webp | `owner-track-maps` | - |
 | `media/preview-driver-mika-blaze` | media/previews/driver-mika-blaze.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
 | `media/preview-driver-kira-pulse` | media/previews/driver-kira-pulse.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
 | `media/preview-driver-tex-rivers` | media/previews/driver-tex-rivers.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
@@ -329,12 +333,42 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/preview-driver-valen-koa` | media/previews/driver-valen-koa.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
 | `media/preview-driver-imani-reed` | media/previews/driver-imani-reed.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
 | `media/preview-drivers` | media/previews/drivers.jpg | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` | - |
+| `media/track-iron-chorus-overview-0-3-0` | media/tracks/riffcharged-racing-world01-iron-chorus-overview-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-iron-chorus-hero-0-3-0` | media/tracks/riffcharged-racing-world01-iron-chorus-hero-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-iron-chorus-pitlane-entry-0-3-0` | media/tracks/riffcharged-racing-world01-iron-chorus-pitlane-entry-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-iron-chorus-pitlane-0-3-0` | media/tracks/riffcharged-racing-world01-iron-chorus-pitlane-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-iron-chorus-pitlane-exit-0-3-0` | media/tracks/riffcharged-racing-world01-iron-chorus-pitlane-exit-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-iron-chorus-hazard-0-3-0` | media/tracks/riffcharged-racing-world01-iron-chorus-hazard-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-iron-chorus-crowd-0-3-0` | media/tracks/riffcharged-racing-world01-iron-chorus-crowd-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-iron-chorus-grandstand-view-0-3-0` | media/tracks/riffcharged-racing-world01-iron-chorus-grandstand-view-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-razorline-riot-overview-0-3-0` | media/tracks/riffcharged-racing-world01-razorline-riot-overview-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-razorline-riot-hero-0-3-0` | media/tracks/riffcharged-racing-world01-razorline-riot-hero-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-razorline-riot-pitlane-0-3-0` | media/tracks/riffcharged-racing-world01-razorline-riot-pitlane-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-razorline-riot-hazard-0-3-0` | media/tracks/riffcharged-racing-world01-razorline-riot-hazard-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-razorline-riot-crowd-0-3-0` | media/tracks/riffcharged-racing-world01-razorline-riot-crowd-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-cathedral-circuit-overview-0-3-0` | media/tracks/riffcharged-racing-world01-cathedral-circuit-overview-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-cathedral-circuit-hero-0-3-0` | media/tracks/riffcharged-racing-world01-cathedral-circuit-hero-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-cathedral-circuit-pitlane-0-3-0` | media/tracks/riffcharged-racing-world01-cathedral-circuit-pitlane-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-cathedral-circuit-hazard-0-3-0` | media/tracks/riffcharged-racing-world01-cathedral-circuit-hazard-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-cathedral-circuit-crowd-0-3-0` | media/tracks/riffcharged-racing-world01-cathedral-circuit-crowd-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-thunderforge-overview-0-3-0` | media/tracks/riffcharged-racing-world01-thunderforge-overview-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-thunderforge-hero-0-3-0` | media/tracks/riffcharged-racing-world01-thunderforge-hero-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-thunderforge-pitlane-0-3-0` | media/tracks/riffcharged-racing-world01-thunderforge-pitlane-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-thunderforge-twelve-bays-0-3-0` | media/tracks/riffcharged-racing-world01-thunderforge-twelve-bays-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-thunderforge-hazard-0-3-0` | media/tracks/riffcharged-racing-world01-thunderforge-hazard-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-thunderforge-crowd-0-3-0` | media/tracks/riffcharged-racing-world01-thunderforge-crowd-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-frostfire-run-overview-0-3-0` | media/tracks/riffcharged-racing-world01-frostfire-run-overview-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-frostfire-run-hero-0-3-0` | media/tracks/riffcharged-racing-world01-frostfire-run-hero-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-frostfire-run-pitlane-0-3-0` | media/tracks/riffcharged-racing-world01-frostfire-run-pitlane-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-frostfire-run-hazard-0-3-0` | media/tracks/riffcharged-racing-world01-frostfire-run-hazard-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/track-frostfire-run-crowd-0-3-0` | media/tracks/riffcharged-racing-world01-frostfire-run-crowd-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
 | `faqs/what` | What is Riffcharged Racing? | `itch-page`, `owner-rebranding-2026-12` | - |
 | `faqs/who` | Who makes it? | `itch-page` | - |
 | `faqs/tech` | What is it made with? | `itch-page` | - |
 | `faqs/play` | Can I play it? | `game-changelog`, `project-brief` | `release-dates` |
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
 | `faqs/platforms` | Where can I get it, and on which platforms? | `owner-roadmap-2026-12`, `itch-alpha-download` | - |
+| `devlog/reforging-metal-world` | Reforging Metal World: what changed on all five tracks | `owner-metal-world-refresh`, `captures-0-3-0-alpha-1`, `github-0-3-0-alpha-1-release`, `itch-0-3-0-download` | - |
 | `devlog/riff-racers-beyond-the-finish-line-championship-career` | Beyond the Finish Line – Building Championships and a Racing Career in Riff Racers | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-first-public-alpha` | The first public Alpha of Riff Racers | `owner-alpha-release`, `itch-alpha-download` | - |
 | `devlog/riff-racers-frostfire-run` | Riff Racers – Building Frostfire Run | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
@@ -353,9 +387,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `changelog/v0-2-0-alpha-1` | v0-2-0-alpha-1 | `github-0-2-0-alpha-1-release`, `itch-macos-download` | - |
 | `changelog/v0-3-0-alpha-1` | v0-3-0-alpha-1 | `github-0-3-0-alpha-1-release`, `itch-0-3-0-download` | - |
 
-273 published entries.
+305 published entries.
 
-## Assets that ship (128)
+## Assets that ship (152)
 
 | Media | File | Licence | Approval | Derived from | Sources |
 | --- | --- | --- | --- | --- | --- |
@@ -434,18 +468,18 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog-ui-sprint-track-select-after` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-track-select-after.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-ui-sprint-track-select-before` | `src/assets/devlog/2026-11-ui-sprint/riff-racers-ui-track-select-before.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-under-the-hood-image` | `src/assets/devlog/2026-10-under-the-hood/riff-racers-devlog-under-the-hood.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration`, `owner-image-rights` |
-| `driver-imani-reed` | `src/assets/media/drivers/imani-reed.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-jax-monroe` | `src/assets/media/drivers/jax-monroe.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-kira-pulse` | `src/assets/media/drivers/kira-pulse.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-leo-cruz` | `src/assets/media/drivers/leo-cruz.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-luca-moretti` | `src/assets/media/drivers/luca-moretti.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-mika-blaze` | `src/assets/media/drivers/mika-blaze.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-nia-solara` | `src/assets/media/drivers/nia-solara.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-rhythm-kaur` | `src/assets/media/drivers/rhythm-kaur.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-sage-chen` | `src/assets/media/drivers/sage-chen.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-tex-rivers` | `src/assets/media/drivers/tex-rivers.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-valen-koa` | `src/assets/media/drivers/valen-koa.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
-| `driver-zoe-volt` | `src/assets/media/drivers/zoe-volt.png` | cc0-1.0 | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-imani-reed` | `src/assets/media/drivers/imani-reed.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-jax-monroe` | `src/assets/media/drivers/jax-monroe.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-kira-pulse` | `src/assets/media/drivers/kira-pulse.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-leo-cruz` | `src/assets/media/drivers/leo-cruz.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-luca-moretti` | `src/assets/media/drivers/luca-moretti.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-mika-blaze` | `src/assets/media/drivers/mika-blaze.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-nia-solara` | `src/assets/media/drivers/nia-solara.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-rhythm-kaur` | `src/assets/media/drivers/rhythm-kaur.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-sage-chen` | `src/assets/media/drivers/sage-chen.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-tex-rivers` | `src/assets/media/drivers/tex-rivers.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-valen-koa` | `src/assets/media/drivers/valen-koa.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
+| `driver-zoe-volt` | `src/assets/media/drivers/zoe-volt.png` | owner-supplied | owner, 2026-11-29, website | - | `game-driver-portraits`, `owner-portrait-approval` |
 | `key-art-banner` | `src/assets/brand/riffcharged-racing-key-art.png` | owner-supplied | owner, 2026-12-22, website | - | `owner-rebranding-2026-12` |
 | `logo` | `src/assets/brand/riffcharged-racing-logo.png` | owner-supplied | owner, 2026-12-22, website | - | `owner-rebranding-2026-12` |
 | `preview-driver-imani-reed` | `src/assets/media/previews/driver-imani-reed.jpg` | owner-supplied | owner, 2026-12-23, website | `driver-imani-reed` | `game-driver-portraits`, `owner-portrait-approval`, `owner-rebranding-2026-12` |
@@ -464,28 +498,52 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `social-card` | `src/assets/brand/riffcharged-racing-social-card.png` | owner-supplied | owner, 2026-12-22, website | - | `owner-rebranding-2026-12` |
 | `track-cathedral-circuit-broken-gallery` | `src/assets/media/tracks/cathedral-circuit-broken-gallery.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-cathedral-circuit-cloister-cut` | `src/assets/media/tracks/cathedral-circuit-cloister-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-cathedral-circuit-crowd-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-cathedral-circuit-crowd-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-cathedral-circuit-grand-apse` | `src/assets/media/tracks/cathedral-circuit-grand-apse.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
-| `track-cathedral-circuit-map` | `src/assets/media/tracks/cathedral-circuit-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
+| `track-cathedral-circuit-hazard-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-cathedral-circuit-hazard-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-cathedral-circuit-hero-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-cathedral-circuit-hero-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-cathedral-circuit-overview-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-cathedral-circuit-overview-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-cathedral-circuit-pitlane-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-cathedral-circuit-pitlane-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-cathedral-circuit` | `src/assets/media/tracks/cathedral-circuit.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-frostfire-run-crowd-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-frostfire-run-crowd-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-frostfire-run-dragons-maw` | `src/assets/media/tracks/frostfire-run-dragons-maw.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-frostfire-run-glacier-cut` | `src/assets/media/tracks/frostfire-run-glacier-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-frostfire-run-hazard-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-frostfire-run-hazard-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-frostfire-run-hellfire-leap` | `src/assets/media/tracks/frostfire-run-hellfire-leap.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
-| `track-frostfire-run-map` | `src/assets/media/tracks/frostfire-run-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
+| `track-frostfire-run-hero-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-frostfire-run-hero-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-frostfire-run-overview-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-frostfire-run-overview-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-frostfire-run-pitlane-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-frostfire-run-pitlane-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-frostfire-run` | `src/assets/media/tracks/frostfire-run.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 | `track-iron-chorus-amp-canyon` | `src/assets/media/tracks/iron-chorus-amp-canyon.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-iron-chorus-backstage-cut` | `src/assets/media/tracks/iron-chorus-backstage-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
-| `track-iron-chorus-map` | `src/assets/media/tracks/iron-chorus-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
+| `track-iron-chorus-crowd-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-iron-chorus-crowd-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-iron-chorus-grandstand-view-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-iron-chorus-grandstand-view-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-iron-chorus-hazard-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-iron-chorus-hazard-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-iron-chorus-hero-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-iron-chorus-hero-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-iron-chorus-overview-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-iron-chorus-overview-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-iron-chorus-pitlane-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-iron-chorus-pitlane-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-iron-chorus-pitlane-entry-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-iron-chorus-pitlane-entry-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-iron-chorus-pitlane-exit-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-iron-chorus-pitlane-exit-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-iron-chorus-service-lane` | `src/assets/media/tracks/iron-chorus-service-lane.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-iron-chorus` | `src/assets/media/tracks/iron-chorus.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-razorline-riot-catwalk-jump` | `src/assets/media/tracks/razorline-riot-catwalk-jump.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
+| `track-razorline-riot-crowd-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-razorline-riot-crowd-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-razorline-riot-hazard-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-razorline-riot-hazard-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-razorline-riot-hero-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-razorline-riot-hero-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-razorline-riot-knife-alley` | `src/assets/media/tracks/razorline-riot-knife-alley.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
-| `track-razorline-riot-map` | `src/assets/media/tracks/razorline-riot-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
+| `track-razorline-riot-overview-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-razorline-riot-overview-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-razorline-riot-pitlane-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-razorline-riot-pitlane-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-razorline-riot-razor-bridge` | `src/assets/media/tracks/razorline-riot-razor-bridge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-razorline-riot` | `src/assets/media/tracks/razorline-riot.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-undocumented`, `owner-capture-approval` |
 | `track-thunderforge-broken-bridge` | `src/assets/media/tracks/thunderforge-broken-bridge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-thunderforge-crowd-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-thunderforge-crowd-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-thunderforge-furnace-cut` | `src/assets/media/tracks/thunderforge-furnace-cut.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
+| `track-thunderforge-hazard-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-thunderforge-hazard-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-thunderforge-hero-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-thunderforge-hero-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-thunderforge-lightning-climb` | `src/assets/media/tracks/thunderforge-lightning-climb.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
-| `track-thunderforge-map` | `src/assets/media/tracks/thunderforge-map.webp` | owner-supplied | owner, 2026-12-02, website | - | `owner-track-maps` |
+| `track-thunderforge-overview-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-thunderforge-overview-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-thunderforge-pitlane-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-thunderforge-pitlane-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
+| `track-thunderforge-twelve-bays-0-3-0` | `src/assets/media/tracks/riffcharged-racing-world01-thunderforge-twelve-bays-d3caa61-20261230.webp` | owner-supplied | owner, 2026-12-30, website | - | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` |
 | `track-thunderforge` | `src/assets/media/tracks/thunderforge.webp` | owner-supplied | owner, 2026-11-29, website | - | `devlog-captures-documented`, `owner-capture-approval` |
 
 ## Release state (3)

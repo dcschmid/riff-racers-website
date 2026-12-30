@@ -8,6 +8,7 @@ import TrackList from '../../components/ui/TrackList.astro';
 import { contentPath, getRoute } from '../../config/routes';
 import {
   getCopy,
+  getDevlog,
   getMedia,
   getRoadmapView,
   getTracksWithMedia,
@@ -17,13 +18,16 @@ import {
 const route = getRoute('worlds');
 const worldRoute = getRoute('world');
 const trackRoute = getRoute('track');
-const [intro, more, worlds, roadmap, capture] = await Promise.all([
-  getCopy('worlds-intro'),
+const [intro, more, status, posts, worlds, roadmap, capture] = await Promise.all([
+  getCopy('worlds-lead'),
   getCopy('worlds-more'),
+  getCopy('world-status'),
+  getDevlog(),
   getWorlds(),
   getRoadmapView(),
-  getMedia('track-frostfire-run-dragons-maw'),
+  getMedia('track-frostfire-run-hero-0-3-0'),
 ]);
+const rebuiltPost = posts.find((post) => post.id === 'reforging-metal-world');
 // The number comes from the roadmap, so this page cannot disagree with it.
 const planned = (roadmap.scope?.worlds.total ?? worlds.length) - worlds.length;
 const trackLists = await Promise.all(worlds.map((world) => getTracksWithMedia(world.id)));
@@ -32,7 +36,7 @@ const trackLists = await Promise.all(worlds.map((world) => getTracksWithMedia(wo
 <Base title={route.title ?? route.label} description={route.description ?? intro} preview={capture}>
   <div class="content">
     <Heading level={1} size="display">
-      Music worlds
+      Worlds built around music
     </Heading>
     <p class="lead">{intro}</p>
   </div>
@@ -40,15 +44,28 @@ const trackLists = await Promise.all(worlds.map((world) => getTracksWithMedia(wo
   <div class="pad">
     {worlds.map((world, i) => (
       <FeatureBlock label={`World ${world.data.order}`} heading={world.data.name}>
+        <p>{world.data.summary}</p>
         <p>
-          {world.data.summary} <a href={contentPath(worldRoute, world.id)}>See the world</a>.
+          <StatusLabel status="planned">Work in progress</StatusLabel>
         </p>
+        <p>{status}</p>
+        <p>
+          <a href={contentPath(worldRoute, world.id)}>Explore {world.data.name}</a>
+        </p>
+        {rebuiltPost && (
+          <p>
+            <a href={contentPath(getRoute('devlog-post'), rebuiltPost.id)}>
+              Read how the tracks were rebuilt
+            </a>
+          </p>
+        )}
         <TrackList
           items={(trackLists[i] ?? []).map(({ track, media }) => ({
             order: track.data.order,
             href: contentPath(trackRoute, world.id, track.id),
             name: track.data.name,
             genre: track.data.genre,
+            hook: track.data.hook,
             image: media?.image,
             alt: media?.entry.data.alt,
           }))}
