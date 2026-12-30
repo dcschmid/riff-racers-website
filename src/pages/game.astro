@@ -36,10 +36,9 @@ const [features, worlds, releaseSentence, distributionNote, artNote, change, wor
     getCopy('limit-change'),
     getCopy('worlds-intro'),
   ]);
-const [race, worldCapture, capturesNote] = await Promise.all([
-  getMedia('track-razorline-riot-knife-alley'),
-  getMedia('track-cathedral-circuit'),
-  getCopy('captures-note'),
+const [race, worldCapture] = await Promise.all([
+  getMedia('track-razorline-riot-hero-0-3-0'),
+  getMedia('track-cathedral-circuit-hero-0-3-0'),
 ]);
 const [world] = worlds;
 const worldPath = contentPath(getRoute('world'), world.id);
@@ -127,7 +126,6 @@ const stageLabel = { 'in-development': 'In development', planned: 'Planned' } as
         <li>{releaseSentence}</li>
         <li>{distributionNote}</li>
         <li>{artNote}</li>
-        <li>{capturesNote}</li>
         <li>{change}</li>
       </ul>
     </FeatureBlock>

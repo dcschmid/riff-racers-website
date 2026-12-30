@@ -8,3 +8,9 @@ minimumReleaseAgeExclude:
 onlyBuiltDependencies:
   - esbuild
   - sharp
+
+# svgo 4.1.0 (through Astro) still asks for css-what 7 and css-select 6, which brings domutils 3; both have known
+# vulnerabilities (GHSA-4x64-245j-54h4, GHSA-42h4-gpjh-8xhf and others). Remove this when svgo raises its own ranges.
+overrides:
+  'svgo>css-select': 7.0.0
+  'svgo>css-what': 8.1.0

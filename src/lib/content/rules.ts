@@ -725,6 +725,17 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
         `${what} "${id}" is a ${m.data.category}; a post shows screenshots, key art, track maps or devlog images`,
       );
   };
+  for (const w of set.worlds.filter((x) => x.data.video && isPublic('worlds', x.data)))
+    if (
+      !set.devlog.some(
+        (p) => isPublic('devlog', p.data) && p.data.videos.some((v) => v.id === w.data.video),
+      )
+    )
+      add(
+        'world-video',
+        `worlds/${w.id}`,
+        `no published devlog post lists the video ${w.data.video}`,
+      );
   for (const post of set.devlog.filter((p) => isPublic('devlog', p.data))) {
     const where = `devlog/${post.id}`;
     if (!post.data.body)

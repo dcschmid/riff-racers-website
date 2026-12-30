@@ -4,7 +4,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 // Everything comes from this site. Two exceptions, both narrow:
 //  - Fathom (cdn.usefathom.com), only in a build that has a Fathom site ID: the script is added after the visitor
 //    accepts analytics, and its measurement request goes to the same host.
-//  - YouTube (www.youtube-nocookie.com) as a frame source, only on the devlog posts that carry a trailer
+//  - YouTube (www.youtube-nocookie.com) as a frame source, only on the pages that carry a video
 //    (src/components/post/VideoEmbed.astro adds it for its own page).
 // A <meta> policy cannot carry frame-ancestors; X-Frame-Options (render.yaml) covers that.
 const analytics = Boolean(process.env.PUBLIC_FATHOM_SITE_ID?.trim());

@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (58)
+## Sources (60)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -54,6 +54,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
 | `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
 | `owner-metal-world-refresh` | verified | owner-statement | Owner messages, 2026-12-30 | n/a | 2026-12-30 | The owner reviewed the 29 new captures of 0.3.0-alpha.1 one by one and then gave one approval for the whole refresh: the devlog post, the texts of the worlds and track pages, the page descriptions and the new captures, on the site and as press downloads. The same day the owner decided that the driver portraits are all rights reserved. |
+| `owner-metal-world-video` | verified | owner-statement | Owner message, 2026-12-30 | n/a | 2026-12-30 | The owner asked for the full-lap video at the top of the Metal World page in place of the picture and in the devlog post about the rebuilt tracks, and for captures of the current version in place of the older ones on the game and download pages, live at once. |
 | `owner-portrait-approval` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner asked to use what the game repository already has for the driver images. The portraits found there are used unchanged; the owner also said the art is not final. |
 | `owner-rebranding-2026-12` | verified | owner-statement | Owner brief for the rebranding and rebranding package v1.0, 2026-12-22 | n/a | 2026-12-22 | The game formerly called Riff Racers is now Riffcharged Racing, tagline "Fueled by Music. Driven by Speed.". Same game, new name and artwork. The owner supplied the logo, key art, social card and icons for this website. The key art is promotional: its drivers and karts are not exact pictures of the models in the game. |
 | `owner-rebranding-devlog` | verified | owner-statement | Owner message with the devlog text, 2026-12-23; also in the rebranding package v1.0 | n/a | 2026-12-23 | The owner supplied the text of the post. The section "What this means for you" was added from what was checked on 2026-12-23: the old website and itch.io addresses redirect, the Alpha builds up to 0.2.0-alpha.1 carry the former name, and their update check asks itch.io for the former address, which answers "invalid game". |
@@ -68,6 +69,7 @@ How to add or change content: [docs/content.md](content.md).
 | `project-brief` | verified | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Alpha, Beta and a final demo are target milestones, not promised dates. itch.io comes first; Steam and a browser version only after they are actually confirmed. The brand is genre-neutral and Metal World 1 is the first world. |
 | `release-dates` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | No date for the Alpha, the Beta or the final demo is confirmed. Do not state or imply one. |
 | `steam-availability` | blocked | project-brief | Work package brief (owner), 2026-11-29 | n/a | 2026-11-29 | Steam is not confirmed. Do not state it as a platform or link it until the owner confirms it. |
+| `youtube-metal-world-full-laps` | verified | public-page | https://www.youtube.com/watch?v=ayrF6YsC6Fg | 2026-12-30 | 2026-12-30 | Published on 2026-12-30 on the BrimFrame channel, public, 8 minutes 57 seconds: one complete lap on each of the five tracks, driven by the game's AI in traffic, with a few extra shots after each lap. Title as published: "Riffcharged Racing \| 5 Full Laps on All 5 Metal World Tracks \| Alpha Gameplay". |
 
 ## Claims that must not be made (3)
 
@@ -132,7 +134,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/worlds-intro` | Riffcharged Racing is built around music worlds. Each world has its ow | `project-brief`, `game-art-style` | - |
 | `copy/worlds-lead` | Every world in Riffcharged Racing starts with a kind of music. The sta | `project-brief`, `game-world-track-docs` | - |
 | `copy/worlds-more` | More music worlds are planned. They are early ideas, so themes and ord | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
-| `worlds/metal-world` | Metal World | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs` | - |
+| `worlds/metal-world` | Metal World | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs`, `youtube-metal-world-full-laps`, `owner-metal-world-video` | - |
 | `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
 | `tracks/razorline-riot` | Razorline Riot | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
 | `tracks/cathedral-circuit` | Cathedral Circuit | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
@@ -362,13 +364,14 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `media/track-frostfire-run-pitlane-0-3-0` | media/tracks/riffcharged-racing-world01-frostfire-run-pitlane-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
 | `media/track-frostfire-run-hazard-0-3-0` | media/tracks/riffcharged-racing-world01-frostfire-run-hazard-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
 | `media/track-frostfire-run-crowd-0-3-0` | media/tracks/riffcharged-racing-world01-frostfire-run-crowd-d3caa61-20261230.webp | `captures-0-3-0-alpha-1`, `owner-metal-world-refresh` | - |
+| `media/devlog-reforging-metal-world-laps-poster` | devlog/2026-12-reforging-metal-world/metal-world-full-laps-poster.jpg | `youtube-metal-world-full-laps`, `owner-metal-world-video` | - |
 | `faqs/what` | What is Riffcharged Racing? | `itch-page`, `owner-rebranding-2026-12` | - |
 | `faqs/who` | Who makes it? | `itch-page` | - |
 | `faqs/tech` | What is it made with? | `itch-page` | - |
 | `faqs/play` | Can I play it? | `game-changelog`, `project-brief` | `release-dates` |
 | `faqs/follow` | How do I follow it? | `itch-page` | - |
 | `faqs/platforms` | Where can I get it, and on which platforms? | `owner-roadmap-2026-12`, `itch-alpha-download` | - |
-| `devlog/reforging-metal-world` | Reforging Metal World: what changed on all five tracks | `owner-metal-world-refresh`, `captures-0-3-0-alpha-1`, `github-0-3-0-alpha-1-release`, `itch-0-3-0-download` | - |
+| `devlog/reforging-metal-world` | Reforging Metal World: what changed on all five tracks | `owner-metal-world-refresh`, `captures-0-3-0-alpha-1`, `github-0-3-0-alpha-1-release`, `itch-0-3-0-download`, `youtube-metal-world-full-laps` | - |
 | `devlog/riff-racers-beyond-the-finish-line-championship-career` | Beyond the Finish Line – Building Championships and a Racing Career in Riff Racers | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
 | `devlog/riff-racers-first-public-alpha` | The first public Alpha of Riff Racers | `owner-alpha-release`, `itch-alpha-download` | - |
 | `devlog/riff-racers-frostfire-run` | Riff Racers – Building Frostfire Run | `brimframe-devlog-assets`, `owner-devlog-migration` | - |
@@ -387,9 +390,9 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `changelog/v0-2-0-alpha-1` | v0-2-0-alpha-1 | `github-0-2-0-alpha-1-release`, `itch-macos-download` | - |
 | `changelog/v0-3-0-alpha-1` | v0-3-0-alpha-1 | `github-0-3-0-alpha-1-release`, `itch-0-3-0-download` | - |
 
-305 published entries.
+306 published entries.
 
-## Assets that ship (152)
+## Assets that ship (153)
 
 | Media | File | Licence | Approval | Derived from | Sources |
 | --- | --- | --- | --- | --- | --- |
@@ -449,6 +452,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `devlog-razorline-riot-finale` | `src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-finale.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-razorline-riot-outer-ring` | `src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-outer-ring.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-razorline-riot-pitlane` | `src/assets/devlog/2026-10-razorline-riot/riff-racers-devlog-razorline-riot-pitlane.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
+| `devlog-reforging-metal-world-laps-poster` | `src/assets/devlog/2026-12-reforging-metal-world/metal-world-full-laps-poster.jpg` | owner-supplied | owner, 2026-12-30, website | - | `youtube-metal-world-full-laps`, `owner-metal-world-video` |
 | `devlog-thunderforge-forge-interior` | `src/assets/devlog/2026-10-thunderforge/thunderforge-forge-interior.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-thunderforge-maintenance-tunnel` | `src/assets/devlog/2026-10-thunderforge/thunderforge-maintenance-tunnel.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |
 | `devlog-thunderforge-start-finish` | `src/assets/devlog/2026-10-thunderforge/thunderforge-start-finish.webp` | owner-supplied | owner, 2026-11-29, website | - | `brimframe-devlog-assets`, `owner-devlog-migration` |

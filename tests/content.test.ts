@@ -844,10 +844,10 @@ describe('the real content', () => {
       }
   });
 
-  it('lists the nine trailers once each, with a poster and the video title as published', () => {
+  it('lists the ten videos once each, with a poster and the video title as published', () => {
     const videos = publicEntries(set, 'devlog').flatMap((p) => p.data.videos);
-    expect(videos).toHaveLength(9);
-    expect(new Set(videos.map((v) => v.id)).size).toBe(9);
+    expect(videos).toHaveLength(10);
+    expect(new Set(videos.map((v) => v.id)).size).toBe(10);
     for (const v of videos) expect(v.id).toMatch(/^[A-Za-z0-9_-]{11}$/);
   });
 
@@ -1058,6 +1058,11 @@ describe('references and identity (criterion 1)', () => {
       ),
     ).toContain('devlog-media');
     expect(() => check(post({ videos: [{ ...video, id: 'short' }] }))).toThrow();
+    // A world may lead with a video only when a published post lists it: title and poster come from there.
+    const world = { worlds: { 'world-one': { video: 'abcdefghijk' } } };
+    expect(codes(check(world))).toContain('world-video');
+    const listed = post({ videos: [video], body: `${POST.body}\n\n{{video:abcdefghijk}}` });
+    expect(codes(check({ ...listed, ...world }))).toEqual([]);
     // Links: a ready page of this site, another published post, or a verified external link; nothing else.
     expect(codes(check(post({ body: `${POST.body}\n\nSee [it](/tracks/).` })))).toContain(
       'post-link',

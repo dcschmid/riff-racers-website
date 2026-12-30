@@ -11,7 +11,7 @@
 - Direct dependencies are pinned to exact versions, resolved from the npm registry on 2026-11-29.
   See `docs/development.md` for the table.
 - **TypeScript is pinned to 6.0.3, not the registry's latest 7.0.2.** `@astrojs/check@0.9.12`
-  declares `typescript ^5 || ^6` and `typescript-eslint@8.74.0` declares `<6.1.0`. Moving to 7
+  declares `typescript ^5 || ^6` and `typescript-eslint` declares `<6.1.0` (still true for 8.79.0, checked 2026-12-30). Moving to 7
   needs both tools to publish support first.
 - Lint: ESLint 10 flat config with `typescript-eslint` and `eslint-plugin-astro`. Format: Prettier
   with `prettier-plugin-astro`. Tests: Vitest for pure TypeScript logic.

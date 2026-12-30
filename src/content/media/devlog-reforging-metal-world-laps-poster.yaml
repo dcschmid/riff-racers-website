@@ -1,0 +1,18 @@
+publish: published
+order: 158
+kind: image
+category: devlog
+file: devlog/2026-12-reforging-metal-world/metal-world-full-laps-poster.jpg
+alt: >-
+  Five karts side by side in slanted panels, one for each Metal World track: a red one, a red and black one, a blue one,
+  a copper-brown one and a black and green one. The Riffcharged Racing logo is at the top, the words 5 FULL LAPS below.
+caption: One full lap on every Metal World track, the poster of the video.
+credit: BrimFrame
+provenance: >-
+  The thumbnail of the YouTube video, put together from frames of the video, the game's logo and a line of text. The
+  frames are real footage of the running game. Taken from the owner's video folder and saved again as a smaller JPEG. Shown before the video plays.
+context: Footage of the content of 0.3.0-alpha.1, filmed on Linux on 30 December 2026.
+capturedOn: 2026-12-30
+license: owner-supplied
+approval: { by: owner, on: 2026-12-30, scope: website }
+sources: [youtube-metal-world-full-laps, owner-metal-world-video]

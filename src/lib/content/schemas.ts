@@ -89,6 +89,9 @@ export const copySchema = z.strictObject({
   blockedBy,
 });
 
+/** A YouTube video id: eleven characters. */
+const youtubeId = z.string().regex(/^[A-Za-z0-9_-]{11}$/);
+
 export const worldSchema = z.strictObject({
   publish,
   order,
@@ -102,6 +105,11 @@ export const worldSchema = z.strictObject({
   accent: idSchema.optional(),
   /** The look of the world, from the game's art direction. Optional. */
   visualDirection: text(300).optional(),
+  /**
+   * YouTube id of the video at the top of the world page. A published devlog post must list the same video: its title
+   * and poster come from there, so they are written down once. Without a video the first `media` leads the page.
+   */
+  video: youtubeId.optional(),
   /** Media shown on the world page (ids of published media). */
   media: z.array(idSchema).default([]),
   sources,
@@ -414,8 +422,7 @@ export const faqSchema = z.strictObject({
 
 /** A trailer of a post. It is shown as a poster and loads from youtube-nocookie.com only after a click. */
 export const postVideoSchema = z.strictObject({
-  /** The YouTube video id: eleven characters. */
-  id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+  id: youtubeId,
   /** The title of the video as published. */
   title: text(140),
   /** The poster shown before the click: a published `devlog` image. */

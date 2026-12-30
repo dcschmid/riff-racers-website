@@ -653,6 +653,31 @@ test.describe('trailers ask first', () => {
     for (const url of requests) expect(new URL(url).hostname).toBe('www.youtube-nocookie.com');
   });
 
+  test('the Metal World page leads with the video, and nothing is loaded from YouTube before a click', async ({
+    page,
+  }) => {
+    const requests: string[] = [];
+    await page.route(VIDEO_HOSTS, (route) => {
+      requests.push(route.request().url());
+      return route.abort();
+    });
+    for (const path of ['/worlds/metal-world/', '/devlog/reforging-metal-world/']) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      const video = page.locator('[data-video-facade]');
+      await expect(video).toHaveCount(1);
+      await expect(video).toContainText('5 Full Laps on All 5 Metal World Tracks');
+      expect(requests, path).toEqual([]);
+    }
+    await page.goto('/worlds/metal-world/');
+    await expect(page.locator('main .lead-video img')).toHaveAttribute('fetchpriority', 'high');
+    await page.getByRole('button', { name: /^Play video: / }).click();
+    await expect(page.locator('.lead-video iframe')).toHaveAttribute(
+      'src',
+      'https://www.youtube-nocookie.com/embed/ayrF6YsC6Fg?autoplay=1',
+    );
+  });
+
   test('without JavaScript the poster stays, the button is hidden and the link works', async ({
     browser,
   }) => {

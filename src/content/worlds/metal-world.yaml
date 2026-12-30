@@ -8,5 +8,13 @@ visualDirection:
   "Metal World follows the game's stylised low-poly look: faceted, readable shapes, bold colour
   blocking and strong silhouettes. Its five tracks run from bright daylight through dusk to night."
 accent: metal
-media: [track-iron-chorus-grandstand-view-0-3-0]
-sources: [game-metal-world-doc, game-tracks-registry, game-art-style, game-world-track-docs]
+video: ayrF6YsC6Fg
+sources:
+  [
+    game-metal-world-doc,
+    game-tracks-registry,
+    game-art-style,
+    game-world-track-docs,
+    youtube-metal-world-full-laps,
+    owner-metal-world-video,
+  ]

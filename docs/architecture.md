@@ -4,7 +4,7 @@ Status: A01 baseline. Tier 1 layout (small site); grows only when a work package
 
 ## Project type
 
-`Type: game marketing site · Rendering: static · Hosting: static host (undecided) · Astro 7.4.13 · TypeScript 6.0.3 strict`
+`Type: game marketing site · Rendering: static · Hosting: static host (undecided) · Astro 7.5.4 · TypeScript 6.0.3 strict`
 
 ## Repository boundaries
 

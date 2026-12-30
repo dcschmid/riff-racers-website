@@ -13,12 +13,17 @@ teaser: >-
 kicker: Shortcuts with a price, a pit bay for every driver, and what the test races found.
 tags: [riffcharged-racing, development, track-design, metal-world, alpha]
 hero: track-iron-chorus-hero-0-3-0
+videos:
+  - id: ayrF6YsC6Fg
+    title: Riffcharged Racing | 5 Full Laps on All 5 Metal World Tracks | Alpha Gameplay
+    poster: devlog-reforging-metal-world-laps-poster
 sources:
   [
     owner-metal-world-refresh,
     captures-0-3-0-alpha-1,
     github-0-3-0-alpha-1-release,
     itch-0-3-0-download,
+    youtube-metal-world-full-laps,
   ]
 ---
 
@@ -116,9 +121,13 @@ The full list is in the [changelog](/changelog/).
 
 ## Take a lap
 
+If you want to look first: this video shows one complete lap on each of the five tracks, driven by the computer in traffic.
+
+{{video:ayrF6YsC6Fg}}
+
 Version 0.3.0-alpha.1 is free on [itch.io](https://brimframe.itch.io/riffcharged-racing). Older versions show no update notice for it, so please download it by hand. Your saves stay valid. You can find every track with its shortcuts, jumps and hazards under [Worlds](/worlds/).
 
-All pictures in this post were captured in the game with a free camera, and some of them are staged.
+All screenshots in this post were captured in the game with a free camera, and some of them are staged.
 
 Test races can tell me whether a kart gets around the track. They can't tell me whether a corner is fun. If one of them isn't, I'd like to know which one.
 

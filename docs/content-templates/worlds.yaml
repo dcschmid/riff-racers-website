@@ -10,6 +10,8 @@ description: '<50 to 160 characters>'
 visualDirection: '<one or two sentences>'
 # Optional: the accent block in src/styles/worlds.css, for example `metal`.
 accent: '<accent-id>'
+# Optional: YouTube id of a video for the top of the page. A published devlog post must list the same video.
+video: '<youtube-id>'
 # Optional: ids of published media shown on the page.
 media: []
 sources: ['<source-id>']

@@ -31,19 +31,22 @@ pnpm run links:check      # release gate: every outside link of the build answer
 CHROME_PATH=<chromium> pnpm run perf:lighthouse <url> --runs 3 <paths>   # lab run, see docs/quality-gates.md
 ```
 
-## Pinned dependencies (verified from the npm registry on 2026-11-29)
+## Pinned dependencies (verified from the npm registry on 2026-12-30)
 
 | Package                          | Version          | Why                                                      |
 | -------------------------------- | ---------------- | -------------------------------------------------------- |
-| astro                            | 7.4.13           | framework (runtime dependency)                           |
+| astro                            | 7.5.4            | framework (runtime dependency)                           |
 | @astrojs/check                   | 0.9.12           | `astro check`                                            |
-| typescript                       | 6.0.3            | newest 6.x; 7.0.2 is outside tool peer ranges (ADR 0003) |
-| eslint / @eslint/js              | 10.16.0 / 10.0.1 | lint                                                     |
-| typescript-eslint                | 8.74.0           | TS rules                                                 |
+| typescript                       | 6.0.3            | newest 6.x; 7.1.2 is outside tool peer ranges (ADR 0003) |
+| eslint / @eslint/js              | 10.17.0 / 10.0.1 | lint                                                     |
+| typescript-eslint                | 8.79.0           | TS rules                                                 |
 | eslint-plugin-astro              | 3.2.3            | `.astro` rules                                           |
-| prettier / prettier-plugin-astro | 3.10.1 / 1.1.2   | formatting                                               |
+| prettier / prettier-plugin-astro | 3.10.3 / 1.1.2   | formatting                                               |
 | vitest                           | 5.1.2            | unit tests                                               |
-| @types/node                      | 22.20.7          | Node types for tests (matches Node 22)                   |
+| @types/node                      | 22.20.8          | Node types for tests (matches Node 22)                   |
+
+`pnpm-workspace.yaml` overrides `css-select` and `css-what` below `svgo` (through Astro), because the versions svgo asks for
+have known vulnerabilities. This site does not use svgo. Remove the override when svgo raises its ranges.
 
 Bump versions deliberately: check peer ranges first (`pnpm view <pkg> peerDependencies`).
 

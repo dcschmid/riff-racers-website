@@ -1,6 +1,6 @@
 ---
 /**
- * A trailer that asks first. Before a click the page shows the poster, a privacy note and a plain link to the
+ * A video that asks first (devlog posts, and the top of a world page). Before a click the page shows the poster, a privacy note and a plain link to the
  * video: nothing is requested from YouTube. A click replaces the poster with the player from
  * youtube-nocookie.com. Without JavaScript the link is the way to the video.
  *
@@ -15,9 +15,11 @@ interface Props {
   title: string;
   poster: ImageMetadata;
   posterAlt: string;
+  /** At the top of a page: the poster is wider and loads at once. Use it once per page. */
+  lead?: boolean;
 }
 
-const { id, title, poster, posterAlt } = Astro.props;
+const { id, title, poster, posterAlt, lead = false } = Astro.props;
 // This page may load the player after a click, so its policy allows exactly that frame source.
 Astro.csp?.insertDirective('frame-src https://www.youtube-nocookie.com');
 const embedUrl = `https://www.youtube-nocookie.com/embed/${id}`;
@@ -30,9 +32,10 @@ const privacyId = `video-privacy-${id}`;
     <Photo
       src={poster}
       alt={posterAlt}
-      widths={[480, 800, 1200]}
-      sizes="(min-width: 52rem) 50rem, 100vw"
-      loading="lazy"
+      widths={lead ? [640, 1080, 1600] : [480, 800, 1200]}
+      sizes={lead ? '(min-width: 64rem) 64rem, 100vw' : '(min-width: 52rem) 50rem, 100vw'}
+      loading={lead ? 'eager' : 'lazy'}
+      fetchpriority={lead ? 'high' : undefined}
     />
     <button type="button" class="video__play" data-video-play aria-describedby={privacyId} hidden>
       <span class="visually-hidden">Play video: {title}</span>

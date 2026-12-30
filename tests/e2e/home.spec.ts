@@ -238,14 +238,14 @@ test.describe('track captures', () => {
 });
 
 test.describe('world page layout', () => {
-  test('puts the race capture first and shows the first track wide, the others two to a row', async ({
+  test('puts the video first and shows the first track wide, the others two to a row', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1024, height: 800 });
     await page.goto('/worlds/metal-world/');
-    const hero = await page.locator('.lead-capture img').first().boundingBox();
+    const hero = await page.locator('.lead-video img').first().boundingBox();
     const firstTrack = await page.locator('.tracks--large .track').first().boundingBox();
-    expect(hero!.y, 'the race capture comes before the tracks').toBeLessThan(firstTrack!.y);
+    expect(hero!.y, 'the video comes before the tracks').toBeLessThan(firstTrack!.y);
     const widths = await page
       .locator('.tracks--large .track')
       .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().width)));
@@ -269,9 +269,9 @@ test.describe('world page layout', () => {
 
 test.describe('captures on the overview pages', () => {
   for (const [path, name, images] of [
-    ['/game/', 'Knife Alley', 2],
+    ['/game/', 'Razorline Riot', 2],
     ['/worlds/', 'Frostfire Run', 6],
-    ['/download/', 'Catwalk Cut', 1],
+    ['/download/', 'Iron Chorus', 1],
   ] as const) {
     test(`${path} leads with a described and credited capture`, async ({ page }) => {
       await page.goto(path);
@@ -283,6 +283,10 @@ test.describe('captures on the overview pages', () => {
       await expect(lead.getByText('Credit: BrimFrame')).toBeVisible();
       await expect(page.locator('main img')).toHaveCount(images);
       expect(await page.locator('main img:not([loading="lazy"])').count()).toBe(1);
+      // The pages lead with the version that can be downloaded, never with a capture of an earlier build.
+      await expect(
+        page.locator('main figcaption', { hasText: 'version 0.3.0-alpha.1' }),
+      ).toHaveCount(await page.locator('main figcaption').count());
     });
   }
 });

@@ -7,6 +7,7 @@ import LeadCapture from '../../components/ui/LeadCapture.astro';
 import MediaFrame from '../../components/ui/MediaFrame.astro';
 import Photo from '../../components/ui/Photo.astro';
 import RichText from '../../components/ui/RichText.astro';
+import VideoEmbed from '../../components/post/VideoEmbed.astro';
 import StatusLabel from '../../components/ui/StatusLabel.astro';
 import TrackList from '../../components/ui/TrackList.astro';
 import { contentPath, getRoute } from '../../config/routes';
@@ -59,6 +60,9 @@ const overviews = await Promise.all(
   ),
 );
 const rebuiltPost = posts.find((post) => post.id === `reforging-${world.id}`);
+// The video of the world: its title and poster are the ones of the devlog post that lists it (rule `world-video`).
+const video = posts.flatMap((post) => post.data.videos).find((v) => v.id === world.data.video);
+const poster = video && (await getMedia(video.poster));
 const trackCount = `${COUNT_WORDS[tracks.length] ?? tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`;
 ---
 
@@ -78,6 +82,17 @@ const trackCount = `${COUNT_WORDS[tracks.length] ?? tracks.length} ${tracks.leng
     </p>
     <p>{status}</p>
   </div>
+  {video && poster && (
+    <div class="pad lead-video">
+      <VideoEmbed
+        id={video.id}
+        title={video.title}
+        poster={poster.image}
+        posterAlt={poster.entry.data.alt}
+        lead
+      />
+    </div>
+  )}
   {media.map((capture) => (
     <LeadCapture media={capture} />
   ))}
@@ -165,6 +180,9 @@ const trackCount = `${COUNT_WORDS[tracks.length] ?? tracks.length} ${tracks.leng
 </Base>
 
 <style>
+  .lead-video {
+    padding-block: var(--space-5) var(--space-6);
+  }
   .overviews,
   .links {
     display: grid;
