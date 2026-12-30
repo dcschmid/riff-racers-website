@@ -20,16 +20,27 @@ hazards:
     note: In the Steelworks.
   - name: Stage pyro
     note: Flame bursts on the arena sweep.
+  - name: Resonance Hammers
+    note: Two hammers that swing over the edges of the road before the Speaker Jump.
+  - name: Hot Grates
+    note: Glowing floor on the way down from the Guitar Bridge. It costs grip, so weave around it.
+  - name: Scaffold Sweeps
+    note: Low light trusses that swing out over the road on the Guitar Bridge.
+  - name: Forge Grates
+    note: Shaking floor plates on the inside of the finale. They make the kart hard to steer.
 jumps:
-  - name: Speaker Jump
-    note: A wide safe ramp and a narrow ramp that rewards a perfect landing.
+  - name: Iron Leap
+    note: The narrow ramp at the Speaker Jump, over a pit. A wide, safe ramp stands beside it.
+  - name: Backstage Step
+    note: A small jump over a cable trench in the Steelworks.
 shortcuts:
-  - name: Backstage Cut
-    note: The faster shortcut, through a crate slalom.
-  - name: Amp Cut
-    note: A smaller risk-and-reward line through a corridor.
+  - name: Foundry Lane
+    note: A walled lane through the S-bend of the Amp Canyon.
+  - name: Backstage Bridge
+    note: An open steel deck through the backstage hall, over a pit.
 pitLane:
-  name: Festival Service Lane
+  name: Pit lane
+  note: Twelve bays beside the start straight.
 media: track-iron-chorus
 preview: track-iron-chorus-backstage-cut
 map: track-iron-chorus-map

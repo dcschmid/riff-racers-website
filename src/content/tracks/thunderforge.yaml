@@ -5,33 +5,44 @@ name: Thunderforge
 genre: Industrial
 gameId: machine_reign
 summary:
-  'Storm over a mountain forge: the lightning climb, a broken bridge, the furnace hall, the Hammer jump and
-  a crew tunnel.'
+  'Storm over a mountain forge: the lightning climb, the Stormwalk, the Anvil Passage, the Hammer jump and
+  the Maintenance Tunnel.'
 setting: A thunderstorm over a mountain forge at night.
 difficulty: 4
 sections:
   - name: Start / Finish
   - name: Lightning Climb
-  - name: Broken Bridge
+  - name: Stormwalk
   - name: Cliff Run
   - name: The Forge
   - name: Forge Drop
   - name: The Hammer
   - name: Maintenance Tunnel
   - name: Thunder Run
+hazards:
+  - name: Thunder Coils
+    note: Lightning that strikes over one side of the road, on the Lightning Climb and Thunder Run.
+  - name: Steam Vents
+    note: They make the outside of the big bend in The Forge slick and push karts inward.
+  - name: Hammer Sweepers
+    note: Two war hammers that turn slowly out over the road around the Forge Drop.
+  - name: Storm Crosswind
+    note: A gust on the Stormwalk Connector that pushes karts sideways.
 jumps:
-  - name: The Hammer
-    note: A gantry with twin ramps.
+  - name: Thunder Drop
+    note: A jump over the gorge, on the Stormwalk Connector.
+  - name: Anvil Hop
+    note: 'Twin ramps at The Hammer: one wide and safe, one narrow.'
 shortcuts:
-  - name: Furnace Cut
-    note: A corridor through the forge hall.
+  - name: Anvil Passage
+    note: Through the forge hall, with a tight bend in front of a giant anvil.
   - name: Maintenance Tunnel
     note: A corridor through the neck of a hairpin.
-  - name: Broken Bridge
-    note: A jump over the gorge.
+  - name: Stormwalk Connector
+    note: What is left of the gorge bridge, a narrow deck that ends in a jump.
 pitLane:
   name: Pit lane
-  note: Beside the start straight.
+  note: Twelve bays on the right of the start straight.
 media: track-thunderforge
 map: track-thunderforge-map
 gallery:

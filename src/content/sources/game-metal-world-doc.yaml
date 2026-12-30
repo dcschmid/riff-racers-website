@@ -2,8 +2,8 @@ kind: game-doc
 title: Metal World 1 document
 location: docs/worlds/metal-world-1.md
 repo: riff-racers
-checkedOn: 2026-11-29
-sourceDate: 2026-10-12
+checkedOn: 2026-12-30
+sourceDate: 2026-12-29
 status: verified
 summary: >-
   Metal World 1 is the five-track demo world, and the document gives each track a genre label (Metal,

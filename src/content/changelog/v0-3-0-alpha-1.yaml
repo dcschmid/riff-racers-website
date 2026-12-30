@@ -6,7 +6,7 @@ summary: The first release under the new name, with all five tracks rebuilt. It 
 added:
   - 'Twelve pit bays on every track, and a pit exit that gives way to racing traffic.'
   - 'Stages, grandstands and spectators that fit the music of each track. People move one by one instead of as a block.'
-  - 'Sounds for the new hazards, and new final-lap versions of the five race songs.'
+  - 'Sounds for most of the new hazards, and new final-lap versions of the five race songs.'
 changed:
   - 'Riff Racers is now called Riffcharged Racing, with a new logo and a new game icon on every platform.'
   - 'Every track has at least two shortcuts, two jumps and four hazards of its own. Hazards warn before they strike and leave a way around.'
@@ -18,15 +18,15 @@ changed:
   - 'Several shortcuts carry a real risk and pay for a clean run.'
   - 'Speed tyres are poor on ice and snow.'
   - 'The music sits in front of the sound effects.'
-  - 'Every track averages more frames per second than before the rebuild, measured on one laptop (Radeon 890M) with twelve karts.'
+  - 'Every track averaged more frames per second than before the rebuild, measured the day before release on one laptop (Radeon 890M) with twelve karts.'
 fixed:
   - 'A long wet race on Razorline Riot could abort when a third pit crew appeared.'
   - 'AI karts kept hitting walls in the rain. They now leave a reserve on wet and snowy roads.'
   - 'The pit exit swallowed pit requests made on the start straight, on all five tracks.'
   - 'An invisible wall at the edge of launch ramps stopped karts dead.'
   - 'About 160 models had parts that showed up as holes.'
-  - 'Road slabs met in visible steps in bends on a slope.'
-  - 'Puddles and ice threw karts into walls or could not be seen in time.'
+  - 'Road slabs met in visible steps in bends on a slope. The middle of the road is nearly smooth now, but smaller steps remain near the edges.'
+  - 'Puddles and ice threw karts into walls or could not be seen in time. A few puddles can still push a kart into a wall, for example on Cathedral Circuit.'
 knownIssues:
   - 'Versions 0.1.0 and 0.2.0 show no update notice for this release, because the game page has a new address. Please download it by hand. Saves, settings and best times stay valid.'
   - 'The Windows and macOS builds have never been started. They were built and checked file by file, nothing more.'
@@ -36,5 +36,5 @@ knownIssues:
   - 'On Frostfire Run, AI karts can pile up in Glacier Cut and on the High Road.'
   - 'Single frames can be slow and may show as a short stutter.'
   - 'Track select still shows Cathedral Circuit, Thunderforge and Frostfire Run as they looked before the rebuild.'
-  - 'LICENSE.txt and FEEDBACK.txt in the download do not mention that the game asks itch.io once at start for a newer version. You can switch this off in Settings under Gameplay.'
+  - 'LICENSE.txt in the download is wrong to say that the game makes no network connections of its own. It asks itch.io once at start for a newer version. You can turn this off in Settings under Gameplay.'
 sources: [github-0-3-0-alpha-1-release, itch-0-3-0-download]

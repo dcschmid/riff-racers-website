@@ -4,30 +4,41 @@ world: metal-world
 name: Razorline Riot
 genre: Thrash
 gameId: razorline_riot
-summary: Drift the Knife Alley, cross the Razor Bridge, survive the press pit and cut over the Catwalk.
-setting: A riot arena at crimson-and-black dusk, under a RIFF RACERS gantry.
+summary: Drift the Knife Alley, cross the Razor Bridge, survive the press pit and cut over the Overdrive Deck.
+setting: A riot arena at crimson-and-black dusk, under a RIFFCHARGED gantry.
 difficulty: 4
 sections:
   - name: Riot Arena
   - name: Knife Alley
   - name: Razor Bridge
   - name: Core Pit
-  - name: Catwalk Cut
+  - name: Overdrive Deck
   - name: Driftwall Ring
   - name: Riot Finale
 hazards:
   - name: Hanging presses
     note: Three rows in the roofed Core Pit.
+  - name: Razorline Shutters
+    note: Two steel gates on the Driftwall Ring, one from the left and one from the right. One side stays open.
+  - name: Gravel & Dust
+    note: Loose gravel on the outside of the bends on the Razor Bridge.
+  - name: Cargo Sliders
+    note: Two containers that crawl out into the long bend after the Core Pit.
+  - name: Deck Rivets
+    note: Raised steel seams on the outside of the last bend. They cost you the drift charge.
 jumps:
-  - name: Riot Kicker
-    note: Twin ramps in the Riot Arena.
-  - name: Catwalk Cut gap
-    note: A jump over a machinery pit.
+  - name: Riot Gap
+    note: A jump over a machinery pit, on the Overdrive Deck.
+  - name: Container Kick
+    note: 'Twin ramps on the start straight: one wide and safe, one narrow.'
 shortcuts:
-  - name: Catwalk Cut
+  - name: Overdrive Deck
     note: A narrow raised deck across the infield.
+  - name: Cutline Alley
+    note: A narrow lane between steel walls, across a loop of the Driftwall Ring.
 pitLane:
-  name: Underground Riot Service Area
+  name: Pit lane
+  note: Twelve container garages beside the start straight.
 media: track-razorline-riot
 map: track-razorline-riot-map
 gallery:

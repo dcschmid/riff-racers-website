@@ -5,8 +5,8 @@ name: Frostfire Run
 genre: Viking and folk metal
 gameId: frostfire_run
 summary:
-  "Ice meets fire: High Road or Low Road, the Dragon's Maw, the Hellfire Leap over the lava and the great
-  Valhalla descent."
+  "Ice meets fire: High Road or Low Road, the Dragon's Maw, the Frostfire Leap over the lava and the
+  great Valhalla descent."
 setting: A mountain road at dusk, with cold violet-blue snow against ember orange.
 difficulty: 5
 sections:
@@ -17,19 +17,30 @@ sections:
   - name: Inferno Rift
   - name: Frostfire Collapse
   - name: Valhalla Descent
+hazards:
+  - name: Thermal Vents
+    note: Fields of heat that light up in a wave, on one half of the road and then on the other.
+  - name: Ice Bridge Winds
+    note: A side wind over the left half of the High Road. The right half stays calm.
+  - name: Icefall Signals
+    note: Ice that breaks off over the inside of a bend in the Frozen Fang.
+  - name: Cinder Drifts
+    note: Hot ash on the outside of the bend after the Frostfire Leap. It costs grip but charges a drift faster.
 jumps:
-  - name: Valhalla kickers
-    note: Two small jumps on the summit plateau.
+  - name: Frostfire Leap
+    note: A long jump over the lava that skips the loop around it.
+  - name: Glacier Shelf Hop
+    note: A narrow ramp over a crevasse at the summit, with a safe ramp beside it.
 shortcuts:
   - name: High Road
     note: A ledge over the Split Rune Pass.
-  - name: Hellfire Leap
-    note: A jump over the lava.
   - name: Glacier Cut
-    note: A corridor through the crevasse.
+    note: An ice tunnel with a slick bend. Brake before it.
+  - name: Lava Vent Bypass
+    note: A short lane beside the lava, with two pulsing fields of heat.
 pitLane:
   name: Pit lane
-  note: On the final straight.
+  note: Twelve bays beside the final straight.
 media: track-frostfire-run
 map: track-frostfire-run-map
 gallery:

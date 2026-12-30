@@ -174,7 +174,10 @@ describe('the real content', () => {
       expect(t.data.summary.length, t.id).toBeLessThanOrEqual(160);
       expect(t.data.setting, t.id).toBeTruthy();
       expect(t.data.sections.length, t.id).toBeGreaterThanOrEqual(5);
-      expect(t.data.jumps.length + t.data.shortcuts.length, t.id).toBeGreaterThan(0);
+      // The changelog of 0.3.0-alpha.1 promises at least this much on every track.
+      expect(t.data.shortcuts.length, t.id).toBeGreaterThanOrEqual(2);
+      expect(t.data.jumps.length, t.id).toBeGreaterThanOrEqual(2);
+      expect(t.data.hazards.length, t.id).toBeGreaterThanOrEqual(4);
       expect(t.data.pitLane, t.id).toBeDefined();
       expect(t.data.media, t.id).toBeTruthy();
       expect(t.data.gallery, t.id).toHaveLength(3);

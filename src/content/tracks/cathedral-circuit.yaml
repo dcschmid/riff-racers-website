@@ -4,9 +4,8 @@ world: metal-world
 name: Cathedral Circuit
 genre: Doom
 gameId: cathedral_of_ash
-summary:
-  'Race the moonlit ruins of a gothic cathedral: the grand apse, a cloister cut, a broken gallery and two
-  leaps.'
+summary: 'Race the moonlit ruins of a gothic cathedral: the grand apse, the Crypt Passage, the Choir
+  Gallery and two leaps.'
 setting: A moonlit gothic cathedral in ruins, at night.
 difficulty: 3
 sections:
@@ -18,19 +17,28 @@ sections:
   - name: Ruined Gallery
   - name: Bell Tower
   - name: Final Nave
+hazards:
+  - name: Bell Pendulum
+    note: A bronze bell that swings along the road in the Bell Tower.
+  - name: Stage Fog
+    note: Fog machines on the outside of two bends in the Ruined Gallery. The haze costs grip.
+  - name: Organ Shutters
+    note: Organ pipes that close in from both sides of the Final Nave and leave the middle open.
+  - name: Stone Drips
+    note: Slick, wet flagstones on the inside of the last bend.
 jumps:
-  - name: Ruin Gap
-    note: Across the gallery plateau.
-  - name: Bell Tower Jump
-    note: Over a broken bridge.
+  - name: Vault Leap
+    note: Twin ramps at the end of the gallery plateau.
+  - name: Gallery Step
+    note: Twin ramps in the Bell Tower, with a flat lane between them.
 shortcuts:
-  - name: Cloister Cut
-    note: Through the middle of the courtyard ring.
-  - name: Broken Gallery
-    note: A raised deck over a collapsed bay.
+  - name: Crypt Passage
+    note: A narrow vaulted lane straight through the courtyard.
+  - name: Choir Gallery
+    note: A raised deck with a jump over a collapsed bay.
 pitLane:
   name: Pit lane
-  note: A service lane before the start.
+  note: Twelve bays on a service lane before the start.
 media: track-cathedral-circuit
 map: track-cathedral-circuit-map
 gallery:

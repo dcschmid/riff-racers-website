@@ -327,10 +327,10 @@ test.describe('game overview', () => {
 
 // A06: the music worlds overview, the world page and the five track pages.
 const TRACK_PAGES = [
-  { id: 'iron-chorus', name: 'Iron Chorus', difficulty: 2, group: 'Backstage Cut' },
-  { id: 'razorline-riot', name: 'Razorline Riot', difficulty: 4, group: 'Catwalk Cut' },
-  { id: 'cathedral-circuit', name: 'Cathedral Circuit', difficulty: 3, group: 'Cloister Cut' },
-  { id: 'thunderforge', name: 'Thunderforge', difficulty: 4, group: 'Furnace Cut' },
+  { id: 'iron-chorus', name: 'Iron Chorus', difficulty: 2, group: 'Backstage Bridge' },
+  { id: 'razorline-riot', name: 'Razorline Riot', difficulty: 4, group: 'Overdrive Deck' },
+  { id: 'cathedral-circuit', name: 'Cathedral Circuit', difficulty: 3, group: 'Crypt Passage' },
+  { id: 'thunderforge', name: 'Thunderforge', difficulty: 4, group: 'Anvil Passage' },
   { id: 'frostfire-run', name: 'Frostfire Run', difficulty: 5, group: 'Glacier Cut' },
 ] as const;
 
