@@ -156,12 +156,12 @@ export const ROUTES: readonly SiteRoute[] = [
   {
     id: 'devlog',
     path: '/devlog/',
-    label: 'Devlog posts',
+    label: 'Devlog',
     title: 'Devlog',
     description:
       'The Riffcharged Racing devlog: how the tracks, drivers, racing AI, weather and interface were built, with screenshots and trailers.',
     status: 'ready',
-    nav: 'footer',
+    nav: 'primary',
   },
   {
     id: 'devlog-post',

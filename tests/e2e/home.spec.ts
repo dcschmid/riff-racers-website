@@ -131,11 +131,14 @@ test.describe('start page, hero image', () => {
 });
 
 test.describe('start page, ways in', () => {
-  test('links to worlds, tracks, drivers, roadmap and release information', async ({ page }) => {
+  test('links to the world, the devlog, drivers, roadmap and release information', async ({
+    page,
+  }) => {
     await page.goto('/');
     const main = page.locator('main');
     for (const href of [
       '/worlds/metal-world/',
+      '/devlog/',
       '/drivers/',
       '/roadmap/',
       '/download/',
@@ -143,10 +146,6 @@ test.describe('start page, ways in', () => {
       '/game/',
     ]) {
       await expect(main.locator(`a[href="${href}"]`).first(), href).toBeAttached();
-    }
-    // The five tracks are named on the page itself.
-    for (const track of ['Iron Chorus', 'Razorline Riot', 'Cathedral Circuit', 'Thunderforge']) {
-      await expect(main.getByText(track, { exact: true })).toBeVisible();
     }
     await expect(main.locator('.field li')).toHaveCount(12);
   });
@@ -186,6 +185,26 @@ test.describe('start page, ways in', () => {
   });
 });
 
+test.describe('start page, devlog', () => {
+  test('shows the three newest posts of the devlog page, in the same order, and no track list', async ({
+    page,
+  }) => {
+    const titles = () =>
+      page
+        .locator('main .posts a.title')
+        .evaluateAll((els) => els.map((el) => [el.getAttribute('href'), el.textContent?.trim()]));
+    await page.goto('/devlog/');
+    const all = await titles();
+    await page.goto('/');
+    expect(await titles()).toEqual(all.slice(0, 3));
+    await expect(page.locator('main .tracks')).toHaveCount(0);
+    for (const image of await page.locator('main .posts img').all())
+      await expect(image).toHaveAttribute('loading', 'lazy');
+    await page.getByRole('link', { name: 'All devlog posts' }).click();
+    await expect(page).toHaveURL(/\/devlog\/$/);
+  });
+});
+
 test.describe('track captures', () => {
   const TRACKS = [
     'Iron Chorus',
@@ -195,10 +214,10 @@ test.describe('track captures', () => {
     'Frostfire Run',
   ];
 
-  test('the start page shows one lazy thumbnail per track, with the capture credit', async ({
+  test('the worlds page shows one lazy thumbnail per track, with the capture credit', async ({
     page,
   }) => {
-    await page.goto('/');
+    await page.goto('/worlds/');
     const rows = page.locator('main .tracks--compact .track');
     await expect(rows).toHaveCount(5);
     for (const name of TRACKS) await expect(rows.filter({ hasText: name })).toHaveCount(1);
@@ -208,13 +227,7 @@ test.describe('track captures', () => {
       els.map((el) => el.getAttribute('loading')),
     ))
       expect(loading).toBe('lazy');
-    // The capture under the list carries the credit for both, so the line appears once in the section.
-    await expect(page.locator('main .tracks--compact + .credit')).toHaveCount(0);
-    await expect(
-      page
-        .locator('main section', { has: page.locator('.tracks--compact') })
-        .getByText('Credit: BrimFrame'),
-    ).toHaveCount(1);
+    await expect(page.locator('main .tracks--compact + .credit')).toHaveText('Credit: BrimFrame');
   });
 
   test('the world page shows a described capture for every track and the credit', async ({

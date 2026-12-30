@@ -241,9 +241,11 @@ const downloadActive = getActiveState(getRoute('download'), pathname) === 'page'
       background: transparent;
       border: 0;
     }
+    /* With very large text the gaps give way first, then the links wrap; the page never scrolls sideways. */
     .site-nav__list {
       display: flex;
-      gap: var(--space-4);
+      flex-wrap: wrap;
+      gap: 0 min(var(--space-4), 1.6vw);
     }
     .site-nav__link {
       min-height: var(--header-h);

@@ -1,0 +1,96 @@
+---
+/**
+ * PostList: devlog posts as rows, each with its lead image, date, title and a short teaser. The devlog page shows all
+ * of them, the start page the newest ones. The image repeats the link of the title, so it is hidden from assistive
+ * technology and the keyboard.
+ */
+import Photo from '../ui/Photo.astro';
+import { contentPath, getRoute } from '../../config/routes';
+import { getMedia } from '../../lib/content';
+import type { getDevlog } from '../../lib/content';
+import { formatDate } from '../../lib/content/release-text';
+
+interface Props {
+  posts: Awaited<ReturnType<typeof getDevlog>>;
+  /** How many images load at once; 0 when the list is not at the top of the page. */
+  eager?: number;
+}
+
+const { posts, eager = 0 } = Astro.props;
+const postRoute = getRoute('devlog-post');
+const items = await Promise.all(
+  posts.map(async (post) => ({ post, hero: await getMedia(post.data.hero) })),
+);
+---
+
+<ol class="posts">
+  {items.map(({ post, hero }, index) => (
+    <li>
+      <a class="thumb" href={contentPath(postRoute, post.id)} tabindex="-1" aria-hidden="true">
+        <Photo
+          src={hero.image}
+          alt=""
+          widths={[240, 480]}
+          sizes="(min-width: 40rem) 14rem, 100vw"
+          loading={index < eager ? 'eager' : 'lazy'}
+        />
+      </a>
+      <div class="text">
+        <time class="label" datetime={post.data.date}>
+          {formatDate(post.data.date)}
+        </time>
+        <a class="title" href={contentPath(postRoute, post.id)}>
+          {post.data.title}
+        </a>
+        <p>{post.data.teaser ?? post.data.description}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .posts {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .posts li {
+    display: grid;
+    gap: var(--space-3);
+    max-width: none;
+    padding-block: var(--space-4);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .thumb {
+    display: block;
+    align-self: start;
+    border: var(--border-width) solid var(--color-border-strong);
+  }
+  .thumb :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .text {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+  }
+  .title {
+    font-weight: 700;
+    font-size: var(--step-1);
+  }
+  .text p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 40rem) {
+    .posts li {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+  }
+</style>

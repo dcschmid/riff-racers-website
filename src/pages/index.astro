@@ -10,22 +10,21 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
 import FeatureBlock from '../components/ui/FeatureBlock.astro';
 import Heading from '../components/ui/Heading.astro';
-import MediaFrame from '../components/ui/MediaFrame.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import WaveRule from '../components/ui/WaveRule.astro';
 import ReleaseOverview from '../components/roadmap/ReleaseOverview.astro';
-import TrackList from '../components/ui/TrackList.astro';
+import PostList from '../components/post/PostList.astro';
 import { contentPath, getRoute } from '../config/routes';
 import { SITE, getLinksByGroup } from '../config/site';
 import { getPrimaryAction } from '../lib/navigation';
 import {
   expandText,
   getCopy,
+  getDevlog,
   getDrivers,
   getFeatures,
   getMedia,
   getRoadmapView,
-  getTracksWithMedia,
   getWorlds,
   isAlphaAvailable,
 } from '../lib/content';
@@ -37,38 +36,31 @@ const [
   worldsIntro,
   circuits,
   banner,
-  capture,
   roadmap,
   features,
   drivers,
   worlds,
+  posts,
 ] = await Promise.all([
   getCopy('tagline'),
   getCopy('hero-lead'),
   getCopy('worlds-intro'),
   getCopy('circuits'),
   getMedia('key-art-banner'),
-  getMedia('cathedral-circuit-race-hud'),
   getRoadmapView(),
   getFeatures(),
   getDrivers(),
   getWorlds(),
+  getDevlog(),
 ]);
 const [world] = worlds;
-const [tracks, releaseSentence, alphaAvailable] = await Promise.all([
-  getTracksWithMedia(world.id),
+const [releaseSentence, alphaAvailable] = await Promise.all([
   expandText('{{release:alpha}}'),
   isAlphaAvailable(),
 ]);
 const portraits = await Promise.all(
   drivers.map((d) => (d.data.media ? getMedia(d.data.media) : undefined)),
 );
-// The capture under the track list carries the credit for both; a second line appears only for somebody else's work.
-const trackCredit = [
-  ...new Set(tracks.flatMap(({ media }) => (media ? [media.entry.data.credit] : []))),
-]
-  .filter((credit) => credit !== capture.entry.data.credit)
-  .join(', ');
 const heroFiles = [heroSmall, heroMedium, heroWide];
 const primary = getPrimaryAction(alphaAvailable);
 const worldPath = contentPath(getRoute('world'), world.id);
@@ -153,29 +145,10 @@ import { websiteLd } from '../lib/structured-data';
       </p>
     </FeatureBlock>
 
-    <FeatureBlock label="First world" heading={world.data.name} world={world.data.accent}>
-      <p>{world.data.summary}</p>
-      <TrackList
-        items={tracks.map(({ track, media }) => ({
-          order: track.data.order,
-          href: contentPath(getRoute('track'), world.id, track.id),
-          name: track.data.name,
-          genre: track.data.genre,
-          image: media?.image,
-          alt: media?.entry.data.alt,
-        }))}
-        credit={trackCredit}
-      />
-      <MediaFrame caption={capture.entry.data.caption} credit={capture.entry.data.credit}>
-        <Photo
-          src={capture.image}
-          widths={[480, 800, 1080]}
-          sizes="(min-width: 64rem) 40rem, 100vw"
-          alt={capture.entry.data.alt}
-        />
-      </MediaFrame>
+    <FeatureBlock label="Devlog" heading="Latest devlog posts">
+      <PostList posts={posts.slice(0, 3)} />
       <p>
-        <a href={worldPath}>About {world.data.name}</a>
+        <a href={getRoute('devlog').path}>All devlog posts</a>
       </p>
     </FeatureBlock>
 

@@ -489,7 +489,7 @@ test.describe('devlog posts', () => {
         page.getByText('This post shows the game on the day it was written.'),
       ).toBeVisible();
       const crumbs = page.getByRole('navigation', { name: /breadcrumb/i });
-      await expect(crumbs.getByRole('link', { name: 'Devlog posts' })).toHaveAttribute(
+      await expect(crumbs.getByRole('link', { name: 'Devlog', exact: true })).toHaveAttribute(
         'href',
         '/devlog/',
       );
@@ -721,7 +721,7 @@ test.describe('sitemap and footer', () => {
         'href',
         '/changelog/',
       );
-      await expect(footer.locator('a[href="/devlog/"]')).toHaveText('Devlog posts');
+      await expect(footer.locator('a[href="/devlog/"]')).toHaveText('Devlog');
       await expect(footer.getByRole('link', { name: 'Roadmap' })).toHaveAttribute(
         'href',
         '/roadmap/',

@@ -33,6 +33,22 @@ test.describe('desktop navigation', () => {
     await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
   });
 
+  test('fits on one line at the narrowest width that shows it', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Main' });
+    await expect(nav.getByRole('link', { name: 'Devlog', exact: true })).toHaveAttribute(
+      'href',
+      '/devlog/',
+    );
+    const boxes = await nav
+      .getByRole('link')
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON()));
+    const middles = boxes.map((b) => Math.round(b.top + b.height / 2));
+    expect(Math.max(...middles) - Math.min(...middles)).toBeLessThanOrEqual(1);
+    expect(Math.max(...boxes.map((b) => b.right))).toBeLessThanOrEqual(1024);
+  });
+
   for (const route of READY) {
     test(`active state on ${route.path}: at most one current item`, async ({ page }) => {
       await page.goto(route.path);
@@ -61,7 +77,7 @@ test.describe('desktop navigation', () => {
   test('keyboard order: skip link, logo, navigation, action, then the page', async ({ page }) => {
     await page.goto('/game/');
     const seen: string[] = [];
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < getPrimaryNav().length + 3; i++) {
       await page.keyboard.press('Tab');
       seen.push(await focused(page));
     }
