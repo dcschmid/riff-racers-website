@@ -9,38 +9,55 @@ description: 'Race an arena of steel and containers at dusk: Razorline Riot, the
 hook: 'An arena of steel and containers at dusk. In the Core Pit, the presses always leave half the road open.'
 setting: A riot arena at crimson-and-black dusk, under a RIFFCHARGED gantry.
 difficulty: 4
+story:
+  - 'Razorline Riot is an arena of steel and containers at dusk, painted in crimson, black and hazard yellow. Searchlights cross the sky and burners line the start straight. A fortress with a bone skull between two razor blades looks down on the grid.'
+  - 'The lap starts with quick changes of direction, climbs onto a narrow steel bridge and dives into a roofed pit full of presses. Long, fast sweepers follow. The concert stage is built from stacked shipping containers, and you see it best on the way into the finale.'
+weather: 'Dry, or wet from a light drizzle to a storm. Rain can arrive during a race and leaves puddles on the road. There is no snow here.'
 sections:
-  - name: Riot Arena
-  - name: Knife Alley
-  - name: Razor Bridge
-  - name: Core Pit
-  - name: Overdrive Deck
-  - name: Driftwall Ring
-  - name: Riot Finale
+  - name: 'Riot Arena'
+    note: 'The start straight under the RIFFCHARGED gantry, between scaffold stands, burners and speaker towers. The Container Kick stands right on it.'
+  - name: 'Knife Alley'
+    note: 'Six quick changes of direction between riot walls with fans on top. Flames shoot up between the bends.'
+  - name: 'Razor Bridge'
+    note: 'The road climbs onto a raised steel deck. Up there it bends left and right, gets narrow under the steel arches and comes down in one long descent.'
+  - name: 'Core Pit'
+    note: 'The descent ends in a machine pit, and its roof turns the road into a tunnel. Three rows of presses wait inside.'
+  - name: 'Overdrive Deck'
+    note: 'The main road swings out and back in three drifting bends. The shortcut goes straight across the infield and jumps over a pit.'
+  - name: 'Driftwall Ring'
+    note: 'Three big, fast sweepers along a painted wall, with a loop to the outside. The Cutline Alley cuts that loop off, and the Shutters stand behind it.'
+  - name: 'Riot Finale'
+    note: 'A straight, a fast flick and a tight chicane. The last corner leads back under the gantry.'
 hazards:
-  - name: Hanging presses
-    note: Three rows in the roofed Core Pit.
-  - name: Razorline Shutters
-    note: Two steel gates on the Driftwall Ring, one from the left and one from the right. One side stays open.
-  - name: Gravel & Dust
-    note: Loose gravel on the outside of the bends on the Razor Bridge.
-  - name: Cargo Sliders
-    note: Two containers that crawl out into the long bend after the Core Pit.
-  - name: Deck Rivets
-    note: Raised steel seams on the outside of the last bend. They cost you the drift charge.
+  - name: 'Riot pyro'
+    note: 'Two flame jets in Knife Alley. A small pilot flame shows first, then a column of fire stands at the edge of the road.'
+  - name: 'Gravel & Dust'
+    note: 'Loose gravel on the outside of two bends on the Razor Bridge. It costs grip and makes you run wide. The inside stays clean.'
+  - name: 'Hanging presses'
+    note: 'Three rows in the roofed Core Pit. The two presses of a row take turns, so half the road is always open.'
+  - name: 'Cargo Sliders'
+    note: 'Two containers that crawl out into the long bend after the Core Pit, one from the inside, one from the outside. They are slow, so you can choose to pass in front of them, behind them or beside them.'
+  - name: 'Razorline Shutters'
+    note: 'Two steel gates on the Driftwall Ring, one from the left and one from the right. They never close together, and one side stays open.'
+  - name: 'Deck Rivets'
+    note: 'Raised steel seams on the outside of the last bend. A drift across them builds almost no charge. The inside stays smooth.'
 jumps:
-  - name: Riot Gap
-    note: A jump over a machinery pit, on the Overdrive Deck.
-  - name: Container Kick
-    note: 'Twin ramps on the start straight: one wide and safe, one narrow.'
+  - name: 'Riot Gap'
+    note: 'The jump on the Overdrive Deck, over a machinery pit with burning slag and wrecked conveyors. If you take off too slowly, you land in the pit and lose time.'
+  - name: 'Container Kick'
+    note: 'Twin ramps on the start straight: one wide and safe, one narrow. A landing in the marked zone behind the narrow one pays a boost. You can also drive between them.'
 shortcuts:
-  - name: Overdrive Deck
-    note: A narrow raised deck across the infield.
-  - name: Cutline Alley
-    note: A narrow lane between steel walls, across a loop of the Driftwall Ring.
+  - name: 'Overdrive Deck'
+    note: 'A narrow raised deck straight across the infield, with the Riot Gap in the middle. It cuts off three bends and ends behind the hairpin.'
+  - name: 'Cutline Alley'
+    note: 'A narrow lane between steel walls, across a loop of the Driftwall Ring. It has a small S in the middle. A hard hit on the wall costs you speed and the boost at the end.'
 pitLane:
   name: Pit lane
-  note: Twelve container garages beside the start straight.
+  note: 'Twelve container garages beside the start straight. The lane leaves the road in the finale, before the last chicane.'
+tips:
+  - 'Stay on the inside on the Razor Bridge. The gravel lies where a kart ends up that came in too fast.'
+  - 'Take the Core Pit one row at a time. A lamp lights up before each press strikes.'
+  - 'Only take the Overdrive Deck when you leave the Core Pit with speed. After a bump or in traffic, the main road costs you less than a fall.'
 media: track-razorline-riot-lead-0-3-2
 map: track-razorline-riot-overview-0-3-2
 gallery:
@@ -51,4 +68,10 @@ gallery:
   - track-razorline-riot-pitlane-0-3-2
   - track-razorline-riot-crowd-0-3-2
 sources:
-  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]
+  [
+    game-tracks-registry,
+    game-metal-world-doc,
+    game-world-track-docs,
+    owner-metal-world-refresh,
+    game-track-data,
+  ]

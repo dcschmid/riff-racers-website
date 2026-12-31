@@ -115,8 +115,8 @@ export const worldSchema = z.strictObject({
   sources,
 });
 
-/** A named part of a track (a section, hazard, jump, shortcut or the pit lane) with an optional short note. */
-const trackPart = z.strictObject({ name: text(60), note: text(120).optional() });
+/** A named part of a track (a section, hazard, jump, shortcut or the pit lane) with an optional note of one to four sentences. */
+const trackPart = z.strictObject({ name: text(60), note: text(260).optional() });
 
 export const trackSchema = z.strictObject({
   publish,
@@ -138,6 +138,12 @@ export const trackSchema = z.strictObject({
   hook: text(120).optional(),
   /** Where and when the track is set, for example the time of day and the landmark. */
   setting: text(100).optional(),
+  /** What the track looks like and how the lap runs, one text per paragraph. */
+  story: z.array(text(400)).max(4).default([]),
+  /** The weather the track can have, as the game's weather profile states it. */
+  weather: text(260).optional(),
+  /** Advice for the first laps, each one following from the game's track docs. */
+  tips: z.array(text(220)).max(5).default([]),
   /** The game's difficulty rating for the track, 1 (easiest) to 5. */
   difficulty: z.number().int().min(1).max(5).optional(),
   /** Named parts, each stated by the game's track docs. Leave a list empty when nothing is documented. */

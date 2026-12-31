@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (71)
+## Sources (72)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,6 +35,7 @@ How to add or change content: [docs/content.md](content.md).
 | `game-roster-doc` | verified | game-doc | riff-racers: docs/roster.md | 2026-11-11 | 2026-11-29 | Twelve drivers, each with one fixed kart (nobody can be put on another kart). All kart handling factors are identical, so the karts drive alike. Lists the art state of each driver and kart pair; the roster is stylistically mixed on purpose. |
 | `game-sprint-5-plan` | verified | project-brief | riff-racers: Owner's Sprint 5 brief and work packages (not public); progress in docs/engineering/gameplay-sprint-5/ | 2026-12-01 | 2026-12-06 | Sprint 5 covers driving feel, tyre wear and pit strategy by race length, individual AI pit strategies, pit advice that says when, why and which tyre, shortcuts and jumps as risk and reward, the five difficulty tiers and natural race variation without scripted drama. It names Sprint 7 rivalry reactions, Sprint 8 the pit strategy overhaul, Sprint 9 a longer Riff Rewind. |
 | `game-sprint-6-plan` | verified | project-brief | Owner's Sprint 6 package, version 3 (not public), 2026-12-02 | 2026-12-02 | 2026-12-06 | Sprint 6 reworks the five Metal World tracks: per track two risky shortcuts, two optional jumps with a safe way round, at least four hazards with a visual warning, twelve reachable pit bays with their own entry and exit, at least two overtaking zones, and crowds, grandstands and pit areas in each track's style. Names in it are drafts. |
+| `game-track-data` | verified | game-config | riff-racers: game/worlds/metal/**/track.json, game/content/foundation/weather.json | 2026-12-30 | 2026-12-31 | The generated data of each track: its hazards (kind, side and timing), routes, ramps, landing zones and ice zones, and the weather each track can have. Four tracks have rain and no snow, Frostfire Run has snow and no rain, Cathedral Circuit has no heavy rain, and Thunderforge has the largest share of storms. No numbers are used on the site. |
 | `game-tracks-registry` | verified | game-config | riff-racers: game/content/tracks.json | 2026-12-29 | 2026-12-30 | The five Metal World 1 tracks with their game ids and display names (Iron Chorus, Razorline Riot, Cathedral Circuit, Thunderforge, Frostfire Run), in registry order, with the one-line description and the difficulty of each track as 0.3.0-alpha.1 shows them. |
 | `game-version-file` | verified | game-config | riff-racers: game/core/version.lua | 2026-11-06 | 2026-11-29 | GAME_VERSION is 0.1.0 and BUILD_CHANNEL is dev. This is a development build, not a release. |
 | `game-world-track-docs` | verified | game-doc | riff-racers: docs/worlds/iron-chorus.md, razorline-riot.md, cathedral-of-ash.md, machine-reign.md and frostfire-run.md | 2026-12-30 | 2026-12-30 | The named sections, hazards, jumps, shortcuts and pit lane of each Metal World 1 track, as the game's own track docs state them for 0.3.0-alpha.1. Lengths, heights and lap times change between builds and differ between these docs and the world doc, so no figures are used. |
@@ -94,9 +95,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 
 | Entry | Text or name | Sources | Relies on unconfirmed |
 | --- | --- | --- | --- |
-| `copy/alpha-driver-note` | All twelve drivers race in the Alpha. | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/alpha-scope-note` | All of these features are in the Alpha. | `alpha-scope`, `owner-alpha-release` | - |
-| `copy/alpha-track-note` | The World Championship in the Alpha runs across all five tracks. | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/audience` | If you like arcade racers that reward a clean line, this is for you. I | `game-coop-doc`, `itch-page` | - |
 | `copy/captures-note` | The screenshots here show version 0.3.2-alpha with the current drivers | `captures-0-3-2-alpha`, `game-art-style` | - |
 | `copy/changelog-intro` | Release notes appear here for every official release, with its version | `project-brief` | - |
@@ -108,8 +107,6 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
 | `copy/driver-computer-note` | These habits apply when the computer is at the wheel. When you drive,  | `game-ai-temperaments`, `game-roster-doc` | - |
 | `copy/driver-pair-note` | The game puts the twelve drivers into six pairs. If two partners touch | `game-ai-temperaments` | - |
-| `copy/driver-status` | This driver is in the Alpha. {{release:alpha}} | `game-racers-registry`, `game-roster-doc`, `alpha-scope` | - |
-| `copy/drivers-art-note` | The portrait and the kart show the models of the current version. Deta | `game-forma-racers`, `game-driver-portraits` | - |
 | `copy/drivers-intro` | Twelve drivers, each with their own music style. | `game-roster`, `owner-driver-profiles` | - |
 | `copy/features-intro` | Here is what the game can do so far. {{release:alpha}} | `game-readme`, `game-gameplay-doc`, `game-difficulty-doc`, `game-coop-doc`, `alpha-scope` | - |
 | `copy/footer-note` | A solo project under BrimFrame. | `itch-page` | - |
@@ -139,20 +136,20 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/roadmap-versions` | From Sprint 05 on, every sprint has its own planned release version. V | `owner-roadmap-2026-12` | - |
 | `copy/studio` | It is a solo project under {{link:brimframe-studio}}, made with Defold | `itch-page` | - |
 | `copy/tagline` | Fueled by Music. Driven by Speed. | `owner-rebranding-2026-12` | - |
-| `copy/track-status` | This track is in the Alpha. {{release:alpha}} | `game-tracks-registry`, `game-metal-world-doc`, `game-readme`, `alpha-scope` | - |
+| `copy/track-hazards-note` | Every hazard shows a warning before it acts, and part of the road alwa | `game-world-track-docs`, `github-0-3-0-alpha-1-release` | - |
+| `copy/track-jumps-note` | Every jump is optional. There is always a way past it on the road. | `game-world-track-docs`, `github-0-3-0-alpha-1-release` | - |
 | `copy/updates-changelog` | The changelog lists what an official release contains. | `project-brief` | - |
 | `copy/updates-devlog` | The devlog tells how the game is made, one post at a time. | `owner-devlog-migration` | - |
 | `copy/updates-roadmap` | The roadmap shows what is planned. Milestones are targets, not promise | `project-brief` | - |
-| `copy/world-status` | All five tracks are in the Alpha, and none of them is final. {{release | `alpha-scope`, `owner-alpha-release` | - |
 | `copy/worlds-intro` | Riffcharged Racing is built around music worlds. Each world has its ow | `project-brief`, `game-art-style` | - |
 | `copy/worlds-lead` | Every world in Riffcharged Racing starts with a kind of music. The sta | `project-brief`, `game-world-track-docs` | - |
 | `copy/worlds-more` | More music worlds are planned. They are early ideas, so themes and ord | `owner-roadmap-2026-12`, `owner-roadmap-content-2026-12` | - |
 | `worlds/metal-world` | Metal World | `game-metal-world-doc`, `game-tracks-registry`, `game-art-style`, `game-world-track-docs`, `youtube-metal-world-full-laps`, `owner-metal-world-video` | - |
-| `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
-| `tracks/razorline-riot` | Razorline Riot | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
-| `tracks/cathedral-circuit` | Cathedral Circuit | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
-| `tracks/thunderforge` | Thunderforge | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
-| `tracks/frostfire-run` | Frostfire Run | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
+| `tracks/iron-chorus` | Iron Chorus | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh`, `game-track-data` | - |
+| `tracks/razorline-riot` | Razorline Riot | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh`, `game-track-data` | - |
+| `tracks/cathedral-circuit` | Cathedral Circuit | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh`, `game-track-data` | - |
+| `tracks/thunderforge` | Thunderforge | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh`, `game-track-data` | - |
+| `tracks/frostfire-run` | Frostfire Run | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh`, `game-track-data` | - |
 | `drivers/mika-blaze` | Mika Blaze | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
 | `drivers/daniel-stormforge` | Daniel Stormforge | `game-racers-registry`, `game-forma-racers`, `owner-meet-the-drivers-order`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
 | `drivers/tex-rivers` | Tex Rivers | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
@@ -460,7 +457,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `changelog/v0-3-1-alpha-1` | v0-3-1-alpha-1 | `github-0-3-1-alpha-1-release`, `game-forma-racers` | - |
 | `changelog/v0-3-2-alpha` | v0-3-2-alpha | `github-0-3-2-alpha-release`, `itch-0-3-2-download` | - |
 
-365 published entries.
+361 published entries.
 
 ## Assets that ship (205)
 

@@ -1,3 +1,0 @@
-publish: published
-text: This track is in the Alpha. {{release:alpha}}
-sources: [game-tracks-registry, game-metal-world-doc, game-readme, alpha-scope]

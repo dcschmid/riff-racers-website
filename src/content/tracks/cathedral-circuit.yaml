@@ -10,37 +10,57 @@ description: 'Cathedral Circuit in Riffcharged Racing: a ruined gothic cathedral
 hook: 'A ruined cathedral by moonlight. In the Bell Tower, a bronze bell swings along the road.'
 setting: A moonlit gothic cathedral in ruins, at night.
 difficulty: 3
+story:
+  - 'Cathedral Circuit runs through the ruins of a gothic cathedral at night. The moon stands high, torches and braziers light the stone, and stained glass glows in violet and blue. The lap starts between the arcades of the nave and ends there too.'
+  - 'On the way, the road climbs a viaduct around the Grand Apse, circles a courtyard, reaches a gallery high above the ground and drops back down past the Bell Tower. In the apse, a choir stage with speaker stacks stands inside the bend. A winged guardian statue watches over it.'
+weather: "Dry, or wet from a light drizzle to steady rain. The heavy storms of the other tracks don't reach this one, and it never snows."
 sections:
-  - name: Nave
-  - name: North Transept
-  - name: Grand Apse
-  - name: South Transept
-  - name: Cloister
-  - name: Ruined Gallery
-  - name: Bell Tower
-  - name: Final Nave
+  - name: 'Nave'
+    note: 'The start straight runs between the arcades, under stone arches with chandeliers, straight at a wall of stained glass.'
+  - name: 'North Transept'
+    note: 'A left-hander, then a winding S through broken side halls. Blocks of stone come loose above the road here.'
+  - name: 'Grand Apse'
+    note: 'A huge half-circle on a raised viaduct. Tall stained-glass windows stand on the outside, the choir stage on the inside.'
+  - name: 'South Transept'
+    note: 'Flowing bends between ruined walls, guarded by two gargoyles that breathe fire.'
+  - name: 'Cloister'
+    note: 'The road circles a courtyard with trees and a well. The Crypt Passage goes straight through the middle.'
+  - name: 'Ruined Gallery'
+    note: 'A U-turn, then a long climb to the gallery. The Choir Gallery cuts off part of the loop, and the Vault Leap comes at the end of the plateau.'
+  - name: 'Bell Tower'
+    note: 'The road drops from the plateau towards the tower, past the swinging bell and over the Gallery Step.'
+  - name: 'Final Nave'
+    note: 'A long run back with the Organ Shutters on it, a chicane into the nave and the last bend.'
 hazards:
-  - name: Bell Pendulum
-    note: A bronze bell that swings along the road in the Bell Tower.
-  - name: Stage Fog
-    note: Fog machines on the outside of two bends in the Ruined Gallery. The haze costs grip.
-  - name: Organ Shutters
-    note: Organ pipes that close in from both sides of the Final Nave and leave the middle open.
-  - name: Stone Drips
-    note: Slick, wet flagstones on the inside of the last bend.
+  - name: 'Rubble fall'
+    note: 'Two blocks that break off a ruined gallery in the North Transept. A growing shadow shows where they land. The rest of the road stays open.'
+  - name: 'Gargoyle jets'
+    note: 'Two stone beasts on opposite walls of the South Transept. A small flame grows in the mouth before they breathe fire over one side of the road.'
+  - name: 'Stage Fog'
+    note: 'Fog machines on the outside of two bends in the Ruined Gallery. The haze costs grip. The inside stays clear.'
+  - name: 'Bell Pendulum'
+    note: 'A bronze bell on a long chain that swings along the road in the Bell Tower. A beacon lights up while it hangs low, and there is always room beside it.'
+  - name: 'Organ Shutters'
+    note: 'Organ pipes that slide in from both sides of the Final Nave and leave the middle open.'
+  - name: 'Stone Drips'
+    note: 'Wet flagstones on the inside of the last bend. Rings of light gather on the road before it gets slick.'
 jumps:
-  - name: Vault Leap
-    note: Twin ramps at the end of the gallery plateau.
-  - name: Gallery Step
-    note: Twin ramps in the Bell Tower, with a flat lane between them.
+  - name: 'Vault Leap'
+    note: 'Twin ramps at the end of the gallery plateau, one wide, one narrow and high. A landing in the marked zone behind the narrow one pays a boost. The road goes on between them.'
+  - name: 'Gallery Step'
+    note: 'Twin ramps in the Bell Tower, with a flat lane between them. The narrow ramp stands on the other side than at the Vault Leap.'
 shortcuts:
-  - name: Crypt Passage
-    note: A narrow vaulted lane straight through the courtyard.
-  - name: Choir Gallery
-    note: A raised deck with a jump over a collapsed bay.
+  - name: 'Crypt Passage'
+    note: 'A narrow vaulted lane straight through the courtyard, with an S between its walls. A clean run ends with a strong boost. Hit the wall, and you lose the boost and most of your speed.'
+  - name: 'Choir Gallery'
+    note: 'Broken stairs lead up to a raised deck with a jump over a collapsed bay. If you are too slow, you land in the flooded yard below and lose time.'
 pitLane:
   name: Pit lane
-  note: Twelve bays on a service lane before the start.
+  note: 'Twelve bays on a service lane before the start. The way in comes before the last chicane.'
+tips:
+  - 'Brake before the Crypt Passage, not inside it. A slow, clean run beats a fast one that ends on the wall.'
+  - 'You need speed for the Choir Gallery. If another kart has just slowed you down, stay on the main road.'
+  - 'Aim for the middle of the road at the Organ Shutters. The painted way through never closes.'
 media: track-cathedral-circuit-lead-0-3-2
 map: track-cathedral-circuit-overview-0-3-2
 gallery:
@@ -52,4 +72,10 @@ gallery:
   - track-cathedral-circuit-pitlane-0-3-2
   - track-cathedral-circuit-crowd-0-3-2
 sources:
-  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]
+  [
+    game-tracks-registry,
+    game-metal-world-doc,
+    game-world-track-docs,
+    owner-metal-world-refresh,
+    game-track-data,
+  ]

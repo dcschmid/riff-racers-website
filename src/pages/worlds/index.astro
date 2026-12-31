@@ -18,10 +18,9 @@ import {
 const route = getRoute('worlds');
 const worldRoute = getRoute('world');
 const trackRoute = getRoute('track');
-const [intro, more, status, posts, worlds, roadmap, capture] = await Promise.all([
+const [intro, more, posts, worlds, roadmap, capture] = await Promise.all([
   getCopy('worlds-lead'),
   getCopy('worlds-more'),
-  getCopy('world-status'),
   getDevlog(),
   getWorlds(),
   getRoadmapView(),
@@ -45,10 +44,6 @@ const trackLists = await Promise.all(worlds.map((world) => getTracksWithMedia(wo
     {worlds.map((world, i) => (
       <FeatureBlock label={`World ${world.data.order}`} heading={world.data.name}>
         <p>{world.data.summary}</p>
-        <p>
-          <StatusLabel status="planned">Work in progress</StatusLabel>
-        </p>
-        <p>{status}</p>
         <p>
           <a href={contentPath(worldRoute, world.id)}>Explore {world.data.name}</a>
         </p>

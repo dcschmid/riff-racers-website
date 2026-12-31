@@ -1,3 +1,0 @@
-publish: published
-text: This driver is in the Alpha. {{release:alpha}}
-sources: [game-racers-registry, game-roster-doc, alpha-scope]

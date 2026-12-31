@@ -11,38 +11,56 @@ description: 'Frostfire Run closes Metal World in Riffcharged Racing: frost on t
 hook: 'Frost on the left, fire on the right. One long jump crosses the lava, and the road goes around it.'
 setting: A mountain road at dusk, with cold violet-blue snow against ember orange.
 difficulty: 5
+story:
+  - 'On Frostfire Run, a mountain road at dusk, ice meets fire. From the gate to the finish line, frost stands on your left and fire on your right. Northern lights hang over the frozen side, and volcanoes glow on the other.'
+  - 'The lap crosses a frozen lake, runs through the jaws of a giant dragon skull and around a rift full of lava. Then it climbs to a summit for the long way down. At the end of the start straight, two dragons grow out of a longship, one of ice and one of dark rock, and face each other above the concert stage.'
+  - "It is the hardest track by the game's own rating, and the last race of the World Championship."
+weather: 'The only track with snow, and it never rains here. Snow comes as a few flakes or as heavy snowfall, and it covers the road and costs grip. The frozen stretches get even more slippery.'
 sections:
-  - name: Frostfire Gate
-  - name: Frozen Fang
-  - name: Split Rune Pass
-  - name: Dragon's Maw
-  - name: Inferno Rift
-  - name: Frostfire Collapse
-  - name: Valhalla Descent
+  - name: 'Frostfire Gate'
+    note: 'The start straight runs under a gate that is half frost and half fire. War horns and the two dragons wait at the end.'
+  - name: 'Frozen Fang'
+    note: 'A long, fast left-hander, then a straight across a frozen lake with little grip. Ice hangs over the bend behind it.'
+  - name: 'Split Rune Pass'
+    note: 'The road divides. The Low Road swings wide around a giant icefall, and the High Road climbs along a ledge above it.'
+  - name: "Dragon's Maw"
+    note: 'Through the jaws of a giant dragon skull. Its ribs change from frost blue to ember orange on the way.'
+  - name: 'Inferno Rift'
+    note: 'Lava rivers and dark rock. After the Thermal Vents you choose your way: around the lava, close past it or over it.'
+  - name: 'Frostfire Collapse'
+    note: 'Up to an icy shelf, then around a loop or through the tunnel of the Glacier Cut. From there the road climbs to the summit.'
+  - name: 'Valhalla Descent'
+    note: 'Over the summit with its crevasse, then the great way down: long sweepers, three stone arches and a short patch of ice.'
 hazards:
-  - name: Thermal Vents
-    note: Fields of heat that light up in a wave, on one half of the road and then on the other.
-  - name: Ice Bridge Winds
-    note: A side wind over the left half of the High Road. The right half stays calm.
-  - name: Icefall Signals
-    note: Ice that breaks off over the inside of a bend in the Frozen Fang.
-  - name: Cinder Drifts
-    note: Hot ash on the outside of the bend after the Frostfire Leap. It costs grip but charges a drift faster.
+  - name: 'Icefall Signals'
+    note: 'Ice that breaks off over the inside of a bend in the Frozen Fang. A red crack grows before it falls. The outside stays free.'
+  - name: 'Ice Bridge Winds'
+    note: 'A side wind over the left half of the High Road. Arrows light up at the entrance first, and the right half stays calm.'
+  - name: 'Thermal Vents'
+    note: 'Four rows of hot floor before the Frostfire Leap. The heat runs down one half of the road and then down the other. It costs speed and grip.'
+  - name: 'Cinder Drifts'
+    note: 'Hot ash on the outside of the bend after the Frostfire Leap. It costs grip but charges a drift faster.'
+  - name: 'Steam vents'
+    note: 'Two vents on the climb of the Frostfire Collapse, on the outside of the bend.'
 jumps:
-  - name: Frostfire Leap
-    note: A long jump over the lava that skips the loop around it.
-  - name: Glacier Shelf Hop
-    note: A narrow ramp over a crevasse at the summit, with a safe ramp beside it.
+  - name: 'Frostfire Leap'
+    note: 'A long jump over the lava that skips the loop around it. It takes off from glowing rock and lands on ice. You need a lot of speed, and a fall costs more time than the jump saves.'
+  - name: 'Glacier Shelf Hop'
+    note: 'A narrow ramp over a crevasse at the summit. A landing in the marked zone pays a boost. A small safe ramp and a flat lane lie beside it.'
 shortcuts:
-  - name: High Road
-    note: A ledge over the Split Rune Pass.
-  - name: Glacier Cut
-    note: An ice tunnel with a slick bend. Brake before it.
-  - name: Lava Vent Bypass
-    note: A short lane beside the lava, with two pulsing fields of heat.
+  - name: 'High Road'
+    note: 'A narrow ledge of timber and ice above the Low Road. It has no walls, so a mistake is a fall.'
+  - name: 'Lava Vent Bypass'
+    note: 'A short lane beside the lava. Two fields of heat pulse on it, each on one half of the lane, so weave around the glow.'
+  - name: 'Glacier Cut'
+    note: 'An ice tunnel with one long, slick bend. The first part of the floor is dry, so brake there. A clean run ends with a strong boost.'
 pitLane:
   name: Pit lane
-  note: Twelve bays beside the final straight.
+  note: 'Twelve bays beside the final straight. In the lit halls, the crews work with tool sledges and tyre warmers.'
+tips:
+  - 'Look at the first row of the Thermal Vents. The half that is dark there stays cold to the last row.'
+  - "If you come out of the Dragon's Maw slowly, leave the Frostfire Leap. The Lava Vent Bypass works at any speed."
+  - 'Brake before the ice in the Glacier Cut. On the ice it is too late.'
 media: track-frostfire-run-lead-0-3-2
 map: track-frostfire-run-overview-0-3-2
 gallery:
@@ -53,4 +71,10 @@ gallery:
   - track-frostfire-run-pitlane-0-3-2
   - track-frostfire-run-crowd-0-3-2
 sources:
-  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]
+  [
+    game-tracks-registry,
+    game-metal-world-doc,
+    game-world-track-docs,
+    owner-metal-world-refresh,
+    game-track-data,
+  ]

@@ -430,7 +430,7 @@ test.describe('music worlds and track pages', () => {
   });
 
   for (const track of TRACK_PAGES) {
-    test(`${track.name}: breadcrumbs, profile, honest status and captures`, async ({ page }) => {
+    test(`${track.name}: breadcrumbs, profile and captures`, async ({ page }) => {
       await page.goto(`/worlds/metal-world/tracks/${track.id}/`);
       const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
       await expect(crumbs.getByRole('link', { name: 'Metal World' })).toHaveAttribute(
@@ -441,12 +441,22 @@ test.describe('music worlds and track pages', () => {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(track.name);
       await expect(page.getByText(`Difficulty ${track.difficulty} of 5`)).toBeVisible();
       await expect(page.getByText(track.group, { exact: true }).first()).toBeVisible();
-      // The status is honest: the track is in the Alpha, which is available on itch.io.
-      await expect(page.getByText('This track is in the Alpha.')).toBeVisible();
-      await expect(page.getByText('The free Alpha is available on itch.io.')).toBeVisible();
-      await expect(
-        page.getByText('The World Championship in the Alpha runs across all five tracks.'),
-      ).toBeVisible();
+      // The long profile: the place, the lap section by section, every kind of part, and advice.
+      for (const name of [
+        `About ${track.name}`,
+        'Section by section',
+        'Shortcuts',
+        'Jumps',
+        'Hazards',
+        'For your first laps',
+      ])
+        await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible();
+      for (const note of await page
+        .locator('main .parts li')
+        .evaluateAll((els) => els.map((el) => el.querySelector('span')?.textContent ?? '')))
+        expect(note.length, note).toBeGreaterThan(40);
+      // No status block: every published track can be played, and the header links to the Alpha (decision 88).
+      await expect(page.getByText('In the Alpha', { exact: true })).toHaveCount(0);
       // One lead capture (eager), the overview and the captures around the lap (lazy), each with credit.
       const images = page.locator('main img');
       const total = 1 + 1 + track.captures;
@@ -564,7 +574,7 @@ test.describe('driver directory and driver pages', () => {
   });
 
   for (const [id, name, kart] of DRIVERS) {
-    test(`${name}: breadcrumbs, portrait, kart and honest status`, async ({ page }) => {
+    test(`${name}: breadcrumbs, portrait, kart and full profile`, async ({ page }) => {
       await page.goto(`/drivers/${id}/`);
       const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
       await expect(crumbs.getByRole('link', { name: 'Drivers' })).toHaveAttribute(
@@ -598,13 +608,9 @@ test.describe('driver directory and driver pages', () => {
       await expect(page.locator('main blockquote')).toHaveCount(1);
       await expect(page.getByRole('heading', { name: 'When the computer drives' })).toBeVisible();
       await expect(page.getByText('Paired in the game')).toHaveCount(1);
-      // Status: the driver is in the Alpha, which is available on itch.io.
-      await expect(page.getByText('This driver is in the Alpha.')).toBeVisible();
-      await expect(page.getByText('The free Alpha is available on itch.io.')).toBeVisible();
-      await expect(page.getByText('All twelve drivers race in the Alpha.')).toBeVisible();
-      await expect(
-        page.getByText('The portrait and the kart show the models of the current version.'),
-      ).toBeVisible();
+      // No status block: every published driver can be played, and the header links to the Alpha (decision 88).
+      await expect(page.getByText('In the Alpha', { exact: true })).toHaveCount(0);
+      await expect(page.getByText('Details can still change.')).toHaveCount(0);
     });
   }
 

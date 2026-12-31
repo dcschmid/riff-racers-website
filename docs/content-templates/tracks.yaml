@@ -14,11 +14,20 @@ description: '<50 to 160 characters>'
 hook: '<what you see there first>'
 # Optional: where and when the track is set.
 setting: '<time of day and landmark>'
+# Optional: what the track looks like and how the lap runs, one entry per paragraph (at most 400 characters each).
+story:
+  - '<paragraph>'
+# Optional: the weather the track can have, from the game's weather profile.
+weather: '<one to three sentences>'
+# Optional: advice for the first laps, at most five.
+tips:
+  - '<advice>'
 # Optional: the game's difficulty rating, 1 to 5.
 difficulty: 3
-# Optional named parts, each stated by the game's track docs. `note` is optional. Leave a list out when nothing is documented.
+# Optional named parts, each stated by the game's track docs. `note` is optional (at most 260 characters, no figures). Leave a list out when nothing is documented.
 sections:
   - name: '<section>'
+    note: '<what happens there>'
 hazards:
   - name: '<hazard>'
     note: '<short note>'

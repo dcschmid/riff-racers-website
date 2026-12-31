@@ -4,15 +4,13 @@ import VideoEmbed from '../components/post/VideoEmbed.astro';
 import Photo from '../components/ui/Photo.astro';
 import Base from '../layouts/Base.astro';
 import Heading from '../components/ui/Heading.astro';
-import StatusLabel from '../components/ui/StatusLabel.astro';
 import { contentPath, getRoute } from '../config/routes';
 import { getCopy, getDevlog, getDrivers, getKarts, getMedia } from '../lib/content';
 
 const route = getRoute('drivers');
 const driverRoute = getRoute('driver');
-const [intro, artNote, pairing, drivers, karts, posts] = await Promise.all([
+const [intro, pairing, drivers, karts, posts] = await Promise.all([
   getCopy('drivers-intro'),
-  getCopy('drivers-art-note'),
   getCopy('kart-pairing'),
   getDrivers(),
   getKarts(),
@@ -37,10 +35,6 @@ const portraits = await Promise.all(
       Drivers
     </Heading>
     <p class="lead">{intro}</p>
-    <p>
-      <StatusLabel status="planned">Work in progress</StatusLabel>
-    </p>
-    <p class="note">{artNote}</p>
     <p class="note">{pairing}</p>
   </div>
   {video && poster && (

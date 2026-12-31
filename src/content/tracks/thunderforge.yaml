@@ -11,40 +11,61 @@ description: 'Climb through lightning to a mountain forge: Thunderforge in Riffc
 hook: 'A mountain forge in a thunderstorm. Lightning strikes beside you, and war hammers turn out over the road.'
 setting: A thunderstorm over a mountain forge at night.
 difficulty: 4
+story:
+  - 'Thunderforge climbs through lightning to a forge in the mountains, at night. Two colours tell you where you are: blue belongs to the storm, gold and orange to the forge. Work crews with head lamps watch from the stands.'
+  - 'The lap goes up along a rock wall, around a gorge and fast along the cliff, right into the forge hall with its lake of lava. Then it drops steeply towards a concert stage in the valley. A giant war hammer stands there on its handle, and its head is the roof.'
+weather: 'Dry, or wet from a light drizzle to a storm. Of the five tracks, this one gets heavy storms most often. It never snows here.'
 sections:
-  - name: Start / Finish
-  - name: Lightning Climb
-  - name: Stormwalk
-  - name: Cliff Run
-  - name: The Forge
-  - name: Forge Drop
-  - name: The Hammer
-  - name: Maintenance Tunnel
-  - name: Thunder Run
+  - name: 'Start / Finish'
+    note: 'The straight under the steel THUNDERFORGE gate, with the pit lane beside it.'
+  - name: 'Lightning Climb'
+    note: 'The road gets steeper and narrower and winds up in S-bends, with rock on one side and the gorge on the other. Two Thunder Coils strike here.'
+  - name: 'Stormwalk'
+    note: 'At the top, the road goes around the gorge in a wide loop. The broken bridge is the short way across.'
+  - name: 'Cliff Run'
+    note: 'Fast, wide bends along the cliff, with the valley and the forge below. Rocks fall from the wall on the inside.'
+  - name: 'The Forge'
+    note: 'Through a portal into the forge hall, past crucibles, machines and a lake of lava. The main road takes one big bend around the hall.'
+  - name: 'Forge Drop'
+    note: 'A steep descent with the concert stage straight ahead. The first of the two war hammers turns out over the road here.'
+  - name: 'The Hammer'
+    note: 'The second war hammer, a tight turn, a long straight and the twin ramps of the Anvil Hop.'
+  - name: 'Maintenance Tunnel'
+    note: 'A hairpin, the slowest corner of the lap. The tunnel cuts through its neck.'
+  - name: 'Thunder Run'
+    note: 'Fast S-bends downhill, a long straight and the last corner onto the start straight.'
 hazards:
-  - name: Thunder Coils
-    note: Lightning that strikes over one side of the road, on the Lightning Climb and Thunder Run.
-  - name: Steam Vents
-    note: They make the outside of the big bend in The Forge slick and push karts inward.
-  - name: Hammer Sweepers
-    note: Two war hammers that turn slowly out over the road around the Forge Drop.
-  - name: Storm Crosswind
-    note: A gust on the Stormwalk Connector that pushes karts sideways.
+  - name: 'Thunder Coils'
+    note: 'Three coils, two on the Lightning Climb and one on Thunder Run. They fill with orange light, then lightning strikes over one side of the road.'
+  - name: 'Storm Crosswind'
+    note: 'A gust on the Stormwalk Connector that pushes karts towards the open edge. Windsocks and arrows announce it. The main road never feels it.'
+  - name: 'Rockfalls'
+    note: 'Two clusters of rock on the inside of the Cliff Run. They shake and shed dust before they drop.'
+  - name: 'Steam Vents'
+    note: 'They make the outside of the big bend in The Forge slick and push karts inward.'
+  - name: 'Hammer Sweepers'
+    note: 'Two war hammers that turn slowly out over the road around the Forge Drop. The handle glows before it moves, and more than half of the road stays free.'
+  - name: 'Hammer presses'
+    note: 'Two hammers before the tight turn of The Hammer, one on each side. They come down one after the other.'
 jumps:
-  - name: Thunder Drop
-    note: A jump over the gorge, on the Stormwalk Connector.
-  - name: Anvil Hop
-    note: 'Twin ramps at The Hammer: one wide and safe, one narrow.'
+  - name: 'Thunder Drop'
+    note: 'The jump over the gorge, on the Stormwalk Connector, down onto a painted landing field. If you are too slow, you fall into the gorge and go back to the start of the loop.'
+  - name: 'Anvil Hop'
+    note: 'Twin ramps at The Hammer: one wide and safe, one narrow, over a platform with an anvil on it. A hairpin follows right behind the landing. The lane between the ramps stays flat.'
 shortcuts:
-  - name: Anvil Passage
-    note: Through the forge hall, with a tight bend in front of a giant anvil.
-  - name: Maintenance Tunnel
-    note: A corridor through the neck of a hairpin.
-  - name: Stormwalk Connector
-    note: What is left of the gorge bridge, a narrow deck that ends in a jump.
+  - name: 'Stormwalk Connector'
+    note: 'What is left of the gorge bridge, a narrow deck that ends in the Thunder Drop. A gust blows across it, and one edge is open.'
+  - name: 'Anvil Passage'
+    note: 'Through the forge hall, straight at a giant anvil, with a tight bend in front of it. A clean run ends with a strong boost. A hard hit costs you the boost and most of your speed.'
+  - name: 'Maintenance Tunnel'
+    note: 'A narrow roofed corridor through the neck of the hairpin. The sign over the entrance says it is for crew only.'
 pitLane:
   name: Pit lane
-  note: Twelve bays on the right of the start straight.
+  note: 'Twelve bays on the right of the start straight.'
+tips:
+  - 'Look at the windsocks before you take the Stormwalk Connector. If they hang down, you get across before the gust.'
+  - 'Brake before the anvil. The Anvil Passage only pays off if you get around it without a hard hit.'
+  - 'On a wet road, take the wide ramp or the flat lane at the Anvil Hop. The hairpin comes up fast behind the narrow one.'
 media: track-thunderforge-lead-0-3-2
 map: track-thunderforge-overview-0-3-2
 gallery:
@@ -56,4 +77,10 @@ gallery:
   - track-thunderforge-crowd-0-3-2
   - track-thunderforge-twelve-bays-0-3-2
 sources:
-  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]
+  [
+    game-tracks-registry,
+    game-metal-world-doc,
+    game-world-track-docs,
+    owner-metal-world-refresh,
+    game-track-data,
+  ]

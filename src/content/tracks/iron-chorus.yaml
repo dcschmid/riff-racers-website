@@ -9,40 +9,57 @@ description: 'Iron Chorus opens Metal World in Riffcharged Racing: a metal festi
 hook: 'The lap is a ring around the Main Stage. Its horned skull stays in sight almost everywhere.'
 setting: A heavy-metal festival circuit in bright daylight, laid out as a ring around the Main Stage.
 difficulty: 2
+story:
+  - 'Iron Chorus is a heavy-metal festival in full swing, in bright daylight. The whole lap runs around one landmark: the Main Stage at the end of the start straight. A giant horned skull towers over its LED wall and stays in sight from almost everywhere, so you always know where you are.'
+  - "From the arena the road leads into a canyon of amplifiers, up onto a giant guitar, down through a forge and over a concert pit back to the stage. It is the easiest track by the game's own rating, and the World Championship starts here."
+weather: 'Dry, or wet from a light drizzle to a storm. Rain can arrive during a race. A wet road gives less grip, and water collects in puddles. It never snows here.'
 sections:
-  - name: Festival Arena
-  - name: Amp Canyon
-  - name: Guitar Bridge
-  - name: Steelworks
-  - name: Backstage
-  - name: Speaker Jump
-  - name: Main Stage Finale
+  - name: 'Festival Arena'
+    note: 'The start straight runs between packed stands, directly at the Main Stage. Then a long left-hander sweeps past the LED wall and tightens at its exit.'
+  - name: 'Amp Canyon'
+    note: 'A hairpin leads into a canyon between walls of giant amplifiers. After a short straight comes a big S made for drifting. The way out passes under the guitar.'
+  - name: 'Guitar Bridge'
+    note: 'The road winds up around the body of a giant guitar, crosses over the canyon you just left and runs along the neck, with strings and frets on the road. From the headstock it drops back to the ground.'
+  - name: 'Steelworks'
+    note: 'A long diagonal through a working forge, with furnaces, a crane and lava beside the road. This is where the presses strike.'
+  - name: 'Backstage'
+    note: 'A left turn in the centre of the map, then a loop around the crew compound with its containers, flight cases and banners.'
+  - name: 'Speaker Jump'
+    note: 'A wide sweep past the Resonance Hammers leads to a climb. At the top, two ramps stand between towers of speakers.'
+  - name: 'Main Stage Finale'
+    note: 'A U-turn between the stands, then one more sweep back onto the start straight.'
 hazards:
-  - name: Forge presses
-    note: In the Steelworks.
-  - name: Stage pyro
-    note: Flame bursts on the arena sweep.
-  - name: Resonance Hammers
-    note: Two hammers that swing over the edges of the road before the Speaker Jump.
-  - name: Hot Grates
-    note: Glowing floor on the way down from the Guitar Bridge. It costs grip, so weave around it.
-  - name: Scaffold Sweeps
-    note: Low light trusses that swing out over the road on the Guitar Bridge.
-  - name: Forge Grates
-    note: Shaking floor plates on the inside of the finale. They make the kart hard to steer.
+  - name: 'Stage pyro'
+    note: 'Flames that shoot up on the inside of the arena sweep. Take the bend a little wider while they burn.'
+  - name: 'Lifting barriers'
+    note: 'Two steel blocks that rise out of the road on the straight before the big S, one on each side, one after the other.'
+  - name: 'Scaffold Sweeps'
+    note: 'Two low light trusses on the body of the guitar. They swing out over one side of the road, stand there for a moment and swing back.'
+  - name: 'Hot Grates'
+    note: 'Glowing floor plates in the bends down from the Guitar Bridge. They cost grip and speed, but a drift across them charges faster. The outside of each bend stays cold.'
+  - name: 'Forge presses'
+    note: 'Five presses in the Steelworks. Lamps light up before they strike, and part of the road always stays open.'
+  - name: 'Resonance Hammers'
+    note: 'Two hammers that swing over the edges of the road before the Speaker Jump. The middle is always free.'
+  - name: 'Forge Grates'
+    note: 'Shaking floor plates on the inside of the finale. While they shake, the kart hardly steers. The outside stays calm.'
 jumps:
-  - name: Iron Leap
-    note: The narrow ramp at the Speaker Jump, over a pit. A wide, safe ramp stands beside it.
-  - name: Backstage Step
-    note: A small jump over a cable trench in the Steelworks.
+  - name: 'Iron Leap'
+    note: 'The narrow ramp at the Speaker Jump, over a sunken concert pit. A landing in the marked zone pays a boost. If you are too slow, you drop into the pit and lose time. A wide, safe ramp stands beside it.'
+  - name: 'Backstage Step'
+    note: 'A small jump over a cable trench, on a service route through the Steelworks. A clean run ends with a boost.'
 shortcuts:
-  - name: Foundry Lane
-    note: A walled lane through the S-bend of the Amp Canyon.
-  - name: Backstage Bridge
-    note: An open steel deck through the backstage hall, over a pit.
+  - name: 'Foundry Lane'
+    note: 'A walled lane through the big S of the Amp Canyon, with quick bends of its own. A clean run ends with a boost. A hard hit on the wall costs you the boost and a lot of speed.'
+  - name: 'Backstage Bridge'
+    note: 'Walled ramps lead up to an open steel deck through the backstage hall. Nothing stands at the edge of the deck, and there is a pit below.'
 pitLane:
   name: Pit lane
-  note: Twelve bays beside the start straight.
+  note: 'The lane leaves the road after the Speaker Jump and runs beside the start straight. It has twelve bays.'
+tips:
+  - 'Take the wide ramp at the Speaker Jump until you know how fast you arrive there. The narrow one only pays off when you clear the pit.'
+  - 'On the way down from the guitar, look at the floor plates first. While they are dark, cut both bends. When they glow, drive around them.'
+  - 'In heavy rain the Foundry Lane gets much harder. The main road is the safer choice then.'
 media: track-iron-chorus-lead-0-3-2
 map: track-iron-chorus-overview-0-3-2
 gallery:
@@ -56,4 +73,10 @@ gallery:
   - track-iron-chorus-pitlane-entry-0-3-2
   - track-iron-chorus-pitlane-exit-0-3-2
 sources:
-  [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]
+  [
+    game-tracks-registry,
+    game-metal-world-doc,
+    game-world-track-docs,
+    owner-metal-world-refresh,
+    game-track-data,
+  ]

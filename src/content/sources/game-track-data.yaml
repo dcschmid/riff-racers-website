@@ -1,0 +1,11 @@
+kind: game-config
+title: Track data and weather profiles of the five Metal World tracks
+location: game/worlds/metal/**/track.json, game/content/foundation/weather.json
+repo: riff-racers
+checkedOn: 2026-12-31
+sourceDate: 2026-12-30
+status: verified
+summary: >-
+  The generated data of each track: its hazards (kind, side and timing), routes, ramps, landing zones and ice zones, and
+  the weather each track can have. Four tracks have rain and no snow, Frostfire Run has snow and no rain, Cathedral
+  Circuit has no heavy rain, and Thunderforge has the largest share of storms. No numbers are used on the site.

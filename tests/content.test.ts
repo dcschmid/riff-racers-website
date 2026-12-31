@@ -207,6 +207,21 @@ describe('the real content', () => {
       expect(t.data.jumps.length, t.id).toBeGreaterThanOrEqual(2);
       expect(t.data.hazards.length, t.id).toBeGreaterThanOrEqual(4);
       expect(t.data.pitLane, t.id).toBeDefined();
+      // The long profile (decision 89): every named part is explained, and the lap comes with weather and tips.
+      expect(t.data.story.length, t.id).toBeGreaterThanOrEqual(2);
+      expect(t.data.weather, t.id).toBeTruthy();
+      expect(t.data.tips.length, t.id).toBeGreaterThanOrEqual(3);
+      const parts = [
+        ...t.data.sections,
+        ...t.data.shortcuts,
+        ...t.data.jumps,
+        ...t.data.hazards,
+        t.data.pitLane!,
+      ];
+      for (const part of parts) expect(part.note, `${t.id}: ${part.name}`).toBeTruthy();
+      // Lengths, heights, speeds and times change between builds, so no text states a figure.
+      const texts = [...t.data.story, ...t.data.tips, t.data.weather, ...parts.map((p) => p.note)];
+      for (const text of texts) expect(text, t.id).not.toMatch(/\d/);
       expect(t.data.media, t.id).toBeTruthy();
       const shown = t.data.gallery.map((id) => set.media.find((m) => m.id === id)!);
       const current = shown.filter((m) => showsVersion(m, CURRENT_VERSION));

@@ -128,7 +128,13 @@ function textFields<K extends CollectionName>(collection: K, data: EntryData<K>)
       return pick('summary', 'description', 'visualDirection');
     case 'tracks':
       return [
-        ...pick('name', 'genre', 'summary', 'description', 'hook', 'setting'),
+        ...pick('name', 'genre', 'summary', 'description', 'hook', 'setting', 'weather'),
+        ...(['story', 'tips'] as const).flatMap((list) =>
+          ((d[list] as string[] | undefined) ?? []).map((text, i) => ({
+            field: `${list}[${i}]`,
+            text,
+          })),
+        ),
         ...trackPartFields(d),
       ];
     case 'drivers':

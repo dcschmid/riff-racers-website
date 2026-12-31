@@ -1,11 +1,13 @@
 ---
-/** One page per published track: its profile, its captures and the way to the neighbouring tracks. */
+/**
+ * One page per published track: the place, the weather, the whole lap section by section, its shortcuts, jumps and
+ * hazards, tips for the first laps, its captures and the way to the neighbouring tracks.
+ */
 import Photo from '../../../../components/ui/Photo.astro';
 import Base from '../../../../layouts/Base.astro';
 import FeatureBlock from '../../../../components/ui/FeatureBlock.astro';
 import Heading from '../../../../components/ui/Heading.astro';
 import MediaFrame from '../../../../components/ui/MediaFrame.astro';
-import StatusLabel from '../../../../components/ui/StatusLabel.astro';
 import { contentPath, getRoute } from '../../../../config/routes';
 import {
   getAllTracks,
@@ -27,17 +29,15 @@ const { world, track, previous, next, count } = await getTrackContext(
   trackId as string,
 );
 const data = track.data;
-const [status, scopeNote, capturesNote, changeNote, hero, trackMap, gallery, preview] =
-  await Promise.all([
-    getCopy('track-status'),
-    getCopy('alpha-track-note'),
-    getCopy('captures-note'),
-    getCopy('limit-change'),
-    data.media ? getMedia(data.media) : undefined,
-    data.map ? getMedia(data.map) : undefined,
-    Promise.all(data.gallery.map((id) => getMedia(id))),
-    data.preview ? getMedia(data.preview) : undefined,
-  ]);
+const [capturesNote, jumpsNote, hazardsNote, hero, trackMap, gallery, preview] = await Promise.all([
+  getCopy('captures-note'),
+  getCopy('track-jumps-note'),
+  getCopy('track-hazards-note'),
+  data.media ? getMedia(data.media) : undefined,
+  data.map ? getMedia(data.map) : undefined,
+  Promise.all(data.gallery.map((id) => getMedia(id))),
+  data.preview ? getMedia(data.preview) : undefined,
+]);
 // Captures of the available version come first; the ones from earlier builds stay, under their own heading.
 const captures = await splitCaptures(gallery, (item) => item.entry);
 const captureGroups = [
@@ -48,13 +48,16 @@ const trackRoute = getRoute('track');
 const worldPath = contentPath(getRoute('world'), world.id);
 const pathOf = (id: string) => contentPath(trackRoute, world.id, id);
 
-// The groups of the profile, in a fixed order. A group with nothing documented is left out.
+// The named parts of the track, each in a block of its own. A block with nothing documented is left out.
 const groups = [
-  { title: 'Jumps', items: data.jumps },
-  { title: 'Shortcuts', items: data.shortcuts },
-  { title: 'Hazards', items: data.hazards },
-  { title: 'Pit lane', items: data.pitLane ? [data.pitLane] : [] },
+  { label: 'Faster ways', heading: 'Shortcuts', items: data.shortcuts, note: undefined },
+  { label: 'In the air', heading: 'Jumps', items: data.jumps, note: jumpsNote },
+  { label: 'Watch out', heading: 'Hazards', items: data.hazards, note: hazardsNote },
 ].filter((group) => group.items.length > 0);
+const facts = [
+  { title: 'Weather', text: data.weather },
+  { title: data.pitLane?.name ?? 'Pit lane', text: data.pitLane?.note },
+].filter((fact) => fact.text);
 ---
 
 <Base
@@ -86,11 +89,6 @@ const groups = [
       )}
     </p>
     {data.setting && <p>{data.setting}</p>}
-    <p>
-      <StatusLabel status="planned">In the Alpha</StatusLabel>
-    </p>
-    <p>{status}</p>
-    <p>{scopeNote}</p>
   </div>
 
   {hero && (
@@ -109,6 +107,24 @@ const groups = [
   )}
 
   <div class="pad sections">
+    {(data.story.length > 0 || facts.length > 0) && (
+      <FeatureBlock label="The place" heading={`About ${data.name}`} world={world.data.accent}>
+        {data.story.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        {facts.length > 0 && (
+          <dl class="about">
+            {facts.map((fact) => (
+              <div>
+                <dt class="label">{fact.title}</dt>
+                <dd>{fact.text}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </FeatureBlock>
+    )}
+
     {trackMap && (
       <FeatureBlock label="Track map" heading="The whole lap" world={world.data.accent}>
         <MediaFrame
@@ -127,38 +143,39 @@ const groups = [
     )}
 
     {data.sections.length > 0 && (
-      <FeatureBlock label="The lap" heading="Sections, in lap order" world={world.data.accent}>
-        <ol class="lap">
+      <FeatureBlock label="The lap" heading="Section by section" world={world.data.accent}>
+        <ol class="parts parts--lap">
           {data.sections.map((section) => (
-            <li>{section.name}</li>
+            <li>
+              <strong>{section.name}</strong>
+              {section.note && <span>{section.note}</span>}
+            </li>
           ))}
         </ol>
       </FeatureBlock>
     )}
 
-    {groups.length > 0 && (
-      <FeatureBlock
-        label="On the track"
-        heading="Jumps, shortcuts and more"
-        world={world.data.accent}
-      >
-        <dl class="parts">
-          {groups.map((group) => (
-            <>
-              <dt class="label">{group.title}</dt>
-              <dd>
-                <ul>
-                  {group.items.map((item) => (
-                    <li>
-                      {item.name === group.title ? null : <strong>{item.name}</strong>}
-                      {item.note && <span>{item.note}</span>}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </>
+    {groups.map((group) => (
+      <FeatureBlock label={group.label} heading={group.heading} world={world.data.accent}>
+        {group.note && <p>{group.note}</p>}
+        <ul class="parts">
+          {group.items.map((item) => (
+            <li>
+              <strong>{item.name}</strong>
+              {item.note && <span>{item.note}</span>}
+            </li>
           ))}
-        </dl>
+        </ul>
+      </FeatureBlock>
+    ))}
+
+    {data.tips.length > 0 && (
+      <FeatureBlock label="Tips" heading="For your first laps" world={world.data.accent}>
+        <ul class="tips">
+          {data.tips.map((tip) => (
+            <li>{tip}</li>
+          ))}
+        </ul>
       </FeatureBlock>
     )}
 
@@ -178,12 +195,7 @@ const groups = [
             </li>
           ))}
         </ul>
-        {index === captureGroups.length - 1 && (
-          <>
-            <p>{capturesNote}</p>
-            <p>{changeNote}</p>
-          </>
-        )}
+        {index === captureGroups.length - 1 && <p>{capturesNote}</p>}
       </FeatureBlock>
     ))}
 
@@ -262,35 +274,18 @@ const groups = [
   .pip--on {
     background: var(--color-text);
   }
-  .lap {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: lap;
-  }
-  .lap li {
-    max-width: none;
-    counter-increment: lap;
-  }
-  .lap li::before {
-    content: counter(lap, decimal-leading-zero) ' ';
-    color: var(--world-accent-text, var(--color-text-muted));
-    font-size: var(--step--1);
-    font-weight: 700;
-    letter-spacing: var(--tracking-label);
-  }
-  .parts {
+  .about {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-4) var(--space-6);
     margin: 0;
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
   }
-  .parts dd {
-    margin: 0;
+  .about dd {
+    margin: var(--space-1) 0 0;
+    max-width: var(--measure);
   }
-  .parts ul,
+  .parts,
   .plain {
     display: grid;
     gap: var(--space-2);
@@ -301,11 +296,31 @@ const groups = [
   .parts li {
     display: grid;
     gap: var(--space-1);
-    padding-block: var(--space-2);
+    max-width: none;
+    padding-block: var(--space-3);
     border-bottom: var(--border-width) solid var(--color-border);
   }
   .parts li span {
+    max-width: var(--measure);
     color: var(--color-text-muted);
+  }
+  .parts--lap {
+    counter-reset: lap;
+  }
+  .parts--lap li {
+    counter-increment: lap;
+  }
+  .parts--lap strong::before {
+    content: counter(lap, decimal-leading-zero) ' ';
+    color: var(--world-accent-text, var(--color-text-muted));
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-label);
+  }
+  .tips {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding-left: var(--space-5);
   }
   .gallery {
     display: grid;
@@ -319,6 +334,9 @@ const groups = [
   }
   @media (min-width: 40rem) {
     .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .about {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .parts li {

@@ -1,6 +1,6 @@
 ---
 /**
- * One page per published driver: portrait, nickname, short biography, status, the story with a quote, how the driver
+ * One page per published driver: portrait, nickname, short biography, the story with a quote, how the driver
  * races (and how the game drives them), the fixed kart, friends and rivals, and more pictures. A section without content is left out.
  */
 import Photo from '../../components/ui/Photo.astro';
@@ -8,7 +8,6 @@ import Base from '../../layouts/Base.astro';
 import FeatureBlock from '../../components/ui/FeatureBlock.astro';
 import Heading from '../../components/ui/Heading.astro';
 import MediaFrame from '../../components/ui/MediaFrame.astro';
-import StatusLabel from '../../components/ui/StatusLabel.astro';
 import { contentPath, getRoute } from '../../config/routes';
 import { getCopy, getDriverCard, getDriverContext, getDrivers } from '../../lib/content';
 import { driverDescription, driverTitle } from '../../lib/content/driver-meta';
@@ -21,17 +20,13 @@ const { driver: driverId } = Astro.params;
 const { driver, kart, portrait, kartImage, gallery, grid, previous, next, count } =
   await getDriverContext(driverId as string);
 const data = driver.data;
-const [status, scopeNote, artNote, pairing, handling, imageNote, computerNote, pairNote] =
-  await Promise.all([
-    getCopy('driver-status'),
-    getCopy('alpha-driver-note'),
-    getCopy('drivers-art-note'),
-    getCopy('kart-pairing'),
-    getCopy('kart-handling'),
-    getCopy('kart-image-note'),
-    getCopy('driver-computer-note'),
-    getCopy('driver-pair-note'),
-  ]);
+const [pairing, handling, imageNote, computerNote, pairNote] = await Promise.all([
+  getCopy('kart-pairing'),
+  getCopy('kart-handling'),
+  getCopy('kart-image-note'),
+  getCopy('driver-computer-note'),
+  getCopy('driver-pair-note'),
+]);
 const card = await getDriverCard(driver.id);
 const driverRoute = getRoute('driver');
 const pathOf = (id: string) => contentPath(driverRoute, id);
@@ -97,12 +92,6 @@ const racing = [
           </>
         )}
       </dl>
-      <p>
-        <StatusLabel status="planned">In the Alpha</StatusLabel>
-      </p>
-      <p>{status}</p>
-      <p>{scopeNote}</p>
-      <p>{artNote}</p>
     </div>
   </div>
 

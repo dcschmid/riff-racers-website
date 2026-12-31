@@ -8,7 +8,6 @@ import MediaFrame from '../../components/ui/MediaFrame.astro';
 import Photo from '../../components/ui/Photo.astro';
 import RichText from '../../components/ui/RichText.astro';
 import VideoEmbed from '../../components/post/VideoEmbed.astro';
-import StatusLabel from '../../components/ui/StatusLabel.astro';
 import TrackList from '../../components/ui/TrackList.astro';
 import { contentPath, getRoute } from '../../config/routes';
 import {
@@ -41,11 +40,10 @@ const COUNT_WORDS = [
   'Nine',
   'Ten',
 ];
-const [tracks, media, capturesNote, status, posts] = await Promise.all([
+const [tracks, media, capturesNote, posts] = await Promise.all([
   getTracksWithMedia(world.id),
   Promise.all(world.data.media.map((id) => getMedia(id))),
   getCopy('captures-note'),
-  getCopy('world-status'),
   getDevlog(),
 ]);
 // Texts of one world, as `copy/<world>-<part>.yaml`. A world without one leaves that part out.
@@ -77,10 +75,6 @@ const trackCount = `${COUNT_WORDS[tracks.length] ?? tracks.length} ${tracks.leng
       {world.data.name}
     </Heading>
     <p class="lead">{world.data.summary}</p>
-    <p>
-      <StatusLabel status="planned">Work in progress</StatusLabel>
-    </p>
-    <p>{status}</p>
   </div>
   {video && poster && (
     <div class="pad lead-video">
