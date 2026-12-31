@@ -188,7 +188,7 @@ const BUDGETS = {
 // mostly inside closed <details> (about 100 KB, 17 KB compressed). It gets a budget of its own so the rest of the site
 // keeps the strict one (decision 66). Each further sprint adds about 2 KB.
 // The media library lists every capture with its alt text, caption, build and credit (about 2.3 KB each, mostly
-// repeated words that compress well). With the 24 captures of 0.3.0-alpha.1 it needs a budget of its own too, and so does the press kit with its 47 downloads (decision 79).
+// repeated words that compress well). It needs a budget of its own too, and so does the press kit (decision 79). Both show the captures of the current version only (decision 86).
 const PAGE_HTML_BUDGETS = new Map([
   ['/roadmap/index.html', 140 * 1024],
   ['/media/index.html', 160 * 1024],

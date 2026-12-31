@@ -11,5 +11,5 @@ provenance: >-
 derivedFrom: driver-tex-rivers
 license: owner-supplied
 shows: { driver: tex-rivers }
-approval: { by: owner, on: 2026-12-23, scope: website }
-sources: [game-driver-portraits, owner-portrait-approval, owner-rebranding-2026-12]
+approval: { by: owner, on: 2026-12-31, scope: website }
+sources: [game-driver-portraits, owner-rebranding-2026-12, owner-meet-the-drivers-order]

@@ -1,0 +1,7 @@
+publish: published
+order: 2
+name: The Iron Valkyrie
+gameId: iron_valkyrie
+driver: daniel-stormforge
+media: kart-iron-valkyrie
+sources: [game-racers-registry, game-forma-racers, owner-meet-the-drivers-order]

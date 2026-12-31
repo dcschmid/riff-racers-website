@@ -41,15 +41,15 @@ shortcuts:
 pitLane:
   name: Pit lane
   note: Twelve bays on a service lane before the start.
-media: track-cathedral-circuit-hero-0-3-0
-map: track-cathedral-circuit-overview-0-3-0
+media: track-cathedral-circuit-lead-0-3-2
+map: track-cathedral-circuit-overview-0-3-2
 gallery:
-  - track-cathedral-circuit-hazard-0-3-0
-  - track-cathedral-circuit-pitlane-0-3-0
-  - track-cathedral-circuit-crowd-0-3-0
-  - track-cathedral-circuit
-  - track-cathedral-circuit-grand-apse
-  - track-cathedral-circuit-cloister-cut
-  - track-cathedral-circuit-broken-gallery
+  - track-cathedral-circuit-race-pack-0-3-2
+  - track-cathedral-circuit-race-side-by-side-0-3-2
+  - track-cathedral-circuit-race-bend-0-3-2
+  - track-cathedral-circuit-race-display-0-3-2
+  - track-cathedral-circuit-hazard-0-3-2
+  - track-cathedral-circuit-pitlane-0-3-2
+  - track-cathedral-circuit-crowd-0-3-2
 sources:
   [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]

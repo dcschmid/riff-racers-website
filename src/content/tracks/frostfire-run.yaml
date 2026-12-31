@@ -43,15 +43,14 @@ shortcuts:
 pitLane:
   name: Pit lane
   note: Twelve bays beside the final straight.
-media: track-frostfire-run-hero-0-3-0
-map: track-frostfire-run-overview-0-3-0
+media: track-frostfire-run-lead-0-3-2
+map: track-frostfire-run-overview-0-3-2
 gallery:
-  - track-frostfire-run-hazard-0-3-0
-  - track-frostfire-run-pitlane-0-3-0
-  - track-frostfire-run-crowd-0-3-0
-  - track-frostfire-run
-  - track-frostfire-run-dragons-maw
-  - track-frostfire-run-hellfire-leap
-  - track-frostfire-run-glacier-cut
+  - track-frostfire-run-race-boost-0-3-2
+  - track-frostfire-run-race-chase-0-3-2
+  - track-frostfire-run-race-ice-0-3-2
+  - track-frostfire-run-hazard-0-3-2
+  - track-frostfire-run-pitlane-0-3-2
+  - track-frostfire-run-crowd-0-3-2
 sources:
   [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]

@@ -100,7 +100,7 @@ describe('the real content', () => {
     const drivers = publicEntries(set, 'drivers');
     expect(drivers.map((d) => d.data.name)).toEqual([
       'Mika Blaze',
-      'Kira Pulse',
+      'Daniel Stormforge',
       'Tex Rivers',
       'Nia Solara',
       'Rhythm Kaur',
@@ -113,11 +113,16 @@ describe('the real content', () => {
       'Imani Reed',
     ]);
     for (const d of drivers) {
-      expect(d.data.sources, d.id).toContain('owner-roster-approval');
-      expect(d.data.sources, d.id).toContain('owner-driver-profiles');
+      // Daniel Stormforge joined with 0.3.1-alpha.1; the others keep the names and profiles of 2026-11-29.
+      const newcomer = d.id === 'daniel-stormforge';
+      expect(d.data.sources, d.id).toContain(
+        newcomer ? 'owner-meet-the-drivers-order' : 'owner-roster-approval',
+      );
+      if (!newcomer) expect(d.data.sources, d.id).toContain('owner-driver-profiles');
       expect(d.data.gameId, d.id).toMatch(/^[a-z]+_[a-z]+$/);
       // Only the three profile fields the owner's draft marks for the website are published.
-      expect(d.data.epithet, d.id).toBeTruthy();
+      // Daniel has no nickname on the site: the one in the owner's draft is a proposal, not decided.
+      if (!newcomer) expect(d.data.epithet, d.id).toBeTruthy();
       expect(d.data.genre, d.id).toBeTruthy();
       expect(d.data.summary, d.id).toBeTruthy();
       expect(d.data.media, d.id).toBe(`driver-${d.id}`);
@@ -139,11 +144,11 @@ describe('the real content', () => {
 
   it('tells captures of the available version from earlier ones by the build their context names', () => {
     const shots = publicEntries(set, 'media').filter((m) => m.data.category === 'screenshot');
-    expect(CURRENT_VERSION).toBe('0.3.0-alpha.1');
-    expect(shots.filter((m) => showsVersion(m, CURRENT_VERSION))).toHaveLength(24);
-    expect(shots.filter((m) => !showsVersion(m, CURRENT_VERSION))).toHaveLength(21);
+    expect(CURRENT_VERSION).toBe('0.3.2-alpha');
+    expect(shots.filter((m) => showsVersion(m, CURRENT_VERSION))).toHaveLength(43);
+    expect(shots.filter((m) => !showsVersion(m, CURRENT_VERSION))).toHaveLength(0);
     // The next release turns all of them into earlier captures; without a release nothing is current.
-    expect(shots.some((m) => showsVersion(m, '0.3.0-alpha.10') || showsVersion(m, undefined))).toBe(
+    expect(shots.some((m) => showsVersion(m, '0.3.2-alpha.1') || showsVersion(m, undefined))).toBe(
       false,
     );
   });
@@ -155,8 +160,7 @@ describe('the real content', () => {
       expect(m!.data.approval?.by, t.id).toBe('owner');
       expect(m!.data.provenance, t.id).toMatch(/Screenshot of the running game/);
       expect(showsVersion(m!, CURRENT_VERSION), t.id).toBe(true);
-      expect(m!.data.sources, t.id).toContain('captures-0-3-0-alpha-1');
-      expect(m!.data.sources, t.id).toContain('owner-metal-world-refresh');
+      expect(m!.data.sources, t.id).toContain('captures-0-3-2-alpha');
       expect(m!.data.alt, t.id).toContain(t.data.name.split(' ')[0]);
     }
   });
@@ -180,7 +184,7 @@ describe('the real content', () => {
     expect(tracks.map((t) => t.data.order)).toEqual([1, 2, 3, 4, 5]);
   });
 
-  it('gives every track a complete, sourced profile: summary, setting, sections, a lead capture, current captures and the four earlier ones', () => {
+  it('gives every track a complete, sourced profile: summary, setting, sections, a lead capture and captures of the current version only', () => {
     for (const t of publicEntries(set, 'tracks')) {
       expect(t.data.summary.length, t.id).toBeGreaterThanOrEqual(50);
       expect(t.data.summary.length, t.id).toBeLessThanOrEqual(160);
@@ -194,8 +198,8 @@ describe('the real content', () => {
       expect(t.data.media, t.id).toBeTruthy();
       const shown = t.data.gallery.map((id) => set.media.find((m) => m.id === id)!);
       const current = shown.filter((m) => showsVersion(m, CURRENT_VERSION));
-      expect(current.length, t.id).toBeGreaterThanOrEqual(3);
-      expect(shown.length - current.length, t.id).toBe(4);
+      expect(current.length, t.id).toBeGreaterThanOrEqual(6);
+      expect(shown.length - current.length, t.id).toBe(0);
       expect(new Set([t.data.media, ...t.data.gallery]).size, t.id).toBe(t.data.gallery.length + 1);
       expect(t.data.description, t.id).toContain('Riffcharged Racing');
       expect(t.data.hook, t.id).toBeTruthy();
@@ -240,7 +244,7 @@ describe('the real content', () => {
         expect(m.data.approval?.by, id).toBe('owner');
         expect(
           m.data.sources.some(
-            (s) => s.startsWith('devlog-captures-') || s === 'captures-0-3-0-alpha-1',
+            (s) => s.startsWith('devlog-captures-') || s.startsWith('captures-0-3-'),
           ),
           id,
         ).toBe(true);
@@ -257,7 +261,8 @@ describe('the real content', () => {
       expect(m, t.id).toBeDefined();
       expect(m!.data.category, t.id).toBe('track-map');
       expect(m!.data.approval?.by, t.id).toBe('owner');
-      expect(m!.data.sources, t.id).toContain('captures-0-3-0-alpha-1');
+      expect(m!.data.sources, t.id).toContain('captures-0-3-2-alpha');
+      expect(showsVersion(m!, CURRENT_VERSION), t.id).toBe(true);
       expect(m!.data.press, t.id).toBeUndefined();
       expect(m!.data.alt, t.id).toContain(t.data.name.split(' ')[0]);
       expect(m!.data.alt.length, t.id).toBeGreaterThan(40);
@@ -272,7 +277,9 @@ describe('the real content', () => {
       const own = cards.filter((m) => m.data.shows?.driver === d.id);
       expect(own, d.id).toHaveLength(1);
       expect(own[0]!.data.derivedFrom, d.id).toBe(d.data.media);
-      expect(own[0]!.data.alt, d.id).toContain(`${d.data.name}, ${d.data.epithet}`);
+      expect(own[0]!.data.alt, d.id).toContain(
+        d.data.epithet ? `${d.data.name}, ${d.data.epithet}` : d.data.name,
+      );
       expect(own[0]!.data.press, d.id).toBeUndefined();
     }
   });
@@ -356,11 +363,11 @@ describe('the real content', () => {
     expect(paths(draftWorld)).not.toContain('/worlds/world-two/');
   });
 
-  // The twelve fixed driver and kart pairs as the game's registry (game/content/racers.json, checked 2026-11-29)
+  // The twelve fixed driver and kart pairs as the game's registry (game/content/racers.json, checked 2026-12-31)
   // states them: driver id, kart id, the kart's display name and its game id.
   const GAME_PAIRS = [
     ['mika-blaze', 'hard-rock-kart', 'Hard Rock Kart', 'hard_rock_kart'],
-    ['kira-pulse', 'pulse-kart', 'Pulse Kart', 'pulse_kart'],
+    ['daniel-stormforge', 'iron-valkyrie', 'The Iron Valkyrie', 'iron_valkyrie'],
     ['tex-rivers', 'backroad-kart', 'Backroad Kart', 'backroad_kart'],
     ['nia-solara', 'indie-pop-kart', 'Indie Pop Kart', 'indie_pop_kart'],
     ['rhythm-kaur', 'dance-fusion-kart', 'Dance Fusion Kart', 'dance_fusion_kart'],
@@ -384,11 +391,16 @@ describe('the real content', () => {
     expect(new Set(karts.map((k) => k.data.driver)).size).toBe(12);
   });
 
-  it('publishes no kart text and no kart image: none is approved, and the absence is recorded', () => {
+  it('shows a capture of every kart from the current version, and publishes no kart text: none is approved', () => {
     for (const k of publicEntries(set, 'karts')) {
       expect(k.data.summary, k.id).toBeUndefined();
-      expect(k.data.media, k.id).toBeUndefined();
-      expect(k.data.sources, k.id).toContain('owner-a07-decisions');
+      expect(k.data.media, k.id).toBe(`kart-${k.id}`);
+      const m = set.media.find((x) => x.id === k.data.media)!;
+      expect(m.data.category, k.id).toBe('kart');
+      expect(m.data.shows, k.id).toEqual({ kart: k.id });
+      expect(m.data.alt, k.id).toContain(k.data.name);
+      expect(showsVersion(m, CURRENT_VERSION), k.id).toBe(true);
+      expect(m.data.press, k.id).toBeUndefined();
     }
   });
 
@@ -487,7 +499,7 @@ describe('the real content', () => {
     expect(isPhaseAvailable(set, 'alpha')).toBe(true);
     expect(isPhaseAvailable(set, 'beta')).toBe(false);
     expect(isPhaseAvailable(set, 'demo')).toBe(false);
-    // The earlier Alphas are archived; 0.3.0-alpha.1 (Sprint 06) is the build itch.io serves, macOS included.
+    // The earlier Alphas are archived; 0.3.2-alpha is the build itch.io serves, macOS included.
     const first = set.releases.find((r) => r.id === 'alpha')!;
     expect(first.data.state).toBe('archived');
     expect(first.data.version).toBe('0.1.0-alpha.1');
@@ -496,16 +508,24 @@ describe('the real content', () => {
     expect(second.data.state).toBe('archived');
     expect(second.data.version).toBe('0.2.0-alpha.1');
     expect(second.data.releaseDate).toBe('2026-12-06');
+    const third = set.releases.find((r) => r.id === 'sprint-06')!;
+    expect(third.data.state).toBe('archived');
+    expect(third.data.version).toBe('0.3.0-alpha.1');
+    expect(third.data.releaseDate).toBe('2026-12-30');
+    const drivers = set.releases.find((r) => r.id === 'alpha-0-3-1')!;
+    expect(drivers.data.state).toBe('archived');
+    expect(drivers.data.version).toBe('0.3.1-alpha.1');
+    expect(drivers.data.releaseDate).toBe('2026-12-30');
     const alpha = currentRelease(set, 'alpha')!;
-    expect(alpha.id).toBe('sprint-06');
+    expect(alpha.id).toBe('alpha-0-3-2');
     expect(alpha.data.state).toBe('available');
-    expect(alpha.data.version).toBe('0.3.0-alpha.1');
-    expect(alpha.data.releaseDate).toBe('2026-12-30');
-    expect(alpha.data.dateSource).toBe('github-0-3-0-alpha-1-release');
+    expect(alpha.data.version).toBe('0.3.2-alpha');
+    expect(alpha.data.releaseDate).toBe('2026-12-31');
+    expect(alpha.data.dateSource).toBe('github-0-3-2-alpha-release');
     expect(
       alpha.data.platforms.map((p) => `${p.platform}/${p.distribution}/${p.availability}`),
     ).toEqual(['windows/itch-io/available', 'linux/itch-io/available', 'macos/itch-io/available']);
-    const shipped = ['alpha', 'sprint-05', 'sprint-06'];
+    const shipped = ['alpha', 'sprint-05', 'sprint-06', 'alpha-0-3-1', 'alpha-0-3-2'];
     for (const r of set.releases.filter((r) => !shipped.includes(r.id))) {
       expect(r.data.state, r.id).toBe('upcoming');
       expect(r.data.releaseDate, r.id).toBeNull();
@@ -669,7 +689,7 @@ describe('the real content', () => {
       ],
     ]);
     expect(view.current?.id).toBe('sprint-07');
-    expect(view.latest?.release.id).toBe('sprint-06');
+    expect(view.latest?.release.id).toBe('alpha-0-3-2');
     expect(view.latest?.item?.id).toBe('sprint-06');
     // The five expansions are DLC I to V, on sprints 31 to 35.
     expect(
@@ -779,12 +799,14 @@ describe('the real content', () => {
     expect(text).not.toMatch(/\bsteam\b|\bgog\b|html5|webassembly|\bwasm\b/i);
   });
 
-  it('publishes release notes only for the three Alpha builds that shipped', () => {
+  it('publishes release notes only for the five Alpha builds that shipped', () => {
     const notes = publicEntries(set, 'changelog');
     expect(notes.map((n) => [n.id, n.data.release, n.data.version, n.data.date])).toEqual([
       ['v0-1-0-alpha-1', 'alpha', '0.1.0-alpha.1', '2026-11-30'],
       ['v0-2-0-alpha-1', 'sprint-05', '0.2.0-alpha.1', '2026-12-06'],
       ['v0-3-0-alpha-1', 'sprint-06', '0.3.0-alpha.1', '2026-12-30'],
+      ['v0-3-1-alpha-1', 'alpha-0-3-1', '0.3.1-alpha.1', '2026-12-30'],
+      ['v0-3-2-alpha', 'alpha-0-3-2', '0.3.2-alpha', '2026-12-31'],
     ]);
     expect(notes[0]!.data.knownIssues.length).toBeGreaterThan(0);
   });
@@ -811,7 +833,7 @@ describe('the real content', () => {
       (p) => p.id === 'riff-racers-first-public-alpha',
     );
     expect(post).toBeDefined();
-    expect(publicEntries(set, 'devlog')).toHaveLength(15);
+    expect(publicEntries(set, 'devlog')).toHaveLength(16);
     expect(post?.data.sources).toEqual(['owner-alpha-release', 'itch-alpha-download']);
     expect(post?.data.body?.length ?? 0).toBeGreaterThan(1500);
     expect(post?.data.videos).toHaveLength(1);
@@ -844,10 +866,10 @@ describe('the real content', () => {
       }
   });
 
-  it('lists the ten videos once each, with a poster and the video title as published', () => {
+  it('lists the eleven videos once each, with a poster and the video title as published', () => {
     const videos = publicEntries(set, 'devlog').flatMap((p) => p.data.videos);
-    expect(videos).toHaveLength(10);
-    expect(new Set(videos.map((v) => v.id)).size).toBe(10);
+    expect(videos).toHaveLength(11);
+    expect(new Set(videos.map((v) => v.id)).size).toBe(11);
     for (const v of videos) expect(v.id).toMatch(/^[A-Za-z0-9_-]{11}$/);
   });
 
@@ -862,6 +884,7 @@ describe('the real content', () => {
         '/changelog/',
         '/devlog/',
         ...[
+          'meet-the-drivers',
           'reforging-metal-world',
           'riff-racers-beyond-the-finish-line-championship-career',
           'riff-racers-first-public-alpha',
@@ -882,7 +905,7 @@ describe('the real content', () => {
         '/drivers/',
         ...[
           'mika-blaze',
-          'kira-pulse',
+          'daniel-stormforge',
           'tex-rivers',
           'nia-solara',
           'rhythm-kaur',

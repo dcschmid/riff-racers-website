@@ -1,0 +1,15 @@
+publish: published
+order: 168
+kind: image
+category: kart
+file: media/karts/lofi-kart.webp
+alt: 'Lo-fi Kart: a broad lavender and cream kart with a white lotus on the front and a sea-green rear wing.'
+caption: 'Lo-fi Kart, the kart of Sage Chen. Staged in the game with a free camera, version 0.3.2-alpha.'
+credit: BrimFrame
+provenance: 'Free camera, the kart placed on the road of Iron Chorus. Screenshot of the running game, 3840 x 2160, cropped and scaled to 1600 px, converted to WebP, not retouched.'
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+shows: { kart: lofi-kart }
+approval: { by: owner, on: 2026-12-31, scope: website }
+sources: [captures-0-3-2-alpha, owner-meet-the-drivers-order]

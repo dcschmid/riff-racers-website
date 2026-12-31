@@ -3,4 +3,5 @@ order: 4
 name: Indie Pop Kart
 gameId: indie_pop_kart
 driver: nia-solara
+media: kart-indie-pop-kart
 sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

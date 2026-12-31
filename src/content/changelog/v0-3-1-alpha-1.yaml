@@ -1,0 +1,15 @@
+publish: published
+release: alpha-0-3-1
+version: 0.3.1-alpha.1
+date: '2026-12-30'
+summary: All twelve drivers and karts are new.
+changed:
+  - 'All twelve drivers and all twelve karts are new models. The drivers have moving faces and 25 animations each: steering, drifting, braking, boosting, jumping, taking a hit, celebrating and losing.'
+  - 'Hands, steering wheel and front wheels move together. Driving, computer opponents and rules are the same as before.'
+  - 'Daniel Stormforge and The Iron Valkyrie take slot 02. A save from an earlier version keeps everything it holds about that slot under the new name.'
+  - 'New portraits in the driver selection and new pictures in the co-op lobby.'
+knownIssues:
+  - 'Nobody here has started the Windows and macOS builds yet. They were only checked file by file.'
+  - 'Riff Rewind recordings made before 0.3.1-alpha.1 cannot be watched in this version. Saves, settings and best times stay valid.'
+  - 'The notes of 0.3.0-alpha.1 on macOS security, on Frostfire Run and on single slow frames still apply.'
+sources: [github-0-3-1-alpha-1-release, game-forma-racers]

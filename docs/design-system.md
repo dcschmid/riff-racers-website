@@ -9,7 +9,7 @@ production builds (see "Style guide gating").
 
 1. The core identity is genre-neutral. A world adds an accent; it never restyles the site.
 2. The brand comes from its sources: the logo, the game's Core tokens, the itch.io page. Nothing is
-   invented where a source exists, and logo and key art are used unchanged.
+   invented where a source exists, and the logo is used unchanged.
 3. Components use semantic tokens only. A primitive or raw hex in a component fails a test.
 4. Meaning is never carried by colour alone (underlined links, status shapes, hatched disabled).
 5. One focus ring for everything: 3px solid amber, 3px offset.
@@ -169,7 +169,7 @@ Verified widths: 320, 375, 768, 1024 and 1440 CSS pixels (no horizontal overflow
 ## Assets and provenance
 
 See `docs/brand-audit.md` (sources, hashes, licence notes) and `src/assets/fonts/README.md`. The logo,
-key-art banner and the captures (one per track, plus the Cathedral Circuit race interface) are approved by the owner for public use on this site (2026-11-29).
+key art and the captures are approved by the owner for public use on this site; every record in `src/content/media/` names the date.
 
 ## Style guide gating
 

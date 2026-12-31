@@ -1,0 +1,15 @@
+publish: published
+order: 210
+kind: image
+category: devlog
+file: devlog/2026-12-meet-the-drivers/trailer-poster.jpg
+alt: 'Zoe Volt, Daniel Stormforge, Mika Blaze, Jax Monroe and Imani Reed standing in a row in front of the Backstage gate on Iron Chorus. The Riffcharged Racing logo is at the top, the words MEET THE DRIVERS below.'
+caption: Five of the twelve drivers on Iron Chorus, the poster of the driver trailer.
+credit: BrimFrame
+provenance: >-
+  The thumbnail of the YouTube video: a free-camera picture of the running game with the drivers placed on the road of Iron Chorus, with the game's logo and a line of text on top. The figures are not retouched. Shown before the video plays.
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+approval: { by: owner, on: 2026-12-31, scope: website }
+sources: [youtube-meet-the-drivers-trailer, captures-0-3-2-alpha, owner-meet-the-drivers-approval]

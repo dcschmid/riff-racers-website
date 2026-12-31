@@ -3,4 +3,5 @@ order: 10
 name: Lo-fi Kart
 gameId: lofi_kart
 driver: sage-chen
+media: kart-lofi-kart
 sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

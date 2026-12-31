@@ -1,7 +1,7 @@
 publish: published
 order: 31
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/thunderforge-lightning-climb.webp
 alt:
   'The Lightning Climb on Thunderforge: a rising road beside dark rock under a stormy night sky, with a kart
@@ -14,5 +14,4 @@ provenance:
 context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
-press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-documented, owner-capture-approval]

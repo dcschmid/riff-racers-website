@@ -1,0 +1,15 @@
+publish: published
+order: 207
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-frostfire-run-race-boost-2ae01a1-20261231.webp
+alt: 'Frostfire Run: Leo Cruz grins beside Luca Moretti as both cross a cyan boost pad in falling snow, with flames and a lit grandstand behind them.'
+caption: 'Leo Cruz and Luca Moretti side by side in the snow on Frostfire Run. From a race between computer-driven karts, version 0.3.2-alpha.'
+credit: BrimFrame
+provenance: 'Free camera following a race between twelve computer-driven karts. Screenshot of the running game taken as one frame of a 1920 x 1080 recording, converted to WebP, not retouched.'
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+approval: { by: owner, on: 2026-12-31, scope: website }
+press: { by: owner, on: 2026-12-31 }
+sources: [captures-0-3-2-alpha, owner-meet-the-drivers-order]

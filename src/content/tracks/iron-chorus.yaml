@@ -43,18 +43,17 @@ shortcuts:
 pitLane:
   name: Pit lane
   note: Twelve bays beside the start straight.
-media: track-iron-chorus-hero-0-3-0
-map: track-iron-chorus-overview-0-3-0
+media: track-iron-chorus-lead-0-3-2
+map: track-iron-chorus-overview-0-3-2
 gallery:
-  - track-iron-chorus-hazard-0-3-0
-  - track-iron-chorus-pitlane-0-3-0
-  - track-iron-chorus-crowd-0-3-0
-  - track-iron-chorus-grandstand-view-0-3-0
-  - track-iron-chorus-pitlane-entry-0-3-0
-  - track-iron-chorus-pitlane-exit-0-3-0
-  - track-iron-chorus
-  - track-iron-chorus-amp-canyon
-  - track-iron-chorus-backstage-cut
-  - track-iron-chorus-service-lane
+  - track-iron-chorus-race-start-0-3-2
+  - track-iron-chorus-race-speakers-0-3-2
+  - track-iron-chorus-race-grate-0-3-2
+  - track-iron-chorus-hazard-0-3-2
+  - track-iron-chorus-pitlane-0-3-2
+  - track-iron-chorus-crowd-0-3-2
+  - track-iron-chorus-grandstand-view-0-3-2
+  - track-iron-chorus-pitlane-entry-0-3-2
+  - track-iron-chorus-pitlane-exit-0-3-2
 sources:
   [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]

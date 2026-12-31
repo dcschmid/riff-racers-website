@@ -1,9 +1,9 @@
-state: available
+state: archived
 order: 3
 phase: alpha
 roadmap: sprint-06
 title: Alpha
-summary: The current Alpha, a free early build for Windows, Linux and macOS on itch.io, with five rebuilt tracks and the new name.
+summary: The third Alpha, a free early build for Windows, Linux and macOS on itch.io, with five rebuilt tracks and the new name. Later versions have replaced it.
 version: 0.3.0-alpha.1
 buildId: 0.3.0-alpha.1-beta-d3caa61-11415ceb8ecb
 free: true

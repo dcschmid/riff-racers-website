@@ -1,0 +1,13 @@
+publish: published
+release: alpha-0-3-2
+version: 0.3.2-alpha
+date: '2026-12-31'
+summary: 'A small update: new track pictures in the menus.'
+changed:
+  - 'The track pictures in the menus show the new drivers and karts. Cathedral Circuit, Thunderforge and Frostfire Run finally appear as they look since their rebuild.'
+knownIssues:
+  - 'The label Back to Track Select on the loading screen is wider than its button.'
+  - 'Still untested by us: the builds for Windows and macOS. If macOS blocks the first start, go to System Settings, Privacy & Security, and choose Open Anyway.'
+  - 'AI karts can still pile up on Frostfire Run, in Glacier Cut and on the High Road.'
+  - 'As with every update, Riff Rewind recordings from earlier versions cannot be watched in this one.'
+sources: [github-0-3-2-alpha-release, itch-0-3-2-download]

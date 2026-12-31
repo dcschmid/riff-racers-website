@@ -96,7 +96,7 @@ test.describe('start page, hero image', () => {
     expect(((await hero.getAttribute('srcset')) ?? '').split(',').length).toBeGreaterThanOrEqual(3);
     await expect(hero).toHaveAttribute('width', /^\d+$/);
     await expect(hero).toHaveAttribute('height', /^\d+$/);
-    expect(await hero.getAttribute('alt')).toMatch(/Riffcharged Racing key art/);
+    expect(await hero.getAttribute('alt')).toMatch(/^All twelve drivers of Riffcharged Racing/);
     expect(await hero.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
   });
 
@@ -297,9 +297,9 @@ test.describe('captures on the overview pages', () => {
       await expect(page.locator('main img')).toHaveCount(images);
       expect(await page.locator('main img:not([loading="lazy"])').count()).toBe(1);
       // The pages lead with the version that can be downloaded, never with a capture of an earlier build.
-      await expect(
-        page.locator('main figcaption', { hasText: 'version 0.3.0-alpha.1' }),
-      ).toHaveCount(await page.locator('main figcaption').count());
+      await expect(page.locator('main figcaption', { hasText: 'version 0.3.2-alpha' })).toHaveCount(
+        await page.locator('main figcaption').count(),
+      );
     });
   }
 });
@@ -344,23 +344,41 @@ test.describe('game overview', () => {
 
 // A06: the music worlds overview, the world page and the five track pages.
 const TRACK_PAGES = [
-  { id: 'iron-chorus', name: 'Iron Chorus', difficulty: 2, group: 'Backstage Bridge', captures: 6 },
+  {
+    id: 'iron-chorus',
+    name: 'Iron Chorus',
+    difficulty: 2,
+    group: 'Backstage Bridge',
+    captures: 9,
+  },
   {
     id: 'razorline-riot',
     name: 'Razorline Riot',
     difficulty: 4,
     group: 'Overdrive Deck',
-    captures: 3,
+    captures: 6,
   },
   {
     id: 'cathedral-circuit',
     name: 'Cathedral Circuit',
     difficulty: 3,
     group: 'Crypt Passage',
-    captures: 3,
+    captures: 7,
   },
-  { id: 'thunderforge', name: 'Thunderforge', difficulty: 4, group: 'Anvil Passage', captures: 4 },
-  { id: 'frostfire-run', name: 'Frostfire Run', difficulty: 5, group: 'Glacier Cut', captures: 3 },
+  {
+    id: 'thunderforge',
+    name: 'Thunderforge',
+    difficulty: 4,
+    group: 'Anvil Passage',
+    captures: 7,
+  },
+  {
+    id: 'frostfire-run',
+    name: 'Frostfire Run',
+    difficulty: 5,
+    group: 'Glacier Cut',
+    captures: 6,
+  },
 ] as const;
 
 test.describe('music worlds and track pages', () => {
@@ -429,19 +447,19 @@ test.describe('music worlds and track pages', () => {
       await expect(
         page.getByText('The World Championship in the Alpha runs across all five tracks.'),
       ).toBeVisible();
-      // One lead capture (eager), the overview, the current captures and the four earlier ones (lazy), each with credit.
+      // One lead capture (eager), the overview and the captures around the lap (lazy), each with credit.
       const images = page.locator('main img');
-      const total = 1 + 1 + track.captures + 4;
+      const total = 1 + 1 + track.captures;
       await expect(images).toHaveCount(total);
       await expect(page.getByRole('heading', { name: 'Around the lap' })).toBeVisible();
-      await expect(page.getByRole('heading', { name: 'From earlier builds' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'From earlier builds' })).toHaveCount(0);
       await expect(page.locator('main .gallery').first().locator('img')).toHaveCount(
         track.captures,
       );
-      await expect(page.locator('main .gallery').last().locator('img')).toHaveCount(4);
-      await expect(
-        page.locator('main figcaption', { hasText: 'version 0.3.0-alpha.1' }),
-      ).toHaveCount(total - 4);
+      // Every picture of the page shows the version that can be downloaded.
+      await expect(page.locator('main figcaption', { hasText: 'version 0.3.2-alpha' })).toHaveCount(
+        total,
+      );
       for (const alt of await images.evaluateAll((els) =>
         els.map((el) => el.getAttribute('alt') ?? ''),
       ))
@@ -511,7 +529,7 @@ test.describe('music worlds and track pages', () => {
 // A07: the driver directory and the twelve driver pages.
 const DRIVERS = [
   ['mika-blaze', 'Mika Blaze', 'Hard Rock Kart'],
-  ['kira-pulse', 'Kira Pulse', 'Pulse Kart'],
+  ['daniel-stormforge', 'Daniel Stormforge', 'The Iron Valkyrie'],
   ['tex-rivers', 'Tex Rivers', 'Backroad Kart'],
   ['nia-solara', 'Nia Solara', 'Indie Pop Kart'],
   ['rhythm-kaur', 'Rhythm Kaur', 'Dance Fusion Kart'],
@@ -559,14 +577,16 @@ test.describe('driver directory and driver pages', () => {
       expect(await portrait.getAttribute('alt')).toContain(name);
       expect(await portrait.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
       await expect(page.getByRole('heading', { level: 2, name: kart })).toBeVisible();
-      // No kart image exists yet, and the page says so instead of showing a stand-in.
-      await expect(page.getByText('There is no picture of this kart yet.')).toBeVisible();
-      await expect(page.locator('main img')).toHaveCount(1);
+      // The portrait and the picture of the driver's own kart, nothing else.
+      await expect(page.locator('main img')).toHaveCount(2);
+      expect(await page.locator('main figure img').getAttribute('alt')).toContain(kart);
       // Status: the driver is in the Alpha, which is available on itch.io.
       await expect(page.getByText('This driver is in the Alpha.')).toBeVisible();
       await expect(page.getByText('The free Alpha is available on itch.io.')).toBeVisible();
       await expect(page.getByText('All twelve drivers race in the Alpha.')).toBeVisible();
-      await expect(page.getByText('The driver art is still a work in progress.')).toBeVisible();
+      await expect(
+        page.getByText('The portrait and the kart show the models of the current version.'),
+      ).toBeVisible();
     });
   }
 
@@ -575,8 +595,8 @@ test.describe('driver directory and driver pages', () => {
   }) => {
     await page.goto('/drivers/mika-blaze/');
     await expect(page.getByText('Previous driver:')).toHaveCount(0);
-    await page.getByRole('link', { name: 'Kira Pulse' }).click();
-    await expect(page).toHaveURL(/\/drivers\/kira-pulse\/$/);
+    await page.getByRole('link', { name: 'Daniel Stormforge' }).click();
+    await expect(page).toHaveURL(/\/drivers\/daniel-stormforge\/$/);
     await expect(page.getByText('Previous driver:')).toContainText('Mika Blaze');
     await expect(page.getByText('Next driver:')).toContainText('Tex Rivers');
     await page.goto('/drivers/imani-reed/');
@@ -595,9 +615,9 @@ test.describe('driver directory and driver pages', () => {
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/drivers\/mika-blaze\/$/);
     // On the page the previous/next links and the directory link are real links in the tab order.
-    await page.getByRole('link', { name: 'Kira Pulse' }).focus();
+    await page.getByRole('link', { name: 'Daniel Stormforge' }).focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/drivers\/kira-pulse\/$/);
+    await expect(page).toHaveURL(/\/drivers\/daniel-stormforge\/$/);
   });
 
   test('works without JavaScript and has unique titles, descriptions and canonicals', async ({

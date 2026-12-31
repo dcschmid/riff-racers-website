@@ -1,0 +1,14 @@
+publish: published
+order: 6
+kind: image
+category: character
+file: media/drivers/daniel-stormforge.png
+alt: 'Low-poly portrait of Daniel Stormforge: brown hair, a full beard, glasses and large headphones, and a long blue coat with gold edges and white cuffs.'
+credit: BrimFrame
+provenance: "Render of the game's own driver model (Cycles, from Blender), copied unchanged from assets/processed/ui/drivers/daniel_stormforge.png of the game repository (2026-12-30)."
+context: "Render of the game's driver model, 2026-12-30. It shows the current model."
+capturedOn: '2026-12-30'
+license: owner-supplied
+shows: { driver: daniel-stormforge }
+approval: { by: owner, on: 2026-12-31, scope: website }
+sources: [game-driver-portraits, owner-meet-the-drivers-order]

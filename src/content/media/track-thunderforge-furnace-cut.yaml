@@ -1,7 +1,7 @@
 publish: published
 order: 33
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/thunderforge-furnace-cut.webp
 alt: 'The Furnace Cut on Thunderforge: a lit FURNACE CUT gate with a large gear stands ahead of a kart, in the rain.'
 caption: Furnace Cut, Thunderforge.
@@ -12,5 +12,4 @@ provenance:
 context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
-press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-documented, owner-capture-approval]

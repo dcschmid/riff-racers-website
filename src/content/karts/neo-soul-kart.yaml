@@ -3,4 +3,5 @@ order: 12
 name: Neo Soul Kart
 gameId: neo_soul_kart
 driver: imani-reed
+media: kart-neo-soul-kart
 sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

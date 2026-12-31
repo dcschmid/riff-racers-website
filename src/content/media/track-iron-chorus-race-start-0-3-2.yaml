@@ -1,0 +1,15 @@
+publish: published
+order: 191
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-iron-chorus-race-start-2ae01a1-20261231.webp
+alt: 'Iron Chorus: seven karts close together shortly after the start. Mika Blaze is in the middle in a red kart, with Valen Koa on the left and Jax Monroe on the right in a black kart with a skull.'
+caption: 'The first seconds on Iron Chorus. From a race between computer-driven karts, version 0.3.2-alpha.'
+credit: BrimFrame
+provenance: 'Free camera following a race between twelve computer-driven karts. Screenshot of the running game taken as one frame of a 1920 x 1080 recording, converted to WebP, not retouched.'
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+approval: { by: owner, on: 2026-12-31, scope: website }
+press: { by: owner, on: 2026-12-31 }
+sources: [captures-0-3-2-alpha, owner-meet-the-drivers-order]

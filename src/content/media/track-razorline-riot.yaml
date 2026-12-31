@@ -1,7 +1,7 @@
 publish: published
 order: 18
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/razorline-riot.webp
 alt:
   'Razorline Riot at dusk: karts racing along a curving road under a purple sky and a full moon, with flaming
@@ -14,5 +14,4 @@ provenance:
 context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
-press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-undocumented, owner-capture-approval]

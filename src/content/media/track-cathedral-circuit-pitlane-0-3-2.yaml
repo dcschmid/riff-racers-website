@@ -1,0 +1,15 @@
+publish: published
+order: 225
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-cathedral-circuit-pitlane-2ae01a1-20261231.webp
+alt: 'Cathedral Circuit: Rhythm Kaur drives past a long stone building with pointed arches and numbered bays at night. Crew members in hooded robes wait at the wall, some of them holding a wheel.'
+caption: 'The arcade garages on Cathedral Circuit. Staged in the game with a free camera, version 0.3.2-alpha.'
+credit: BrimFrame
+provenance: 'Free camera, scene set up for the picture. Screenshot of the running game, 3840 x 2160, scaled to 1920 px wide and converted to WebP, not retouched.'
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+approval: { by: owner, on: 2026-12-31, scope: website }
+press: { by: owner, on: 2026-12-31 }
+sources: [captures-0-3-2-alpha, owner-final-pictures-order]

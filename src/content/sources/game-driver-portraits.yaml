@@ -2,11 +2,11 @@ kind: asset-record
 title: Driver portraits and their licence record
 location: assets/processed/ui/drivers/ and assets/licenses/registry.json (riff-career-presentation)
 repo: riff-racers
-checkedOn: 2026-12-30
-sourceDate: 2026-11-10
+checkedOn: 2026-12-31
+sourceDate: 2026-12-30
 status: verified
 summary: >-
-  Twelve 384 by 512 portraits, one per driver, rendered with Cycles from the game's own driver models. The licence
-  record lists them as project originals, all rights reserved, with no external mesh, texture or downloaded model. Until
-  2026-12-30 this site recorded them as CC0-1.0; the owner decided on that day that all rights are reserved.
+  Twelve 384 by 512 portraits, one per driver, rendered with Cycles from the driver models the game has used since
+  0.3.1-alpha.1. The licence record lists them as project originals, all rights reserved, with no external mesh, texture
+  or downloaded model.
 license: Project original; all rights reserved

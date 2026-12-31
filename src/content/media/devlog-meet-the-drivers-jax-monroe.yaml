@@ -1,0 +1,14 @@
+publish: published
+order: 177
+kind: image
+category: devlog
+file: devlog/2026-12-meet-the-drivers/jax-monroe-and-kart.webp
+alt: 'Jax Monroe with a red mohawk beside the black Punk Rock Kart with a skull on its bonnet.'
+caption: 'Jax Monroe and the Punk Rock Kart. Staged in the game with a free camera, version 0.3.2-alpha.'
+credit: BrimFrame
+provenance: 'Free camera, driver and kart placed on the road of Iron Chorus. Screenshot of the running game, 3840 x 2160, cropped and scaled to 1600 px, converted to WebP, not retouched.'
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+approval: { by: owner, on: 2026-12-31, scope: website }
+sources: [captures-0-3-2-alpha, owner-meet-the-drivers-order]

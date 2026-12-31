@@ -1,7 +1,7 @@
 publish: published
 order: 26
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/razorline-riot-razor-bridge.webp
 alt:
   'The Razor Bridge on Razorline Riot: a raised steel bridge with a tower stands against a purple dusk sky, with
@@ -14,5 +14,4 @@ provenance:
 context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
-press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-undocumented, owner-capture-approval]

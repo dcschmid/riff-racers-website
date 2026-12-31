@@ -1,7 +1,7 @@
 publish: published
 order: 29
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/cathedral-circuit-cloister-cut.webp
 alt:
   'The Cloister Cut on Cathedral Circuit: a narrow stone route runs beside a pointed archway at night, with a
@@ -14,5 +14,4 @@ provenance:
 context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
-press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-documented, owner-capture-approval]

@@ -6,7 +6,7 @@ import { findLocalPath, findMetadata } from '../../src/lib/content/image-metadat
 
 // A08: the media library, its viewer and the press kit.
 
-const TOTAL = 24 + 21 + 12 + 2; // screenshots of the available version, earlier ones, characters, branding
+const TOTAL = 43 + 12 + 2; // screenshots of the available version, characters, branding
 
 /** The page asked for nothing outside its own origin. */
 function watchRequests(page: Page) {
@@ -26,8 +26,8 @@ test.describe('media gallery', () => {
     await page.goto('/media/');
     const items = page.locator('main .gallery__item');
     await expect(items).toHaveCount(TOTAL);
-    await expect(page.locator('main .gallery--screenshots .gallery__item')).toHaveCount(24);
-    await expect(page.locator('main .gallery--earlier .gallery__item')).toHaveCount(21);
+    await expect(page.locator('main .gallery--screenshots .gallery__item')).toHaveCount(43);
+    await expect(page.locator('main .gallery--earlier .gallery__item')).toHaveCount(0);
     await expect(page.locator('main .gallery--characters .gallery__item')).toHaveCount(12);
     await expect(page.locator('main .gallery--branding .gallery__item')).toHaveCount(2);
     for (const alt of await page
@@ -35,15 +35,13 @@ test.describe('media gallery', () => {
       .evaluateAll((els) => els.map((el) => el.getAttribute('alt') ?? '')))
       expect(alt.length, alt).toBeGreaterThan(40);
     await expect(page.getByText('Credit: BrimFrame')).toHaveCount(TOTAL);
-    // The race still says exactly which build it shows; the October captures say that theirs is not recorded.
-    await expect(page.getByText('Game build main@4de82a8, captured 2026-11-18')).toBeVisible();
-    await expect(page.getByText('The game build is not recorded.').first()).toBeVisible();
-    await expect(page.locator('main .gallery--earlier .gallery__context')).toHaveCount(21);
+    // Every screenshot shows the version that can be downloaded; no picture has an unknown build.
+    await expect(page.getByText('The game build is not recorded.')).toHaveCount(0);
     await expect(
       page.locator('main .gallery--screenshots .gallery__context', {
-        hasText: 'Game build 0.3.0-alpha.1 ',
+        hasText: 'Game build 0.3.2-alpha ',
       }),
-    ).toHaveCount(24);
+    ).toHaveCount(43);
   });
 
   test('uses responsive thumbnails that are all lazy, and shows no video', async ({ page }) => {
@@ -204,12 +202,12 @@ test.describe('press kit', () => {
     await expect(page.locator('video, audio, iframe')).toHaveCount(0);
   });
 
-  test('lists 47 downloads whose files exist, match their checksum and carry no metadata', async ({
+  test('lists 45 downloads whose files exist, match their checksum and carry no metadata', async ({
     page,
   }) => {
     await page.goto('/press-kit/');
     const links = page.locator('main a[download]');
-    await expect(links).toHaveCount(47);
+    await expect(links).toHaveCount(45);
     const sums = await (await page.request.get('/press-kit/files/SHA256SUMS.txt')).text();
     const listed = new Map(
       sums
@@ -220,7 +218,7 @@ test.describe('press kit', () => {
           return [name, hash] as const;
         }),
     );
-    expect(listed.size).toBe(47);
+    expect(listed.size).toBe(45);
     const rows = await page.locator('main .download').evaluateAll((els) =>
       els.map((el) => ({
         href: (el.querySelector('a[download]') as HTMLAnchorElement).getAttribute('href') ?? '',
@@ -253,10 +251,10 @@ test.describe('press kit', () => {
       .locator('main a[download]')
       .evaluateAll((els) => els.map((el) => el.getAttribute('download') ?? ''));
     expect(names).toContain('riffcharged-racing-logo.png');
-    expect(names).toContain('riffcharged-racing-key-art-banner.png');
+    expect(names).toContain('riffcharged-racing-key-art-banner.jpg');
     expect(names.filter((n) => n.includes('-driver-'))).toEqual([]);
     expect(names.filter((n) => n.includes('social-card'))).toEqual([]);
-    expect(names.filter((n) => n.includes('-track-')).length).toBe(44);
+    expect(names.filter((n) => n.includes('-track-')).length).toBe(40);
   });
 
   test('requests nothing from another origin and has no horizontal scroll on a phone', async ({

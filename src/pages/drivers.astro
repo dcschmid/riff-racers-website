@@ -1,22 +1,27 @@
 ---
 /** The driver field. Names, nicknames, genres and short bios come from content; see docs/content.md. */
+import VideoEmbed from '../components/post/VideoEmbed.astro';
 import Photo from '../components/ui/Photo.astro';
 import Base from '../layouts/Base.astro';
 import Heading from '../components/ui/Heading.astro';
 import StatusLabel from '../components/ui/StatusLabel.astro';
 import { contentPath, getRoute } from '../config/routes';
-import { getCopy, getDrivers, getKarts, getMedia } from '../lib/content';
+import { getCopy, getDevlog, getDrivers, getKarts, getMedia } from '../lib/content';
 
 const route = getRoute('drivers');
 const driverRoute = getRoute('driver');
-const [intro, artNote, pairing, drivers, karts] = await Promise.all([
+const [intro, artNote, pairing, drivers, karts, posts] = await Promise.all([
   getCopy('drivers-intro'),
   getCopy('drivers-art-note'),
   getCopy('kart-pairing'),
   getDrivers(),
   getKarts(),
+  getDevlog(),
 ]);
 const kartOf = (driverId: string) => karts.find((k) => k.data.driver === driverId);
+// The driver trailer: its title and poster are the ones of the devlog post about the drivers.
+const video = posts.find((post) => post.id === 'meet-the-drivers')?.data.videos[0];
+const poster = video && (await getMedia(video.poster));
 const portraits = await Promise.all(
   drivers.map((d) => (d.data.media ? getMedia(d.data.media) : undefined)),
 );
@@ -38,6 +43,17 @@ const portraits = await Promise.all(
     <p class="note">{artNote}</p>
     <p class="note">{pairing}</p>
   </div>
+  {video && poster && (
+    <div class="pad lead-video">
+      <VideoEmbed
+        id={video.id}
+        title={video.title}
+        poster={poster.image}
+        posterAlt={poster.entry.data.alt}
+        lead
+      />
+    </div>
+  )}
   <div class="pad">
     <ol class="field">
       {drivers.map((driver, i) => (
@@ -73,6 +89,9 @@ const portraits = await Promise.all(
 </Base>
 
 <style>
+  .lead-video {
+    padding-block: var(--space-5) var(--space-6);
+  }
   .note {
     color: var(--color-text-muted);
   }

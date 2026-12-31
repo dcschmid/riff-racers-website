@@ -34,7 +34,7 @@ Development continues as planned. If you've already downloaded an Alpha, there's
 - **Update notices no longer work in the current Alpha.** It looks for new versions under the old itch.io address. Please check the [itch.io page](https://brimframe.itch.io/riffcharged-racing) for new builds yourself.
 - **Old links still work.** The website and the itch.io page have new addresses, and the old ones take you there.
 - **Older devlogs keep the old name.** I'm leaving them the way I wrote them.
-- **The picture above is artwork, not a screenshot.** Drivers and karts look different in the game.
+- **The picture above comes from the game.** It shows version 0.3.2-alpha and replaces the first artwork of this post, which had other drivers and karts.
 
 Thank you for being part of this journey from the very beginning.
 

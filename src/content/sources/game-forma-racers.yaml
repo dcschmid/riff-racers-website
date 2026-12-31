@@ -1,0 +1,9 @@
+kind: game-doc
+title: 'The twelve drivers and karts of the game'
+location: docs/forma-racers.md
+repo: riff-racers
+checkedOn: 2026-12-31
+sourceDate: 2026-12-30
+status: verified
+summary: >-
+  How the twelve driver and kart models came into the game on 2026-12-30: the fixed pairs, the 25 animations of every driver, the clips of every kart, and Daniel Stormforge with The Iron Valkyrie in slot 02 instead of the earlier driver.

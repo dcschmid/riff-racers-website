@@ -1,0 +1,15 @@
+publish: published
+order: 230
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-thunderforge-crowd-2ae01a1-20261231.webp
+alt: 'Thunderforge: Valen Koa in an orange and teal kart and Daniel Stormforge in a blue kart with turquoise wheels in front of the covered main grandstand. Fans in orange, blue and white cheer below large shields.'
+caption: 'Valen Koa and Daniel Stormforge at the main grandstand of Thunderforge. Staged in the game with a free camera, version 0.3.2-alpha.'
+credit: BrimFrame
+provenance: 'Free camera, scene set up for the picture. Screenshot of the running game, 3840 x 2160, scaled to 1920 px wide and converted to WebP, not retouched.'
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+approval: { by: owner, on: 2026-12-31, scope: website }
+press: { by: owner, on: 2026-12-31 }
+sources: [captures-0-3-2-alpha, owner-final-pictures-order]

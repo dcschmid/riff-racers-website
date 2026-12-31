@@ -1,7 +1,7 @@
 publish: published
 order: 27
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/razorline-riot-catwalk-jump.webp
 alt: "The jump on Razorline Riot's Catwalk Cut: a kart in the air over a machinery pit that glows with fire."
 caption: Catwalk Cut gap, Razorline Riot.
@@ -12,5 +12,4 @@ provenance:
 context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
-press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-undocumented, owner-capture-approval]

@@ -1,0 +1,15 @@
+publish: published
+order: 117
+kind: image
+category: social-card
+file: media/previews/driver-daniel-stormforge.jpg
+alt: 'Daniel Stormforge: a low-poly portrait beside the Riffcharged Racing logo.'
+credit: BrimFrame
+provenance: >-
+  Link-preview card (1200 x 630), drawn by scripts/driver-cards.mjs from the approved driver portrait, the logo and the
+  driver's name.
+derivedFrom: driver-daniel-stormforge
+license: owner-supplied
+shows: { driver: daniel-stormforge }
+approval: { by: owner, on: 2026-12-31, scope: website }
+sources: [game-driver-portraits, owner-rebranding-2026-12, owner-meet-the-drivers-order]

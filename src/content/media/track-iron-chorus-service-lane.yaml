@@ -1,7 +1,7 @@
 publish: published
 order: 24
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/iron-chorus-service-lane.webp
 alt:
   'The Festival Service Lane on Iron Chorus: a wide orange pit lane beside a row of stands, with a Ferris wheel
@@ -14,5 +14,4 @@ provenance:
 context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
-press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-undocumented, owner-capture-approval]

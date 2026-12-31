@@ -74,16 +74,16 @@ test.describe('roadmap', () => {
     await expect(latest.getByRole('heading', { level: 3 })).toHaveText(
       'Ultimate Track Design & Pitlane Engineering',
     );
-    await expect(latest.getByText('0.3.0-alpha.1', { exact: true })).toBeVisible();
-    await expect(latest.getByText('30 December 2026')).toBeVisible();
+    await expect(latest.getByText('0.3.2-alpha', { exact: true })).toBeVisible();
+    await expect(latest.getByText('31 December 2026')).toBeVisible();
     await expect(latest.getByText('Windows, Linux and macOS')).toBeVisible();
     await expect(latest.getByRole('link', { name: 'Download on itch.io' })).toHaveAttribute(
       'href',
       SITE_ITCH,
     );
     await expect(
-      latest.getByRole('link', { name: 'Release notes for version 0.3.0-alpha.1' }),
-    ).toHaveAttribute('href', '/changelog/#v0-3-0-alpha-1');
+      latest.getByRole('link', { name: 'Release notes for version 0.3.2-alpha' }),
+    ).toHaveAttribute('href', '/changelog/#v0-3-2-alpha');
 
     const next = page.locator('section[aria-labelledby="overview-next"]');
     await expect(next.getByText('Next release · Sprint 07')).toBeVisible();
@@ -96,8 +96,8 @@ test.describe('roadmap', () => {
     // The next release offers no download and no date.
     await expect(next.locator('a[href^="http"]')).toHaveCount(0);
     const text = await page.locator('main').innerText();
-    // The only dates in view are the real release dates of the two shipped builds of the open phase.
-    expect(text.replace(/\b(6|30) December 2026\b/g, '')).not.toMatch(/\b(19|20)\d{2}\b/);
+    // The only dates in view are the real release dates of the shipped builds of the open phase.
+    expect(text.replace(/\b(6|30|31) December 2026\b/g, '')).not.toMatch(/\b(19|20)\d{2}\b/);
     expect(text).not.toMatch(/next week|this week|\bsoon\b|coming soon/i);
   });
 
@@ -185,10 +185,13 @@ test.describe('roadmap', () => {
     const alpha = page.locator('#sprints-01-04');
     await expect(alpha.locator('a[href="/changelog/#v0-1-0-alpha-1"]')).toHaveCount(1);
     await expect(alpha.locator('a[href="/devlog/riff-racers-first-public-alpha/"]')).toHaveCount(1);
-    // The earlier Alphas are archived, so the download sits with Sprint 06, the build itch.io serves now.
+    // The earlier Alphas are archived, so the download sits with the latest release, the build itch.io serves now.
     await expect(alpha.locator(`a[href="${SITE_ITCH}"]`)).toHaveCount(0);
     await expect(page.locator(`#sprint-05 a[href="${SITE_ITCH}"]`)).toHaveCount(0);
-    await expect(page.locator(`#sprint-06 a[href="${SITE_ITCH}"]`)).toHaveCount(1);
+    await expect(page.locator(`#sprint-06 a[href="${SITE_ITCH}"]`)).toHaveCount(0);
+    await expect(
+      page.locator(`section[aria-labelledby="overview-latest"] a[href="${SITE_ITCH}"]`),
+    ).toHaveCount(1);
     await expect(alpha.locator('a[href="/worlds/metal-world/"]')).toHaveCount(1);
     // Downloads and release notes exist only where a release exists.
     const unreleased = 'article.sprint:not(#sprints-01-04):not(#sprint-05):not(#sprint-06)';
@@ -403,8 +406,10 @@ test.describe('changelog', () => {
     await expect(page.getByText('30 November 2026')).toBeVisible();
     for (const title of ['Added', 'Changed', 'Fixed', 'Known issues'])
       await expect(entry.getByRole('heading', { level: 3, name: title })).toBeVisible();
-    // The three Alpha builds that shipped are listed, newest first. Beta and the final demo have no notes.
+    // The five Alpha builds that shipped are listed, newest first. Beta and the final demo have no notes.
     await expect(page.getByRole('heading', { name: /^Version / })).toHaveText([
+      'Version 0.3.2-alpha',
+      'Version 0.3.1-alpha.1',
       'Version 0.3.0-alpha.1',
       'Version 0.2.0-alpha.1',
       'Version 0.1.0-alpha.1',
@@ -426,13 +431,13 @@ const POSTS = PUBLIC_PAGES.filter((p) => p.routeId === 'devlog-post');
 const VIDEO_HOSTS = /youtube|ytimg|googlevideo|google\.com|doubleclick/i;
 
 test.describe('devlog list', () => {
-  test('lists the fifteen posts newest first, each with its image, a teaser and a page of its own here', async ({
+  test('lists the sixteen posts newest first, each with its image, a teaser and a page of its own here', async ({
     page,
   }) => {
     const external = watchRequests(page);
     await page.goto('/devlog/');
     const rows = page.locator('main .posts li');
-    await expect(rows).toHaveCount(15);
+    await expect(rows).toHaveCount(16);
     const dates = await rows
       .locator('time')
       .evaluateAll((els) => els.map((el) => el.getAttribute('datetime') ?? ''));
@@ -440,10 +445,10 @@ test.describe('devlog list', () => {
     const hrefs = await rows
       .locator('a.title')
       .evaluateAll((els) => els.map((el) => el.getAttribute('href')));
-    expect(new Set(hrefs).size).toBe(15);
-    expect(hrefs[0]).toBe('/devlog/reforging-metal-world/');
+    expect(new Set(hrefs).size).toBe(16);
+    expect(hrefs[0]).toBe('/devlog/meet-the-drivers/');
     for (const href of hrefs)
-      expect(href).toMatch(/^\/devlog\/(riff-racers|reforging)-[a-z0-9-]+\/$/);
+      expect(href).toMatch(/^\/devlog\/(riff-racers|reforging|meet)-[a-z0-9-]+\/$/);
     for (const row of await rows.all()) {
       await expect(row.locator('p')).not.toBeEmpty();
       await expect(row.locator('img')).toHaveAttribute('alt', '');
@@ -462,10 +467,10 @@ test.describe('devlog list', () => {
 });
 
 test.describe('devlog posts', () => {
-  test('there is one page for each of the fifteen posts, with its own title and description', async ({
+  test('there is one page for each of the sixteen posts, with its own title and description', async ({
     page,
   }) => {
-    expect(POSTS).toHaveLength(15);
+    expect(POSTS).toHaveLength(16);
     const titles = new Set<string>();
     const descriptions = new Set<string>();
     for (const { path } of POSTS) {
@@ -675,6 +680,37 @@ test.describe('trailers ask first', () => {
     await expect(page.locator('.lead-video iframe')).toHaveAttribute(
       'src',
       'https://www.youtube-nocookie.com/embed/ayrF6YsC6Fg?autoplay=1',
+    );
+  });
+
+  test('the driver page leads with the driver trailer, and nothing is loaded from YouTube before a click', async ({
+    page,
+  }) => {
+    const requests: string[] = [];
+    await page.route(VIDEO_HOSTS, (route) => {
+      requests.push(route.request().url());
+      return route.abort();
+    });
+    for (const path of ['/devlog/meet-the-drivers/', '/drivers/']) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      const video = page.locator('[data-video-facade]');
+      await expect(video).toHaveCount(1);
+      await expect(video).toContainText('Official Driver Reveal Trailer');
+      await expect(video.getByRole('link', { name: /Watch on YouTube/ })).toHaveAttribute(
+        'href',
+        'https://www.youtube.com/watch?v=QO1eRpcDmX0',
+      );
+      expect(requests, path).toEqual([]);
+    }
+    // The trailer stands above the twelve cards.
+    const poster = await page.locator('.lead-video img').boundingBox();
+    const card = await page.locator('main .driver').first().boundingBox();
+    expect(poster!.y).toBeLessThan(card!.y);
+    await page.getByRole('button', { name: /^Play video: / }).click();
+    await expect(page.locator('.lead-video iframe')).toHaveAttribute(
+      'src',
+      'https://www.youtube-nocookie.com/embed/QO1eRpcDmX0?autoplay=1',
     );
   });
 

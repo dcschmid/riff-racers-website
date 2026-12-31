@@ -1,7 +1,7 @@
 publish: published
 order: 130
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/riffcharged-racing-world01-iron-chorus-hero-d3caa61-20261230.webp
 alt:
   'Iron Chorus: five karts race past a packed grandstand toward a huge stage with a RIFFCHARGED screen, walls
@@ -16,5 +16,4 @@ context: Game build 0.3.0-alpha.1 (d3caa61), captured on Linux on 30 December 20
 capturedOn: 2026-12-30
 license: owner-supplied
 approval: { by: owner, on: 2026-12-30, scope: website }
-press: { by: owner, on: 2026-12-30 }
 sources: [captures-0-3-0-alpha-1, owner-metal-world-refresh]

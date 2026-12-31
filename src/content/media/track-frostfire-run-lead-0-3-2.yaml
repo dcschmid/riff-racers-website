@@ -1,0 +1,15 @@
+publish: published
+order: 206
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-frostfire-run-lead-2ae01a1-20261231.webp
+alt: 'Frostfire Run: Luca Moretti in the cream-white Italo Disco Kart leads Imani Reed, Daniel Stormforge, Rhythm Kaur and Leo Cruz out of a dark mountain with a glowing gate, past red-hot plates in the road.'
+caption: 'Luca Moretti ahead of the pack at the glowing gate of Frostfire Run. Staged in the game with a free camera, version 0.3.2-alpha.'
+credit: BrimFrame
+provenance: 'Free camera, five karts placed on the road. Screenshot of the running game, 3840 x 2160, scaled to 1920 px wide and converted to WebP, not retouched.'
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+approval: { by: owner, on: 2026-12-31, scope: website }
+press: { by: owner, on: 2026-12-31 }
+sources: [captures-0-3-2-alpha, owner-meet-the-drivers-order]

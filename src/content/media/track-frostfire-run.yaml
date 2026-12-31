@@ -1,7 +1,7 @@
 publish: published
 order: 21
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/frostfire-run.webp
 alt:
   'Frostfire Run from above: a winding road through snowy rock and glowing blue ice crystals, with a kart on
@@ -14,5 +14,4 @@ provenance:
 context: From the BrimFrame devlog, October 2026. The game build is not recorded.
 license: owner-supplied
 approval: { by: owner, 'on': '2026-11-29', scope: website }
-press: { by: owner, on: 2026-11-29 }
 sources: [devlog-captures-documented, owner-capture-approval]

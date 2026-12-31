@@ -1,7 +1,7 @@
 publish: published
 order: 136
 kind: image
-category: screenshot
+category: devlog
 file: media/tracks/riffcharged-racing-world01-iron-chorus-grandstand-view-d3caa61-20261230.webp
 alt:
   'View from the grandstand of Iron Chorus: rows of fans look out over the start line, the chequered start gantry
@@ -15,5 +15,4 @@ context: Game build 0.3.0-alpha.1 (d3caa61), captured on Linux on 30 December 20
 capturedOn: 2026-12-30
 license: owner-supplied
 approval: { by: owner, on: 2026-12-30, scope: website }
-press: { by: owner, on: 2026-12-30 }
 sources: [captures-0-3-0-alpha-1, owner-metal-world-refresh]

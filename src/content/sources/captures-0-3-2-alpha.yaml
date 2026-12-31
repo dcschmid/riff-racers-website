@@ -1,0 +1,10 @@
+kind: asset-record
+title: 'Captures from Riffcharged Racing 0.3.2-alpha'
+location: docs/releases/0.3.2-alpha/rc-manifest.json
+repo: riff-racers
+checkedOn: 2026-12-31
+sourceDate: 2026-12-31
+status: verified
+summary: >-
+  Pictures of the running game taken on 2026-12-31 on Linux with a free camera, with the models, tracks and driving code of the released version. Portraits, kart pictures and group pictures are staged: drivers and karts were placed on the road. The race pictures are frames of real races between computer-driven karts. Nothing is generated, retouched or composited.
+license: Owner-supplied captures; copyright remains with its owners.

@@ -157,14 +157,15 @@ const totalBytes = files.reduce((sum, f) => sum + f.size, 0);
     <FeatureBlock label="Downloads" heading={`${files.length} files, ${size(totalBytes)}`}>
       <p>{usage}</p>
       <p>
-        The screenshots of 0.3.0-alpha.1 are scaled to 1920 pixels wide and saved as WebP, without
-        retouching. All other files are unchanged originals. Every file is listed with its SHA-256
-        checksum. To check the files, put them in one folder with{' '}
+        All screenshots show version 0.3.2-alpha with the current drivers, karts and tracks. They
+        are 1920 pixels wide and saved as WebP, without retouching. The key art is a staged picture
+        from the same version, 2880 pixels wide. Every file is listed with its SHA-256 checksum. To
+        check the files, put them in one folder with{' '}
         <a href={`${PRESS_BASE}${CHECKSUMS_NAME}`}>{CHECKSUMS_NAME}</a> and run{' '}
         <code>sha256sum -c {CHECKSUMS_NAME}</code> (on macOS:{' '}
         <code>shasum -a 256 -c {CHECKSUMS_NAME}</code>). For a look at the images first, see the{' '}
-        <a href={getRoute('media').path}>media page</a>, which also says which build each screenshot
-        shows, or that the build is not recorded.
+        <a href={getRoute('media').path}>media page</a>, which also says which build each picture
+        shows.
       </p>
       {groups.map((group) => (
         <section class="downloads" aria-label={group.title}>

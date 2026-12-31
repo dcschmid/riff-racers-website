@@ -2,9 +2,9 @@
 /** Start page: key art, what the game is, status and the way into every section. All facts come from content. */
 import Photo from '../components/ui/Photo.astro';
 import { Image } from 'astro:assets';
-import heroWide from '../assets/brand/riffcharged-racing-hero.webp';
-import heroMedium from '../assets/brand/riffcharged-racing-hero-1440.webp';
-import heroSmall from '../assets/brand/riffcharged-racing-hero-960.webp';
+import heroWide from '../assets/media/roster/riffcharged-racing-banner-twelve-karts.webp';
+import heroMedium from '../assets/media/roster/riffcharged-racing-banner-twelve-karts-1440.webp';
+import heroSmall from '../assets/media/roster/riffcharged-racing-banner-twelve-karts-960.webp';
 import logo from '../assets/brand/riffcharged-racing-logo.webp';
 import Base from '../layouts/Base.astro';
 import Button from '../components/ui/Button.astro';
@@ -46,7 +46,7 @@ const [
   getCopy('hero-lead'),
   getCopy('worlds-intro'),
   getCopy('circuits'),
-  getMedia('key-art-banner'),
+  getMedia('banner-twelve-karts'),
   getRoadmapView(),
   getFeatures(),
   getDrivers(),
@@ -75,14 +75,14 @@ import { websiteLd } from '../lib/structured-data';
   description={route.description ?? heroLead}
   jsonLd={[websiteLd(SITE)]}
 >
-  {/* The owner's own exports of the key art, served as supplied. On a phone the frame is taller and shows the
-      right-hand side (the driver), so the image is wider than the screen: `sizes` says how wide. */}
+  {/* A capture of the game: all twelve drivers in their karts. On a phone the frame is taller and shows the
+      right-hand side (the karts), so the image is wider than the screen: `sizes` says how wide. */}
   <div class="banner-frame">
     <img
       class="banner"
       src={heroWide.src}
       srcset={heroFiles.map((file) => `${file.src} ${file.width}w`).join(', ')}
-      sizes="(min-width: 64rem) 64rem, (min-width: 40rem) 100vw, 131vw"
+      sizes="(min-width: 64rem) 64rem, (min-width: 40rem) 100vw, 150vw"
       width={heroWide.width}
       height={heroWide.height}
       loading="eager"
@@ -219,9 +219,9 @@ import { websiteLd } from '../lib/structured-data';
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    /* The driver and the red kart are on the right of the artwork. */
-    object-position: 96% 50%;
-    /* The key art melts into the column instead of ending on a hard edge. */
+    /* The karts are on the right of the picture. */
+    object-position: 100% 50%;
+    /* The picture melts into the column instead of ending on a hard edge. */
     -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent);
     mask-image: linear-gradient(to bottom, black 82%, transparent);
   }
@@ -231,7 +231,7 @@ import { websiteLd } from '../lib/structured-data';
   .hero {
     display: grid;
     gap: var(--space-3);
-    /* The key art fades out at the bottom; the headline moves up into that empty part. */
+    /* The picture fades out at the bottom; the headline moves up into that empty part. */
     position: relative;
     margin-top: calc(-1 * var(--space-4));
     padding-block: var(--space-5) var(--space-6);

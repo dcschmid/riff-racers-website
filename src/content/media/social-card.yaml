@@ -3,11 +3,11 @@ order: 3
 kind: image
 category: social-card
 file: brand/riffcharged-racing-social-card.png
-alt: 'Riffcharged Racing key art: the logo beside a driver in a red low-poly kart, with a lit concert stage behind.'
+alt: 'All twelve Riffcharged Racing drivers in their karts on Iron Chorus, with the logo in the upper left corner.'
 credit: BrimFrame
-provenance:
-  Owner-supplied social graphic (1200 x 630) from the rebranding package v1.0 of 2026-12-22, timestamps and
-  text chunks removed, pixels unchanged. The layout serves it as JPEG.
+provenance: >-
+  Drawn for this site by hand-written code from the capture `roster-twelve-karts` (cropped to 1200 x 630, not
+  retouched) and the approved logo. The layout serves it as JPEG.
 license: owner-supplied
-approval: { by: owner, on: 2026-12-22, scope: website }
-sources: [owner-rebranding-2026-12]
+approval: { by: owner, on: 2026-12-31, scope: website }
+sources: [captures-0-3-2-alpha, owner-rebranding-2026-12, owner-meet-the-drivers-order]

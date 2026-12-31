@@ -3,4 +3,5 @@ order: 8
 name: Italo Disco Kart
 gameId: italo_disco_kart
 driver: luca-moretti
+media: kart-italo-disco-kart
 sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]

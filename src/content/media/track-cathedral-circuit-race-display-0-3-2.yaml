@@ -1,0 +1,15 @@
+publish: published
+order: 223
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-cathedral-circuit-race-display-2ae01a1-20261231.webp
+alt: 'Cathedral Circuit: the race display shows place 9 of 12, lap 1 of 7, the lap time, the speed and a small track map. The red kart of Mika Blaze is in a wide bend below tall coloured windows, with Imani Reed close behind and Sage Chen and Nia Solara on the right.'
+caption: 'The race display on Cathedral Circuit. From a race between computer-driven karts, version 0.3.2-alpha.'
+credit: BrimFrame
+provenance: 'The normal race camera with the race display, in a race between twelve computer-driven karts. Screenshot of the running game, 1920 x 1080, converted to WebP, not retouched.'
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+approval: { by: owner, on: 2026-12-31, scope: website }
+press: { by: owner, on: 2026-12-31 }
+sources: [captures-0-3-2-alpha, owner-final-pictures-order]

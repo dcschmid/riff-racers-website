@@ -367,6 +367,7 @@ export const mediaSchema = z.strictObject({
    * What kind of image this is: it decides where it is shown (gallery, press kit) and what it may be used for.
    * `social-card` is a derived link-preview card (the site's, or one that `shows` a driver); it is not a promotional asset and is never offered for download.
    * `devlog` is an image that belongs to a devlog post: shown there, not in the gallery, never offered for download.
+   * `kart` is a picture of one kart: shown on the page of its driver, not in the gallery, never offered for download.
    * `track-map` is an overview of one whole track: shown on that track's page, on its world's page and in devlog posts, not in the gallery, never offered for download.
    */
   category: z.enum([
@@ -376,6 +377,7 @@ export const mediaSchema = z.strictObject({
     'key-art',
     'social-card',
     'devlog',
+    'kart',
     'track-map',
   ]),
   /**

@@ -1,0 +1,15 @@
+publish: published
+order: 194
+kind: image
+category: screenshot
+file: media/tracks/riffcharged-racing-world01-razorline-riot-lead-2ae01a1-20261231.webp
+alt: 'Razorline Riot: Zoe Volt in the blue and lime Drum & Bass Kart leads Jax Monroe, Luca Moretti, Mika Blaze and Imani Reed away from a stage with a horned sun and tall flames under a purple sky.'
+caption: 'Zoe Volt ahead of the pack on the start straight of Razorline Riot. Staged in the game with a free camera, version 0.3.2-alpha.'
+credit: BrimFrame
+provenance: 'Free camera, five karts placed on the road. Screenshot of the running game, 3840 x 2160, scaled to 1920 px wide and converted to WebP, not retouched.'
+context: 'Game build 0.3.2-alpha (2ae01a1), captured on Linux on 31 December 2026.'
+capturedOn: '2026-12-31'
+license: owner-supplied
+approval: { by: owner, on: 2026-12-31, scope: website }
+press: { by: owner, on: 2026-12-31 }
+sources: [captures-0-3-2-alpha, owner-meet-the-drivers-order]

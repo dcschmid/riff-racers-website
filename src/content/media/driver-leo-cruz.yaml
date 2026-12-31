@@ -3,16 +3,12 @@ order: 13
 kind: image
 category: character
 file: media/drivers/leo-cruz.png
-alt:
-  'Low-poly portrait of Leo Cruz: a dark blue helmet with orange details and ear covers, an orange racing suit
-  with a large cream disc on the chest, and blue trousers.'
+alt: 'Low-poly portrait of Leo Cruz: short brown curls, a grin and a blue waistcoat with an orange collar and a small green palm tree.'
 credit: BrimFrame
-provenance:
-  Render of the game's own driver model (Cycles, from Blender), copied unchanged from assets/processed/ui/drivers/leo_cruz.png
-  of the game repository (2026-11-10).
-context: "Render of the game's driver model, 2026-11-10. It shows the current model."
-capturedOn: '2026-11-10'
+provenance: "Render of the game's own driver model (Cycles, from Blender), copied unchanged from assets/processed/ui/drivers/leo_cruz.png of the game repository (2026-12-30)."
+context: "Render of the game's driver model, 2026-12-30. It shows the current model."
+capturedOn: '2026-12-30'
 license: owner-supplied
 shows: { driver: leo-cruz }
-approval: { by: owner, on: 2026-11-29, scope: website }
-sources: [game-driver-portraits, owner-portrait-approval]
+approval: { by: owner, on: 2026-12-31, scope: website }
+sources: [game-driver-portraits, owner-meet-the-drivers-order]

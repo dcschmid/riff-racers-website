@@ -1,7 +1,7 @@
 publish: published
 order: 4
 kind: image
-category: screenshot
+category: devlog
 file: media/cathedral-circuit-race-hud.webp
 alt:
   'Night race on Cathedral Circuit: a red kart on a curving road beside tall glowing stained-glass windows, a
@@ -18,5 +18,4 @@ context:
 capturedOn: '2026-11-18'
 license: owner-supplied
 approval: { by: owner, on: 2026-11-29, scope: website }
-press: { by: owner, on: 2026-11-29 }
 sources: [capture-record, owner-approval]

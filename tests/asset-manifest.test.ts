@@ -29,9 +29,9 @@ describe('docs/asset-manifest.md', () => {
     for (const m of publicEntries(set, 'media')) expect(generated).toContain(`\`${m.id}\``);
   });
 
-  it('records the missing kart images and the content that is not published', () => {
-    expect(set.karts.every((k) => !k.data.media)).toBe(true);
-    expect(generated).toContain(`Images of ${set.karts.length} of ${set.karts.length} karts`);
+  it('records an image of every kart and the content that is not published', () => {
+    expect(set.karts.every((k) => k.data.media === `kart-${k.id}`)).toBe(true);
+    expect(generated).not.toContain(`of ${set.karts.length} karts (`);
     expect(generated).toContain('Long driver biographies');
     expect(generated).toContain('Driver statistics, rivalries and personality traits');
     expect(generated).not.toContain('**missing**');
@@ -131,13 +131,13 @@ describe('press kit downloads', () => {
     expect(new Set(pressed.map((m) => m.data.category))).toEqual(
       new Set(['logo', 'key-art', 'screenshot']),
     );
-    expect(pressed).toHaveLength(47);
+    expect(pressed).toHaveLength(45);
     expect(
       publicEntries(set, 'media').filter(
         (m) => ['character', 'social-card'].includes(m.data.category) && m.data.press,
       ),
     ).toEqual([]);
-    expect(generated).toContain('## Press kit downloads (47)');
+    expect(generated).toContain('## Press kit downloads (45)');
   });
 
   it('serves the unchanged original: same bytes as the source, clean, and the checksum matches', async () => {
@@ -153,7 +153,7 @@ describe('press kit downloads', () => {
     const sums = renderChecksums(served);
     for (const line of sums.trim().split('\n'))
       expect(line).toMatch(/^[0-9a-f]{64} {2}riffcharged-racing-[a-z0-9-]+\.(png|webp|jpg)$/);
-    expect(sums.trim().split('\n')).toHaveLength(47);
+    expect(sums.trim().split('\n')).toHaveLength(45);
   });
 
   it('refuses a record that points outside the asset folder', async () => {

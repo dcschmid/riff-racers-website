@@ -45,16 +45,15 @@ shortcuts:
 pitLane:
   name: Pit lane
   note: Twelve bays on the right of the start straight.
-media: track-thunderforge-hero-0-3-0
-map: track-thunderforge-overview-0-3-0
+media: track-thunderforge-lead-0-3-2
+map: track-thunderforge-overview-0-3-2
 gallery:
-  - track-thunderforge-hazard-0-3-0
-  - track-thunderforge-pitlane-0-3-0
-  - track-thunderforge-crowd-0-3-0
-  - track-thunderforge-twelve-bays-0-3-0
-  - track-thunderforge
-  - track-thunderforge-lightning-climb
-  - track-thunderforge-broken-bridge
-  - track-thunderforge-furnace-cut
+  - track-thunderforge-race-forge-0-3-2
+  - track-thunderforge-race-smoke-0-3-2
+  - track-thunderforge-race-hall-0-3-2
+  - track-thunderforge-hazard-0-3-2
+  - track-thunderforge-pitlane-0-3-2
+  - track-thunderforge-crowd-0-3-2
+  - track-thunderforge-twelve-bays-0-3-2
 sources:
   [game-tracks-registry, game-metal-world-doc, game-world-track-docs, owner-metal-world-refresh]

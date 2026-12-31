@@ -1,0 +1,27 @@
+state: available
+order: 5
+phase: alpha
+kind: maintenance
+roadmap: sprint-06
+title: Alpha
+summary: The current Alpha, a free early build for Windows, Linux and macOS on itch.io, with twelve new drivers and karts and new track pictures in the menus.
+version: 0.3.2-alpha
+buildId: 0.3.2-alpha-beta-2ae01a1-6d35898c097e
+free: true
+releaseDate: '2026-12-31'
+dateSource: github-0-3-2-alpha-release
+platforms:
+  - platform: windows
+    distribution: itch-io
+    availability: available
+    link: itch-io
+  - platform: linux
+    distribution: itch-io
+    availability: available
+    link: itch-io
+  - platform: macos
+    distribution: itch-io
+    availability: available
+    link: itch-io
+evidence: [itch-0-3-2-download, github-0-3-2-alpha-release]
+sources: [github-0-3-2-alpha-release, itch-0-3-2-download]
