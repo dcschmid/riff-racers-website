@@ -31,13 +31,13 @@ describe('markdown entries', () => {
     expect(bodyToText('  \n ')).toBe('');
   });
 
-  it('merges the body as summary and flags a second summary', () => {
+  it('merges the body of a driver as story and flags a second story', () => {
     expect(mergeBody({ name: 'A' }, 'Text')).toEqual({
-      data: { name: 'A', summary: 'Text' },
+      data: { name: 'A', story: 'Text' },
       conflict: false,
     });
     expect(mergeBody({ name: 'A' }, '').data).toEqual({ name: 'A' });
-    expect(mergeBody({ summary: 'x' }, 'Text').conflict).toBe(true);
+    expect(mergeBody({ story: 'x' }, 'Text').conflict).toBe(true);
   });
 
   it('keeps a devlog body as written, under the body field, and flags a second body', () => {
@@ -46,8 +46,11 @@ describe('markdown entries', () => {
       conflict: false,
     });
     expect(mergeBody({ body: 'x' }, 'Text', 'devlog').conflict).toBe(true);
-    // A driver still gets plain paragraphs under `summary`.
-    expect(mergeBody({}, 'a\nb', 'drivers').data).toEqual({ summary: 'a b' });
+    // A driver still gets plain paragraphs under `story`; the short text is a field of its own.
+    expect(mergeBody({ summary: 'x' }, 'a\nb', 'drivers')).toEqual({
+      data: { summary: 'x', story: 'a b' },
+      conflict: false,
+    });
   });
 
   it('recognises Markdown syntax that would show as raw characters', () => {
@@ -69,14 +72,15 @@ describe('markdown entries', () => {
       expect(MARKDOWN_SYNTAX.test(ok), ok).toBe(false);
   });
 
-  it('keeps the real drivers as Markdown files whose body is their text', () => {
+  it('keeps the real drivers as Markdown files whose body is their story', () => {
     const file = readFileSync(join(REPO_ROOT, 'src/content/drivers/mika-blaze.md'), 'utf8');
-    expect(file).not.toMatch(/^summary:/m);
+    expect(file).toMatch(/^summary:/m);
+    expect(file).not.toMatch(/^story:/m);
     const { set, schemaIssues } = loadContentFromDisk();
     expect(schemaIssues).toEqual([]);
-    expect(set.drivers.find((d) => d.id === 'mika-blaze')?.data.summary).toContain(
-      'every last lap',
-    );
+    const mika = set.drivers.find((d) => d.id === 'mika-blaze')?.data;
+    expect(mika?.summary).toContain('every last lap');
+    expect(mika?.story?.split('\n\n')).toHaveLength(3);
   });
 });
 
@@ -94,11 +98,11 @@ describe('markdown entries on disk (temporary copy of the content)', () => {
     const root = tree(`---\n${front}---\n\nA short text.\n`);
     const { set, schemaIssues } = loadContentFromDisk(root);
     expect(schemaIssues).toEqual([]);
-    expect(set.drivers[0]?.data.summary).toBe('A short text.');
+    expect(set.drivers[0]?.data.story).toBe('A short text.');
   });
 
   it('rejects a text in both the body and the front matter', () => {
-    const root = tree(`---\n${front}summary: one\n---\n\nTwo\n`);
+    const root = tree(`---\n${front}story: one\n---\n\nTwo\n`);
     expect(loadContentFromDisk(root).schemaIssues.map((i) => i.code)).toContain('body-conflict');
   });
 

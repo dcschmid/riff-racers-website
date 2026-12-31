@@ -120,13 +120,25 @@ describe('the real content', () => {
       );
       if (!newcomer) expect(d.data.sources, d.id).toContain('owner-driver-profiles');
       expect(d.data.gameId, d.id).toMatch(/^[a-z]+_[a-z]+$/);
-      // Only the three profile fields the owner's draft marks for the website are published.
-      // Daniel has no nickname on the site: the one in the owner's draft is a proposal, not decided.
-      if (!newcomer) expect(d.data.epithet, d.id).toBeTruthy();
       expect(d.data.genre, d.id).toBeTruthy();
       expect(d.data.summary, d.id).toBeTruthy();
       expect(d.data.media, d.id).toBe(`driver-${d.id}`);
     }
+    // The nicknames as the game shows them in the driver selection (game/content/driver_bios.lua, checked 2026-12-31).
+    expect(drivers.map((d) => d.data.epithet)).toEqual([
+      'The Headliner',
+      'The Steel Composer',
+      'The Long-Haul Fox',
+      'The Corner Artist',
+      'The Choreographer',
+      'The Bassline',
+      'The Rebel',
+      'The Stylist',
+      'The Crowd Favorite',
+      'The Quiet Line',
+      'The Heartbeat',
+      'The Groove Strategist',
+    ]);
   });
 
   it('shows each driver portrait only with provenance, all rights reserved and the owner approval', () => {
@@ -418,9 +430,57 @@ describe('the real content', () => {
     expect(used.size).toBe(12);
   });
 
-  it('has no biography beyond the approved short one: no driver text is longer than a short biography', () => {
-    for (const d of publicEntries(set, 'drivers'))
+  it('keeps the lead of a driver short and gives every driver the same full profile from the approved sources', () => {
+    for (const d of publicEntries(set, 'drivers')) {
       expect(d.data.summary!.length, d.id).toBeLessThanOrEqual(160);
+      expect(d.data.story!.split('\n\n'), d.id).toHaveLength(3);
+      for (const field of ['quote', 'style', 'strength', 'weakness', 'goal', 'computer'] as const)
+        expect(d.data[field], `${d.id} ${field}`).toBeTruthy();
+      expect(d.data.traits!.length, d.id).toBeGreaterThanOrEqual(3);
+      expect(d.data.sources, d.id).toContain('owner-driver-profiles-en');
+      expect(d.data.sources, d.id).toContain('game-ai-temperaments');
+      // Driver and kart together first, then three pictures of the driver in the game.
+      expect(d.data.gallery[0], d.id).toBe(`devlog-meet-the-drivers-${d.id}`);
+      expect(d.data.gallery, d.id).toHaveLength(4);
+    }
+    for (const k of publicEntries(set, 'karts')) expect(k.data.look, k.id).toBeTruthy();
+  });
+
+  it('names the six pairs of the game, and every friendship and rivalry from both sides', () => {
+    // game/content/foundation/rivalry.json, `seeds` (checked 2026-12-31).
+    const pairs = [
+      ['mika-blaze', 'jax-monroe'],
+      ['daniel-stormforge', 'zoe-volt'],
+      ['rhythm-kaur', 'leo-cruz'],
+      ['nia-solara', 'imani-reed'],
+      ['tex-rivers', 'valen-koa'],
+      ['luca-moretti', 'sage-chen'],
+    ];
+    const pairOf = new Map(publicEntries(set, 'drivers').map((d) => [d.id, d.data.pair]));
+    for (const [a, b] of pairs) {
+      expect(pairOf.get(a!), a).toBe(b);
+      expect(pairOf.get(b!), b).toBe(a);
+    }
+  });
+
+  it('refuses a one-sided friendship, a pair that is not mutual and a picture that does not name the driver', () => {
+    const driver = (order: number, extra: Record<string, unknown> = {}) => ({
+      publish: 'published',
+      order,
+      name: `Driver ${order}`,
+      sources: ['ok-source'],
+      ...extra,
+    });
+    const grid = (...ids: string[]) => ids.map((id) => ({ driver: id, text: `About ${id}.` }));
+    const both = (a: Record<string, unknown>, b: Record<string, unknown>) =>
+      codes(check({ drivers: { a: driver(1, a), b: driver(2, b) } }));
+    expect(both({ grid: grid('b'), pair: 'b' }, { grid: grid('a'), pair: 'a' })).toEqual([]);
+    expect(both({ grid: grid('b') }, {})).toContain('driver-grid');
+    expect(both({ grid: grid('a') }, {})).toContain('driver-grid');
+    expect(both({ grid: grid('nobody') }, {})).toContain('ref-missing');
+    expect(both({ grid: grid('b'), pair: 'b' }, { grid: grid('a') })).toContain('driver-grid');
+    expect(both({ gallery: ['shot'] }, {})).toContain('media-subject');
+    expect(both({ gallery: ['no-such-picture'] }, {})).toContain('ref-missing');
   });
 
   it('adds a thirteenth driver with their kart and pages from content alone, and never from a draft', () => {

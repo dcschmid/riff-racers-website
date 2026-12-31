@@ -66,6 +66,13 @@ describe('render.yaml: the hosting contract', () => {
     });
   });
 
+  it('redirects what was taken off the site, because Render keeps serving the files of earlier deployments', () => {
+    const rules = new Map((service.routes ?? []).map((r) => [r.source, r.destination]));
+    expect(rules.get('/drivers/kira-pulse')).toBe('/drivers/');
+    expect(rules.get('/drivers/kira-pulse/')).toBe('/drivers/');
+    expect(rules.get('/press-kit/files/riffcharged-racing-key-art-banner.png')).toBe('/press-kit/');
+  });
+
   it('sends the former address to the canonical one, path and all, from a service without a page', () => {
     expect(former.buildCommand).not.toContain('.html');
     expect(former.routes).toEqual([

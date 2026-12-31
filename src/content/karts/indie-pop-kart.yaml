@@ -4,4 +4,5 @@ name: Indie Pop Kart
 gameId: indie_pop_kart
 driver: nia-solara
 media: kart-indie-pop-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'Small, rounded and coral red, with mint-green arches over the wheels and a yellow star on the bonnet. Two big round headlights give it a friendly face.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]

@@ -4,4 +4,5 @@ name: Latin Pop Kart
 gameId: latin_pop_kart
 driver: leo-cruz
 media: kart-latin-pop-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'Short and sporty, in blue with a big orange bumper. Cream covers frame the round headlights, a yellow wave runs along each side, and the rear is painted in orange and jade green.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]

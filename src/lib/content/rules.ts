@@ -132,9 +132,16 @@ function textFields<K extends CollectionName>(collection: K, data: EntryData<K>)
         ...trackPartFields(d),
       ];
     case 'drivers':
-      return pick('name', 'epithet', 'genre', 'summary');
+      return [
+        ...pick('name', 'epithet', 'genre', 'summary', 'quote', 'story'),
+        ...pick('style', 'strength', 'weakness', 'goal', 'computer'),
+        ...((d.grid as { text: string }[] | undefined) ?? []).map((g, i) => ({
+          field: `grid[${i}].text`,
+          text: g.text,
+        })),
+      ];
     case 'karts':
-      return pick('name', 'summary');
+      return pick('name', 'summary', 'look');
     case 'features':
       return pick('title', 'summary');
     case 'releases':
@@ -449,6 +456,37 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
   };
   for (const d of set.drivers) checkPicture('drivers', d);
   for (const k of set.karts) checkPicture('karts', k);
+
+  // --- drivers: friends, rivals and more pictures --------------------------------------------------
+  // Whoever a driver names must name them back, the game's own pairs are mutual, and a picture in the gallery of a
+  // driver must say in its alt text that the driver is in it.
+  const driverById = new Map(set.drivers.map((d) => [d.id, d]));
+  for (const d of set.drivers) {
+    const where = `drivers/${d.id}`;
+    const named = d.data.grid.map((g) => g.driver);
+    for (const id of new Set(named)) {
+      const other = driverById.get(id);
+      if (id === d.id) add('driver-grid', where, 'a driver cannot be their own friend or rival');
+      else if (!other) add('ref-missing', where, `grid "${id}" does not exist in drivers`);
+      else if (!other.data.grid.some((g) => g.driver === d.id))
+        add('driver-grid', where, `names "${id}", but "${id}" does not name "${d.id}"`);
+      else if (d.data.publish === 'published' && other.data.publish !== 'published')
+        add('depends-on-unpublished', where, `drivers/${id} is not public`);
+    }
+    if (new Set(named).size !== named.length)
+      add('driver-grid', where, 'names the same driver twice');
+    if (d.data.pair) {
+      if (!named.includes(d.data.pair))
+        add('driver-grid', where, `the pair "${d.data.pair}" is missing in grid`);
+      if (driverById.get(d.data.pair)?.data.pair !== d.id)
+        add('driver-grid', where, `the pair with "${d.data.pair}" is not mutual`);
+    }
+    for (const id of d.data.gallery) {
+      const media = byId('media').get(id) as Entry<'media'> | undefined;
+      if (media && !media.data.alt.includes(d.data.name))
+        add('media-subject', where, `the alt text of "${id}" does not name ${d.data.name}`);
+    }
+  }
 
   // --- tracks ------------------------------------------------------------------------------------
   for (const t of set.tracks) {
@@ -866,7 +904,7 @@ export function validateContent(set: ContentSet, ctx: ContentContext): Issue[] {
       if (hasStrayBraces(text)) add('token-malformed', where, `${at} has a malformed {{token}}`);
       if (
         MARKDOWN_COLLECTIONS.get(c)?.mode === 'paragraphs' &&
-        field === 'summary' &&
+        field === MARKDOWN_COLLECTIONS.get(c)?.field &&
         MARKDOWN_SYNTAX.test(text)
       )
         add(

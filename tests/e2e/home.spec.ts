@@ -577,9 +577,27 @@ test.describe('driver directory and driver pages', () => {
       expect(await portrait.getAttribute('alt')).toContain(name);
       expect(await portrait.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
       await expect(page.getByRole('heading', { level: 2, name: kart })).toBeVisible();
-      // The portrait and the picture of the driver's own kart, nothing else.
-      await expect(page.locator('main img')).toHaveCount(2);
-      expect(await page.locator('main figure img').getAttribute('alt')).toContain(kart);
+      // The portrait, the picture of the driver's own kart, and four pictures that all name the driver.
+      await expect(page.locator('main img')).toHaveCount(6);
+      expect(await page.locator('main figure img').first().getAttribute('alt')).toContain(kart);
+      const gallery = page.getByRole('region', { name: 'in the game' }).locator('img');
+      await expect(gallery).toHaveCount(4);
+      for (const alt of await gallery.evaluateAll((els) =>
+        els.map((el) => (el as HTMLImageElement).alt),
+      ))
+        expect(alt).toContain(name);
+      // The long profile: story, driving style, the game's own behaviour, friends and rivals.
+      const first = name.split(' ')[0]!;
+      for (const heading of [
+        `${first}'s story`,
+        `How ${first} races`,
+        'Friends and rivals',
+        `${first} in the game`,
+      ])
+        await expect(page.getByRole('heading', { level: 2, name: heading })).toBeVisible();
+      await expect(page.locator('main blockquote')).toHaveCount(1);
+      await expect(page.getByRole('heading', { name: 'When the computer drives' })).toBeVisible();
+      await expect(page.getByText('Paired in the game')).toHaveCount(1);
       // Status: the driver is in the Alpha, which is available on itch.io.
       await expect(page.getByText('This driver is in the Alpha.')).toBeVisible();
       await expect(page.getByText('The free Alpha is available on itch.io.')).toBeVisible();
@@ -595,7 +613,8 @@ test.describe('driver directory and driver pages', () => {
   }) => {
     await page.goto('/drivers/mika-blaze/');
     await expect(page.getByText('Previous driver:')).toHaveCount(0);
-    await page.getByRole('link', { name: 'Daniel Stormforge' }).click();
+    const neighbours = page.getByRole('navigation', { name: 'Drivers', exact: true });
+    await neighbours.getByRole('link', { name: 'Daniel Stormforge' }).click();
     await expect(page).toHaveURL(/\/drivers\/daniel-stormforge\/$/);
     await expect(page.getByText('Previous driver:')).toContainText('Mika Blaze');
     await expect(page.getByText('Next driver:')).toContainText('Tex Rivers');
@@ -615,7 +634,10 @@ test.describe('driver directory and driver pages', () => {
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/drivers\/mika-blaze\/$/);
     // On the page the previous/next links and the directory link are real links in the tab order.
-    await page.getByRole('link', { name: 'Daniel Stormforge' }).focus();
+    await page
+      .getByRole('navigation', { name: 'Drivers', exact: true })
+      .getByRole('link', { name: 'Daniel Stormforge' })
+      .focus();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/drivers\/daniel-stormforge\/$/);
   });
@@ -647,17 +669,30 @@ test.describe('driver directory and driver pages', () => {
     await context.close();
   });
 
-  test('has no filter, configurator or script on the driver pages, and no invented traits', async ({
+  test('has no filter or configurator, no numbers as driver statistics, and says that every kart handles the same', async ({
     page,
   }) => {
-    for (const path of ['/drivers/', '/drivers/mika-blaze/']) {
+    for (const path of ['/drivers/', ...DRIVERS.map(([id]) => `/drivers/${id}/`)]) {
       await page.goto(path);
       await expect(
-        page.locator('main select, main [role="tablist"], main input[type="search"], main canvas'),
+        page.locator(
+          'main select, main [role="tablist"], main input[type="search"], main canvas, main meter, main progress',
+        ),
       ).toHaveCount(0);
       const text = (await page.locator('main').innerText()).toLowerCase();
-      expect(text, path).not.toMatch(/rival|weakness|strength|top speed|acceleration|stats?\b/);
+      // The profile describes the driver in words (decision 87). The game has no statistics to choose a driver by.
+      expect(text, path).not.toMatch(/top speed|\bstats?\b|statistic|\d+ ?%|\d+ ?\/ ?\d+|km\/h/);
     }
+    // What the computer does with a driver is never sold as an advantage for the player.
+    for (const [id] of DRIVERS) {
+      await page.goto(`/drivers/${id}/`);
+      await expect(page.getByText('the kart handles like every other kart')).toBeVisible();
+    }
+    // The directory stays short: the long profile is on the page of the driver.
+    await page.goto('/drivers/');
+    expect((await page.locator('main').innerText()).toLowerCase()).not.toMatch(
+      /weakness|strength|friends and rivals/,
+    );
   });
 
   test('a driver page keeps one column and no horizontal scroll on a small phone', async ({

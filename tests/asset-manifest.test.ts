@@ -32,8 +32,7 @@ describe('docs/asset-manifest.md', () => {
   it('records an image of every kart and the content that is not published', () => {
     expect(set.karts.every((k) => k.data.media === `kart-${k.id}`)).toBe(true);
     expect(generated).not.toContain(`of ${set.karts.length} karts (`);
-    expect(generated).toContain('Long driver biographies');
-    expect(generated).toContain('Driver statistics, rivalries and personality traits');
+    expect(generated).toContain('Driver statistics');
     expect(generated).not.toContain('**missing**');
   });
 });

@@ -4,4 +4,5 @@ name: Backroad Kart
 gameId: backroad_kart
 driver: tex-rivers
 media: kart-backroad-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'A rugged backroad machine in rust red and cream, with a big star on the bonnet and a roll cage around the seat. Square headlights and a steel grille make up the front, and thick exhaust pipes stick up at the back.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]

@@ -6,7 +6,7 @@ Every public claim on the site comes from published content, and every published
 A source can be `verified` (checked and usable), `planned` (intended but not yet true) or `blocked` (must not be used publicly). Statements about what is **not** available yet, such as Steam or a date, are bound to blocked sources, so changing a source status flags every text that relied on it.
 How to add or change content: [docs/content.md](content.md).
 
-## Sources (69)
+## Sources (71)
 
 | Id | Status | Kind | Location | Source date | Checked | What it supports |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,6 +19,7 @@ How to add or change content: [docs/content.md](content.md).
 | `captures-0-3-2-alpha` | verified | asset-record | riff-racers: docs/releases/0.3.2-alpha/rc-manifest.json | 2026-12-31 | 2026-12-31 | Pictures of the running game taken on 2026-12-31 on Linux with a free camera, with the models, tracks and driving code of the released version. Portraits, kart pictures and group pictures are staged: drivers and karts were placed on the road. The race pictures are frames of real races between computer-driven karts. Nothing is generated, retouched or composited. |
 | `devlog-captures-documented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-cathedral-circuit, 2026-10-thunderforge and 2026-10-frostfire-run (README.md in each) | 2026-10-16 | 2026-11-29 | Screenshots from the running game, selected from the owner's capture folders. Thunderforge and Frostfire Run are native 2560 by 1440 captures converted unchanged to 1920 by 1080 WebP; no source file was modified. Used in the published devlog posts. |
 | `devlog-captures-undocumented` | verified | asset-record | brimframe: apps/brimframe/src/assets/devlog/2026-10-iron-chorus and 2026-10-razorline-riot; used in content/devlog/riff-racers-iron-chorus-reworked.mdx and riff-racers-razorline-riot.mdx | 2026-10-18 | 2026-11-29 | No capture note exists for these two folders. The images are used in the published devlog posts as in-game images, and the Iron Chorus one shows the race interface. The owner confirmed on 2026-11-29 that both are real captures from the game; the capture build is not recorded. |
+| `game-ai-temperaments` | verified | game-config | riff-racers: game/content/foundation/personalities.json | 2026-12-30 | 2026-12-31 | One set of values per driver (attack, defence, corners, drift, patience, mistakes, rain, snow, grudge and more). They steer only the decisions of computer-driven karts, never the kart. The six fixed pairs are in rivalry.json (seeds). Also the nicknames, as game/content/driver_bios.lua shows them in the driver selection. |
 | `game-art-style` | verified | game-doc | riff-racers: docs/art-style.md | 2026-11-09 | 2026-11-29 | Global Riff Racers branding stays genre-neutral and Metal imagery belongs to its world. Rock, Punk, Country, Pop, Electronic, Hip-Hop, Funk, Soul and further genres can have their own worlds; none of them is confirmed. |
 | `game-changelog` | verified | game-doc | riff-racers: CHANGELOG.md | 2026-11-18 | 2026-11-29 | States that no release has been published; version 0.1.0 is a demo candidate and unreleased. This is the evidence that no build is available. |
 | `game-coop-doc` | verified | game-doc | riff-racers: docs/co-op-verification.md | 2026-10-09 | 2026-11-29 | The game supports Solo and two-player local co-op in one shared race, through gamepads. There is no networking, and online multiplayer is not implemented. |
@@ -48,7 +49,7 @@ How to add or change content: [docs/content.md](content.md).
 | `itch-macos-download` | verified | public-page | https://brimframe.itch.io/riff-racers | n/a | 2026-12-06 | On 2026-12-06 the page lists four files of version 0.2.0-alpha.1, uploaded between 20:37 and 20:39 UTC: riff-racers-windows.zip, riff-racers-linux.zip, riff-racers-macos-arm64.zip and riff-racers-macos-intel.zip. |
 | `itch-page` | verified | public-page | https://brimframe.itch.io/riffcharged-racing | n/a | 2026-12-30 | The owner's public page: copy about the game and the studio, a Follow button and a development log. It offers the Alpha download (0.3.0-alpha.1 for Windows, Linux and macOS). The page was renamed on 2026-12-22; its old address, brimframe.itch.io/riff-racers, redirects to it (HTTP 302). |
 | `logo-record` | verified | asset-record | riff-racers: assets/licenses/RIFF-LOGO.txt | 2026-10-08 | 2026-11-29 | The logo is owner-supplied project artwork. The game's note covers the game and asserts no public redistribution licence; the owner approved its public use on this website on 2026-11-29. |
-| `owner-a07-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Driver detail pages show the short biography only; the long biographies wait until the owner declares them canon. The twelve karts are listed with name and driver and no image until the owner supplies or approves renderings. |
+| `owner-a07-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Driver detail pages show the short biography only; the long biographies wait until the owner declares them canon. The twelve karts are listed with name and driver and no image until the owner supplies or approves renderings. Both parts were replaced by later approvals of 2026-12-31 (pictures of the karts, long profiles). |
 | `owner-a08-decisions` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | Press downloads: the logo, the key art and the game screenshots, not the driver portraits. No video for now. The only press contact is the link to BrimFrame's imprint. |
 | `owner-alpha-progress` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner said on 2026-11-29 that the Alpha is in progress. The owner hopes to finish it within about a week; that is a hope and not a confirmed date, so no date is published. |
 | `owner-alpha-release` | verified | owner-statement | Owner message with the Alpha announcement package, 2026-12-01 | n/a | 2026-12-01 | The owner said on 2026-12-01 that the Alpha demo (version 0.1.0-alpha.1) is released and supplied the announcement package: the devlog text, 39 captures with captions and alt text, the cover and the trailer. This covers the first-public-Alpha post, its images, the trailer, its wording about testing, known problems and feedback, and the release of the Alpha for Windows and Linux on itch.io. |
@@ -57,6 +58,7 @@ How to add or change content: [docs/content.md](content.md).
 | `owner-controller-confirmation` | verified | owner-statement | Owner message, 2026-11-30 | n/a | 2026-11-30 | The owner said on 2026-11-30 that gamepad (controller) support is in the game and confirmed. The game's README (2026-11-12) still says real controller hardware needs testing; the owner's statement is newer. Which controllers were used was not stated, so the site names none. |
 | `owner-devlog-migration` | verified | owner-statement | Owner messages, 2026-11-29 | n/a | 2026-11-29 | The owner decided to keep the eleven Riff Racers devlog posts in this repository, to take the click-to-load video embed from BrimFrame, and asked for the migration. This covers the posts, their images and the trailer links. |
 | `owner-driver-profiles` | verified | owner-statement | Owner message, 2026-11-29 (editorial draft dated 2026-10-29) | 2026-10-29 | 2026-11-29 | The owner supplied German driver profiles for use with the drivers. Only three kinds of text are published, translated to English: the short website biography, the nickname and the music genre. Lore, relationships, quotes, goals, weaknesses and colours are not published; the draft calls them proposals that are not canon yet. |
+| `owner-driver-profiles-en` | verified | owner-statement | Package Meet the Drivers v1.1, reference/bios, twelve files (owner message 2026-12-31) | 2026-12-30 | 2026-12-31 | Long profiles of the twelve drivers: character, driving style, strength, weakness, goal, biography, friends and rivals, quote. The driver pages use an edited, shorter version. The draft calls the texts proposals; the owner approved them for the website on 2026-12-31. |
 | `owner-final-pictures-order` | verified | owner-statement | Owner message, 2026-12-31 | n/a | 2026-12-31 | The owner asked to replace the old key art with the invented drivers in the press kit, on the media page and in the post about the new name, and to bring the press downloads up to date with the current drivers and the current tracks. |
 | `owner-image-rights` | verified | owner-statement | Owner message, 2026-11-29 | n/a | 2026-11-29 | The owner confirmed that the header image of the devlog post "Under the Hood" may be published as it is, although it shows a third party's band artwork (a shirt and a poster). This is the owner's statement; no licence or permission from the band or its rights holders was supplied or checked. |
 | `owner-meet-the-drivers-approval` | verified | owner-statement | Owner message, 2026-12-31 | n/a | 2026-12-31 | The owner approved the new pictures and the trailer, gave the address of the published YouTube video and asked for it to be built into the pages. |
@@ -104,6 +106,8 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `copy/devlog-post-note` | This post shows the game on the day it was written. Older posts call t | `owner-devlog-migration`, `project-brief`, `owner-rebranding-2026-12` | - |
 | `copy/distribution-note` | The Alpha runs on Windows, Linux and macOS. You can get it on itch.io, | `owner-roadmap-2026-12`, `itch-alpha-download`, `owner-sprint-6-start` | - |
 | `copy/download-follow` | The best way to hear about it is to follow the game on {{link:itch-io\ | `itch-page` | - |
+| `copy/driver-computer-note` | These habits apply when the computer is at the wheel. When you drive,  | `game-ai-temperaments`, `game-roster-doc` | - |
+| `copy/driver-pair-note` | The game puts the twelve drivers into six pairs. If two partners touch | `game-ai-temperaments` | - |
 | `copy/driver-status` | This driver is in the Alpha. {{release:alpha}} | `game-racers-registry`, `game-roster-doc`, `alpha-scope` | - |
 | `copy/drivers-art-note` | The portrait and the kart show the models of the current version. Deta | `game-forma-racers`, `game-driver-portraits` | - |
 | `copy/drivers-intro` | Twelve drivers, each with their own music style. | `game-roster`, `owner-driver-profiles` | - |
@@ -149,30 +153,30 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `tracks/cathedral-circuit` | Cathedral Circuit | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
 | `tracks/thunderforge` | Thunderforge | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
 | `tracks/frostfire-run` | Frostfire Run | `game-tracks-registry`, `game-metal-world-doc`, `game-world-track-docs`, `owner-metal-world-refresh` | - |
-| `drivers/mika-blaze` | Mika Blaze | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/daniel-stormforge` | Daniel Stormforge | `game-racers-registry`, `game-forma-racers`, `owner-meet-the-drivers-order` | - |
-| `drivers/tex-rivers` | Tex Rivers | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/nia-solara` | Nia Solara | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/rhythm-kaur` | Rhythm Kaur | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/zoe-volt` | Zoe Volt | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/jax-monroe` | Jax Monroe | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/luca-moretti` | Luca Moretti | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/leo-cruz` | Leo Cruz | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/sage-chen` | Sage Chen | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/valen-koa` | Valen Koa | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `drivers/imani-reed` | Imani Reed | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles` | - |
-| `karts/hard-rock-kart` | Hard Rock Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/iron-valkyrie` | The Iron Valkyrie | `game-racers-registry`, `game-forma-racers`, `owner-meet-the-drivers-order` | - |
-| `karts/backroad-kart` | Backroad Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/indie-pop-kart` | Indie Pop Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/dance-fusion-kart` | Dance Fusion Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/drum-bass-kart` | Drum & Bass Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/punk-rock-kart` | Punk Rock Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/italo-disco-kart` | Italo Disco Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/latin-pop-kart` | Latin Pop Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/lofi-kart` | Lo-fi Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/percussion-kart` | Percussion Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
-| `karts/neo-soul-kart` | Neo Soul Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions` | - |
+| `drivers/mika-blaze` | Mika Blaze | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/daniel-stormforge` | Daniel Stormforge | `game-racers-registry`, `game-forma-racers`, `owner-meet-the-drivers-order`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/tex-rivers` | Tex Rivers | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/nia-solara` | Nia Solara | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/rhythm-kaur` | Rhythm Kaur | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/zoe-volt` | Zoe Volt | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/jax-monroe` | Jax Monroe | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/luca-moretti` | Luca Moretti | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/leo-cruz` | Leo Cruz | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/sage-chen` | Sage Chen | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/valen-koa` | Valen Koa | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `drivers/imani-reed` | Imani Reed | `game-racers-registry`, `game-roster`, `owner-roster-approval`, `owner-driver-profiles`, `owner-driver-profiles-en`, `game-ai-temperaments` | - |
+| `karts/hard-rock-kart` | Hard Rock Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/iron-valkyrie` | The Iron Valkyrie | `game-racers-registry`, `game-forma-racers`, `owner-meet-the-drivers-order`, `captures-0-3-2-alpha` | - |
+| `karts/backroad-kart` | Backroad Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/indie-pop-kart` | Indie Pop Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/dance-fusion-kart` | Dance Fusion Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/drum-bass-kart` | Drum & Bass Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/punk-rock-kart` | Punk Rock Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/italo-disco-kart` | Italo Disco Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/latin-pop-kart` | Latin Pop Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/lofi-kart` | Lo-fi Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/percussion-kart` | Percussion Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
+| `karts/neo-soul-kart` | Neo Soul Kart | `game-racers-registry`, `game-roster-doc`, `owner-a07-decisions`, `captures-0-3-2-alpha` | - |
 | `features/drift-boost` | Drift boost | `game-gameplay-doc`, `game-readme`, `alpha-scope` | - |
 | `features/boost-pads-ramps` | Boost pads, ramps and shortcuts | `game-gameplay-doc`, `game-readme`, `alpha-scope` | - |
 | `features/groove-amplify` | Groove and Amplify | `game-gameplay-doc`, `game-readme`, `alpha-scope` | - |
@@ -456,7 +460,7 @@ Blocked and planned sources. No published entry may cite them as evidence; only 
 | `changelog/v0-3-1-alpha-1` | v0-3-1-alpha-1 | `github-0-3-1-alpha-1-release`, `game-forma-racers` | - |
 | `changelog/v0-3-2-alpha` | v0-3-2-alpha | `github-0-3-2-alpha-release`, `itch-0-3-2-download` | - |
 
-363 published entries.
+365 published entries.
 
 ## Assets that ship (205)
 

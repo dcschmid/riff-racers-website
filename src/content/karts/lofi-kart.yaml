@@ -4,4 +4,5 @@ name: Lo-fi Kart
 gameId: lofi_kart
 driver: sage-chen
 media: kart-lofi-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'Broad and balanced, in lavender and cream. A white lotus sits on the bonnet, the wheels and the rear wing are sea green, and the headlights glow in pale turquoise.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]

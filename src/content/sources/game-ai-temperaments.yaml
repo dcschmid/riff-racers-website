@@ -1,0 +1,11 @@
+kind: game-config
+title: How the game drives each of the twelve drivers
+location: game/content/foundation/personalities.json
+repo: riff-racers
+checkedOn: 2026-12-31
+sourceDate: 2026-12-30
+status: verified
+summary: >-
+  One set of values per driver (attack, defence, corners, drift, patience, mistakes, rain, snow, grudge and more). They steer
+  only the decisions of computer-driven karts, never the kart. The six fixed pairs are in rivalry.json (seeds). Also the
+  nicknames, as game/content/driver_bios.lua shows them in the driver selection.

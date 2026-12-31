@@ -55,7 +55,7 @@ export function loadContent(): Promise<ContentSet> {
               );
               if (conflict)
                 throw new Error(
-                  `${name}/${e.id}: put the text in the body or in "summary", not both`,
+                  `${name}/${e.id}: the body is this text already; remove the same field from the front matter`,
                 );
               const parsed = SCHEMAS[name].safeParse(data);
               if (!parsed.success)
@@ -133,6 +133,14 @@ export async function getDriverContext(driverId: string) {
     kart,
     portrait: driver.data.media ? await getMedia(driver.data.media) : undefined,
     kartImage: kart?.data.media ? await getMedia(kart.data.media) : undefined,
+    gallery: await Promise.all(driver.data.gallery.map((id) => getMedia(id))),
+    /** Friends and rivals: the driver the game pairs them with comes first. */
+    grid: driver.data.grid
+      .flatMap((g) => {
+        const other = drivers.find((d) => d.id === g.driver);
+        return other ? [{ other, text: g.text, pair: g.driver === driver.data.pair }] : [];
+      })
+      .sort((a, b) => Number(b.pair) - Number(a.pair)),
     previous: drivers[index - 1],
     next: drivers[index + 1],
     count: drivers.length,

@@ -1,6 +1,6 @@
 /**
  * Markdown entries: a collection listed in MARKDOWN_COLLECTIONS keeps its fields in the front matter and its
- * running text in the body of a `.md` file. The body becomes the entry's `summary`, so the schema and every
+ * running text in the body of a `.md` file. The body becomes one field of the entry (`story` of a driver, `body` of a post), so the schema and every
  * rule see the same shape as for a YAML entry. Pure functions, shared by the Astro loader and the Node loader.
  *
  * The body is plain paragraphs: blank lines separate paragraphs, single line breaks are joined, and Markdown
@@ -14,14 +14,14 @@ import type { CollectionName } from './schemas';
  * text as written, for a collection that has its own strict reader (the devlog, src/lib/content/post-text.ts).
  */
 export interface MarkdownBody {
-  readonly field: 'summary' | 'body';
+  readonly field: 'story' | 'body';
   readonly mode: 'paragraphs' | 'raw';
 }
 export const MARKDOWN_COLLECTIONS: ReadonlyMap<CollectionName, MarkdownBody> = new Map([
-  ['drivers', { field: 'summary', mode: 'paragraphs' }],
+  ['drivers', { field: 'story', mode: 'paragraphs' }],
   ['devlog', { field: 'body', mode: 'raw' }],
 ]);
-const PLAIN: MarkdownBody = { field: 'summary', mode: 'paragraphs' };
+const PLAIN: MarkdownBody = { field: 'story', mode: 'paragraphs' };
 
 export const formatOf = (collection: CollectionName): 'md' | 'yaml' =>
   MARKDOWN_COLLECTIONS.has(collection) ? 'md' : 'yaml';
@@ -50,7 +50,7 @@ export function bodyToText(body: string): string {
 /** Markdown syntax that would show up as raw characters on the page. */
 export const MARKDOWN_SYNTAX = /[*`#<>[\]]|(?:^|\n)\s*(?:[-+]|\d+\.)\s/;
 
-/** Merge the body into the data (`summary` for plain paragraphs, `body` for raw text). The same field in the front matter as well is a conflict. */
+/** Merge the body into the data (`story` for plain paragraphs, `body` for raw text). The same field in the front matter as well is a conflict. */
 export function mergeBody(
   data: Record<string, unknown>,
   body: string,

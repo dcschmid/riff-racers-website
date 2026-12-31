@@ -4,4 +4,5 @@ name: Italo Disco Kart
 gameId: italo_disco_kart
 driver: luca-moretti
 media: kart-italo-disco-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'A long, flat wedge in cream white with dark blue sides. A stripe in orange and turquoise runs along the bonnet, the wheels are gold, and the small rear wing repeats the colours of the stripe.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]

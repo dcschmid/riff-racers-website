@@ -4,4 +4,5 @@ name: Hard Rock Kart
 gameId: hard_rock_kart
 driver: mika-blaze
 media: kart-hard-rock-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'Broad and muscular, with an aggressive red nose and a golden bumper. A lightning bolt marks the bonnet, the wheels are gold, and two exhaust pipes with golden tips stick up behind the seat.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]

@@ -19,16 +19,12 @@ const kb = (bytes: number) => `${Math.round(bytes / 1024)} KB`;
 /** Content that is deliberately not published, with the reason. The part about karts is derived below. */
 const NOT_PUBLISHED: readonly { what: string; why: string }[] = [
   {
-    what: 'Long driver biographies, relationships, quotes, goals and weaknesses',
-    why: "The owner's draft calls them proposals that are not canon yet; the owner chose the short biography only (2026-11-29).",
-  },
-  {
     what: 'Driver animations and motion clips',
     why: 'The game has them, but none is approved for the website.',
   },
   {
-    what: 'Driver statistics, rivalries and personality traits',
-    why: 'No verified source; omitted on purpose.',
+    what: 'Driver statistics',
+    why: 'The game has no driver statistics to choose by: every kart handles the same. The driver pages describe in words how the computer drives each driver, and show no numbers.',
   },
   {
     what: 'Video and trailers',
@@ -47,7 +43,10 @@ const NOT_PUBLISHED: readonly { what: string; why: string }[] = [
 /** Which pages use an image, from the records that point at it. */
 function usedBy(set: ContentSet, mediaId: string): string[] {
   const out: string[] = [];
-  for (const d of set.drivers) if (d.data.media === mediaId) out.push(`drivers/${d.id}`);
+  for (const d of set.drivers) {
+    if (d.data.media === mediaId) out.push(`drivers/${d.id}`);
+    if (d.data.gallery.includes(mediaId)) out.push(`drivers/${d.id} (gallery)`);
+  }
   for (const k of set.karts) if (k.data.media === mediaId) out.push(`karts/${k.id}`);
   for (const t of set.tracks) {
     if (t.data.media === mediaId) out.push(`tracks/${t.id}`);

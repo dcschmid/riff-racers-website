@@ -3,7 +3,7 @@ order: 117
 kind: image
 category: social-card
 file: media/previews/driver-daniel-stormforge.jpg
-alt: 'Daniel Stormforge: a low-poly portrait beside the Riffcharged Racing logo.'
+alt: 'Daniel Stormforge, The Steel Composer: a low-poly portrait beside the Riffcharged Racing logo.'
 credit: BrimFrame
 provenance: >-
   Link-preview card (1200 x 630), drawn by scripts/driver-cards.mjs from the approved driver portrait, the logo and the

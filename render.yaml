@@ -85,6 +85,18 @@ services:
       - type: redirect
         source: /press-kit/files/riff-racers-*
         destination: /press-kit/files/riffcharged-racing-*
+      # Render keeps every file of earlier deployments and serves it at its old address, even when no page links to it.
+      # A rule comes before the file, so whatever must no longer be seen needs one: the page of the former driver 02 and
+      # the old key art with invented drivers (both replaced on 2026-12-31).
+      - type: redirect
+        source: /drivers/kira-pulse
+        destination: /drivers/
+      - type: redirect
+        source: /drivers/kira-pulse/
+        destination: /drivers/
+      - type: redirect
+        source: /press-kit/files/riffcharged-racing-key-art-banner.png
+        destination: /press-kit/
     headers:
       - path: /*
         name: X-Content-Type-Options

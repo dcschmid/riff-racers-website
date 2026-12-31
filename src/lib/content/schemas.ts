@@ -166,7 +166,7 @@ const characterBase = {
     .string()
     .regex(/^[a-z0-9]+(?:_[a-z0-9]+)*$/)
     .optional(),
-  /** Only text that a verified source states; no invented biography. */
+  /** One or two sentences, only what a verified source states. For a driver: the lead of the page, the card in the directory and the meta description. */
   summary: text(300).optional(),
   media: idSchema.optional(),
   sources,
@@ -177,11 +177,32 @@ export const driverSchema = z.strictObject({
   epithet: text(60).optional(),
   /** The music style the driver stands for. */
   genre: text(80).optional(),
+  /** Three to five words for the character of the driver. */
+  traits: z.array(text(30)).min(3).max(5).optional(),
+  /** One line the driver says. Written without quotation marks; the page adds them. */
+  quote: text(120).optional(),
+  /** The long biography: the body of the `.md` file, plain paragraphs. */
+  story: text(1600).optional(),
+  /** How the driver races, as the owner's profile tells it. A character trait, not a statistic of the game. */
+  style: text(200).optional(),
+  strength: text(200).optional(),
+  weakness: text(200).optional(),
+  goal: text(200).optional(),
+  /** How the game drives this driver when the computer is at the wheel. Every statement needs a value in the game's own data. */
+  computer: text(320).optional(),
+  /** The driver the game itself pairs them with (six pairs). Must be listed in `grid`, and the pair must be mutual. */
+  pair: idSchema.optional(),
+  /** Friends and rivals, one sentence each. Mutual: whoever is named here names this driver too. */
+  grid: z.array(z.strictObject({ driver: idSchema, text: text(200) })).default([]),
+  /** More pictures (ids of published media). Each must name the driver in its alt text. */
+  gallery: z.array(idSchema).default([]),
 });
 export const kartSchema = z.strictObject({
   ...characterBase,
   /** The driver this kart is paired with. The game fixes the pair: nobody can drive another kart. */
   driver: idSchema,
+  /** What the kart looks like, as its picture shows it. */
+  look: text(300).optional(),
 });
 
 /**
@@ -366,7 +387,7 @@ export const mediaSchema = z.strictObject({
   /**
    * What kind of image this is: it decides where it is shown (gallery, press kit) and what it may be used for.
    * `social-card` is a derived link-preview card (the site's, or one that `shows` a driver); it is not a promotional asset and is never offered for download.
-   * `devlog` is an image that belongs to a devlog post: shown there, not in the gallery, never offered for download.
+   * `devlog` is an image that belongs to a devlog post: shown there and in the pictures of a driver it names, not on the media page, never offered for download.
    * `kart` is a picture of one kart: shown on the page of its driver, not in the gallery, never offered for download.
    * `track-map` is an overview of one whole track: shown on that track's page, on its world's page and in devlog posts, not in the gallery, never offered for download.
    */

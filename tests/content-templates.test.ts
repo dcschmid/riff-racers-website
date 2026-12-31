@@ -9,13 +9,13 @@ import { COLLECTIONS, SCHEMAS } from '../src/lib/content/schemas';
 const dir = join(REPO_ROOT, 'docs/content-templates');
 const EXTENSIONS = /\.(yaml|md)$/;
 
-/** The template as an object: YAML as is; for Markdown the front matter plus `summary` when a body is present. */
+/** The template as an object: YAML as is; for Markdown the front matter plus the field the body fills. */
 function readTemplate(collection: (typeof COLLECTIONS)[number]): Record<string, unknown> {
   const source = readFileSync(join(dir, `${collection}.${extensionOf(collection)}`), 'utf8');
   if (extensionOf(collection) === 'yaml') return parse(source) as Record<string, unknown>;
   const { frontmatter, body } = splitFrontmatter(source);
   const data = parse(frontmatter) as Record<string, unknown>;
-  const field = MARKDOWN_COLLECTIONS.get(collection)?.field ?? 'summary';
+  const field = MARKDOWN_COLLECTIONS.get(collection)?.field ?? 'story';
   return body.replace(/<!--[\s\S]*?-->/g, '').trim() === '' ? data : { ...data, [field]: 'body' };
 }
 

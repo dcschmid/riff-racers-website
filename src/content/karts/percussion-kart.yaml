@@ -4,4 +4,5 @@ name: Percussion Kart
 gameId: percussion_kart
 driver: valen-koa
 media: kart-percussion-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'Compact and sturdy, in teal and orange. A cream sun shines on the bonnet, a heavy copper-coloured bumper protects the front, and drums are mounted behind the seat beside two exhaust pipes.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]

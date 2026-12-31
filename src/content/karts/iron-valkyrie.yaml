@@ -4,4 +4,6 @@ name: The Iron Valkyrie
 gameId: iron_valkyrie
 driver: daniel-stormforge
 media: kart-iron-valkyrie
-sources: [game-racers-registry, game-forma-racers, owner-meet-the-drivers-order]
+look: 'A low, pointed kart in midnight blue and silver. Cyan light runs along the headlights and in rings on the wheels, golden winglets sit at the front, and a guitar with golden wings spreads across the bonnet.'
+sources:
+  [game-racers-registry, game-forma-racers, owner-meet-the-drivers-order, captures-0-3-2-alpha]

@@ -4,4 +4,5 @@ name: Dance Fusion Kart
 gameId: dance_fusion_kart
 driver: rhythm-kaur
 media: kart-dance-fusion-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'Long and low, in teal and magenta with cream lines. A lotus spreads across the bonnet, two golden fins rise at the back, and the wheels are gold as well.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]

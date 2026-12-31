@@ -1,5 +1,5 @@
 # A kart is listed with its name and its driver. The game fixes the pair: nobody can drive another kart.
-# Text and image are optional and need approval and a verified source; no kart text or image is published yet.
+# Text and image are optional and need approval and a verified source.
 publish: draft
 order: '<1, 2, 3: unique>'
 name: '<Display name as in the game>'
@@ -9,6 +9,8 @@ gameId: '<game_id>'
 driver: '<driver-id>'
 # Optional. Only text that a verified source states.
 summary: '<sourced sentence>'
+# Optional. What the kart looks like, as its picture shows it. Compare it with the picture.
+look: '<sourced sentences>'
 # Optional: id of published media that shows this kart (its `shows.kart` must be this kart).
 media: '<media-id>'
 sources: ['<source-id>']

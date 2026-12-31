@@ -1,5 +1,8 @@
 ---
-/** One page per published driver: portrait, nickname, genre, short biography, the fixed kart and the status. */
+/**
+ * One page per published driver: portrait, nickname, short biography, status, the story with a quote, how the driver
+ * races (and how the game drives them), the fixed kart, friends and rivals, and more pictures. A section without content is left out.
+ */
 import Photo from '../../components/ui/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import FeatureBlock from '../../components/ui/FeatureBlock.astro';
@@ -15,22 +18,33 @@ export async function getStaticPaths() {
 }
 
 const { driver: driverId } = Astro.params;
-const { driver, kart, portrait, kartImage, previous, next, count } = await getDriverContext(
-  driverId as string,
-);
+const { driver, kart, portrait, kartImage, gallery, grid, previous, next, count } =
+  await getDriverContext(driverId as string);
 const data = driver.data;
-const [status, scopeNote, artNote, pairing, handling, imageNote] = await Promise.all([
-  getCopy('driver-status'),
-  getCopy('alpha-driver-note'),
-  getCopy('drivers-art-note'),
-  getCopy('kart-pairing'),
-  getCopy('kart-handling'),
-  getCopy('kart-image-note'),
-]);
+const [status, scopeNote, artNote, pairing, handling, imageNote, computerNote, pairNote] =
+  await Promise.all([
+    getCopy('driver-status'),
+    getCopy('alpha-driver-note'),
+    getCopy('drivers-art-note'),
+    getCopy('kart-pairing'),
+    getCopy('kart-handling'),
+    getCopy('kart-image-note'),
+    getCopy('driver-computer-note'),
+    getCopy('driver-pair-note'),
+  ]);
 const card = await getDriverCard(driver.id);
 const driverRoute = getRoute('driver');
 const pathOf = (id: string) => contentPath(driverRoute, id);
 const paragraphs = data.summary?.split('\n\n') ?? [];
+const story = data.story?.split('\n\n') ?? [];
+const firstName = data.name.split(' ')[0];
+const traits = data.traits?.join(', ').replace(/^./, (letter) => letter.toUpperCase());
+const racing = [
+  { title: 'Driving style', text: data.style },
+  { title: 'Strength', text: data.strength },
+  { title: 'Weakness', text: data.weakness },
+  { title: 'Goal', text: data.goal },
+].filter((part) => part.text);
 ---
 
 <Base
@@ -70,6 +84,12 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
             <dd>{data.genre}</dd>
           </>
         )}
+        {traits && (
+          <>
+            <dt class="label">Character</dt>
+            <dd>{traits}</dd>
+          </>
+        )}
         {kart && (
           <>
             <dt class="label">Kart</dt>
@@ -87,8 +107,40 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
   </div>
 
   <div class="pad sections">
+    {story.length > 0 && (
+      <FeatureBlock label="Story" heading={`${firstName}'s story`}>
+        {data.quote && <blockquote class="quote">“{data.quote}”</blockquote>}
+        {story.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </FeatureBlock>
+    )}
+
+    {racing.length > 0 && (
+      <FeatureBlock label="On the track" heading={`How ${firstName} races`}>
+        <dl class="racing">
+          {racing.map((part) => (
+            <div>
+              <dt class="label">{part.title}</dt>
+              <dd>{part.text}</dd>
+            </div>
+          ))}
+        </dl>
+        {data.computer && (
+          <div class="computer">
+            <Heading level={3} size="md">
+              When the computer drives
+            </Heading>
+            <p>{data.computer}</p>
+            <p class="note">{computerNote}</p>
+          </div>
+        )}
+      </FeatureBlock>
+    )}
+
     {kart && (
       <FeatureBlock label="Kart" heading={kart.data.name}>
+        {kart.data.look && <p>{kart.data.look}</p>}
         <p>{pairing}</p>
         <p>{handling}</p>
         {kartImage ? (
@@ -103,6 +155,42 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
         ) : (
           <p>{imageNote}</p>
         )}
+      </FeatureBlock>
+    )}
+
+    {grid.length > 0 && (
+      <FeatureBlock label="On the grid" heading="Friends and rivals">
+        <ul class="grid">
+          {grid.map(({ other, text, pair }) => (
+            <li>
+              <p class="grid__name">
+                <a href={pathOf(other.id)}>{other.data.name}</a>
+                {pair && <span class="label">Paired in the game</span>}
+              </p>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+        {data.pair && <p class="note">{pairNote}</p>}
+      </FeatureBlock>
+    )}
+
+    {gallery.length > 0 && (
+      <FeatureBlock label="Pictures" heading={`${firstName} in the game`}>
+        <ul class="gallery">
+          {gallery.map(({ entry, image }) => (
+            <li>
+              <MediaFrame caption={entry.data.caption} credit={entry.data.credit}>
+                <Photo
+                  src={image}
+                  widths={[480, 800]}
+                  sizes="(min-width: 64rem) 28rem, (min-width: 40rem) 50vw, 100vw"
+                  alt={entry.data.alt}
+                />
+              </MediaFrame>
+            </li>
+          ))}
+        </ul>
       </FeatureBlock>
     )}
 
@@ -190,6 +278,64 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
     display: grid;
     gap: var(--space-2);
   }
+  .quote {
+    max-width: var(--measure);
+    margin: 0;
+    padding-left: var(--space-4);
+    border-left: var(--edge-width) solid var(--color-brand-pink);
+    font-size: var(--step-1);
+    font-style: italic;
+    font-weight: 700;
+    line-height: var(--leading-snug);
+  }
+  .note {
+    color: var(--color-text-muted);
+  }
+  .racing {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+    margin: 0;
+  }
+  .racing dd {
+    margin: var(--space-1) 0 0;
+    max-width: var(--measure);
+  }
+  .computer {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+  .computer p,
+  .grid p {
+    margin: 0;
+  }
+  .grid,
+  .gallery {
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .grid li {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    max-width: none;
+    padding-block: var(--space-2);
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .grid__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    font-weight: 700;
+  }
+  .gallery li {
+    max-width: none;
+  }
   .plain {
     display: grid;
     gap: var(--space-2);
@@ -198,6 +344,11 @@ const paragraphs = data.summary?.split('\n\n') ?? [];
     list-style: none;
   }
   @media (min-width: 40rem) {
+    .racing,
+    .grid,
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .profile {
       grid-template-columns: 24rem minmax(0, 1fr);
       gap: var(--space-6);

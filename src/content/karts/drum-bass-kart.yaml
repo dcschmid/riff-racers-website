@@ -4,4 +4,5 @@ name: Drum & Bass Kart
 gameId: drum_bass_kart
 driver: zoe-volt
 media: kart-drum-bass-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'Flat and wide, in electric blue with lime green. A waveform runs across the nose, equaliser bars mark the sides, and two loudspeakers are mounted behind the seat.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]

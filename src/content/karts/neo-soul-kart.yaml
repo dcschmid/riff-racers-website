@@ -4,4 +4,5 @@ name: Neo Soul Kart
 gameId: neo_soul_kart
 driver: imani-reed
 media: kart-neo-soul-kart
-sources: [game-racers-registry, game-roster-doc, owner-a07-decisions]
+look: 'Slim and elegant, in plum purple with coral panels and golden edges. A golden treble clef sits on the pointed nose, and the headlights glow in light turquoise.'
+sources: [game-racers-registry, game-roster-doc, owner-a07-decisions, captures-0-3-2-alpha]
